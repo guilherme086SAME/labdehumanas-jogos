@@ -1,185 +1,155 @@
 # Restaurar o vale · página de design
 
-Rascunho de 28/11/2026, aguardando o professor. Nada daqui vira código antes da aprovação.
+Rascunho de 28/11/2026, no modelo `notas/MODELO-DESIGN.md`. Nada se programa antes de o professor aprovar o mapa
+pedagógico (seção 2).
 
 O aluno recebe um vale degradado (pasto gasto, morro com voçoroca, rio barrento, nascente seca) e o recupera com
-poucas ações que se encadeiam. Do *Terra Nil* vem só o funcionamento: cada ação tem uma área de efeito visível, uma
-coisa destrava a seguinte e o mundo mostra o resultado, sem planilha. A diferença principal: no fim, o vale não fica
-vazio de gente. A família que vive ali volta a usá-lo de outro jeito.
+poucas ações que se encadeiam. Do *Terra Nil* vem só o funcionamento: cada ação tem área de efeito visível, uma coisa
+destrava a seguinte e o mundo mostra o resultado. A diferença: no fim o vale não fica vazio. A família que vive ali
+continua produzindo, de outro jeito.
 
-## O que o aluno sai sabendo
+## 1. O encontro que o jogo complementa
 
-| 6º ano | 1º ano do EM |
-|---|---|
-| A paisagem muda pela ação da natureza e da sociedade, e dá para ver essa mudança no tempo. | Paisagem como acumulação de tempos; uso e ocupação do solo; impactos ambientais em escala de bacia hidrográfica. |
-| Sem plantas, a chuva leva a terra (erosão) e a terra vai parar no rio. | Escoamento superficial, erosão laminar, sulcos, ravinas e voçorocas; carga sedimentar. |
-| O rio cheio de terra fica raso e transborda mais (assoreamento). | Assoreamento, perda de calha, enchentes; turbidez e oxigênio dissolvido. |
-| A mata da beira do rio (mata ciliar) segura a terra e protege a água. | Mata ciliar como APP (Código Florestal, Lei 12.651/2012); serviços ecossistêmicos. |
-| O que se faz rio acima chega rio abaixo. | Montante e jusante; a bacia como unidade de planejamento. |
-| Floresta volta aos poucos: capim, arbustos, árvores. | Sucessão ecológica (pioneiras, secundárias, clímax); regeneração natural; fragmentação e corredores. |
-| Com a terra coberta, a água entra no chão e a nascente volta. | Infiltração, recarga do lençol freático, vazão de base na estiagem. |
-| Cada bioma tem seu jeito de se recuperar. | Cerrado não é floresta a ser plantada; fogo no Cerrado; evapotranspiração e "rios voadores" na Amazônia. |
+**Pendente: depende do professor.** Falta o conteúdo do encontro, copiado do caderno.
 
-## O ciclo de uma partida
+- Encontro / tópico: _pendente_ (6º ano e 1º EM).
+- O que a aula ensina: _pendente_. O pedido inicial citava transformação da paisagem, impactos ambientais, relação
+  natureza e sociedade, mata ciliar, erosão e assoreamento. O mapa abaixo parte desses temas e será refeito com o
+  texto do caderno.
+- Habilidades da BNCC: _pendente_.
+- Questões que o aluno vai enfrentar depois (caderno; no EM, ENEM e UFRGS): _pendente_.
+- Erros conceituais típicos da turma: _pendente_. A coluna "erro típico" do mapa traz hipóteses para o professor
+  confirmar ou trocar.
 
-O tempo do jogo corre em anos, não em dias: um ano (chuvas e seca) dura cerca de 40 segundos, e uma partida cobre uns 12
-anos em 8 minutos. Um contador "Ano 1, Ano 2..." fica sempre à vista, para o aluno não sair achando que uma mata cresce
-em dois minutos.
+## 2. Mapa pedagógico
 
-1. **Olhar.** A câmera abre no vale inteiro, com a primeira chuva. O aluno vê a enxurrada marrom descer o morro e
-   entrar no rio. Uma frase só: "A chuva está levando a terra do morro."
-2. **Agir.** Escolhe um verbo na barra de baixo, toca no chão e vê a prévia (o círculo de alcance). Toca de novo para
-   confirmar. Mudas e sementes são poucas, então a ordem importa.
-3. **Esperar a chuva.** Na estação seguinte, a chuva testa o que ele fez: a enxurrada desvia, para na barraginha ou
-   some no capim. O rio clareia trecho a trecho, começando rio acima.
-4. **Ver a cadeia.** Quando a mata se fecha em volta da nascente, ela volta a correr na seca. Quando as manchas de mata
-   se ligam, aparecem as aves, e com elas mudas novas que ninguém plantou.
-5. **Fechar.** No último ano vem uma chuva forte. Se o vale aguentar, a família volta: gado no pasto do alto, com
-   rodízio, e a mata nas margens e na nascente. O jogo mostra o antes e o depois na mesma câmera.
+Proposta a confirmar com a seção 1. A habilidade e a questão de cada linha ficam em branco até o caderno chegar.
 
-**Por que jogar de novo:** terminar com menos mudas (a regeneração natural trabalha de graça quando o aluno planta no
-lugar certo), aguentar a chuva forte mais cedo, abrir o próximo bioma, e no EM bater a meta de vazão na seca.
+| Conceito da aula | O que o aluno faz | O que acontece no mundo | Erro típico que o jogo provoca | Como o jogo mostra o erro | Habilidade / questão |
+|---|---|---|---|---|---|
+| Erosão (enxurrada em solo exposto; sulco, ravina, voçoroca) | Cobre o morro com capim e muda; faz **barraginha** no caminho da enxurrada; põe paliçada na voçoroca | Na chuva, a enxurrada marrom desce menos, para na barraginha; a voçoroca para de crescer | Achar que a voçoroca se resolve tapando o buraco, sem cuidar do morro acima | O aluno tapa a voçoroca com terra; na chuva seguinte a enxurrada vem de cima e abre de novo | _pendente_ |
+| Assoreamento (terra no rio, leito raso, enchente) | Corta a chegada de terra ao rio | A água clareia logo; os bancos de areia diminuem devagar, ano a ano | **Dragar o rio**: parece a solução, porque o problema "aparece" no rio | A draga deixa o rio fundo na hora; na chuva seguinte, com o morro ainda nu, os bancos voltam. O estoque gasto na draga faz falta | _pendente_ |
+| Mata ciliar protege margem e água | Planta na faixa da margem | Raízes firmam o barranco, a terra do morro para na mata, os peixes voltam ao trecho | Plantar longe do rio, onde há mais espaço livre e a terra parece "pior" | O morro fica verde, mas o barranco desaba na cheia e o rio segue turvo naquele trecho | _pendente_ |
+| Montante e jusante (o que se faz rio acima chega rio abaixo) | Escolhe por onde começar | O rio clareia trecho a trecho, de cima para baixo | **Plantar rio abaixo**, onde a água está mais barrenta e o problema parece maior | Aquele trecho continua recebendo lama de cima; a câmera acompanha a lama descendo e uma frase aponta rio acima | _pendente_ |
+| Sucessão ecológica e regeneração natural | **Cerca** áreas perto de manchas de mata; planta só o necessário | Dentro da cerca brotam capim, arbustos e árvores pioneiras sozinhos; perto da mata, mais rápido | Plantar muda no pasto aberto, sem cercar | O gado pisa e come as mudas; ficam os tocos | _pendente_ |
+| Biodiversidade, fragmentação e corredor | Liga as manchas de mata com plantio | Aves e morcegos passam a circular e espalham sementes; surgem mudas que ninguém plantou | **Plantar eucalipto** em fileira: verde rápido e barato | O morro fica coberto, mas nenhum bicho entra na plantação e nenhuma muda nativa nasce ali | _pendente_ |
+| Infiltração e nascente | Cobre o entorno da nascente (raio de 50 m no EM) | Com os anos, a nascente volta a correr nas chuvas e depois também na seca | Esperar a água voltar no mesmo ano | O contador de anos mostra a demora; a nascente pinga antes de correr | _pendente_ |
+| Relação natureza e sociedade | Decide onde cercar e onde o gado continua, com a produtora | Pasto do alto em rodízio, mata nas margens e na nascente; a família segue produzindo | **Cercar o vale inteiro**: o rio fica limpo mais rápido | A produtora fica sem pasto e vai embora; o jogo não conta isso como vitória | _pendente_ |
 
-## Ações (verbos)
+Testes de validação:
 
-Uma de cada vez. Cada verbo entra numa fase com uma frase e uma demonstração no próprio mundo.
+1. **Dá para vencer sem entender?** A vitória pede o rio limpo até a saída do vale e a nascente correndo na seca no
+   último ano, com a família ainda produzindo. O estoque de mudas e sementes cobre cerca de metade do vale; só vence
+   quem aplica montante, mata ciliar, cerca e regeneração natural. Plantar ao acaso, dragar ou começar rio abaixo
+   esgota o estoque antes. _A confirmar no protótipo: medir se um jogador que planta ao acaso perde._
+2. **O erro típico é tentador?** Dragar, plantar rio abaixo, plantar eucalipto e cercar tudo dão resultado imediato
+   e visível; o custo só aparece na chuva seguinte ou anos depois, e aparece no mundo.
+3. **O vocabulário é o da aula?** Os termos na tela são os do mapa (erosão, voçoroca, assoreamento, mata ciliar,
+   nascente, rio acima / montante). No 6º ano, cada termo tem um "?" que mostra uma frase. A lista final sai do
+   caderno.
+4. **O fim devolve para a aula?** A frase final usa os termos do mapa, por exemplo: "O rio clareou quando a mata
+   ciliar voltou rio acima e a erosão no morro parou." O jogo registra os erros cometidos (dragou antes de cobrir o
+   morro, plantou rio abaixo primeiro, plantou sem cercar) para o professor ver.
+5. **Geografia correta?** Norte = −Z, rio correndo de oeste para leste, como na prova. Os números usados vêm de lei:
+   30 m de faixa marginal para rio de menos de 10 m de largura e raio de 50 m em volta da nascente (Lei 12.651/2012,
+   art. 4º). O tempo corre em anos à vista. Barraginha (Embrapa Milho e Sorgo), muvuca (Rede de Sementes do Xingu) e
+   Manejo Integrado do Fogo (ICMBio, Prevfogo) são práticas reais. Dados de cada bioma (MapBiomas; Atlas dos
+   Remanescentes da Mata Atlântica, SOS Mata Atlântica e INPE) só entram depois de conferidos.
 
-| Verbo | O que faz no mundo | Onde é real |
+## 3. Ciclo, progressão e fases
+
+**Uma partida (8 a 10 min).** Um ano, com chuvas e seca, dura cerca de 40 s, e a partida cobre 12 anos.
+
+1. **Olhar.** A primeira chuva cai e a enxurrada marrom desce do morro e entra no rio.
+2. **Agir.** O aluno escolhe um verbo, toca no chão e vê a prévia (círculo de alcance e linhas da enxurrada). Toca
+   de novo para confirmar.
+3. **Chuva.** Ela testa o que foi feito: a enxurrada desvia, para ou some no capim; o rio clareia trecho a trecho.
+4. **Cadeia.** O estoque cresce com a mata adulta (árvores viram matrizes de sementes), as aves chegam quando as manchas
+   se ligam e a nascente volta.
+5. **Fecho.** No ano 12 vem uma chuva forte. Se o vale aguentar, o jogo mostra o antes e o depois na mesma câmera, com
+   a frase final.
+
+**Verbos** (um de cada vez; cada um entra com uma frase e uma demonstração): plantar muda, cercar, fazer
+barraginha, conter voçoroca. Os distratores ficam na mesma barra, com a mesma cara dos outros: dragar o rio e
+plantar eucalipto.
+
+**Por que jogar de novo:** terminar com sobra de estoque, aguentar a chuva forte sem nenhum erro registrado, abrir o
+próximo bioma.
+
+**Fases**, cada uma um vale e uma partida, a confirmar com os encontros que o professor indicar:
+
+- **0 · Treino (3 min).** Só plantar. Ensina o toque, a prévia e a regra do rio acima.
+- **1 · Mata Atlântica, mar de morros.** Pasto antigo, voçoroca, nascente seca. É a fase descrita no mapa acima.
+  Exemplos reais para a aula: o Instituto Terra (Aimorés, MG, vale do rio Doce, desde 1998) e a Floresta da Tijuca,
+  replantada a partir de 1861 para salvar os mananciais do Rio (ponte com História).
+- **2 · Cerrado, chapada com vereda.** Braquiária no lugar do campo nativo, buritis secando. Verbos novos: semear
+  muvuca, arrancar capim invasor, queima de manejo no começo da seca. Distratores: plantar árvores no campo nativo
+  ("aqui não era floresta") e apagar todo fogo (o capim seco acumula e vem um incêndio grande no fim da seca).
+- **3 · Amazônia, pasto abandonado na borda da floresta.** Solo pobre, igarapé de água clara assoreado. Verbos
+  novos: agrofloresta com a família (açaí, cacau, castanha). Distrator: queimar o pasto para "limpar" antes de
+  plantar (a cinza aduba por pouco tempo, depois o solo empobrece). O igarapé é de terra firme porque rio de água
+  branca, como o Madeira, é barrento por natureza.
+
+As fases 2 e 3 só ganham mapa pedagógico próprio quando houver o encontro correspondente.
+
+## 4. Ambientação e arte necessária
+
+- **Paleta.** Degradado: vermelho e ocre do solo exposto, capim cinza-palha, água marrom. Restaurado: verde escuro e
+  úmido (Mata Atlântica), dourado e verde-oliva com a vereda verde viva (Cerrado), verde saturado com igarapé escuro e
+  transparente (Amazônia).
+- **Luz.** Mata Atlântica: manhã com neblina simples (a volumétrica não existe na web). Cerrado: sol alto e duro na
+  seca. Amazônia: fim de tarde com cúmulos se formando sobre a mata. A chuva escurece a luz; a seca amarela o capim.
+- **Som.** O ambiente se enche com a restauração: vento e chuva no chão nu; depois água correndo, insetos, sapos e,
+  por último, aves. Trilha em camadas que entram conforme o vale se recupera.
+- **Simulação dentro do limite do motor.** Enxurrada e sedimento numa grade de 64 × 64 atualizada poucas vezes por
+  segundo; barraginha e voçoroca como marcas nos mapas pintáveis. Gado e pessoas: dezenas, não centenas.
+
+**Lista para o Claude in Chrome** (só CC0):
+
+| Falta | Uso | Onde procurar |
 |---|---|---|
-| **Plantar muda** | Planta mudas nativas num círculo; o chão se repinta em volta (capim, flores, arbustos, árvores). Já existe na prova. | Plantio de mudas em área degradada. |
-| **Cercar** | Tira o gado de uma área. Dentro da cerca o chão para de ser pisoteado e a regeneração natural começa sozinha, devagar. | Isolamento de APP; regeneração natural assistida. |
-| **Fazer barraginha** | Cava uma pequena bacia no caminho da enxurrada. A água para, infiltra, e a terra fica ali em vez de ir ao rio. | Barraginhas da Embrapa Milho e Sorgo (Sete Lagoas, MG). |
-| **Conter voçoroca** | Põe paliçadas de bambu ou madeira dentro da voçoroca. Ela para de crescer e, com plantio em volta, vai se fechando. | Paliçadas e plantio nas bordas. |
-| **Semear muvuca** | Joga mistura de sementes (capins nativos, arbustos e árvores) direto no chão. Mais barato que muda, mais lento. | Semeadura direta da Rede de Sementes do Xingu. |
-| **Arrancar capim invasor** (Cerrado) | Tira a braquiária de uma área para as plantas nativas terem espaço. | Controle de braquiária na restauração do Cerrado. |
-| **Queima de manejo** (Cerrado) | Queima controlada no começo da seca, com aceiro em volta. Reduz o capim seco que alimentaria um incêndio no fim da seca. | Manejo Integrado do Fogo (ICMBio, Prevfogo). |
-| **Montar agrofloresta** (Amazônia) | Planta, com a família, árvores nativas e plantas que dão renda (açaí, cacau, castanha). | Sistemas agroflorestais (SAF). |
+| Vaca ou boi animado | gado no pasto, pisoteio | Quaternius (pacote de animais) |
+| Pássaros animados | aves que chegam quando as manchas se ligam | Quaternius, Poly Pizza |
+| Peixes | cardume que volta ao trecho limpo | Quaternius |
+| Palmeira parecida com buriti e com açaí | vereda (Cerrado), agrofloresta (Amazônia) | Quaternius, Poly Pizza |
+| Árvore de copa aberta e rala | embaúba (pioneira), árvores do cerrado | Poly Pizza; se não houver, variar escala e cor do MegaKit |
+| Retroescavadeira ou draga | distrator "dragar o rio" | Kenney (kits de veículos e construção) |
+| Fileira de eucalipto (árvore alta e fina) | distrator "plantar eucalipto" | Quaternius (pinheiro / árvore alta), Poly Pizza |
+| Sons: chuva no chão, enxurrada, rio, insetos, sapos, aves, gado, cigarras | ambiente em camadas | Kenney Audio, Freesound (filtro CC0) |
+| Sons de interface (toque, confirmar, erro) | barra de verbos | Kenney Audio |
 
-## Cadeias de causa e efeito
+Pessoas (produtora, família): mini-characters da Kenney, já disponíveis. Cercas: Kenney, já disponíveis.
 
-Todas acontecem no mundo, à vista.
+## 5. 6º ano × EM
 
-- **Morro sem cobertura → enxurrada → erosão → sulco → ravina → voçoroca.** A voçoroca cresce a cada chuva até ser
-  contida. Capim e barraginha cortam a cadeia no começo.
-- **Terra solta → rio turvo → assoreamento.** A água marrom deposita bancos de areia; o rio fica raso e transborda
-  nas chuvas fortes. Quando a terra para de chegar, a água clareia logo, mas os bancos somem devagar, levados pela
-  correnteza ao longo dos anos. O jogo mostra essa diferença.
-- **Mata ciliar → margem firme e água limpa.** As raízes seguram o barranco, a mata filtra a terra que vem do morro e
-  a sombra esfria a água. Com a água mais fria e limpa, os peixes voltam ao trecho.
-- **Rio acima → rio abaixo.** O trecho só clareia se a margem e os morros acima dele estiverem protegidos. Plantar só
-  perto da foz não limpa o rio. (Na prova de hoje, a limpeza usa a média de todas as margens; precisa passar a ser
-  calculada por trecho, da nascente para baixo.)
-- **Chão coberto → infiltração → lençol freático → nascente.** Leva anos. A nascente primeiro volta a correr nas
-  chuvas e, depois, também na seca.
-- **Cerca → fim do pisoteio → regeneração natural.** Sozinha é lenta; perto de uma mancha de mata é rápida, porque as
-  sementes chegam de lá.
-- **Manchas de mata ligadas → aves e morcegos → sementes espalhadas → mata nova.** Manchas isoladas não recebem
-  bichos. É a recompensa de planejar um corredor.
-- **Mais mata → mais sementes.** As árvores adultas viram matrizes: a cada ano, o estoque de sementes cresce com a
-  mata que o aluno já recuperou.
-
-## Mudas e sementes
-
-O único recurso é o estoque do viveiro, mostrado como uma pilha de mudas e um saco de sementes na tela. Começa
-pequeno, sobe a cada ano com a mata recuperada e nunca dá para cobrir o vale inteiro na mão. Assim, a pergunta do jogo
-vira "onde plantar primeiro?", e a resposta certa (nascente, margem rio acima, voçoroca) é a mesma dos projetos reais.
-
-## Erros e como o jogo explica
-
-O erro nunca é um "X" vermelho. O mundo mostra e uma frase curta explica, no lugar do erro:
-
-- Plantou na margem rio abaixo, mas o morro rio acima segue nu: na chuva seguinte, a terra chega mesmo assim. "A terra
-  ainda desce lá de cima. Olhe rio acima."
-- Plantou muda dentro da área do gado: o gado pisa e come. "O gado está aqui. Cerque antes."
-- Plantou árvores no campo nativo do Cerrado: elas não pegam, e o capim nativo que estava ali some. "Aqui não era
-  floresta. O Cerrado tem campo."
-
-## Fases (biomas)
-
-Cada bioma é um vale diferente, uma partida de 5 a 10 minutos. Os verbos se somam de uma fase para outra.
-
-**0 · Vale de treino (3 min).** Só "plantar muda". Ensina toque, prévia e a regra do rio acima.
-
-**1 · Mata Atlântica: mar de morros no Sudeste.** Pasto antigo de café e depois de gado, morros vermelhos com voçoroca,
-nascente seca. Verbos: plantar, cercar, barraginha, conter voçoroca. Lição: erosão, assoreamento, mata ciliar,
-nascente. Precedentes reais para a aula: o Instituto Terra, em Aimorés (MG), que reflorestou uma fazenda de gado
-degradada no vale do rio Doce desde 1998; e a Floresta da Tijuca, replantada a partir de 1861 para salvar os
-mananciais do Rio de Janeiro, depois do café (ponte com História).
-
-**2 · Cerrado: chapada com vereda.** Capim braquiária no lugar do campo nativo, vereda com buritis secando, risco de
-incêndio no fim da seca. Verbos novos: semear muvuca, arrancar capim invasor, queima de manejo. Lição: nem toda
-restauração é floresta; o Cerrado tem raízes profundas e guarda nascentes de grandes bacias (São Francisco,
-Tocantins-Araguaia, Paraná); o fogo faz parte dele, na época certa. As árvores plantadas no campo são o erro esperado
-da fase.
-
-**3 · Amazônia: pasto abandonado na borda da floresta.** Área de corte e queima, solo pobre (os nutrientes estavam na
-própria floresta), igarapé de água clara assoreado. Verbos novos: montar agrofloresta; a muvuca volta. Lição:
-fragmentação, efeito de borda, ciclagem de nutrientes, evapotranspiração e rios voadores (a nuvem que sai da mata
-recuperada é visível no fim); floresta em pé dá renda. Cuidado: rio de água branca, como o Madeira, é barrento por
-natureza, com sedimento dos Andes. O vale usa um igarapé de terra firme para que "rio limpo" seja verdade.
-
-## Ambientação
-
-- **Paleta.** Degradado: vermelho e ocre do latossolo exposto, capim cinza-palha, água marrom. Restaurado: verdes que
-  mudam por bioma. Mata Atlântica em verde escuro e úmido; Cerrado em dourado, verde-oliva e o verde vivo da vereda;
-  Amazônia em verde saturado, com o igarapé escuro e transparente.
-- **Luz.** Mata Atlântica: manhã com neblina baixa (neblina simples, porque a volumétrica não existe na web). Cerrado:
-  sol alto e duro na seca, céu limpo e muito aberto. Amazônia: fim de tarde, cúmulos altos se formando sobre a mata.
-  A chuva escurece a luz e liga as gotas e a enxurrada; a seca amarela o capim.
-- **Som.** Ambiente que vai se enchendo com a restauração, como no *Terra Nil*: começa com vento e chuva no chão
-  nu; entram água correndo, insetos, sapos e, por último, as aves. Cigarras na seca do Cerrado. Trilha musical em
-  camadas que entram com a "terra viva". Só sons CC0 (Kenney, Freesound com filtro CC0).
-- **Arte.** A mesma da prova: Kenney e Quaternius (CC0), texturas Poly Haven. Buriti, embaúba e açaí precisam de
-  modelos CC0 próximos; se não houver, usa-se a palmeira ou a árvore mais parecida do pacote, sem desenhar nada.
-
-## 6º ano e Ensino Médio
-
-A mecânica, o vale e os verbos são os mesmos. Muda o texto e o que aparece na tela.
+Mesmo vale, mesmos verbos.
 
 | | 6º ano | EM |
 |---|---|---|
-| Frases | Curtas, uma por vez: "A chuva levou a terra para o rio." | Termo técnico: "Escoamento superficial carrega sedimento ao canal; turbidez sobe." |
-| Indicadores | Só o que se vê: cor do rio, peixes, nascente correndo, "terra coberta: 40%". | Mais um painel: turbidez por trecho, vazão da nascente na seca e área de APP recuperada, em gráfico ano a ano. |
-| Meta | Aguentar a chuva forte do último ano. | Aguentar a chuva e cumprir a APP: 30 m de mata nas margens (rio com menos de 10 m de largura) e 50 m em volta da nascente, como pede o art. 4º do Código Florestal. |
-| Fecho | Antes e depois, com uma frase. | Antes e depois, mais uma pergunta no estilo vestibular respondida no próprio vale ("onde a erosão foi maior e por quê?"), apontando o lugar com o dedo. |
+| Frases | Curtas, uma por vez, com "?" nos termos: "A chuva levou a terra para o rio." | Termo técnico: "Escoamento superficial carrega sedimento ao canal; a turbidez sobe a jusante." |
+| Indicadores | Só o que se vê: cor do rio, peixes, nascente correndo, "terra coberta: 40%". | Mais um painel: turbidez por trecho, vazão da nascente na seca e área de APP recuperada, ano a ano. |
+| Meta | Aguentar a chuva forte do ano 12 com a família produzindo. | A mesma, cumprindo a APP: 30 m nas margens e 50 m na nascente. |
+| Fecho | Antes e depois, com a frase final. | Antes e depois, mais uma pergunta no formato de vestibular respondida no próprio vale, apontando o lugar com o dedo. |
 
-## No celular
+## 6. Celular, duração e peso estimado
 
-- Tela deitada. A barra de verbos fica embaixo, com no máximo quatro botões grandes por fase.
-- Primeiro toque mostra a prévia; segundo toque confirma. Arrastar gira o vale; pinça aproxima.
-- Um texto por vez, em painel de fundo fixo e cor de texto fixa.
-- Renderizador Compatibility: vegetação em MultiMesh (como na prova), sem SSAO nem DOF. Toda revisão de quadro
-  vale também para a versão web.
-- A partida salva sozinha no fim de cada ano, para o aluno poder fechar o navegador e voltar.
+- Tela deitada; barra de verbos embaixo, com no máximo quatro botões por fase, mais o distrator. Primeiro toque
+  mostra a prévia; segundo confirma. Arrastar gira, pinça aproxima. Um texto por vez, em painel de fundo e cor de
+  texto fixos.
+- Modo leve automático, como na prova. A partida salva no fim de cada ano.
+- Duração: treino 3 min; cada bioma de 8 a 10 min.
+- Peso: a prova tem 4,7 MB. Gado, aves, peixes, palmeiras e os sons (OGG curtos, em laço) devem somar uns 2 a 3 MB,
+  o que dá perto de 7 a 8 MB por bioma. Três biomas no mesmo jogo passariam da meta de 8 MB; por isso a proposta é
+  publicar cada bioma como jogo separado, compartilhando o motor.
 
-## Precedentes além do Terra Nil
+## 7. Decisões para o professor
 
-- **Timberborn** (Mechanistry, 2021). A água é simulada e visível: corre, represa, seca. Aproveita-se a enxurrada que
-  o aluno vê descer e a estação seca que testa o que foi feito.
-- **Islanders** (Grizzly Games, 2019). Partida curta, poucas peças, prévia da área e do efeito antes de confirmar.
-  Aproveita-se o tamanho da partida e o toque com prévia, que funciona bem no celular.
-- **Alba: A Wildlife Adventure** (ustwo games, 2020). A volta dos bichos é a recompensa, e cada espécie aparece num
-  lugar que faz sentido. Aproveita-se a fauna como sinal de que a cadeia funcionou, sem pontuação.
-
-## O que a prova de visual já resolve
-
-O chão que se repinta em volta da muda, a ordem capim, flores, arbustos e árvores (que é a sucessão), o rio que
-clareia com a mata ciliar, a câmera de maquete com toque e giro, o personagem parado no vale. Faltam: chuva e
-enxurrada visíveis, limpeza do rio por trecho, voçoroca que cresce e fecha, nascente, gado, fauna, contador de anos e
-barra de verbos.
-
-## Fontes a citar no jogo e no caderno
-
-Lei 12.651/2012 (Código Florestal), art. 4º · Embrapa Milho e Sorgo, barraginhas · Rede de Sementes do Xingu e ISA,
-muvuca · ICMBio e Prevfogo, Manejo Integrado do Fogo · Instituto Terra · MapBiomas (cobertura e uso do solo, para os
-dados de cada bioma) · Atlas dos Remanescentes da Mata Atlântica (SOS Mata Atlântica e INPE). Os números de cada bioma
-entram só depois de conferidos na fonte.
-
-## Decisões para o professor
-
-1. **Fim com a família de volta** (uso sustentável do vale) em vez do vale vazio do *Terra Nil*. Aprova?
-2. **Tempo em anos à vista** (cerca de 12 anos em 8 minutos). Prefere outro ritmo?
-3. **Ordem das fases:** Mata Atlântica, Cerrado, Amazônia. Começar pelo bioma da região dos alunos?
-4. **Fogo no Cerrado:** entra a queima de manejo já no 6º ano ou só no EM?
-5. **Meta da APP em metros** (30 m e 50 m) só no EM, ou também no 6º ano, sem o número da lei?
-6. **Nome do jogo:** fica "Restaurar o vale" para as três fases, ou cada bioma ganha um nome?
+1. **Qual encontro** este jogo complementa (6º ano e EM)? Com o texto do caderno, as habilidades e as questões, a
+   seção 1 é preenchida e o mapa é refeito.
+2. **Os erros típicos** do mapa (dragar o rio, plantar rio abaixo, plantar sem cercar, eucalipto, cercar tudo)
+   são os que a turma comete? Algum sai, algum entra?
+3. **Fim com a família produzindo**, em vez do vale vazio do *Terra Nil*: aprova?
+4. **Tempo em anos à vista** (12 anos em 8 a 10 min): serve?
+5. **Cada bioma como jogo separado** na vitrine, por causa do peso: aprova?
+6. **Registro de erros para o professor:** basta aparecer na tela final, ou é preciso guardar (login do site,
+   Supabase)?
