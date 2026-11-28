@@ -10,56 +10,64 @@ continua produzindo, de outro jeito.
 
 ## 1. O encontro que o jogo complementa
 
-Encontro proposto: **6.2 Transformações da paisagem** (6º ano, Araribá Mais, Unidade I) e **E4b Transformação da
-paisagem** (1ª série do EM). Fonte: lista de conteúdos e arquivos do caderno enviados pelo professor em 28/11/2026
-(cenas do `vale.js` e imagens das questões). O texto corrido da aula ainda não veio.
+Fonte: `conteudo-geografia.zip`, exportado do caderno publicado (arquivo `id10.md`), enviado pelo professor em
+28/11/2026.
 
-**O que as cenas do 6.2 já ensinam** (vocabulário copiado do caderno):
-
-- *O vale ao longo do tempo* (1890, 1925, 1975, hoje): derrubada da mata para roça e pasto, estrada, vila, cidade, rio
-  com margens de concreto. "A natureza também transforma a paisagem, às vezes de repente" (deslizamento na serra).
-  EM: "supressão da vegetação nativa", "impermeabilização do solo", deslizamento como "processo natural, agravado
-  quando as encostas perdem a vegetação", "cada época deixou marcas que ainda estão na paisagem".
-- *Missão: impactos no vale* (lixo no rio, focos de queimada): "depois da queimada, o solo fica sem proteção e a
-  chuva leva a terra embora". EM: "o solo queimado erode e assoreia os rios"; "impactos encadeados"; "mitigar exige
-  ações em várias escalas".
-- *Prefeito do vale* (quatro decisões com três opções): soja na encosta ("a terra desce para o rio, que fica barrento
-  e mais raso (assoreamento)"), curvas de nível, "mantendo a mata da encosta e da beira do rio"; bairro na várzea ou
-  no morro; esgoto levado "rio abaixo"; canalização; garimpo.
-- *Siga o mercúrio*: garimpo, rio, peixes, pessoas (bioacumulação; Munduruku, Fiocruz).
-- *Caça às diferenças* e *arqueólogo*: estão no caderno, mas não vieram nos arquivos.
-
-**Questões do EM** (imagens do caderno; enunciados ainda não vieram): Dubai 2000 e 2020 (q1); CO₂ das queimadas entre
-África e Brasil, 2019 (q2); Unidades de Conservação por bioma (q7); turbidez da água e custo de tratamento conforme a
-fase de um programa, de 93,9 UNT sem o programa a 29,8 UNT com ele completo (q9). A q9 é a que este jogo prepara.
-
-**O que isso muda no jogo:**
-
-- Erosão, assoreamento, beira do rio e rio abaixo **estão** no 6.2, e com as palavras acima. Ficam no centro do mapa.
-- As cenas do caderno mostram o vale sendo transformado e degradado; nenhuma mostra a volta. O jogo é o caminho
-  inverso: o aluno recupera o vale que viu ser desmatado. Pode começar exatamente onde termina *O vale ao longo do
-  tempo*.
-- Para não repetir exercício: nada de escolher entre três opções, nada de lixo e queimada como missão, nada de
-  linha do tempo por épocas e nada de garimpo (sai a ideia de mercúrio na Amazônia).
-
-**Ainda pendente:** texto corrido da aula, habilidades da BNCC, exercícios do 6º ano, enunciados das questões do EM e
-erros típicos da turma (a coluna "erro típico" abaixo segue como hipótese).
+- **Encontro:** 6.2 Transformações da paisagem (6º ano, Araribá Mais, Unidade I) · E4b Transformação da paisagem (1ª
+  série do EM). Quatro cenas: régua do tempo; o vale ao longo do tempo; cadeia e missão de impactos; preservar
+  (unidades de conservação e mercúrio).
+- **O que a aula ensina** (texto do caderno):
+  - 6º ano: a natureza e as pessoas (pelo **trabalho**) transformam a paisagem, em ritmos diferentes; a paisagem
+    guarda marcas de várias épocas. "O **desmatamento** deixa o solo sem proteção, e a chuva leva a terra embora: é a
+    **erosão**." Queimadas, lixo e esgoto, **impermeabilização**. **Unidades de conservação**: "preservar também é usar
+    os recursos com cuidado, para que continuem existindo".
+  - EM: escalas de tempo (geológico e histórico, mediado pela **técnica**); **rugosidades** (Milton Santos);
+    **impactos socioambientais encadeados**: "a supressão da vegetação expõe o solo à erosão e ao assoreamento dos
+    rios"; impermeabilização, escoamento superficial e inundações; SNUC (Lei 9.985/2000), **proteção integral** e
+    **uso sustentável**.
+  - Cadeia "Desmatar a encosta" (cena 3), nas palavras do caderno: solo sem proteção → "a chuva arrasta a terra: é a
+    erosão" (EM: "erosão laminar e voçorocas") → "a terra vai parar no rio e ele fica mais raso" (EM: "assoreamento")
+    → "o rio raso transborda com mais facilidade: enchente". Solução proposta pelo caderno: "**Replantar a vegetação
+    das encostas e das margens dos rios (mata ciliar).**" O jogo é essa solução, feita pelo aluno.
+- **Habilidades da BNCC** (do LEIA-ME do pacote, escritas de memória; conferir no texto oficial): EF06GE01 (comparar
+  modificações das paisagens) e EF06GE11 (interações das sociedades com a natureza). EM: área de Ciências Humanas,
+  competências 1 a 3; habilidades EM13CHS ainda sem mapeamento por tópico.
+- **Questões que o aluno enfrenta depois:**
+  - 6º ano, exercício fixo 2: "Uma encosta foi desmatada para virar pasto. Anos depois, o rio que passa embaixo ficou
+    mais raso. O que aconteceu?"
+  - 6º ano, pergunta rápida 1 (deslizamento: "a natureza também transforma a paisagem, e às vezes de repente") e 3
+    (impermeabilização e enchente).
+  - EM: **UFRGS 2024, q. 50** (programa de conservação de solos e águas: turbidez e custo de tratamento; assoreamento
+    agrava inundações; turbidez **prejudica** a fotossíntese), **ENEM 2024, q. 68** (evapotranspiração e chuvas
+    convectivas na Amazônia), **ENEM 2023, q. 67** (cabruca, uso sustentável), **ENEM 2024, q. 88** (soluções
+    baseadas na natureza), **UFRGS 2022, q. 59** (o agronegócio depende das chuvas reguladas pela vegetação nativa),
+    **UFRGS 2024, q. 60** (APA Ibirapuitã: matas ciliares do Pampa ameaçadas pelas lavouras de arroz).
+- **Erros típicos:** o caderno não registra erros observados em sala (o LEIA-ME diz que essa lista é do professor).
+  Os distratores das questões servem de ponto de partida:
+  - "O gado bebeu tanta água que o nível do rio baixou" e "a mata parou de soltar água no rio" (exercício 2);
+  - "a natureza muda sempre devagar" (pergunta rápida 1);
+  - "a água turva facilita a fotossíntese" (UFRGS 2024, q. 50, afirmação II);
+  - "a erosão natural fez a mata desaparecer" (exercício 1).
+- **Não repetir:** régua do tempo, linha do tempo em quatro épocas, cadeia de causas em sequência, missão de lixo e
+  queimada, prefeito (escolha entre três opções), mercúrio, arqueólogo (ordenar imagens) e caça às diferenças. Todas
+  as cenas do caderno mostram o vale sendo transformado e degradado; nenhuma mostra a volta. O jogo é o caminho
+  inverso e começa no vale que o aluno já viu desmatado.
 
 ## 2. Mapa pedagógico
 
-Vocabulário das cenas do caderno (seção 1). Habilidades da BNCC ficam pendentes; a questão q9 do E4b está indicada onde se aplica.
-
 | Conceito da aula | O que o aluno faz | O que acontece no mundo | Erro típico que o jogo provoca | Como o jogo mostra o erro | Habilidade / questão |
 |---|---|---|---|---|---|
-| Erosão (enxurrada em solo exposto; sulco, ravina, voçoroca) | Cobre o morro com capim e muda; faz **barraginha** no caminho da enxurrada; põe paliçada na voçoroca | Na chuva, a enxurrada marrom desce menos, para na barraginha; a voçoroca para de crescer | Achar que a voçoroca se resolve tapando o buraco, sem cuidar do morro acima | O aluno tapa a voçoroca com terra; na chuva seguinte a enxurrada vem de cima e abre de novo | _pendente_ |
-| Assoreamento ("a terra desce para o rio, que fica barrento e mais raso") | Corta a chegada de terra ao rio | A água clareia logo; os bancos de areia diminuem devagar, ano a ano | **Dragar o rio**: parece a solução, porque o problema "aparece" no rio | A draga deixa o rio fundo na hora; na chuva seguinte, com o morro ainda nu, os bancos voltam. O estoque gasto na draga faz falta | E4b q9 (turbidez e custo de tratamento) · BNCC _pendente_ |
-| Mata ciliar ("a mata da beira do rio"; no EM, mata ciliar) protege margem e água | Planta na faixa da margem | Raízes firmam o barranco, a terra do morro para na mata, os peixes voltam ao trecho | Plantar longe do rio, onde há mais espaço livre e a terra parece "pior" | O morro fica verde, mas o barranco desaba na cheia e o rio segue turvo naquele trecho | E4b q9 (turbidez e custo de tratamento) · BNCC _pendente_ |
-| Montante e jusante (o que se faz rio acima chega rio abaixo) | Escolhe por onde começar | O rio clareia trecho a trecho, de cima para baixo | **Plantar rio abaixo**, onde a água está mais barrenta e o problema parece maior | Aquele trecho continua recebendo lama de cima; a câmera acompanha a lama descendo e uma frase aponta rio acima | E4b q9 (turbidez e custo de tratamento) · BNCC _pendente_ |
-| Sucessão ecológica e regeneração natural | **Cerca** áreas perto de manchas de mata; planta só o necessário | Dentro da cerca brotam capim, arbustos e árvores pioneiras sozinhos; perto da mata, mais rápido | Plantar muda no pasto aberto, sem cercar | O gado pisa e come as mudas; ficam os tocos | _pendente_ |
-| Biodiversidade, fragmentação e corredor | Liga as manchas de mata com plantio | Aves e morcegos passam a circular e espalham sementes; surgem mudas que ninguém plantou | **Plantar eucalipto** em fileira: verde rápido e barato | O morro fica coberto, mas nenhum bicho entra na plantação e nenhuma muda nativa nasce ali | _pendente_ |
-| Infiltração e nascente | Cobre o entorno da nascente (raio de 50 m no EM) | Com os anos, a nascente volta a correr nas chuvas e depois também na seca | Esperar a água voltar no mesmo ano | O contador de anos mostra a demora; a nascente pinga antes de correr | _pendente_ |
-| A natureza também transforma ("processo natural, agravado quando as encostas perdem a vegetação") | Recupera a encosta da serra acima da vila | Na chuva forte do último ano, a encosta coberta segura; a descoberta desliza | Achar que deslizamento e enchente são "só da natureza" e não dependem do uso do solo | Na chuva forte, o jogo mostra lado a lado a encosta que o aluno cobriu e a que deixou nua | BNCC _pendente_ |
-| Relação natureza e sociedade | Decide onde cercar e onde o gado continua, com a produtora | Pasto do alto em rodízio, mata nas margens e na nascente; a família segue produzindo | **Cercar o vale inteiro**: o rio fica limpo mais rápido | A produtora fica sem pasto e vai embora; o jogo não conta isso como vitória | _pendente_ |
+| Erosão: "o desmatamento deixa o solo sem proteção, e a chuva leva a terra embora" (EM: erosão laminar e voçorocas) | Cobre a encosta com capim e mudas; faz **barraginha** no caminho da enxurrada; põe paliçada na voçoroca | Na chuva, a enxurrada marrom desce menos e para na barraginha; a voçoroca para de crescer | Tapar a voçoroca com terra, sem cuidar da encosta acima | Na chuva seguinte, a enxurrada vem de cima e abre a voçoroca de novo | EF06GE11 · 6º, exercício 2 |
+| Assoreamento: "a terra vai parar no rio e ele fica mais raso" | Corta a chegada de terra ao rio | A água clareia logo; os bancos de areia diminuem devagar, ano a ano | **Dragar o rio**: parece a solução, porque o problema aparece no rio | O rio fica fundo na hora; na chuva seguinte, com a encosta ainda nua, os bancos voltam. O estoque gasto na draga faz falta | 6º, exercício 2 · UFRGS 2024, q. 50 (III) |
+| "O rio raso transborda com mais facilidade: enchente" | Protege o rio antes da chuva forte do último ano | Com o rio fundo e limpo, a cheia passa; com o rio assoreado, alaga a vila na saída do vale | Achar que o rio ficou raso porque "o gado bebeu a água" ou "a mata parou de soltar água" | O gado bebe no rio o jogo inteiro e o nível não muda; o que muda o rio é a terra que chega. Na enchente, a câmera mostra os bancos de areia sob a água | 6º, exercício 2 (distratores B e C) · UFRGS 2024, q. 50 (III) |
+| Mata ciliar: "replantar a vegetação das encostas e das margens dos rios (mata ciliar)" | Planta na faixa da margem | Raízes firmam o barranco, a terra da encosta para na mata e a água clareia naquele trecho | Plantar longe do rio, onde há mais espaço livre e a terra parece pior | A encosta fica verde, mas o barranco desaba na cheia e o rio segue turvo | Solução da cadeia (cena 3) · UFRGS 2024, q. 60 (II) |
+| Impactos encadeados: "raramente ficam restritos ao lugar onde se originam" | Escolhe por onde começar, rio acima ou rio abaixo | O rio clareia trecho a trecho, de cima para baixo | **Plantar rio abaixo**, onde a água está mais barrenta e o problema parece maior | Aquele trecho continua recebendo lama de cima; a câmera acompanha a lama descendo e uma frase aponta rio acima | EF06GE11 · M3 do caderno |
+| Turbidez e qualidade da água (EM) | Acompanha o rio clareando | Na água limpa, a luz chega ao fundo: plantas aquáticas e peixes voltam; na água turva, o fundo fica escuro e vazio | "A água turva facilita a fotossíntese" | O painel do EM mostra a turbidez por trecho e o custo de tratar a água na vila, caindo junto, como na tabela da questão | UFRGS 2024, q. 50 (I e II) |
+| Ritmos: "as transformações feitas pelas pessoas acontecem muito mais depressa que as da natureza" | Abre a partida vendo o vale ser desmatado em segundos; depois o recupera ano a ano | O contador mostra meses de desmate contra 12 anos de recuperação | Achar que a mata volta logo depois de plantar | A muda leva anos para virar árvore; a nascente só volta perto do fim | EF06GE01 · 6º, F1 · EM, M1 (técnica) |
+| "A natureza também transforma a paisagem, e às vezes de repente" (EM: processo natural agravado sem vegetação) | Recupera a encosta da serra acima da vila | Na chuva forte do último ano, a encosta coberta segura e a nua desliza | Achar que deslizamento é "só da natureza" ou "só culpa das pessoas" | O deslizamento acontece mesmo numa encosta com mata, só que menor; na encosta nua, é maior e chega à estrada | 6º, pergunta rápida 1 · EM, pergunta rápida 1 |
+| Infiltração: "a água da chuva entra no solo" (oposto da impermeabilização) | Cobre o entorno da nascente | Com os anos, a nascente volta a correr nas chuvas e, depois, também na seca | Esperar a água voltar no mesmo ano | A nascente pinga antes de correr; o contador mostra a demora | 6º, pergunta rápida 3 · ENEM 2024, q. 88 |
+| Regeneração e biodiversidade | **Cerca** áreas perto da mata que restou; liga as manchas | Dentro da cerca a mata volta sozinha; com as manchas ligadas, aves espalham sementes | **Plantar eucalipto** em fileira (verde rápido) ou plantar no pasto sem cercar | No eucalipto não entra bicho e nenhuma muda nativa nasce; sem cerca, o gado come as mudas | EF06GE11 (biodiversidade) |
+| Preservar também é usar com cuidado (uso sustentável; EM: proteção integral × uso sustentável) | Decide com a produtora onde fica a mata e onde o gado continua | Pasto do alto em rodízio, mata nas margens, na encosta e na nascente; a família segue produzindo | **Cercar o vale inteiro**: o rio limpa mais rápido | A produtora fica sem pasto e vai embora; o jogo não conta como vitória | 6º, F4 · EM, M4 (SNUC) · ENEM 2023, q. 67 · UFRGS 2022, q. 59 (II) |
 
 Testes de validação:
 
@@ -69,11 +77,14 @@ Testes de validação:
    esgota o estoque antes. _A confirmar no protótipo: medir se um jogador que planta ao acaso perde._
 2. **O erro típico é tentador?** Dragar, plantar rio abaixo, plantar eucalipto e cercar tudo dão resultado imediato
    e visível; o custo só aparece na chuva seguinte ou anos depois, e aparece no mundo.
-3. **O vocabulário é o da aula?** Os termos na tela são os do mapa (erosão, voçoroca, assoreamento, mata ciliar,
-   nascente, rio acima / montante). No 6º ano, cada termo tem um "?" que mostra uma frase. A lista final sai do
-   caderno.
-4. **O fim devolve para a aula?** A frase final usa os termos do mapa, por exemplo: "O rio clareou quando a mata
-   ciliar voltou rio acima e a erosão no morro parou." O jogo registra os erros cometidos (dragou antes de cobrir o
+3. **O vocabulário é o da aula?** Os termos em negrito do caderno entram na tela com a mesma definição do glossário
+   (transformação da paisagem, trabalho, impacto ambiental, erosão, impermeabilização do solo, unidade de
+   conservação), mais mata ciliar e enchente, que estão na cadeia da cena 3. No EM somam-se assoreamento, voçoroca,
+   escoamento superficial, impactos encadeados e uso sustentável. No 6º ano, cada termo tem um "?" com a frase do
+   glossário.
+4. **O fim devolve para a aula?** A frase final refaz a cadeia da cena 3 ao contrário, com as palavras do caderno:
+   "Com a encosta e a mata ciliar de volta, a chuva parou de levar a terra, o rio voltou a ser fundo e a enchente não
+   chegou à vila." O jogo registra os erros cometidos (dragou antes de cobrir o
    morro, plantou rio abaixo primeiro, plantou sem cercar) para o professor ver.
 5. **Geografia correta?** Norte = −Z, rio correndo de oeste para leste, como na prova. Os números usados vêm de lei:
    30 m de faixa marginal para rio de menos de 10 m de largura e raio de 50 m em volta da nascente (Lei 12.651/2012,
@@ -85,7 +96,8 @@ Testes de validação:
 
 **Uma partida (8 a 10 min).** Um ano, com chuvas e seca, dura cerca de 40 s, e a partida cobre 12 anos.
 
-1. **Olhar.** A primeira chuva cai e a enxurrada marrom desce do morro e entra no rio.
+1. **Olhar.** Em poucos segundos, a encosta e as margens são desmatadas (meses no contador). Depois cai a primeira
+   chuva, e a enxurrada marrom desce a encosta e entra no rio.
 2. **Agir.** O aluno escolhe um verbo, toca no chão e vê a prévia (círculo de alcance e linhas da enxurrada). Toca
    de novo para confirmar.
 3. **Chuva.** Ela testa o que foi feito: a enxurrada desvia, para ou some no capim; o rio clareia trecho a trecho.
@@ -101,29 +113,36 @@ plantar eucalipto.
 **Por que jogar de novo:** terminar com sobra de estoque, aguentar a chuva forte sem nenhum erro registrado, abrir o
 próximo bioma.
 
-**Fases**, cada uma um vale e uma partida, a confirmar com os encontros que o professor indicar:
+**Fases**, cada uma um vale e uma partida:
 
 - **0 · Treino (3 min).** Só plantar. Ensina o toque, a prévia e a regra do rio acima.
-- **1 · Mata Atlântica, mar de morros.** Pasto antigo, voçoroca, nascente seca. É a fase descrita no mapa acima.
-  Exemplos reais para a aula: o Instituto Terra (Aimorés, MG, vale do rio Doce, desde 1998) e a Floresta da Tijuca,
-  replantada a partir de 1861 para salvar os mananciais do Rio (ponte com História).
-- **2 · Cerrado, chapada com vereda.** Braquiária no lugar do campo nativo, buritis secando. Verbos novos: semear
-  muvuca, arrancar capim invasor, queima de manejo no começo da seca. Distratores: plantar árvores no campo nativo
-  ("aqui não era floresta") e apagar todo fogo (o capim seco acumula e vem um incêndio grande no fim da seca).
-- **3 · Amazônia, pasto abandonado na borda da floresta.** Solo pobre, igarapé de água clara assoreado. Verbos
-  novos: agrofloresta com a família (açaí, cacau, castanha). Distrator: queimar o pasto para "limpar" antes de
-  plantar (a cinza aduba por pouco tempo, depois o solo empobrece). O igarapé é de terra firme porque rio de água
-  branca, como o Madeira, é barrento por natureza.
+- **1 · O vale do Hu, Mata Atlântica.** O mesmo vale das cenas do caderno: serra e mata a oeste, estrada e ponte, vila
+  a leste, na saída do rio (o rio corre de oeste para leste, como na prova de visual). Começa como o vale termina em
+  *O vale ao longo do tempo*, com a encosta da serra e as margens desmatadas. É a fase descrita no mapa acima e a única
+  que fecha com o 6.2 e o E4b. Exemplo real já citado no caderno (cena 4): a Floresta da Tijuca, replantada a partir
+  de 1861 "depois que as fazendas de café secaram as nascentes". Outro, para a fala do professor: o Instituto Terra
+  (Aimorés, MG, desde 1998).
+- **2 · Pampa, rio com lavoura de arroz** (proposta nova). Liga-se à UFRGS 2024, q. 60: matas ciliares do rio
+  Ibirapuitã "ameaçadas pela expansão das lavouras de arroz", e a APA como unidade de uso sustentável. A vegetação
+  típica é o campo, não a floresta: a mata fica só na beira do rio. O distrator é plantar árvores no campo nativo. É
+  o bioma dos alunos.
+- **3 · Amazônia, pasto abandonado na borda da floresta.** Liga-se à ENEM 2024, q. 68: a mata recuperada devolve água
+  ao ar (evapotranspiração) e as nuvens de chuva convectiva voltam a se formar sobre ela no fim da tarde; e à UFRGS
+  2022, q. 59 (a produção depende dessas chuvas). Verbo novo: agrofloresta com a família. Distrator: queimar o pasto
+  para "limpar" antes de plantar (a cinza aduba por pouco tempo e depois o solo empobrece). O igarapé é de terra
+  firme, porque rio de água branca, como o Madeira, é barrento por natureza. Sem garimpo, que já está no caderno.
+- **Cerrado** sai da lista por enquanto: nenhuma questão do 6.2 / E4b o cobra. Volta quando houver encontro.
 
-As fases 2 e 3 só ganham mapa pedagógico próprio quando houver o encontro correspondente.
+A cabruca (ENEM 2023, q. 67, cacau à sombra da Mata Atlântica no sul da Bahia) pode entrar na fase 1 como o jeito de a
+produtora ganhar dinheiro com a mata em pé.
 
 ## 4. Ambientação e arte necessária
 
 - **Paleta.** Degradado: vermelho e ocre do solo exposto, capim cinza-palha, água marrom. Restaurado: verde escuro e
-  úmido (Mata Atlântica), dourado e verde-oliva com a vereda verde viva (Cerrado), verde saturado com igarapé escuro e
+  úmido (Mata Atlântica), verde-claro e palha do campo com a faixa escura da mata ciliar (Pampa), verde saturado com igarapé escuro e
   transparente (Amazônia).
-- **Luz.** Mata Atlântica: manhã com neblina simples (a volumétrica não existe na web). Cerrado: sol alto e duro na
-  seca. Amazônia: fim de tarde com cúmulos se formando sobre a mata. A chuva escurece a luz; a seca amarela o capim.
+- **Luz.** Mata Atlântica: manhã com neblina simples (a volumétrica não existe na web). Pampa: céu aberto, sol baixo de
+  inverno e vento constante no campo. Amazônia: fim de tarde com cúmulos se formando sobre a mata. A chuva escurece a luz; a seca amarela o capim.
 - **Som.** O ambiente se enche com a restauração: vento e chuva no chão nu; depois água correndo, insetos, sapos e,
   por último, aves. Trilha em camadas que entram conforme o vale se recupera.
 - **Simulação dentro do limite do motor.** Enxurrada e sedimento numa grade de 64 × 64 atualizada poucas vezes por
@@ -136,11 +155,11 @@ As fases 2 e 3 só ganham mapa pedagógico próprio quando houver o encontro cor
 | Vaca ou boi animado | gado no pasto, pisoteio | Quaternius (pacote de animais) |
 | Pássaros animados | aves que chegam quando as manchas se ligam | Quaternius, Poly Pizza |
 | Peixes | cardume que volta ao trecho limpo | Quaternius |
-| Palmeira parecida com buriti e com açaí | vereda (Cerrado), agrofloresta (Amazônia) | Quaternius, Poly Pizza |
-| Árvore de copa aberta e rala | embaúba (pioneira), árvores do cerrado | Poly Pizza; se não houver, variar escala e cor do MegaKit |
+| Palmeira parecida com açaí; cacaueiro ou arbusto de sombra | agrofloresta (Amazônia), cabruca (fase 1) | Quaternius, Poly Pizza |
+| Árvore de copa aberta e rala | embaúba (pioneira) | Poly Pizza; se não houver, variar escala e cor do MegaKit |
 | Retroescavadeira ou draga | distrator "dragar o rio" | Kenney (kits de veículos e construção) |
 | Fileira de eucalipto (árvore alta e fina) | distrator "plantar eucalipto" | Quaternius (pinheiro / árvore alta), Poly Pizza |
-| Sons: chuva no chão, enxurrada, rio, insetos, sapos, aves, gado, cigarras | ambiente em camadas | Kenney Audio, Freesound (filtro CC0) |
+| Sons: chuva no chão, enxurrada, rio, insetos, sapos, aves, gado, quero-quero (Pampa) | ambiente em camadas | Kenney Audio, Freesound (filtro CC0) |
 | Sons de interface (toque, confirmar, erro) | barra de verbos | Kenney Audio |
 
 Pessoas (produtora, família): mini-characters da Kenney, já disponíveis. Cercas: Kenney, já disponíveis.
@@ -169,13 +188,12 @@ Mesmo vale, mesmos verbos.
 
 ## 7. Decisões para o professor
 
-1. **Encontro 6.2 / E4b, começando onde termina *O vale ao longo do tempo*:** aprova? Faltam o texto corrido da aula,
-   as habilidades da BNCC, os exercícios do 6º ano, os enunciados das questões do EM e as cenas *caça às diferenças*
-   e *arqueólogo*.
-2. **Os erros típicos** do mapa (dragar o rio, plantar rio abaixo, plantar sem cercar, eucalipto, cercar tudo)
-   são os que a turma comete? Algum sai, algum entra?
-3. **Fim com a família produzindo**, em vez do vale vazio do *Terra Nil*: aprova?
-4. **Tempo em anos à vista** (12 anos em 8 a 10 min): serve?
-5. **Cada bioma como jogo separado** na vitrine, por causa do peso: aprova?
-6. **Registro de erros para o professor:** basta aparecer na tela final, ou é preciso guardar (login do site,
+1. **Encontro 6.2 / E4b, no vale do Hu, começando onde termina *O vale ao longo do tempo*:** aprova?
+2. **Erros da turma:** os do mapa vêm dos distratores do caderno e de hipóteses minhas (dragar o rio, plantar rio
+   abaixo, eucalipto, cercar tudo). Quais o senhor já viu em sala, e qual falta?
+3. **Fases:** vale do Hu (Mata Atlântica), Pampa e Amazônia, com o Cerrado fora por enquanto: aprova a troca?
+4. **Fim com a família produzindo**, em vez do vale vazio do *Terra Nil*: aprova?
+5. **Tempo em anos à vista** (12 anos em 8 a 10 min): serve?
+6. **Cada bioma como jogo separado** na vitrine, por causa do peso: aprova?
+7. **Registro de erros para o professor:** basta aparecer na tela final, ou é preciso guardar (login do site,
    Supabase)?
