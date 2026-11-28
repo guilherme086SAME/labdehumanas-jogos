@@ -25,3 +25,6 @@ Formato: data · decisão · por quê.
   conversa com a matéria." Página de design com mapa pedagógico obrigatório (`notas/MODELO-DESIGN.md`).
 - 28/11/2026 · Peso: equilibrar qualidade e tamanho sem abrir mão do visual (Quaternius, animações, shaders). Medido
   no ar: o aluno baixa 42 MB (motor 10,2 MB comprimido, conteúdo 31,5 MB).
+- 28/11/2026 · Peso otimizado sem perda visível (quadros `notas/quadros/o-*`): texturas em WebP (folhas, cascas e
+  pedras 512 px; relevo fino das cascas 256 px; chão 1024 px) e exportação só do que o jogo usa. Conteúdo da prova:
+  46,8 MB → 4,7 MB. Primeiro acesso: ~15 MB (motor 10,2 MB comprimido, guardado no aparelho para os próximos jogos).
