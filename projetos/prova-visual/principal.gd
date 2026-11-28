@@ -285,23 +285,43 @@ func _acha_malha(n: Node) -> MeshInstance3D:
 func malha(nome: String) -> Mesh:
 	if cache_malhas.has(nome):
 		return cache_malhas[nome]
-	var cena: Node = (load("res://assets/kenney/%s.glb" % nome) as PackedScene).instantiate()
+	# "q/Nome" = Quaternius, "k/Nome" = KayKit (glTF com textura); sem prefixo = Kenney (.glb, só cor)
+	var arq := "res://assets/kenney/%s.glb" % nome
+	if nome.begins_with("q/"):
+		arq = "res://assets/quaternius/%s.gltf" % nome.substr(2)
+	elif nome.begins_with("k/"):
+		arq = "res://assets/kaykit/%s.gltf" % nome.substr(2)
+	var cena: Node = (load(arq) as PackedScene).instantiate()
 	var mi := _acha_malha(cena)
 	var m: Mesh = mi.mesh.duplicate()
 	for i in m.get_surface_count():
 		var orig := mi.get_active_material(i)
 		var cor := Color(1, 1, 1)
 		var nm := ""
+		var tex: Texture2D = null
+		var recorte := false
 		if orig is BaseMaterial3D:
-			cor = (orig as BaseMaterial3D).albedo_color
+			var bm := orig as BaseMaterial3D
+			cor = bm.albedo_color
 			nm = orig.resource_name.to_lower()
+			tex = bm.albedo_texture
+			recorte = bm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
+			if nm.contains("leaves_twistedtree"):   # folhas roxas e vermelhas (outono): trocar pela folha verde
+				tex = load("res://assets/quaternius/Leaves_NormalTree_C.png")
 		var duro := nm.contains("wood") or nm.contains("bark") or nm.contains("trunk") or nm.contains("stone") or nm.contains("rock") or nm.contains("dirt")
-		if nm.contains("leaf") or nm.contains("grass") or nm.contains("green"):
+		if tex == null and (nm.contains("leaf") or nm.contains("grass") or nm.contains("green")):
 			cor = cor.lerp(Color("2f6b2c"), 0.55)
+		var flex := 0.12 if duro else 1.0
+		if nome.begins_with("k/") and nome.contains("Tree"):
+			flex = 0.5   # KayKit: tronco e copa no mesmo material
 		var sm := ShaderMaterial.new()
 		sm.shader = SH_FOLHA
 		sm.set_shader_parameter("cor", cor)
-		sm.set_shader_parameter("flexivel", 0.12 if duro else 1.0)
+		sm.set_shader_parameter("flexivel", flex)
+		sm.set_shader_parameter("usa_tex", tex != null)
+		if tex:
+			sm.set_shader_parameter("tex", tex)
+		sm.set_shader_parameter("recorte", 0.5 if recorte else 0.0)
 		m.surface_set_material(i, sm)
 	cena.free()
 	cache_malhas[nome] = m
@@ -328,7 +348,7 @@ func _grupo(nomes: Array, total: int, alt: Vector2, lim: Vector2, inv: bool, rng
 			var pz := clampi(int((z / AREA + 0.5) * RES), 0, RES - 1)
 			if longe_rio > 3.0 and ruido[pz * RES + px] < -0.15:   # árvores em manchas, não espalhadas por igual
 				continue
-			var esc := rng.randf_range(alt.x, alt.y) / maxf(aabb.size.y, 0.01)
+			var esc := rng.randf_range(alt.x, alt.y) / maxf(aabb.size.y, 0.7 * maxf(aabb.size.x, aabb.size.z))   # modelos achatados (trevo) não viram gigantes
 			var it := {
 				"pos": Vector3(x, h - aabb.position.y * esc - 0.05, z),
 				"rot": rng.randf() * TAU, "esc": esc,
@@ -360,12 +380,43 @@ func _grupo(nomes: Array, total: int, alt: Vector2, lim: Vector2, inv: bool, rng
 func _vegetacao() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
-	_grupo(["grass", "grass_large", "grass_leafs"], 5400, Vector2(0.9, 1.6), Vector2(0.22, 0.5), false, rng, 0.0, 2.2, false, 0.12)
-	_grupo(["flower_yellowA", "flower_yellowB", "flower_yellowC", "flower_purpleA", "flower_purpleB", "flower_redA"], 1100, Vector2(0.7, 1.0), Vector2(0.45, 0.7), false, rng, 0.0, 1.8, false, 0.05)
-	_grupo(["plant_bush", "plant_bushLarge", "plant_bushDetailed", "plant_bushSmall"], 440, Vector2(1.3, 2.6), Vector2(0.55, 0.8), false, rng, 1.0, 1.4, true, 0.1)
-	_grupo(["tree_default", "tree_oak", "tree_detailed", "tree_fat", "tree_plateau", "tree_tall"], 280, Vector2(7.0, 12.5), Vector2(0.72, 0.93), false, rng, 6.0, 0.9, true, 0.2)
-	_grupo(["stump_old", "stump_round", "log"], 150, Vector2(0.5, 1.0), Vector2(0.3, 0.55), true, rng, 2.0, 1.5, true, 0.05)
-	_grupo(["rock_smallA", "rock_smallC", "rock_smallF"], 90, Vector2(0.4, 1.1), Vector2(2.0, 2.0), true, rng, 0.0, 1.0, true, 0.08)
+	# conjunto de modelos: --pacote=kenney | quaternius (padrão) | kaykit
+	var p: String = args.get("pacote", "quaternius")
+	var capim: Array = ["grass", "grass_large", "grass_leafs"]
+	var flores: Array = ["flower_yellowA", "flower_yellowB", "flower_yellowC", "flower_purpleA", "flower_purpleB", "flower_redA"]
+	var arbustos: Array = ["plant_bush", "plant_bushLarge", "plant_bushDetailed", "plant_bushSmall"]
+	var arvores: Array = ["tree_default", "tree_oak", "tree_detailed", "tree_fat", "tree_plateau", "tree_tall"]
+	var mortos: Array = ["stump_old", "stump_round", "log"]
+	var secas: Array = []
+	var pedras: Array = ["rock_smallA", "rock_smallC", "rock_smallF"]
+	var alt_flor := Vector2(0.6, 0.9)
+	var n_flor := 1100
+	if p == "quaternius":
+		capim = ["q/Grass_Common_Tall", "q/Grass_Common_Short", "q/Grass_Wispy_Tall", "q/Clover_2", "q/Fern_1"]
+		flores = ["q/Flower_3_Group", "q/Flower_4_Group", "q/Bush_Common_Flowers"]
+		alt_flor = Vector2(0.35, 0.55)
+		n_flor = 600
+		arbustos = ["q/Bush_Common", "q/Bush_Common_Flowers", "q/Plant_1"]
+		arvores = ["q/CommonTree_1", "q/CommonTree_2", "q/CommonTree_3", "q/CommonTree_4", "q/CommonTree_5"]   # TwistedTree tem copa vermelha (outono)
+		mortos = []   # tocos Kenney destoam; as árvores mortas em pé contam a história
+		secas = ["q/DeadTree_1", "q/DeadTree_2", "q/DeadTree_3"]
+		pedras = ["q/Rock_Medium_1", "q/Rock_Medium_2", "q/Rock_Medium_3", "q/Pebble_Round_1", "q/Pebble_Round_2"]
+	elif p == "kaykit":
+		capim = ["k/Grass_1_A_Color1", "k/Grass_1_B_Color1", "k/Grass_1_C_Color1", "k/Grass_2_A_Color1", "k/Grass_2_B_Color1"]
+		flores = ["q/Flower_3_Group", "q/Flower_4_Group"]   # o KayKit gratuito não tem flores
+		arbustos = ["k/Bush_1_A_Color1", "k/Bush_2_A_Color1", "k/Bush_3_A_Color1", "k/Bush_4_A_Color1"]
+		arvores = ["k/Tree_1_A_Color1", "k/Tree_2_A_Color1", "k/Tree_2_C_Color1", "k/Tree_3_A_Color1", "k/Tree_4_A_Color1"]
+		secas = ["k/Tree_Bare_1_A_Color1", "k/Tree_Bare_2_A_Color1"]
+		pedras = ["k/Rock_1_A_Color1", "k/Rock_1_C_Color1", "k/Rock_3_A_Color1"]
+	_grupo(capim, 6500, Vector2(1.1, 1.9), Vector2(0.22, 0.5), false, rng, 0.0, 2.2, false, 0.12)
+	_grupo(flores, n_flor, alt_flor, Vector2(0.45, 0.7), false, rng, 0.0, 1.8, false, 0.05)
+	_grupo(arbustos, 440, Vector2(1.3, 2.6), Vector2(0.55, 0.8), false, rng, 1.0, 1.4, true, 0.1)
+	_grupo(arvores, 280, Vector2(8.0, 13.0), Vector2(0.72, 0.93), false, rng, 6.0, 0.9, true, 0.15)
+	if not mortos.is_empty():
+		_grupo(mortos, 150, Vector2(0.5, 1.0), Vector2(0.3, 0.55), true, rng, 2.0, 1.5, true, 0.05)
+	if not secas.is_empty():   # árvores mortas em pé na terra degradada
+		_grupo(secas, 45, Vector2(5.0, 8.0), Vector2(0.25, 0.45), true, rng, 4.0, 1.2, true, 0.08)
+	_grupo(pedras, 90, Vector2(0.5, 1.2), Vector2(2.0, 2.0), true, rng, 0.0, 1.0, true, 0.08)
 
 
 func _xf(it: Dictionary, k: float) -> Transform3D:
@@ -504,12 +555,12 @@ func plantar(p: Vector2) -> void:
 	if h < NIVEL + 0.25:
 		_aviso("Aqui é água. Plante na margem.")
 		return
-	var muda := (load("res://assets/kenney/tree_small.glb") as PackedScene).instantiate() as Node3D
+	var muda := MeshInstance3D.new()
+	muda.mesh = malha("q/CommonTree_5" if args.get("pacote", "quaternius") == "quaternius" else "tree_small")
 	add_child(muda)
 	muda.position = Vector3(p.x, h - 0.05, p.y)
 	muda.rotation.y = randf() * TAU
-	var mi := _acha_malha(muda)
-	var e := 3.0 / maxf(mi.mesh.get_aabb().size.y, 0.01)
+	var e := 3.2 / maxf(muda.mesh.get_aabb().size.y, 0.01)
 	muda.scale = Vector3.ONE * 0.01
 	var tw := create_tween()
 	tw.tween_property(muda, "scale", Vector3.ONE * e, 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

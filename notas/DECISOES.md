@@ -15,3 +15,8 @@ Formato: data · decisão · por quê.
 - 28/11/2026 · Repositório público `labdehumanas-jogos`, separado do site, publicado pelo GitHub Pages. O site só
   guarda os links. · O motor web do Godot (39,5 MB) passa do limite de 25 MB por arquivo da Cloudflare Pages e do
   anexo do claude.ai.
+- 28/11/2026 · Pacotes baixados (CC0, versões gratuitas): Quaternius Stylized Nature MegaKit (Standard) e KayKit
+  Forest Nature Pack (Free). Comparação na prova (`--pacote=kenney|quaternius|kaykit`, quadros `notas/quadros/c-*`):
+  **Quaternius fica como padrão** (copas pintadas, árvores mortas em pé); KayKit ficou com cara de brinquedo. Do
+  Quaternius, evitar TwistedTree, Clover_1 e Plant_7 (folhas roxas, azuis e vermelhas); a textura das folhas da
+  TwistedTree é trocada pela verde no carregamento.

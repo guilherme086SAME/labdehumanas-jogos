@@ -31,5 +31,7 @@ Publicados em **https://jogos.labdehumanas.com.br** (GitHub Pages, pasta `docs/`
 ## Créditos
 
 - Godot Engine (MIT).
+- Quaternius, Stylized Nature MegaKit (CC0), em `projetos/*/assets/quaternius/`.
+- Kay Lousberg, KayKit Forest Nature Pack (CC0), em `projetos/*/assets/kaykit/`.
 - Kenney Nature Kit e Starter Kit (CC0), em `projetos/*/assets/kenney/`.
 - Texturas Poly Haven (CC0): cracked_red_ground, brown_mud_02, leafy_grass, forest_floor.

@@ -1,7 +1,12 @@
-// Plantas e árvores Kenney com vento: a cor vem do material original; a copa balança, o tronco quase não.
+// Plantas e árvores com vento. Cor e textura vêm do material original do pacote (Kenney, Quaternius, KayKit);
+// folhas em "cartões" com transparência usam recorte (alpha scissor). A copa balança, o tronco quase não.
 shader_type spatial;
+render_mode cull_disabled;
 
 uniform vec4 cor : source_color = vec4(1.0);
+uniform sampler2D tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform bool usa_tex = false;
+uniform float recorte = 0.0;
 uniform float flexivel = 1.0;
 uniform float vento = 1.0;
 
@@ -17,8 +22,11 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = cor.rgb * tinta;
+	vec4 t = usa_tex ? texture(tex, UV) : vec4(1.0);
+	ALBEDO = cor.rgb * t.rgb * tinta;
+	ALPHA = recorte > 0.0 ? t.a : 1.0;
+	ALPHA_SCISSOR_THRESHOLD = max(recorte, 0.01);
 	ROUGHNESS = 0.82;
 	SPECULAR = 0.2;
-	BACKLIGHT = cor.rgb * 0.25 * flexivel;
+	BACKLIGHT = ALBEDO * 0.3 * flexivel;
 }
