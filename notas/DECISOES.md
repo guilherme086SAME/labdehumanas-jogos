@@ -20,3 +20,8 @@ Formato: data · decisão · por quê.
   **Quaternius fica como padrão** (copas pintadas, árvores mortas em pé); KayKit ficou com cara de brinquedo. Do
   Quaternius, evitar TwistedTree, Clover_1 e Plant_7 (folhas roxas, azuis e vermelhas); a textura das folhas da
   TwistedTree é trocada pela verde no carregamento.
+- 28/11/2026 · **O jogo conversa diretamente com a aula do segmento.** Cada jogo é modelado a partir do conteúdo do
+  encontro: decisões e interações validadas pelo que a matéria cobra. "De nada adianta estar bonito e jogável se não
+  conversa com a matéria." Página de design com mapa pedagógico obrigatório (`notas/MODELO-DESIGN.md`).
+- 28/11/2026 · Peso: equilibrar qualidade e tamanho sem abrir mão do visual (Quaternius, animações, shaders). Medido
+  no ar: o aluno baixa 42 MB (motor 10,2 MB comprimido, conteúdo 31,5 MB).
