@@ -12,10 +12,15 @@ continua produzindo, de outro jeito.
 
 **Pendente: depende do professor.** Falta o conteúdo do encontro, copiado do caderno.
 
-- Encontro / tópico: _pendente_ (6º ano e 1º EM).
-- O que a aula ensina: _pendente_. O pedido inicial citava transformação da paisagem, impactos ambientais, relação
-  natureza e sociedade, mata ciliar, erosão e assoreamento. O mapa abaixo parte desses temas e será refeito com o
-  texto do caderno.
+- Encontro / tópico (proposta, pela lista de conteúdos do professor): **6.2 Transformações da paisagem** (6º ano,
+  Araribá Mais, Unidade I) e **E4b Transformação da paisagem** (1ª série do EM). Os dois já têm caderno pronto. Pares
+  secundários: 6.3 / E2 (natureza e sociedade) e 6.5 / E3 (agentes que transformam o espaço).
+- O que a aula ensina: _pendente_ (falta o texto do caderno de 6.2 e de E4b).
+- Atenção: erosão, assoreamento e mata ciliar podem ser de unidades posteriores do Araribá (relevo, hidrografia),
+  que ficam para depois do lançamento. Se o caderno de 6.2 não os trabalha, eles saem do centro do mapa e o jogo se
+  apoia no que 6.2 ensina; continuam no mundo só como paisagem, sem cobrança.
+- Já existe no caderno de 6.2: vale em quatro épocas, missão de impactos, prefeito, mercúrio, caça às diferenças,
+  arqueólogo. O jogo não pode repetir esses exercícios.
 - Habilidades da BNCC: _pendente_.
 - Questões que o aluno vai enfrentar depois (caderno; no EM, ENEM e UFRGS): _pendente_.
 - Erros conceituais típicos da turma: _pendente_. A coluna "erro típico" do mapa traz hipóteses para o professor
@@ -34,6 +39,7 @@ Proposta a confirmar com a seção 1. A habilidade e a questão de cada linha fi
 | Sucessão ecológica e regeneração natural | **Cerca** áreas perto de manchas de mata; planta só o necessário | Dentro da cerca brotam capim, arbustos e árvores pioneiras sozinhos; perto da mata, mais rápido | Plantar muda no pasto aberto, sem cercar | O gado pisa e come as mudas; ficam os tocos | _pendente_ |
 | Biodiversidade, fragmentação e corredor | Liga as manchas de mata com plantio | Aves e morcegos passam a circular e espalham sementes; surgem mudas que ninguém plantou | **Plantar eucalipto** em fileira: verde rápido e barato | O morro fica coberto, mas nenhum bicho entra na plantação e nenhuma muda nativa nasce ali | _pendente_ |
 | Infiltração e nascente | Cobre o entorno da nascente (raio de 50 m no EM) | Com os anos, a nascente volta a correr nas chuvas e depois também na seca | Esperar a água voltar no mesmo ano | O contador de anos mostra a demora; a nascente pinga antes de correr | _pendente_ |
+| Ritmos da transformação (hipótese, a confirmar no caderno de 6.2: a sociedade transforma a paisagem depressa; recuperar leva anos) | Abre a partida vendo o vale ser desmatado em segundos; depois o recupera ano a ano | O contador mostra 1 ano de destruição contra 12 de recuperação | Achar que a mata volta logo depois de plantar | A muda leva anos para virar árvore; a nascente só volta no fim | _pendente_ |
 | Relação natureza e sociedade | Decide onde cercar e onde o gado continua, com a produtora | Pasto do alto em rodízio, mata nas margens e na nascente; a família segue produzindo | **Cercar o vale inteiro**: o rio fica limpo mais rápido | A produtora fica sem pasto e vai embora; o jogo não conta isso como vitória | _pendente_ |
 
 Testes de validação:
@@ -144,8 +150,9 @@ Mesmo vale, mesmos verbos.
 
 ## 7. Decisões para o professor
 
-1. **Qual encontro** este jogo complementa (6º ano e EM)? Com o texto do caderno, as habilidades e as questões, a
-   seção 1 é preenchida e o mapa é refeito.
+1. **O encontro é 6.2 / E4b?** Se sim, falta o texto dos dois cadernos (conceitos, habilidades da BNCC, exercícios,
+   questões do EM) e o que fazem os jogos que já estão lá, para o mapa usar o vocabulário da aula sem repetir
+   exercício.
 2. **Os erros típicos** do mapa (dragar o rio, plantar rio abaixo, plantar sem cercar, eucalipto, cercar tudo)
    são os que a turma comete? Algum sai, algum entra?
 3. **Fim com a família produzindo**, em vez do vale vazio do *Terra Nil*: aprova?
