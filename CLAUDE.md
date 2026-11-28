@@ -18,8 +18,11 @@ Plataforma de jogos separada do site, publicada em **https://jogos.labdehumanas.
 
 ## Fluxo de um jogo
 
-1. Brainstorm com precedentes (jogos reais, só o funcionamento) → página de design em `notas/` → **aprovação do
-   professor antes de programar**.
+1. **O jogo nasce da aula, não o contrário.** Partir do conteúdo do encontro (o que o caderno ensina, habilidades da
+   BNCC, questões, erros típicos). Brainstorm com precedentes (jogos reais, só o funcionamento) → página de design no
+   modelo `notas/MODELO-DESIGN.md`, com o **mapa pedagógico** (cada conceito da aula vira algo que o aluno faz; cada
+   erro típico vira uma ação tentadora que dá errado de forma visível) → **aprovação do professor antes de programar**.
+   Bonito e jogável sem conversar com a matéria não serve.
 2. Construção em fatias jogáveis, com acabamento desde a primeira.
 3. Revisão de quadros: `godot --path projetos/<jogo> --resolution 1280x720 -- --foto=<arquivo.png> --esperar=5`
    (o projeto salva a imagem e fecha; aceita `--dist`, `--yaw`, `--pivo=x,z`, `--plantar=x,z;x,z`, `--restaurar`).

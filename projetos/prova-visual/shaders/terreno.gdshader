@@ -21,8 +21,13 @@ void vertex() {
 	nm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
+uniform bool simples = false;   // modo leve (celular): uma amostra por textura em vez de duas
+
 // duas escalas da mesma textura para esconder a repetição
 vec3 amostra(sampler2D t, vec2 uv) {
+	if (simples) {
+		return texture(t, uv).rgb;
+	}
 	return mix(texture(t, uv).rgb, texture(t, uv * 0.27 + vec2(0.37, 0.11)).rgb, 0.4);
 }
 

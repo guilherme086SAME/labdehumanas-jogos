@@ -17,9 +17,13 @@ const SH_TERRENO := preload("res://shaders/terreno.gdshader")
 const SH_AGUA := preload("res://shaders/agua.gdshader")
 const SH_FOLHA := preload("res://shaders/folhagem.gdshader")
 
+var LEVE := false   # modo leve (celular): menos capim, sem suavização, resolução 3D menor, sombras menores
+var lbl_fps: Label
+var pivo_alvo := Vector3(0, 0, 4)
 var vida := PackedByteArray()
 var vida_ini := PackedByteArray()
 var ruido := PackedFloat32Array()
+var borda := PackedFloat32Array()
 var img_vida: Image
 var tex_vida: ImageTexture
 var tex_relevo: ImageTexture
@@ -61,11 +65,23 @@ func _ready() -> void:
 		if a.begins_with("--"):
 			var kv := a.substr(2).split("=", true, 1)
 			args[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	# na web, os mesmos parâmetros vêm do endereço: ?leve, ?alto, ?fps
+	if OS.has_feature("web"):
+		var q: String = str(JavaScriptBridge.eval("window.location.search", true))
+		for par in q.trim_prefix("?").split("&", false):
+			var kv := par.split("=", true, 1)
+			args[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	var celular := OS.has_feature("web_ios") or OS.has_feature("web_android") or OS.has_feature("mobile")
+	LEVE = (celular or args.has("leve")) and not args.has("alto")
+	if LEVE:
+		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
+		get_viewport().scaling_3d_scale = 0.75
 	if args.has("yaw"): yaw = deg_to_rad(float(args["yaw"])); yaw_alvo = yaw
 	if args.has("dist"): dist = float(args["dist"]); dist_alvo = dist
 	if args.has("pivo"):
 		var c: PackedStringArray = args["pivo"].split(",")
 		pivo = Vector3(float(c[0]), 0, float(c[1]))
+	pivo_alvo = pivo
 	_mapas()
 	_luz_e_ceu()
 	_terreno()
@@ -124,6 +140,10 @@ func _mapas() -> void:
 	fn.seed = 11
 	fn.frequency = 0.035
 	fn.fractal_octaves = 3
+	var fb := FastNoiseLite.new()   # ruído fino para a borda irregular das clareiras
+	fb.seed = 23
+	fb.frequency = 0.22
+	borda.resize(RES * RES)
 	ruido.resize(RES * RES)
 	vida.resize(RES * RES)
 	var rel := PackedByteArray()
@@ -135,6 +155,7 @@ func _mapas() -> void:
 			var i := pz * RES + px
 			var n := fn.get_noise_2d(x, z)
 			ruido[i] = n
+			borda[i] = fb.get_noise_2d(x, z)
 			vida[i] = int(sstep(-8.0, 16.0, x + n * 14.0) * 255.0)
 			rel[i] = int(clampf((altura(x, z) - ALT_MIN) / (ALT_MAX - ALT_MIN), 0.0, 1.0) * 255.0)
 	vida_ini = vida.duplicate()
@@ -170,6 +191,10 @@ func _luz_e_ceu() -> void:
 	sol.shadow_enabled = true
 	sol.shadow_blur = 1.6
 	sol.directional_shadow_max_distance = 280.0
+	if LEVE:
+		RenderingServer.directional_shadow_atlas_set_size(2048, true)
+		sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		sol.directional_shadow_max_distance = 200.0
 	add_child(sol)
 	var env := Environment.new()
 	var ceu := ProceduralSkyMaterial.new()
@@ -188,7 +213,7 @@ func _luz_e_ceu() -> void:
 	env.ssao_enabled = true
 	env.ssao_radius = 2.5
 	env.ssao_intensity = 1.6
-	env.glow_enabled = true
+	env.glow_enabled = not LEVE
 	env.glow_intensity = 0.35
 	env.glow_bloom = 0.04
 	env.fog_enabled = true
@@ -239,6 +264,7 @@ func _terreno() -> void:
 	m.set_shader_parameter("mapa_ruido", tex_ruido)
 	m.set_shader_parameter("area", AREA)
 	m.set_shader_parameter("nivel_agua", NIVEL)
+	m.set_shader_parameter("simples", LEVE)
 	mi.material_override = m
 	add_child(mi)
 
@@ -285,23 +311,43 @@ func _acha_malha(n: Node) -> MeshInstance3D:
 func malha(nome: String) -> Mesh:
 	if cache_malhas.has(nome):
 		return cache_malhas[nome]
-	var cena: Node = (load("res://assets/kenney/%s.glb" % nome) as PackedScene).instantiate()
+	# "q/Nome" = Quaternius, "k/Nome" = KayKit (glTF com textura); sem prefixo = Kenney (.glb, só cor)
+	var arq := "res://assets/kenney/%s.glb" % nome
+	if nome.begins_with("q/"):
+		arq = "res://assets/quaternius/%s.gltf" % nome.substr(2)
+	elif nome.begins_with("k/"):
+		arq = "res://assets/kaykit/%s.gltf" % nome.substr(2)
+	var cena: Node = (load(arq) as PackedScene).instantiate()
 	var mi := _acha_malha(cena)
 	var m: Mesh = mi.mesh.duplicate()
 	for i in m.get_surface_count():
 		var orig := mi.get_active_material(i)
 		var cor := Color(1, 1, 1)
 		var nm := ""
+		var tex: Texture2D = null
+		var recorte := false
 		if orig is BaseMaterial3D:
-			cor = (orig as BaseMaterial3D).albedo_color
+			var bm := orig as BaseMaterial3D
+			cor = bm.albedo_color
 			nm = orig.resource_name.to_lower()
+			tex = bm.albedo_texture
+			recorte = bm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
+			if nm.contains("leaves_twistedtree"):   # folhas roxas e vermelhas (outono): trocar pela folha verde
+				tex = load("res://assets/quaternius/Leaves_NormalTree_C.png")
 		var duro := nm.contains("wood") or nm.contains("bark") or nm.contains("trunk") or nm.contains("stone") or nm.contains("rock") or nm.contains("dirt")
-		if nm.contains("leaf") or nm.contains("grass") or nm.contains("green"):
+		if tex == null and (nm.contains("leaf") or nm.contains("grass") or nm.contains("green")):
 			cor = cor.lerp(Color("2f6b2c"), 0.55)
+		var flex := 0.12 if duro else 1.0
+		if nome.begins_with("k/") and nome.contains("Tree"):
+			flex = 0.5   # KayKit: tronco e copa no mesmo material
 		var sm := ShaderMaterial.new()
 		sm.shader = SH_FOLHA
 		sm.set_shader_parameter("cor", cor)
-		sm.set_shader_parameter("flexivel", 0.12 if duro else 1.0)
+		sm.set_shader_parameter("flexivel", flex)
+		sm.set_shader_parameter("usa_tex", tex != null)
+		if tex:
+			sm.set_shader_parameter("tex", tex)
+		sm.set_shader_parameter("recorte", 0.5 if recorte else 0.0)
 		m.surface_set_material(i, sm)
 	cena.free()
 	cache_malhas[nome] = m
@@ -328,85 +374,124 @@ func _grupo(nomes: Array, total: int, alt: Vector2, lim: Vector2, inv: bool, rng
 			var pz := clampi(int((z / AREA + 0.5) * RES), 0, RES - 1)
 			if longe_rio > 3.0 and ruido[pz * RES + px] < -0.15:   # árvores em manchas, não espalhadas por igual
 				continue
-			var esc := rng.randf_range(alt.x, alt.y) / maxf(aabb.size.y, 0.01)
-			var it := {
+			var esc := rng.randf_range(alt.x, alt.y) / maxf(aabb.size.y, 0.7 * maxf(aabb.size.x, aabb.size.z))   # modelos achatados (trevo) não viram gigantes
+			lista.append({
 				"pos": Vector3(x, h - aabb.position.y * esc - 0.05, z),
-				"rot": rng.randf() * TAU, "esc": esc,
-				"lim": rng.randf_range(lim.x, lim.y), "prog": 0.0, "alvo": 0.0,
-				"espera": 0.0, "atraso": rng.randf() * (1.6 if longe_rio > 3.0 else 0.6),
-			}
-			var v := vida_em(x, z)
-			var lim_it: float = it.lim
-			var vis: bool = (v < lim_it) if inv else (v > lim_it)
-			it.prog = 1.0 if vis else 0.0
-			it.alvo = it.prog
-			lista.append(it)
+				"rot": rng.randf() * TAU, "esc": esc, "idx": pz * RES + px,
+				"lim": int(rng.randf_range(lim.x, lim.y) * 255.0),
+				"atraso": rng.randf() * (1.6 if longe_rio > 3.0 else 0.6),
+			})
+		var n := lista.size()
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = true
+		mm.use_custom_data = true
 		mm.mesh = m
-		mm.instance_count = lista.size()
-		for i in lista.size():
-			mm.set_instance_transform(i, _xf(lista[i], lista[i].prog))
+		mm.instance_count = n
+		# estado compacto: posição no mapa de vida, limiar, alvo (0/1) e atraso de cada planta
+		var g := {"mm": mm, "inv": inv, "vel": vel, "idx": PackedInt32Array(), "lim": PackedByteArray(),
+			"alvo": PackedByteArray(), "atraso": PackedFloat32Array(), "ladrilhos": {}}
+		g.idx.resize(n)
+		g.lim.resize(n)
+		g.alvo.resize(n)
+		g.atraso.resize(n)
+		for i in n:
+			var it: Dictionary = lista[i]
+			mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, it.rot).scaled(Vector3.ONE * it.esc), it.pos))
 			var b := rng.randf_range(1.0 - tinta, 1.0 + tinta)
 			mm.set_instance_color(i, Color(b * rng.randf_range(0.97, 1.06), b, b * rng.randf_range(0.85, 1.0)))
+			g.idx[i] = it.idx
+			g.lim[i] = it.lim
+			g.atraso[i] = it.atraso
+			var v: int = vida[it.idx]
+			var vis: bool = (v < it.lim) if inv else (v > it.lim)
+			g.alvo[i] = 1 if vis else 0
+			mm.set_instance_custom_data(i, Color(-100.0, 1.0 if vis else 0.0, 1.0, 0.0))   # já no estado final
+			var lad: int = _ladrilho(it.idx)
+			if not g.ladrilhos.has(lad):
+				g.ladrilhos[lad] = PackedInt32Array()
+			g.ladrilhos[lad].append(i)
 		var mmi := MultiMeshInstance3D.new()
 		mmi.multimesh = mm
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if sombra else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mmi)
-		grupos.append({"mm": mm, "inst": lista, "inv": inv, "vel": vel, "anim": {}})
+		grupos.append(g)
 
 
 func _vegetacao() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
-	_grupo(["grass", "grass_large", "grass_leafs"], 5400, Vector2(0.9, 1.6), Vector2(0.22, 0.5), false, rng, 0.0, 2.2, false, 0.12)
-	_grupo(["flower_yellowA", "flower_yellowB", "flower_yellowC", "flower_purpleA", "flower_purpleB", "flower_redA"], 1100, Vector2(0.7, 1.0), Vector2(0.45, 0.7), false, rng, 0.0, 1.8, false, 0.05)
-	_grupo(["plant_bush", "plant_bushLarge", "plant_bushDetailed", "plant_bushSmall"], 440, Vector2(1.3, 2.6), Vector2(0.55, 0.8), false, rng, 1.0, 1.4, true, 0.1)
-	_grupo(["tree_default", "tree_oak", "tree_detailed", "tree_fat", "tree_plateau", "tree_tall"], 280, Vector2(7.0, 12.5), Vector2(0.72, 0.93), false, rng, 6.0, 0.9, true, 0.2)
-	_grupo(["stump_old", "stump_round", "log"], 150, Vector2(0.5, 1.0), Vector2(0.3, 0.55), true, rng, 2.0, 1.5, true, 0.05)
-	_grupo(["rock_smallA", "rock_smallC", "rock_smallF"], 90, Vector2(0.4, 1.1), Vector2(2.0, 2.0), true, rng, 0.0, 1.0, true, 0.08)
+	# conjunto de modelos: --pacote=kenney | quaternius (padrão) | kaykit
+	var p: String = args.get("pacote", "quaternius")
+	var capim: Array = ["grass", "grass_large", "grass_leafs"]
+	var flores: Array = ["flower_yellowA", "flower_yellowB", "flower_yellowC", "flower_purpleA", "flower_purpleB", "flower_redA"]
+	var arbustos: Array = ["plant_bush", "plant_bushLarge", "plant_bushDetailed", "plant_bushSmall"]
+	var arvores: Array = ["tree_default", "tree_oak", "tree_detailed", "tree_fat", "tree_plateau", "tree_tall"]
+	var mortos: Array = ["stump_old", "stump_round", "log"]
+	var secas: Array = []
+	var pedras: Array = ["rock_smallA", "rock_smallC", "rock_smallF"]
+	var alt_flor := Vector2(0.6, 0.9)
+	var n_flor := 1100
+	if p == "quaternius":
+		capim = ["q/Grass_Common_Tall", "q/Grass_Common_Short", "q/Grass_Wispy_Tall", "q/Clover_2", "q/Fern_1"]
+		flores = ["q/Flower_3_Group", "q/Flower_4_Group", "q/Bush_Common_Flowers"]
+		alt_flor = Vector2(0.35, 0.55)
+		n_flor = 600
+		arbustos = ["q/Bush_Common", "q/Bush_Common_Flowers", "q/Plant_1"]
+		arvores = ["q/CommonTree_1", "q/CommonTree_2", "q/CommonTree_3", "q/CommonTree_4", "q/CommonTree_5"]   # TwistedTree tem copa vermelha (outono)
+		mortos = []   # tocos Kenney destoam; as árvores mortas em pé contam a história
+		secas = ["q/DeadTree_1", "q/DeadTree_2", "q/DeadTree_3"]
+		pedras = ["q/Rock_Medium_1", "q/Rock_Medium_2", "q/Rock_Medium_3", "q/Pebble_Round_1", "q/Pebble_Round_2"]
+	elif p == "kaykit":
+		capim = ["k/Grass_1_A_Color1", "k/Grass_1_B_Color1", "k/Grass_1_C_Color1", "k/Grass_2_A_Color1", "k/Grass_2_B_Color1"]
+		flores = ["q/Flower_3_Group", "q/Flower_4_Group"]   # o KayKit gratuito não tem flores
+		arbustos = ["k/Bush_1_A_Color1", "k/Bush_2_A_Color1", "k/Bush_3_A_Color1", "k/Bush_4_A_Color1"]
+		arvores = ["k/Tree_1_A_Color1", "k/Tree_2_A_Color1", "k/Tree_2_C_Color1", "k/Tree_3_A_Color1", "k/Tree_4_A_Color1"]
+		secas = ["k/Tree_Bare_1_A_Color1", "k/Tree_Bare_2_A_Color1"]
+		pedras = ["k/Rock_1_A_Color1", "k/Rock_1_C_Color1", "k/Rock_3_A_Color1"]
+	var dens := 0.45 if LEVE else 1.0   # no modo leve, menos capim e flores (o chão verde do terreno cobre o resto)
+	_grupo(capim, int(6500 * dens), Vector2(1.1, 1.9) * (1.2 if LEVE else 1.0), Vector2(0.22, 0.5), false, rng, 0.0, 2.2, false, 0.12)
+	_grupo(flores, int(n_flor * (0.7 if LEVE else 1.0)), alt_flor, Vector2(0.45, 0.7), false, rng, 0.0, 1.8, false, 0.05)
+	_grupo(arbustos, 440, Vector2(1.3, 2.6), Vector2(0.55, 0.8), false, rng, 1.0, 1.4, true, 0.1)
+	_grupo(arvores, 280, Vector2(8.0, 13.0), Vector2(0.72, 0.93), false, rng, 6.0, 0.9, true, 0.15)
+	if not mortos.is_empty():
+		_grupo(mortos, 150, Vector2(0.5, 1.0), Vector2(0.3, 0.55), true, rng, 2.0, 1.5, true, 0.05)
+	if not secas.is_empty():   # árvores mortas em pé na terra degradada
+		_grupo(secas, 45, Vector2(5.0, 8.0), Vector2(0.25, 0.45), true, rng, 4.0, 1.2, true, 0.08)
+	_grupo(pedras, 90, Vector2(0.5, 1.2), Vector2(2.0, 2.0), true, rng, 0.0, 1.0, true, 0.08)
 
 
-func _xf(it: Dictionary, k: float) -> Transform3D:
-	var b := Basis(Vector3.UP, it.rot).scaled(Vector3.ONE * it.esc * maxf(k, 0.0001))
-	return Transform3D(b, it.pos)
+## O mapa de vida é dividido em ladrilhos de 16×16 pixels (10×10 m). Ao pintar, só os ladrilhos tocados são
+## conferidos; o resto das plantas nem é olhado.
+const LAD := 16
+var ladrilhos_sujos := {}
 
 
-func _back(p: float) -> float:   # crescimento com um leve "salto" no fim
-	var c := 1.9
-	return 1.0 + (c + 1.0) * pow(p - 1.0, 3) + c * pow(p - 1.0, 2)
+func _ladrilho(idx: int) -> int:
+	return (idx / RES / LAD) * (RES / LAD) + (idx % RES) / LAD
 
 
 func _confere_plantas() -> void:
-	for g in grupos:
-		var inst: Array = g.inst
-		for i in inst.size():
-			var it: Dictionary = inst[i]
-			var v := vida_em(it.pos.x, it.pos.z)
-			var a := 1.0 if ((v < it.lim) if g.inv else (v > it.lim)) else 0.0
-			if a != it.alvo:
-				it.alvo = a
-				it.espera = it.atraso if a > 0.5 else 0.0
-				g.anim[i] = true
-
-
-func _anima_plantas(dt: float) -> void:
+	var todos := ladrilhos_sujos.has(-1)
 	for g in grupos:
 		var mm: MultiMesh = g.mm
-		var fim: Array = []
-		for i in g.anim:
-			var it: Dictionary = g.inst[i]
-			if it.espera > 0.0:
-				it.espera -= dt
+		var inv: bool = g.inv
+		var idx: PackedInt32Array = g.idx
+		var lim: PackedByteArray = g.lim
+		var alvo: PackedByteArray = g.alvo
+		var lads: Array = g.ladrilhos.keys() if todos else ladrilhos_sujos.keys()
+		for lad in lads:
+			if not g.ladrilhos.has(lad):
 				continue
-			it.prog = move_toward(it.prog, it.alvo, dt * g.vel)
-			var k: float = _back(it.prog) if it.alvo > 0.5 else it.prog * it.prog
-			mm.set_instance_transform(i, _xf(it, k))
-			if it.prog == it.alvo:
-				fim.append(i)
-		for i in fim:
-			g.anim.erase(i)
+			for i in g.ladrilhos[lad]:
+				var v := vida[idx[i]]
+				var a := 1 if ((v < lim[i]) if inv else (v > lim[i])) else 0
+				if a != alvo[i]:
+					alvo[i] = a
+					# o shader faz a animação a partir daqui; o processador não toca mais nesta planta
+					mm.set_instance_custom_data(i, Color(tempo, float(a), g.vel, g.atraso[i] if a == 1 else 0.0))
+		g.alvo = alvo
+	ladrilhos_sujos.clear()
 
 
 # ---------- Hu e partículas ----------
@@ -504,17 +589,17 @@ func plantar(p: Vector2) -> void:
 	if h < NIVEL + 0.25:
 		_aviso("Aqui é água. Plante na margem.")
 		return
-	var muda := (load("res://assets/kenney/tree_small.glb") as PackedScene).instantiate() as Node3D
+	var muda := MeshInstance3D.new()
+	muda.mesh = malha("q/CommonTree_5" if args.get("pacote", "quaternius") == "quaternius" else "tree_small")
 	add_child(muda)
 	muda.position = Vector3(p.x, h - 0.05, p.y)
 	muda.rotation.y = randf() * TAU
-	var mi := _acha_malha(muda)
-	var e := 3.0 / maxf(mi.mesh.get_aabb().size.y, 0.01)
+	var e := 3.2 / maxf(muda.mesh.get_aabb().size.y, 0.01)
 	muda.scale = Vector3.ONE * 0.01
 	var tw := create_tween()
 	tw.tween_property(muda, "scale", Vector3.ONE * e, 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	mudas.append(muda)
-	fontes.append({"c": p, "r": 0.0, "max": 15.0, "vel": 7.0})
+	fontes.append({"c": p, "r": 0.0, "max": 15.0, "vel": 7.0, "t_ult": tempo})
 	_explosao(Vector3(p.x, h + 0.6, p.y))
 	_tremor(0.25)
 
@@ -540,6 +625,7 @@ func restaurar_tudo() -> void:
 func recomecar() -> void:
 	vida = vida_ini.duplicate()
 	vida_mudou = true
+	ladrilhos_sujos[-1] = true   # conferir todas as plantas
 	fontes.clear()
 	fila.clear()
 	for m in mudas:
@@ -547,18 +633,29 @@ func recomecar() -> void:
 	mudas.clear()
 
 
-func _pinta(c: Vector2, r: float) -> void:
+## Pinta a frente de restauração. Só a faixa da borda muda (o miolo já está em 255), e a borda irregular vem de um
+## ruído calculado uma vez no início (antes: ângulo e senos por pixel, a cada quadro).
+func _pinta(c: Vector2, r_ant: float, r: float) -> void:
 	var pxm := RES / AREA
 	var cx := (c.x / AREA + 0.5) * RES
 	var cz := (c.y / AREA + 0.5) * RES
-	var rp := (r + 6.0) * pxm
-	for pz in range(maxi(0, int(cz - rp)), mini(RES, int(cz + rp) + 1)):
-		for px in range(maxi(0, int(cx - rp)), mini(RES, int(cx + rp) + 1)):
+	var fora := (r + 9.0) * pxm            # além disso a borda ainda não chegou
+	var dentro := maxf(0.0, r_ant - 12.0) * pxm   # aquém disso já estava pintado
+	var fora2 := fora * fora
+	var dentro2 := dentro * dentro
+	for pz in range(maxi(0, int(cz - fora)), mini(RES, int(cz + fora) + 1)):
+		var dz := pz + 0.5 - cz
+		for px in range(maxi(0, int(cx - fora)), mini(RES, int(cx + fora) + 1)):
+			var dx := px + 0.5 - cx
+			var d2 := dx * dx + dz * dz
+			if d2 > fora2 or d2 < dentro2:
+				continue
 			var i := pz * RES + px
-			var d := Vector2(px + 0.5 - cx, pz + 0.5 - cz).length() / pxm
-			var b := int(sstep(r, r - 6.0, d + ruido[i] * 6.0 + 2.6 * sin(atan2(pz + 0.5 - cz, px + 0.5 - cx) * 5.0 + c.x) + 1.4 * sin(atan2(pz + 0.5 - cz, px + 0.5 - cx) * 9.0 + c.y)) * 255.0)
+			var d := sqrt(d2) / pxm
+			var b := int(sstep(r, r - 6.0, d + ruido[i] * 6.0 + borda[i] * 4.0) * 255.0)
 			if b > vida[i]:
 				vida[i] = b
+				ladrilhos_sujos[(pz / LAD) * (RES / LAD) + px / LAD] = true
 
 
 func _mede() -> void:
@@ -621,9 +718,9 @@ func _arrasta(rel: Vector2) -> void:
 	var f := -camera.global_transform.basis.z
 	f.y = 0
 	f = f.normalized()
-	pivo += (-r * rel.x + f * rel.y) * dist * 0.0016
-	pivo.x = clampf(pivo.x, -JOGO, JOGO)
-	pivo.z = clampf(pivo.z, -JOGO, JOGO)
+	pivo_alvo += (-r * rel.x + f * rel.y) * dist * 0.0016
+	pivo_alvo.x = clampf(pivo_alvo.x, -JOGO, JOGO)
+	pivo_alvo.z = clampf(pivo_alvo.z, -JOGO, JOGO)
 
 
 func _acha_chao(o: Vector3, d: Vector3) -> Variant:
@@ -779,6 +876,17 @@ func _interface() -> void:
 	lbl_aviso.add_theme_constant_override("outline_size", 8)
 	lbl_aviso.modulate.a = 0.0
 	raiz_ui.add_child(lbl_aviso)
+	if args.has("fps"):
+		lbl_fps = Label.new()
+		lbl_fps.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		lbl_fps.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		lbl_fps.offset_right = -16
+		lbl_fps.offset_top = 16
+		lbl_fps.add_theme_font_size_override("font_size", 20)
+		lbl_fps.add_theme_color_override("font_color", Color("ffffff"))
+		lbl_fps.add_theme_color_override("font_outline_color", Color("1d1c24"))
+		lbl_fps.add_theme_constant_override("outline_size", 8)
+		raiz_ui.add_child(lbl_fps)
 
 
 func _escala_interface() -> void:
@@ -794,7 +902,25 @@ func _aviso(txt: String) -> void:
 
 
 # ---------- laço ----------
+var med := {"n": 0, "soma": 0.0, "max": 0.0}
 func _process(dt: float) -> void:
+	var t0 := Time.get_ticks_usec()
+	_passo(dt)
+	if args.has("medir") and not med.has("parado"):   # --medir: custo do script por quadro (ms), impresso ao sair
+		var ms := (Time.get_ticks_usec() - t0) / 1000.0
+		med.n += 1
+		med.soma += ms
+		med.max = maxf(med.max, ms)
+		if ms > 25.0:
+			print("PICO %.1fms em t=%.2fs fontes=%d fila=%d" % [ms, tempo, fontes.size(), fila.size()])
+
+
+func _exit_tree() -> void:
+	if args.has("medir") and med.n > 0:
+		print("MEDIDA quadros=%d script_medio=%.2fms script_max=%.2fms" % [med.n, med.soma / med.n, med.max])
+
+
+func _passo(dt: float) -> void:
 	dt = minf(dt, 0.25)
 	tempo += dt
 	# teclado: andar pela maquete
@@ -807,6 +933,9 @@ func _process(dt: float) -> void:
 		_arrasta(mv * 600.0 * dt)
 	yaw = lerp_angle(yaw, yaw_alvo, 1.0 - exp(-6.0 * dt))
 	dist = lerpf(dist, dist_alvo, 1.0 - exp(-6.0 * dt))
+	pivo = pivo.lerp(pivo_alvo, 1.0 - exp(-12.0 * dt))   # a câmera segue o dedo com suavidade
+	if lbl_fps:
+		lbl_fps.text = "%d FPS%s" % [Engine.get_frames_per_second(), " · leve" if LEVE else ""]
 	tremor = maxf(0.0, tremor - dt)
 	_posiciona_camera()
 	# plantios agendados
@@ -815,23 +944,34 @@ func _process(dt: float) -> void:
 		if f.t <= 0.0:
 			plantar(f.p)
 			fila.erase(f)
-	# frentes de restauração
-	for f in fontes:
-		if f.r < f.max:
-			f.r = minf(f.max, f.r + dt * f.vel * (1.0 - 0.7 * f.r / f.max))
-			_pinta(f.c, f.r)
-			vida_mudou = true
+	# frentes de restauração: crescem a cada quadro, mas a pintura e a conferência rodam ~12 vezes por segundo
+	RenderingServer.global_shader_parameter_set("agora", tempo)
 	acum += dt
+	if acum > 0.08 and not fontes.is_empty():
+		# no máximo 4 clareiras por vez, em rodízio (as que esperaram mais vão primeiro): o custo fica estável
+		fontes.sort_custom(func(a, b): return a.t_ult < b.t_ult)
+		var vivas: Array = []
+		for k in fontes.size():
+			var f: Dictionary = fontes[k]
+			if k < 4:
+				var r_ant: float = f.r
+				f.r = minf(f.max, f.r + (tempo - f.t_ult) * f.vel * (1.0 - 0.7 * f.r / f.max))
+				f.t_ult = tempo
+				_pinta(f.c, r_ant, f.r)
+				vida_mudou = true
+			if f.r < f.max - 0.05:
+				vivas.append(f)
+		fontes = vivas
 	if vida_mudou and acum > 0.08:
 		img_vida.set_data(RES, RES, false, Image.FORMAT_R8, vida)
 		tex_vida.update(img_vida)
 		_confere_plantas()
 		_mede()
 		vida_mudou = false
+	if acum > 0.08:
 		acum = 0.0
 	if lbl_vida.text == "":
 		_mede()
-	_anima_plantas(dt)
 	limpeza = move_toward(limpeza, limpeza_alvo, dt * 0.12)
 	mat_agua.set_shader_parameter("limpeza", limpeza)
 	if aviso_t > 0.0:
@@ -839,6 +979,7 @@ func _process(dt: float) -> void:
 		lbl_aviso.modulate.a = clampf(aviso_t * 3.0, 0.0, 1.0)
 	# fotos automáticas para revisão: --foto=arquivo.png --esperar=segundos
 	if args.has("foto") and tempo > float(args.get("esperar", "6")):
+		med["parado"] = true   # a gravação da imagem não entra na medida
 		get_viewport().get_texture().get_image().save_png(args["foto"])
 		args.erase("foto")
 		get_tree().quit()
