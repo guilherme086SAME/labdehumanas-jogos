@@ -17,7 +17,7 @@ const RIO := [Vector2(-95, 24), Vector2(-62, 19), Vector2(-40, 26), Vector2(-16,
 const ANOS := 12
 const G := 64             # grade da água
 const TRECHOS := 16       # trechos do rio, de oeste (0, montante) para leste (15, jusante)
-const RAIO_MUDA := 9.0    # alcance de uma muda plantada (m)
+const RAIO_MUDA := 7.0    # alcance de uma muda plantada (m)
 const CRESCE_ANO := 70    # quanto a cobertura sobe por ano em direção ao alvo (0-255)
 const SAIDA_LIMPA := 0.35 # turbidez máxima de um trecho limpo
 const CHUVA_FORTE := 1.5  # a chuva do último ano
@@ -72,8 +72,24 @@ var mudas_nos: Array = []
 var sol: DirectionalLight3D
 var env: Environment
 var chuva_pt: CPUParticles3D
-var enxurrada: MeshInstance3D
-var previa: MeshInstance3D
+var mat_terreno: ShaderMaterial
+var img_agua: Image                # mapa da enxurrada (64 × 64): direção, água e terra
+var tex_agua: ImageTexture
+var sulcos := PackedByteArray()    # sulcos de erosão marcados no chão (256 × 256)
+var img_sulcos: Image
+var tex_sulcos: ImageTexture
+var turb_vis := PackedFloat32Array()   # o que o rio mostra agora (a onda de lama desce aos poucos)
+var frente_rio := 99.0             # até que trecho a onda já chegou
+var chuva_v := 0.0
+var molhado := 0.0
+var coach := 0                     # primeiros 30 s: 0 seta na encosta, 1 plantou (até 3), 2 Chover pisca, 3 livre
+var plantios_total := 0
+var seta: Node3D                   # marcador "Toque aqui para plantar"
+var lbl_mudas: Label
+var lbl_rio: Label
+var anel_t := 0.0                  # o círculo no chão aparece por um instante depois de plantar
+var ultimo_ruim := false           # "Tentar de novo" só aparece depois de um resultado ruim
+var foto_antes := {}               # o vale antes da última chuva
 var previa_pos := Vector2(INF, INF)
 var chuva_t := 0.0
 
@@ -90,10 +106,8 @@ var tremor := 0.0
 # ---------- interface ----------
 var lbl_titulo: Label
 var lbl_frase: Label
-var lbl_estado: Label
-var btn_plantar: Button
+var regua: Array = []
 var btn_chover: Button
-var btn_proximo: Button
 var btn_de_novo: Button
 var lbl_fps: Label
 var arrastando := false
@@ -131,7 +145,6 @@ func _ready() -> void:
 	_agua()
 	_vegetacao()
 	_chuva()
-	_previa()
 	_camera()
 	_interface()
 	get_viewport().size_changed.connect(_escala_interface)
@@ -140,7 +153,7 @@ func _ready() -> void:
 	_simula_chuva(1.0, true)
 	_atualiza_rio()
 	_guarda_ano()
-	_frase("A encosta e as margens perderam a mata. Toque no chão para escolher onde plantar.")
+	_frase("O vale perdeu a mata e o rio ficou barrento. Toque na encosta para plantar.")
 	_atualiza_hud()
 	# testes por linha de comando: --plantar=x,z;x,z (planta e confirma) --chover=N (N anos com chuva)
 	if args.has("plantar"):
@@ -149,6 +162,9 @@ func _ready() -> void:
 			_confirma_plantio(Vector2(float(c[0]), float(c[1])))
 	if args.has("chover"):
 		_chover_direto(int(args["chover"]))
+	# fotos de estados: --ler (mapa aberto), --previa=x,z (círculo de plantio), --chovendo (no meio da chuva)
+	if args.has("chovendo"):
+		chover()
 
 
 # ---------- relevo e mapas ----------
@@ -234,6 +250,13 @@ func _mapas() -> void:
 	turb_ant.resize(TRECHOS)
 	img_turb = Image.create(TRECHOS, 1, false, Image.FORMAT_R8)
 	tex_turb = ImageTexture.create_from_image(img_turb)
+	turb_vis.resize(TRECHOS)
+	img_agua = Image.create(G, G, false, Image.FORMAT_RGBA8)
+	img_agua.fill(Color(0.5, 0.5, 0, 0))
+	tex_agua = ImageTexture.create_from_image(img_agua)
+	sulcos.resize(RES * RES)
+	img_sulcos = Image.create_from_data(RES, RES, false, Image.FORMAT_R8, sulcos)
+	tex_sulcos = ImageTexture.create_from_image(img_sulcos)
 
 
 # ---------- grade da água ----------
@@ -336,12 +359,19 @@ func _simula_chuva(intensidade: float, calibrar := false) -> PackedFloat32Array:
 			smax_ref = maxf(smax_ref, gsed[i])
 	for t in TRECHOS:
 		turb[t] = clampf(acumulado[t] * escala_sed, 0.0, 1.0)
+	_atualiza_mapa_agua()
 	return aporte
 
 
 func _atualiza_rio() -> void:
 	for t in TRECHOS:
-		img_turb.set_pixel(t, 0, Color(turb[t], 0, 0))
+		turb_vis[t] = turb[t]
+	_envia_rio()
+
+
+func _envia_rio() -> void:
+	for t in TRECHOS:
+		img_turb.set_pixel(t, 0, Color(turb_vis[t], 0, 0))
 	tex_turb.update(img_turb)
 
 
@@ -371,10 +401,42 @@ func _confirma_plantio(p: Vector2) -> void:
 	create_tween().tween_property(muda, "scale", Vector3.ONE * e, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	mudas_nos.append(muda)
 	_explosao(Vector3(p.x, h + 0.6, p.y))
-	previa.visible = false
-	previa_pos = Vector2(INF, INF)
-	_frase("Muda plantada. A mata em volta cresce a cada ano." if mudas > 0 else "Mudas deste ano plantadas. Aperte Chover.")
+	_brota(p, 4.5)
+	# o círculo mostra no chão a área que esta muda vai proteger
+	mat_terreno.set_shader_parameter("previa", Vector4(p.x, p.y, RAIO_MUDA, 1.0))
+	anel_t = 1.6
+	plantios_total += 1
+	if coach < 2:
+		coach = 1
+		if seta and seta.visible:
+			seta.visible = false
+		if plantios_total >= 3:
+			coach = 2
+			_frase("Muito bem. Agora aperte Chover.")
+		else:
+			_frase("A muda vai segurar a terra em volta. Plante mais %d." % (3 - plantios_total))
+	else:
+		_frase("Muda plantada." if mudas > 0 else "Acabaram as mudas deste ano. Aperte Chover.")
 	_atualiza_hud()
+
+
+## Logo depois do plantio, o capim brota num círculo pequeno em volta da muda.
+func _brota(c: Vector2, r: float) -> void:
+	var pxm := RES / AREA
+	var cx := (c.x / AREA + 0.5) * RES
+	var cz := (c.y / AREA + 0.5) * RES
+	var fora := (r + 3.0) * pxm
+	for pz in range(maxi(0, int(cz - fora)), mini(RES, int(cz + fora) + 1)):
+		for px in range(maxi(0, int(cx - fora)), mini(RES, int(cx + fora) + 1)):
+			var i := pz * RES + px
+			var d := Vector2(px + 0.5 - cx, pz + 0.5 - cz).length() / pxm
+			var b := int(sstep(r, r - 3.0, d + borda[i] * 2.0) * 150.0)
+			if b > vida[i]:
+				vida[i] = b
+				ladrilhos_sujos[(pz / LAD) * (RES / LAD) + px / LAD] = true
+	img_vida.set_data(RES, RES, false, Image.FORMAT_R8, vida)
+	tex_vida.update(img_vida)
+	_confere_plantas()
 
 
 func _pinta_alvo(c: Vector2, r: float) -> void:
@@ -407,15 +469,25 @@ func _cresce() -> void:
 
 # ---------- turnos ----------
 func _guarda_ano() -> void:
-	foto_ano = {"vida": vida.duplicate(), "alvo": alvo.duplicate(), "mudas": mudas, "turb": turb.duplicate(), "n_mudas": mudas_nos.size()}
+	foto_ano = {"vida": vida.duplicate(), "alvo": alvo.duplicate(), "mudas": mudas, "turb": turb.duplicate(), "n_mudas": mudas_nos.size(), "sulcos": sulcos.duplicate()}
 	plantios_ano.clear()
 
 
 func tentar_de_novo() -> void:
+	if foto_antes.is_empty():
+		return
+	foto_ano = foto_antes.duplicate(true)
+	ano = foto_antes.ano
+	ultimo_ruim = false
+	if fase == Fase.FIM:
+		fase = Fase.AGIR
 	vida = foto_ano.vida.duplicate()
 	alvo = foto_ano.alvo.duplicate()
 	mudas = foto_ano.mudas
 	turb = foto_ano.turb.duplicate()
+	sulcos = foto_ano.sulcos.duplicate()
+	img_sulcos.set_data(RES, RES, false, Image.FORMAT_R8, sulcos)
+	tex_sulcos.update(img_sulcos)
 	while mudas_nos.size() > foto_ano.n_mudas:
 		mudas_nos.pop_back().queue_free()
 	img_vida.set_data(RES, RES, false, Image.FORMAT_R8, vida)
@@ -423,10 +495,9 @@ func tentar_de_novo() -> void:
 	ladrilhos_sujos[-1] = true
 	_confere_plantas()
 	_atualiza_rio()
-	enxurrada.visible = false
 	plantios_ano.clear()
 	fase = Fase.AGIR
-	_frase("O vale voltou ao começo do ano %d. Escolha de novo onde plantar." % ano)
+	_frase("Voltou o ano %d. Plante em outros lugares." % ano)
 	_atualiza_hud()
 
 
@@ -434,30 +505,50 @@ func chover() -> void:
 	if fase != Fase.AGIR:
 		return
 	fase = Fase.CHOVENDO
+	ultimo_ruim = false
 	turb_ant = turb.duplicate()
-	previa.visible = false
+	foto_antes = foto_ano.duplicate(true)
+	foto_antes["ano"] = ano
 	_cresce()
 	var aporte := _simula_chuva(CHUVA_FORTE if ano == ANOS else 1.0)
-	_desenha_enxurrada()
-	chuva_t = 0.0
 	chuva_pt.emitting = true
+	frente_rio = 0.0   # a onda de lama começa a descer o rio
+	if seta:
+		seta.visible = false
 	_atualiza_hud()
-	_frase("Chovendo...")
-	# o rio muda de cor no meio da chuva
-	get_tree().create_timer(1.6).timeout.connect(_atualiza_rio)
-	get_tree().create_timer(3.6).timeout.connect(_fim_da_chuva.bind(aporte))
+	_frase("Chuva forte! Veja para onde a água leva a terra." if ano == ANOS else "Chovendo. Veja para onde a água leva a terra.")
+	get_tree().create_timer(4.5).timeout.connect(_fim_da_chuva.bind(aporte))
 
 
 func _fim_da_chuva(aporte: PackedFloat32Array) -> void:
 	chuva_pt.emitting = false
+	_marca_sulcos()
 	historico.append(turb[TRECHOS - 1])
-	_frase(_frase_resultado(aporte))
+	var frase := _frase_resultado(aporte)
+	ultimo_ruim = _resultado_ruim()
+	if coach < 3:
+		coach = 3
 	if ano >= ANOS:
 		fase = Fase.FIM
+		ultimo_ruim = not _venceu()
 		_frase(_frase_fim())
 	else:
-		fase = Fase.RESULTADO
+		# o ano seguinte começa já, com as mudas novas; o aluno lê a frase e planta de novo
+		ano += 1
+		mudas = 4 + int(_terra_coberta() * 3.0)
+		_guarda_ano()
+		fase = Fase.AGIR
+		_frase(frase)
 	_atualiza_hud()
+
+
+## Ruim = o rio não melhorou, ou a lama ainda vem de rio acima onde o aluno não plantou.
+func _resultado_ruim() -> bool:
+	var limpos_antes := 0
+	for t in TRECHOS:
+		if turb_ant[t] < SAIDA_LIMPA:
+			limpos_antes += 1
+	return _trechos_limpos() <= limpos_antes and turb[TRECHOS - 1] >= turb_ant[TRECHOS - 1] - 0.02
 
 
 func proximo_ano() -> void:
@@ -465,8 +556,7 @@ func proximo_ano() -> void:
 		return
 	ano += 1
 	# a mata adulta vira fonte de sementes: o estoque cresce com a terra coberta
-	mudas = 2 + int(_terra_coberta() * 5.0)
-	enxurrada.visible = false
+	mudas = 4 + int(_terra_coberta() * 3.0)
 	_guarda_ano()
 	fase = Fase.AGIR
 	_frase("Ano %d. Você tem %d mudas." % [ano, mudas])
@@ -522,15 +612,16 @@ func _chover_direto(n: int) -> void:   # testes: N anos seguidos sem animação
 		turb_ant = turb.duplicate()
 		_cresce()
 		var aporte := _simula_chuva(CHUVA_FORTE if ano == ANOS else 1.0)
+		_marca_sulcos()
 		historico.append(turb[TRECHOS - 1])
 		_frase(_frase_resultado(aporte))
 		linha += "%d " % _trechos_limpos()
 		if k < n - 1:
 			ano += 1
-			mudas = 2 + int(_terra_coberta() * 5.0)
+			mudas = 4 + int(_terra_coberta() * 3.0)
 			_guarda_ano()
+	_marca_sulcos()
 	_atualiza_rio()
-	_desenha_enxurrada()
 	fase = Fase.RESULTADO
 	_atualiza_hud()
 	print("TESTE %s anos=%d limpos=%d/16 coberta=%.0f%% limpos_por_ano=[%s]" % [est, n, _trechos_limpos(), _terra_coberta() * 100.0, linha])
@@ -571,14 +662,14 @@ func _frase_resultado(aporte: PackedFloat32Array) -> String:
 		else:
 			plantou_cima = true
 	if _venceu():
-		return "O rio está limpo do começo ao fim do vale. A mata está segurando a terra."
+		return "O rio está limpo do começo ao fim do vale."
 	if plantou_baixo and not plantou_cima and cima > baixo:
-		return "A lama vem de rio acima: lá a encosta e as margens continuam sem proteção, e a terra desce até aqui."
+		return "A lama vem de rio acima. Plante lá também."
 	if saida < antes - 0.08:
-		return "Menos terra chegou ao rio este ano. A chuva ainda leva terra onde o solo está exposto."
+		return "As árvores seguraram a terra. O rio melhorou."
 	if plantios_ano.is_empty():
-		return "Sem proteção, a chuva levou a terra da encosta para o rio, e ele ficou barrento."
-	return "A chuva levou a terra do solo exposto para o rio. A mata nova ainda é pequena; ela cresce a cada ano."
+		return "Sem árvores, a chuva levou a terra para o rio."
+	return "Onde não há árvores, a chuva ainda leva terra para o rio."
 
 
 func _trechos_limpos() -> int:
@@ -595,8 +686,8 @@ func _venceu() -> bool:
 
 func _frase_fim() -> String:
 	if _venceu():
-		return "Fim dos 12 anos. Com a encosta e a mata ciliar de volta, a chuva parou de levar a terra e o rio chegou limpo à saída do vale."
-	return "Fim dos 12 anos. O rio ainda chega barrento à saída do vale: rio acima, a chuva continua levando terra. Tente começar pela encosta e pelas margens de cima."
+		return "Você venceu! As árvores seguraram a terra e o rio ficou limpo."
+	return "O rio ainda está barrento. Comece plantando rio acima, perto da água."
 
 
 # ---------- luz, céu, terreno, água ----------
@@ -681,6 +772,9 @@ func _terreno() -> void:
 	m.set_shader_parameter("area", AREA)
 	m.set_shader_parameter("nivel_agua", NIVEL)
 	m.set_shader_parameter("simples", LEVE)
+	m.set_shader_parameter("mapa_agua", tex_agua)
+	m.set_shader_parameter("mapa_sulcos", tex_sulcos)
+	mat_terreno = m
 	mi.material_override = m
 	add_child(mi)
 
@@ -886,44 +980,53 @@ func _chuva() -> void:
 	q.material = m
 	chuva_pt.mesh = q
 	add_child(chuva_pt)
-	enxurrada = MeshInstance3D.new()
-	var em := StandardMaterial3D.new()
-	em.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	em.vertex_color_use_as_albedo = true
-	em.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	em.cull_mode = BaseMaterial3D.CULL_DISABLED
-	enxurrada.material_override = em
-	enxurrada.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(enxurrada)
 
 
-## Linhas da enxurrada: marrom onde a água leva terra, azul onde está limpa; mais larga onde junta mais água.
-func _desenha_enxurrada() -> void:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var qmax := 0.0
-	var smax := 0.0
+## Mapa da enxurrada para o shader do chão: direção da água, quanta água junta e quanta terra ela leva.
+func _atualiza_mapa_agua() -> void:
+	var qmax := 1.0
 	for i in G * G:
 		qmax = maxf(qmax, gq[i])
-		smax = maxf(smax, gsed[i])
-	smax = maxf(smax, 1e-6)
+	var ref := smax_ref if smax_ref > 0.0 else 1.0
 	for i in G * G:
 		var r := grecv[i]
-		if r < 0 or gq[i] < 5.0:
+		var d := Vector2.ZERO
+		if r >= 0:
+			d = Vector2(_cel_x(r) - _cel_x(i), _cel_z(r) - _cel_z(i)).normalized()
+		var q := sqrt(gq[i] / qmax)
+		var carga := clampf(gsed[i] / (0.12 * ref), 0.0, 1.0)
+		img_agua.set_pixel(i % G, i / G, Color(0.5 + 0.5 * d.x, 0.5 + 0.5 * d.y, q, carga))
+	tex_agua.update(img_agua)
+
+
+## Depois da chuva, a terra arrancada deixa sulcos no chão; onde a vegetação voltou, eles se fecham.
+func _marca_sulcos() -> void:
+	var ref := smax_ref if smax_ref > 0.0 else 1.0
+	var pxm := RES / AREA
+	for i in G * G:
+		var r := grecv[i]
+		if r < 0 or gsed[i] <= 0.0:
 			continue
-		var a := Vector3(_cel_x(i), gh[i] + 0.35, _cel_z(i))
-		var b := Vector3(_cel_x(r), gh[r] + 0.35, _cel_z(r))
-		var dir := (b - a)
-		dir.y = 0
-		var lado := Vector3(-dir.z, 0, dir.x).normalized() * clampf(0.2 + sqrt(gq[i] / maxf(qmax, 1.0)) * 1.2, 0.2, 1.4)
-		# marrom onde a água leva terra, azul onde está limpa (a régua é a maior carga do vale degradado)
-		var carga := clampf(gsed[i] / (0.12 * (smax_ref if smax_ref > 0.0 else smax)), 0.0, 1.0)
-		var cor := Color(0.04, 0.32, 0.78, 0.9).lerp(Color(0.36, 0.17, 0.04, 0.95), carga)
-		for v in [a - lado, a + lado, b + lado, a - lado, b + lado, b - lado]:
-			st.set_color(cor)
-			st.add_vertex(v)
-	enxurrada.mesh = st.commit()
-	enxurrada.visible = true
+		var forca := clampf(gsed[i] / (0.2 * ref), 0.0, 1.0)
+		if forca < 0.08:
+			continue
+		var a := Vector2(_cel_x(i), _cel_z(i))
+		var b := Vector2(_cel_x(r), _cel_z(r))
+		var passos := 8
+		for k in passos + 1:
+			var p := a.lerp(b, float(k) / passos)
+			var px := _px(p.x)
+			var pz := _px(p.y)
+			var j := pz * RES + px
+			# o sulco serpenteia um pouco (ruído) em vez de seguir a grade
+			var desvio := int(round(borda[j] * 2.0))
+			var jj := clampi(pz, 0, RES - 1) * RES + clampi(px + desvio, 0, RES - 1)
+			sulcos[jj] = mini(255, sulcos[jj] + int(forca * 70.0))
+	for j in RES * RES:
+		if vida[j] > 130 and sulcos[j] > 0:
+			sulcos[j] = int(sulcos[j] * 0.5)
+	img_sulcos.set_data(RES, RES, false, Image.FORMAT_R8, sulcos)
+	tex_sulcos.update(img_sulcos)
 
 
 func _explosao(p: Vector3) -> void:
@@ -958,38 +1061,16 @@ func _explosao(p: Vector3) -> void:
 
 
 # ---------- prévia do plantio ----------
-func _previa() -> void:
-	previa = MeshInstance3D.new()
-	var tor := TorusMesh.new()
-	tor.inner_radius = RAIO_MUDA - 0.35
-	tor.outer_radius = RAIO_MUDA
-	tor.rings = 48
-	previa.mesh = tor
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = Color("f9c418")
-	m.no_depth_test = true
-	previa.material_override = m
-	previa.visible = false
-	add_child(previa)
-
-
 func _toque(pos: Vector2) -> void:
 	if fase != Fase.AGIR:
 		return
 	var hit: Variant = _acha_chao(camera.project_ray_origin(pos), camera.project_ray_normal(pos))
 	if hit == null:
 		return
-	var p := Vector2(hit.x, hit.z)
-	# segundo toque perto da prévia confirma; longe dela, a prévia muda de lugar
-	if previa.visible and p.distance_to(previa_pos) < 4.0:
-		_confirma_plantio(previa_pos)
+	if mudas <= 0:
+		_frase("Acabaram as mudas deste ano. Aperte Chover.")
 		return
-	previa_pos = p
-	previa.position = Vector3(p.x, altura(p.x, p.y) + 0.4, p.y)
-	previa.visible = true
-	var perto := dist_rio(p.x, p.y) < 14.0
-	_frase(("Aqui é margem do rio. " if perto else "") + "Toque de novo no círculo para plantar aqui.")
+	_confirma_plantio(Vector2(hit.x, hit.z))
 
 
 # ---------- câmera ----------
@@ -1133,6 +1214,21 @@ func _botao(txt: String, f: Callable) -> Button:
 	return b
 
 
+func _painel(fundo: Color, bord: Color) -> PanelContainer:
+	var pc := PanelContainer.new()
+	pc.add_theme_stylebox_override("panel", _estilo(fundo, bord))
+	return pc
+
+
+func _rotulo(txt: String, tam: int, cor: Color) -> Label:
+	var l := Label.new()
+	l.text = txt
+	l.add_theme_font_size_override("font_size", tam)
+	l.add_theme_color_override("font_color", cor)
+	return l
+
+
+## A tela tem 5 coisas: o vale, a frase, a barra "Rio limpo", as mudas e o botão Chover.
 func _interface() -> void:
 	var cl := CanvasLayer.new()
 	add_child(cl)
@@ -1140,55 +1236,97 @@ func _interface() -> void:
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cl.add_child(raiz)
-	var painel := PanelContainer.new()
-	painel.add_theme_stylebox_override("panel", _estilo(Color(0.114, 0.11, 0.141, 0.92), Color("f9c418")))
+	# a frase (no alto, à esquerda)
+	var painel := _painel(Color(0.114, 0.11, 0.141, 0.92), Color("f9c418"))
 	painel.position = Vector2(16, 16)
-	painel.custom_minimum_size = Vector2(520, 0)
 	painel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var vb := VBoxContainer.new()
 	painel.add_child(vb)
-	lbl_titulo = Label.new()
-	lbl_titulo.add_theme_color_override("font_color", Color("f9c418"))
-	lbl_titulo.add_theme_font_size_override("font_size", 15)
+	lbl_titulo = _rotulo("", 14, Color("f9c418"))
 	vb.add_child(lbl_titulo)
-	lbl_frase = Label.new()
-	lbl_frase.add_theme_color_override("font_color", Color("ffffff"))
-	lbl_frase.add_theme_font_size_override("font_size", 19)
+	lbl_frase = _rotulo("", 21, Color("ffffff"))
 	lbl_frase.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	lbl_frase.custom_minimum_size = Vector2(488, 0)
+	lbl_frase.custom_minimum_size = Vector2(430, 0)
 	vb.add_child(lbl_frase)
-	lbl_estado = Label.new()
-	lbl_estado.add_theme_color_override("font_color", Color("a7e08a"))
-	lbl_estado.add_theme_font_size_override("font_size", 17)
-	vb.add_child(lbl_estado)
 	raiz.add_child(painel)
+	# a meta: barra "Rio limpo" (no alto, à direita)
+	var pr := _painel(Color(0.114, 0.11, 0.141, 0.92), Color("f9c418"))
+	pr.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	pr.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	pr.offset_right = -16
+	pr.offset_top = 16
+	pr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var vr := VBoxContainer.new()
+	pr.add_child(vr)
+	lbl_rio = _rotulo("RIO LIMPO", 15, Color("f9c418"))
+	vr.add_child(lbl_rio)
+	var faixa := HBoxContainer.new()
+	faixa.add_theme_constant_override("separation", 2)
+	vr.add_child(faixa)
+	for t in TRECHOS:
+		var c := ColorRect.new()
+		c.custom_minimum_size = Vector2(16, 26)
+		faixa.add_child(c)
+		regua.append(c)
+	raiz.add_child(pr)
+	# mudas (embaixo, à esquerda)
+	var pm := _painel(Color(0.114, 0.11, 0.141, 0.92), Color("a7e08a"))
+	pm.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	pm.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	pm.offset_left = 16
+	pm.offset_bottom = -16
+	pm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lbl_mudas = _rotulo("", 24, Color("ffffff"))
+	pm.add_child(lbl_mudas)
+	raiz.add_child(pm)
+	# Chover (embaixo, à direita); "Tentar de novo" só depois de um resultado ruim
 	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
+	hb.add_theme_constant_override("separation", 12)
 	hb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	hb.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	hb.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	hb.offset_right = -16
 	hb.offset_bottom = -16
-	hb.add_child(_botao("<", func(): girar(-1)))
-	hb.add_child(_botao(">", func(): girar(1)))
 	btn_de_novo = _botao("Tentar de novo", tentar_de_novo)
-	btn_proximo = _botao("Próximo ano", proximo_ano)
+	btn_de_novo.custom_minimum_size = Vector2(170, 64)
+	btn_de_novo.add_theme_stylebox_override("normal", _estilo(Color("e8eef5"), Color("1d1c24")))
 	btn_chover = _botao("Chover", chover)
+	btn_chover.custom_minimum_size = Vector2(170, 64)
+	btn_chover.add_theme_font_size_override("font_size", 23)
+	btn_chover.add_theme_stylebox_override("normal", _estilo(Color("2f7fc0"), Color("1d1c24")))
+	btn_chover.add_theme_stylebox_override("hover", _estilo(Color("4596d6"), Color("1d1c24")))
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		btn_chover.add_theme_color_override(k, Color("ffffff"))
 	hb.add_child(btn_de_novo)
-	hb.add_child(btn_proximo)
 	hb.add_child(btn_chover)
 	raiz.add_child(hb)
 	if args.has("fps"):
-		lbl_fps = Label.new()
-		lbl_fps.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-		lbl_fps.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-		lbl_fps.offset_right = -16
-		lbl_fps.offset_top = 16
-		lbl_fps.add_theme_font_size_override("font_size", 20)
-		lbl_fps.add_theme_color_override("font_color", Color("ffffff"))
+		lbl_fps = _rotulo("", 20, Color("ffffff"))
 		lbl_fps.add_theme_color_override("font_outline_color", Color("1d1c24"))
 		lbl_fps.add_theme_constant_override("outline_size", 8)
+		lbl_fps.set_anchors_preset(Control.PRESET_CENTER_TOP)
+		lbl_fps.offset_top = 8
 		raiz.add_child(lbl_fps)
+	_seta()
+
+
+## A seta dos primeiros segundos: aponta para a encosta, rio acima.
+func _seta() -> void:
+	seta = Node3D.new()
+	var alvo_p := Vector2(-30.0, 8.0)
+	seta.position = Vector3(alvo_p.x, altura(alvo_p.x, alvo_p.y) + 4.0, alvo_p.y)
+	mat_terreno.set_shader_parameter("previa", Vector4(alvo_p.x, alvo_p.y, RAIO_MUDA * 0.7, 1.0))
+	var l := Label3D.new()
+	l.text = "Toque aqui para plantar"
+	l.font_size = 64
+	l.outline_size = 18
+	l.modulate = Color("ffffff")
+	l.outline_modulate = Color("1d1c24")
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.no_depth_test = true
+	l.pixel_size = 0.03
+	seta.add_child(l)
+	add_child(seta)
 
 
 func _escala_interface() -> void:
@@ -1203,13 +1341,13 @@ func _frase(txt: String) -> void:
 
 
 func _atualiza_hud() -> void:
-	lbl_titulo.text = "RESTAURAR O VALE · ANO %d DE %d" % [ano, ANOS]
-	var limpo := _trechos_limpos()
-	lbl_estado.text = "Mudas: %d   ·   Terra coberta: %d%%   ·   Rio limpo: %d de %d trechos" % [mudas, int(_terra_coberta() * 100.0), limpo, TRECHOS]
-	btn_chover.visible = fase == Fase.AGIR or fase == Fase.CHOVENDO
+	lbl_titulo.text = "ANO %d DE %d" % [ano, ANOS]
+	lbl_mudas.text = "Mudas: %d" % mudas
+	lbl_rio.text = "RIO LIMPO: %d DE %d TRECHOS" % [_trechos_limpos(), TRECHOS]
+	btn_chover.text = "Chover forte" if ano == ANOS else "Chover"
+	btn_chover.visible = fase != Fase.FIM
 	btn_chover.disabled = fase != Fase.AGIR
-	btn_proximo.visible = fase == Fase.RESULTADO
-	btn_de_novo.visible = fase == Fase.RESULTADO or fase == Fase.FIM
+	btn_de_novo.visible = ultimo_ruim and (fase == Fase.AGIR or fase == Fase.FIM) and not foto_antes.is_empty()
 
 
 # ---------- laço ----------
@@ -1230,11 +1368,35 @@ func _process(dt: float) -> void:
 	tremor = maxf(0.0, tremor - dt)
 	_posiciona_camera()
 	# a chuva escurece a luz e volta ao normal
-	var alvo_luz := 0.55 if fase == Fase.CHOVENDO else 1.7
+	var alvo_luz := 1.0 if fase == Fase.CHOVENDO else 1.7
 	sol.light_energy = lerpf(sol.light_energy, alvo_luz, 1.0 - exp(-3.0 * dt))
-	env.ambient_light_energy = lerpf(env.ambient_light_energy, 0.55 if fase == Fase.CHOVENDO else 0.9, 1.0 - exp(-3.0 * dt))
-	if previa.visible:
-		previa.scale = Vector3.ONE * (1.0 + 0.03 * sin(tempo * 5.0))
+	env.ambient_light_energy = lerpf(env.ambient_light_energy, 0.75 if fase == Fase.CHOVENDO else 0.9, 1.0 - exp(-3.0 * dt))
+	var chovendo := fase == Fase.CHOVENDO
+	chuva_v = move_toward(chuva_v, 1.0 if chovendo else 0.0, dt * (1.5 if chovendo else 0.25))   # a água some aos poucos depois da chuva
+	molhado = move_toward(molhado, 1.0 if chovendo else 0.0, dt * (1.2 if chovendo else 0.15))
+	mat_terreno.set_shader_parameter("chuva", chuva_v)
+	mat_terreno.set_shader_parameter("molhado", molhado)
+	if anel_t > 0.0:
+		anel_t -= dt
+		if anel_t <= 0.0:
+			mat_terreno.set_shader_parameter("previa", Vector4(0, 0, RAIO_MUDA, 0.0))
+	if seta and seta.visible:
+		seta.position.y += sin(tempo * 4.0) * 0.03
+	# a onda de lama desce o rio, trecho a trecho, durante a chuva
+	if frente_rio < TRECHOS + 2.0:
+		frente_rio += dt * 4.5
+		for t in TRECHOS:
+			if t < frente_rio:
+				turb_vis[t] = move_toward(turb_vis[t], turb[t], dt * 1.2)
+		_envia_rio()
+	for t in TRECHOS:
+		var v := turb_vis[t]
+		var k := v / SAIDA_LIMPA * 0.5 if v < SAIDA_LIMPA else 0.5 + (v - SAIDA_LIMPA)
+		(regua[t] as ColorRect).color = Color("2f7fc0").lerp(Color("8a5a2b"), clampf(k, 0.0, 1.0))
+	# primeiro ano guiado: o botão da vez pisca
+	var pisca := 0.75 + 0.25 * sin(tempo * 6.0)
+	var p_chover := pisca if (coach == 2 and fase == Fase.AGIR) else 1.0
+	btn_chover.modulate = Color(p_chover, p_chover, p_chover, 1.0)
 	if lbl_fps:
 		lbl_fps.text = "%d FPS%s" % [Engine.get_frames_per_second(), " · leve" if LEVE else ""]
 	if args.has("foto") and tempo > float(args.get("esperar", "5")):

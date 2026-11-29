@@ -44,3 +44,12 @@ Formato: data · decisão · por quê.
   introdução, EM, "?" nos termos, som, fantasma do turno errado, pergunta final.
 - 29/11/2026 · Teste do visual de maquete das Entregas renderizado (`notas/quadros/m-maquete-*`), com prédios do
   Downtown City MegaKit (Quaternius, CC0) em gesso, madeira e papelão. Aguarda a decisão do professor.
+- 29/11/2026 · Fatia 1 refeita depois da reclamação do professor ("listras", "só tem um botão de chover") e do pedido
+  de simplificação (`notas/design/principios-de-clareza.md`): tela com 5 coisas (vale, frase, barra "Rio limpo",
+  mudas, Chover); plantar com um toque, e o círculo no chão mostra a área protegida; sem "<" e ">", sem "Ler o
+  terreno" e sem confirmação; "Tentar de novo" só depois de resultado ruim; a água aparece no chão só durante e logo
+  depois da chuva, como filetes onde ela se junta (barrenta ocre e contínua, limpa azul e tracejada); sulcos de
+  erosão ficam marcados; a lama desce o rio como uma onda, trecho a trecho; primeiros segundos guiados por um círculo
+  pulsando na encosta ("Toque aqui para plantar") e pelo Chover piscando depois de 3 plantios; frases de até 12
+  palavras. Recalibrado: alcance da muda 7 m, 4 mudas por ano + 3 × a fração coberta; rio acima vence (ano 10), rio
+  abaixo fica 6 anos parado, ao acaso perde (8/16). Quadros em `notas/quadros/s-*`.
