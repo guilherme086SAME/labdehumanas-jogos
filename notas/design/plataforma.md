@@ -22,19 +22,40 @@ da aula. Os jogos seguem a página de cada um (`notas/design/<jogo>.md`).
 
 - Todo jogo registra: tipo do erro, turno e conceito do mapa pedagógico.
 - O relatório diz o que o aluno errou e o que deve reforçar, ligado ao material das aulas particulares (ainda a criar).
-- Formato: **tela** ao fim da missão e **PDF**. Decidido: a cópia chega **automaticamente** ao professor, que a
-  encaminha aos pais.
+- Formato: **tela** ao fim da missão e **PDF**.
+- Quem recebe: o **site** encaminha a avaliação ao e-mail (ou telefone) do responsável cadastrado, com cópia para o
+  professor. O jogo não envia e-mail nem guarda dados de contato.
 
-## Dados, conta e privacidade
+## Como o jogo se liga ao site (fluxo decidido em 29/11/2026)
 
-A cópia automática exige servidor (Supabase do site). Como muitos alunos são menores, proposta a confirmar:
-- O **professor cria o perfil** de cada aluno e entrega um código; o aluno entra só com o código e um apelido, sem
-  e-mail nem senha própria.
-- O servidor guarda só o que o relatório precisa: código, missão, erros, data. Sem nome completo, foto ou localização.
-- Consentimento dos responsáveis antes de o aluno usar (LGPD, dados de menores). O professor guarda o aceite.
-- Painel do professor: lista de alunos, relatório por missão, botão de exportar PDF.
-- Sem servidor, o jogo ainda funciona: os dados ficam no aparelho e o PDF é enviado à mão. É o plano B para a primeira
-  versão, se o servidor atrasar.
+1. O responsável acessa o site, escolhe o Extraclasse e marca a aula (horários por data e conteúdos a ver).
+2. O site envia por e-mail (ou telefone, se possível): como acessar a aula, as funcionalidades da plataforma e o **link
+   do jogo**.
+3. O aluno entra pelo link e joga, em geral depois da aula.
+4. Ao fim de cada missão, o jogo manda o relatório ao site, que o encaminha ao responsável e ao professor.
+
+Contas, cadastro, agendamento, e-mail e termo de aceite (incluindo as questões legais de menores) ficam **no site**, na
+contratação do serviço. O jogo não tem login, não pede dado pessoal e não guarda contato.
+
+**O que o jogo precisa do site** (pedido à sessão que monta o site, a ser repassado pelo professor):
+- O link do jogo leva uma **referência opaca** do aluno e da aula (por exemplo `?r=<código>`), sem nome nem contato.
+- Um **endereço de recebimento** onde o jogo envia o relatório ao fim de cada missão.
+- O site faz o resto: liga a referência ao aluno e ao responsável, monta a mensagem e envia.
+
+**O que o jogo envia** (um registro por missão, em JSON):
+
+| Campo | Conteúdo |
+|---|---|
+| `ref` | referência opaca recebida no link |
+| `jogo`, `missao`, `versao` | qual jogo e qual missão (por exemplo `restaurar-o-vale`, `vale-do-hu`) |
+| `faixa` | `6ano` ou `em` |
+| `data` | data e hora |
+| `resultado` | estrelas obtidas (1 a 3) e turnos usados |
+| `erros` | lista com tipo (por exemplo `dragou-antes-de-cobrir`), conceito (por exemplo `assoreamento`), turno e frase curta explicando |
+| `reforcar` | conceitos a revisar, com o código do tópico do caderno (por exemplo `6.2`) |
+
+Sem a referência no link (acesso direto, demonstração), o jogo funciona normalmente, guarda o relatório só no aparelho
+e mostra o PDF para baixar.
 
 ## Mapa de trilhas
 
@@ -53,6 +74,5 @@ vídeo embutido.
 
 ## Decisões abertas
 
-1. Perfil criado pelo professor, com código e apelido: serve?
-2. O consentimento dos responsáveis é recolhido por quem e em que formato (ficha impressa, formulário)?
-3. A primeira versão sai com servidor ou com o plano B (dados no aparelho e PDF enviado à mão)?
+1. O site recebe o relatório por um endereço próprio ou por outro caminho? Define-se com a sessão do site.
+2. Os textos de "o que reforçar" ficam no jogo ou no site, ligados ao material das aulas particulares (ainda a criar)?

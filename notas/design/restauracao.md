@@ -256,7 +256,7 @@ primeiros alunos reais, e a lista final sai desses dados. Enquanto isso, usam-se
 e das questões oficiais de ENEM e UFRGS, que mostram o que os candidatos realmente erram.
 
 **Abertas:**
-1. **Cópia automática do relatório ao professor:** decidida (o professor a enviará aos pais). Exige servidor; ver
-   `plataforma.md`.
+1. **Relatório:** o jogo envia ao site, que o encaminha ao responsável e ao professor. Contas e questões legais ficam
+   no site (`plataforma.md`).
 2. **Ficha de geografia física:** feita por busca em `restauracao-conferencia.md`, sem nenhum item "a conferir" (4
    com ajuste de texto). Nenhum item passou por um professor de Geografia.
