@@ -94,24 +94,54 @@ Testes de validação:
 
 ## 3. Ciclo, progressão e fases
 
-**Uma partida (8 a 10 min).** Um ano, com chuvas e seca, dura cerca de 40 s, e a partida cobre 12 anos.
+**Núcleo: a água.** O jogo simula uma coisa só: a chuva desce a encosta, leva terra e entrega sedimento ao rio. Tudo
+que o aluno faz muda esse caminho. Entender erosão e assoreamento é a única forma de vencer. A simulação roda numa
+grade de 64 × 64, atualizada poucas vezes por segundo.
 
-1. **Olhar.** Em poucos segundos, a encosta e as margens são desmatadas (meses no contador). Depois cai a primeira
-   chuva, e a enxurrada marrom desce a encosta e entra no rio.
-2. **Agir.** O aluno escolhe um verbo, toca no chão e vê a prévia (círculo de alcance e linhas da enxurrada). Toca
-   de novo para confirmar.
-3. **Chuva.** Ela testa o que foi feito: a enxurrada desvia, para ou some no capim; o rio clareia trecho a trecho.
-4. **Cadeia.** O estoque cresce com a mata adulta (árvores viram matrizes de sementes), as aves chegam quando as manchas
-   se ligam e a nascente volta.
-5. **Fecho.** No ano 12 vem uma chuva forte. Se o vale aguentar, o jogo mostra o antes e o depois na mesma câmera, com
-   a frase final.
+**Uma partida (8 a 10 min), por turnos.** Cada turno é um ano. O tempo só passa quando o aluno aperta "Chover": sem
+relógio e sem pressa. Cerca de 12 turnos por partida.
 
-**Verbos** (um de cada vez; cada um entra com uma frase e uma demonstração): plantar muda, cercar, fazer
-barraginha, conter voçoroca. Os distratores ficam na mesma barra, com a mesma cara dos outros: dragar o rio e
-plantar eucalipto.
+1. **Abertura.** Em poucos segundos, a encosta e as margens são desmatadas (meses no contador). Cai a primeira chuva, e
+   a enxurrada marrom desce a encosta e entra no rio.
+2. **Olhar** (opcional, recomendado). Ferramenta "Ler o terreno": o aluno toca no chão e vê a inclinação, o solo
+   exposto e o caminho da enxurrada. Na primeira partida, o jogo sugere usá-la antes de agir; quem pula não é
+   impedido.
+3. **Agir.** O aluno escolhe uma ferramenta, toca no chão e vê a prévia (círculo de alcance e linhas da enxurrada).
+   Toca de novo para confirmar. As regras de posição ensinam a geografia: a barraginha só funciona no caminho da
+   água, a mata ciliar só na margem.
+4. **Chover.** O aluno aperta o botão. A chuva testa o que foi feito: a enxurrada desvia, para ou some no capim, e o
+   rio clareia trecho a trecho.
+5. **Ler o resultado.** Uma frase curta, com as palavras do caderno, diz o que aconteceu e por quê. Se foi um erro, o
+   botão **Tentar de novo** devolve o vale ao começo daquele ano. O erro fica registrado para o relatório, mesmo que
+   o aluno tente de novo.
+6. **Cadeia.** O estoque cresce com a mata adulta (árvores viram matrizes de sementes), as aves chegam quando as
+   manchas se ligam e a nascente volta. É a "natureza paga" do *Terra Nil*: quanto mais mata, mais mudas.
+7. **Fecho.** No último turno vem uma chuva forte. Se o vale aguentar, o jogo mostra o antes e o depois na mesma
+   câmera, com a frase final. A cerca e a paliçada são temporárias: quando a mata se sustenta sozinha, o aluno as
+   retira (a "reciclagem" do *Terra Nil*, aqui como lição de que restaurar é o lugar funcionar sem ajuda). Essa parte
+   é opcional.
+
+**Ferramentas.** Treino: só plantar. Cada fase: no máximo 4 ferramentas, e no 6º ano entram uma de cada vez, com uma
+frase e uma demonstração no próprio mundo. Plantar muda, cercar, fazer barraginha, conter voçoroca. Os distratores
+ficam na mesma barra, com a mesma cara dos outros: dragar o rio e plantar eucalipto.
+
+**Registro para o relatório** (a plataforma monta depois, mas o jogo já registra desde a primeira versão): para cada
+erro, o tipo (por exemplo "dragou antes de cobrir a encosta"), o turno e o conceito do mapa pedagógico que ele toca.
+O relatório chega ao aluno e diz o que errou e o que reforçar, em material próprio das aulas particulares.
+
+**Precedentes:**
+- **Terra Nil** (Free Range Games, 2023): recuperar um terreno com máquinas em fases que se destravam, regras de
+  posição e recolher tudo no fim. Aproveita-se o funcionamento: ferramentas com alcance, cadeia de fases, a natureza
+  que paga a recuperação, a reciclagem final. Não se aproveita: arte, nomes, fases nem o fato de dar para vencer
+  decorando posições.
+- **Timberborn** (Mechanistry, 2021): a água é simulada e visível; corre, represa, seca. Aproveita-se a enxurrada à
+  vista e a estação seca que testa o que foi feito.
+- **Islanders** (Grizzly Games, 2019): partida curta, poucas peças, prévia antes de confirmar. Aproveita-se o toque
+  com prévia, que funciona no celular.
+- **Alba: A Wildlife Adventure** (ustwo games, 2020): a volta dos bichos como recompensa, sem pontuação.
 
 **Por que jogar de novo:** terminar com sobra de estoque, aguentar a chuva forte sem nenhum erro registrado, abrir o
-próximo bioma.
+próximo bioma. A progressão (estrelas, revisão dos erros, itens para o Hu) fica para a página da plataforma.
 
 **Fases**, cada uma um vale e uma partida:
 
@@ -193,7 +223,7 @@ Mesmo vale, mesmos verbos.
    abaixo, eucalipto, cercar tudo). Quais o senhor já viu em sala, e qual falta?
 3. **Fases:** vale do Hu (Mata Atlântica), Pampa e Amazônia, com o Cerrado fora por enquanto: aprova a troca?
 4. **Fim com a família produzindo**, em vez do vale vazio do *Terra Nil*: aprova?
-5. **Tempo em anos à vista** (12 anos em 8 a 10 min): serve?
+5. **Tempo por turnos** (um ano por turno, cerca de 12 por partida, o aluno aperta "Chover"): fechado na conversa de 29/11.
 6. **Cada bioma como jogo separado** na vitrine, por causa do peso: aprova?
 7. **Registro de erros para o professor:** basta aparecer na tela final, ou é preciso guardar (login do site,
    Supabase)?
