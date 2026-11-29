@@ -21,6 +21,21 @@ ritmo diferentes dos anteriores. O vale do Hu é de "Restaurar o vale"; os próx
 | Instrumentos reais, sem minimapa mágico | *Sailwind*: bússola, quadrante, sol, estrelas, triangulação por pontos de referência | Navegação por instrumentos em cenário que não seja o vale |
 | Complexidade que **emerge** de regras simples, calma apesar da pressão | *Mini Metro*; Jarrett Walker (planejador de transporte) elogia o potencial e critica a simplificação | Desenhar rotas e medir distâncias (escala) |
 
+## Segunda rodada (29/11/2026): o que faltava
+
+| Ponto | Onde aparece | Como usar |
+|---|---|---|
+| **Conhecimento como progressão**: sem melhorias nem colecionáveis, o jogador melhora, não o avatar; o diário de pistas é o único registro | *Outer Wilds* (Edge, Game Developer, Dualshockers) | O "caderno de campo" do aluno guarda o que ele descobriu; é isso que o relatório lista |
+| **Buscar para descobrir**; poucos resultados por vez obrigam a refinar a busca; "se você sabe pesquisar, sabe jogar" | *Her Story* (Wikipedia, Game Informer) | Instrumentos que respondem a uma consulta do aluno, devolvendo poucos dados por vez |
+| A **referência é parte do jogo** (o almanaque vem junto) e o jogo evita ensinar de forma explícita | *Carmen Sandiego*, 1985, Broderbund (Wikipedia, Kotaku) | O "almanaque" do jogo traz os conceitos da aula; o aluno consulta quando quer |
+| **Feito por professores para a própria aula**; probabilidades dos eventos calibradas com diários históricos | *The Oregon Trail* (Smithsonian, The 74): criado em 1971 por três professores em formação, para uma turma do 8º ano | Dados reais calibram o jogo; útil nos jogos de História |
+| Em GeoGuessr, acertar o ponto **não prova entendimento**; o raciocínio por trás do palpite é mais revelador que a velocidade | Common Sense Education e relatos de professores (sem estudo controlado) | Pontuar também os **indícios** que o aluno marcou, não só a proximidade |
+| Jogos educacionais brasileiros de orientação e coordenadas existem, mas quase todos descrevem expectativa, não resultado medido | Artigos em Scratch e SBGames 2024 (relato de mais interesse e compreensão cartográfica), dissertação da UFPE com turma de 6º ano | Não há base nacional forte para copiar; vale medir os nossos pelo relatório |
+
+Lacuna: não achei estudo controlado do GeoGuessr em sala. O que há é prática de professores.
+
+Fontes: [Outer Wilds, Game Developer](https://gamedeveloper.com/design/outer-wilds-critical-analysis), [Dualshockers](https://www.dualshockers.com/outer-wilds-emergent-gameplay-design-opinion/) · [Her Story, Wikipedia](https://en.wikipedia.org/wiki/Her_Story_(video_game)), [Game Informer](https://gameinformer.com/games/her_story/b/pc/archive/2015/06/26/her-story-review-game-informer) · [Carmen Sandiego, Wikipedia](https://en.wikipedia.org/wiki/Where_in_the_World_Is_Carmen_Sandiego%3F_(1985_video_game)), [Kotaku](https://kotaku.com/the-making-of-carmen-sandiego-1804490410) · [Oregon Trail, Smithsonian](https://www.smithsonianmag.com/history/forgotten-history-oregon-trail-how-it-was-made-180959851/), [The 74](https://www.the74million.org/article/oregon-trail-at-50-how-three-teachers-created-the-computer-game-that-inspired-and-diverted-generations-of-students/) · [GeoGuessr, Common Sense Education](https://www.commonsense.org/education/reviews/geoguessr) · [Scratch para orientação e coordenadas](https://periodicos.uea.edu.br/index.php/revistageotransfronteirica/article/download/2053/1187), [Jogos digitais no ensino de Geografia](https://seer.ufu.br/index.php/revistadeensinodegeografia/article/view/76315), [Jogo e orientação espacial](https://seer.ufu.br/index.php/revistadeensinodegeografia/article/view/81065).
+
 ## Sementes de jogo (não são propostas fechadas)
 
 Cada uma muda de gênero, cenário e ritmo. Nenhuma depende do vale do Hu.
@@ -55,5 +70,4 @@ Cada uma muda de gênero, cenário e ritmo. Nenhuma depende do vale do Hu.
 - Jogos de localização: [DiGRA](https://dl.digra.org/index.php/dl/article/download/926/926), [Ingress e Pokémon GO (arXiv)](https://ar5iv.labs.arxiv.org/html/2103.00037)
 - Geocaching: [dissertação, Univ. de Groningen](https://frw.studenttheses.ub.rug.nl/3288/1/MasterThesisCGFinal_MMMGorens_S2549905.pdf)
 
-Não pesquisados ainda: *Outer Wilds*, *Her Story*, *Oregon Trail*, *Carmen Sandiego*, *Papers, Please* (só a parte de
-dilemas), jogos educacionais brasileiros.
+Ainda não pesquisados: *Papers, Please* (mecânica de aplicar regras; só os dilemas foram vistos).
