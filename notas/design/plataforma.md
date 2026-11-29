@@ -71,7 +71,7 @@ Ordem proposta, por lógica de aprendizado (a base antes da aplicação) e confo
    último. A fase de mar aberto (astrolábio) fica de fora, por decisão do professor.
 
 O professor tinha indicado o Navegador como primeiro "se for o caso"; ao deixar a ordem a critério do design, a ordem
-acima prevalece. Cada jogo depende do briefing do 6.7 e do E8.
+acima prevalece. Cada jogo depende do briefing do 6.7 e do E8. Ordem aprovada pelo professor em 29/11/2026.
 
 ## Mapa de trilhas
 

@@ -96,5 +96,9 @@ sem profundidade de campo. Dia de 8 a 10 min. Peso estimado: 3 a 5 MB, o mais le
 
 ## 7. Decisões para o professor
 
-1. O visual de maquete (materiais neutros, cor só nos alvos) vai na direção de um aspecto menos infantil?
-2. Quando o briefing chegar, refaço o mapa pedagógico.
+**Fechadas em 29/11/2026:** o visual de maquete (materiais neutros, cor só nos alvos) segue **para teste**: a sessão do PC
+renderiza um quadro (`--foto`) com o pacote candidato e o professor decide depois de ver. A ordem dos jogos está
+em `plataforma.md`.
+
+**Abertas:**
+1. Quando o briefing chegar, refaço o mapa pedagógico.
