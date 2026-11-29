@@ -18,17 +18,24 @@ da aula. Os jogos seguem a página de cada um (`notas/design/<jogo>.md`).
 - Um erro cometido volta como situação nova nas missões seguintes, não como o mesmo exercício.
 - Recompensas: carimbos no mapa e itens para o Hu. Sem ranking entre alunos.
 
-## Relatório ao aluno
+## Relatório
 
-- Fica para depois, mas todo jogo registra desde a primeira versão: tipo do erro, turno e conceito do mapa
-  pedagógico.
+- Todo jogo registra desde a primeira versão: tipo do erro, turno e conceito do mapa pedagógico.
 - O relatório diz o que o aluno errou e o que deve reforçar, ligado ao material das aulas particulares (ainda a criar).
-- Primeira versão: tela final da missão e uma página "Progresso", com os dados guardados no próprio aparelho.
+- Formato: **tela** ao fim da missão e **PDF** para guardar. O professor fica com uma cópia.
+- **Ponto técnico em aberto:** sem conta, os dados ficam só no aparelho do aluno, e a cópia do professor depende de o
+  aluno enviar o PDF. Para a cópia chegar sozinha é preciso login e salvamento em servidor (Supabase do site), o que
+  traz cuidados de privacidade para menores.
 
 ## Dados e privacidade
 
-- Muitos alunos são menores. Perfil só com apelido, salvamento no aparelho, sem e-mail nem conta.
-- Conta, sincronização entre aparelhos e envio do relatório só depois, com atenção à LGPD.
+- Muitos alunos são menores. Primeira versão: perfil só com apelido, salvamento no aparelho, sem e-mail.
+- Conta, sincronização e cópia automática ao professor só depois, com atenção à LGPD.
+
+## Mapa de trilhas
+
+Mostra a trilha atual e as seguintes, bloqueadas. Cada tema de aula é uma trilha; "Restaurar o vale" é uma entrada
+única, com os biomas como missões dentro dela (cada bioma carregado como jogo separado, por causa do peso).
 
 ## Personalização do Hu
 
@@ -42,6 +49,5 @@ vídeo embutido.
 
 ## Decisões abertas
 
-1. O relatório vai ao aluno como tela, PDF ou os dois?
-2. Quem vê o relatório além do aluno: o professor, no mesmo aparelho, ou só o aluno?
-3. O mapa de trilhas mostra só a trilha atual ou também as seguintes, bloqueadas?
+1. A cópia do relatório chega ao professor por envio do PDF pelo aluno (simples, sem conta) ou por login e servidor
+   (automático, mais cuidado com privacidade)?

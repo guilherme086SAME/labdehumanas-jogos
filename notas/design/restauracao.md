@@ -183,7 +183,11 @@ e alimenta a chuva do turno seguinte); só ali, para não complicar as outras.
   2022, q. 59 (a produção depende dessas chuvas). Verbo novo: agrofloresta com a família. Distrator: queimar o pasto
   para "limpar" antes de plantar (a cinza aduba por pouco tempo e depois o solo empobrece). O igarapé é de terra
   firme, porque rio de água branca, como o Madeira, é barrento por natureza. Sem garimpo, que já está no caderno.
-- **Cerrado** sai da lista por enquanto: nenhuma questão do 6.2 / E4b o cobra. Volta quando houver encontro.
+- **4 · Cerrado, chapada com vereda** (entra na versão final, decidido pelo professor). Nenhuma questão do 6.2 / E4b o
+  cobra, então a fase espera um encontro próprio para ganhar mapa pedagógico. Ideias já levantadas, todas a conferir
+  na ficha de geografia: braquiária no lugar do campo nativo, buritis secando, queima de manejo no começo da seca
+  (Prevfogo, ICMBio) e a lição de que o fogo faz parte do bioma na época certa. Distrator: plantar árvores no campo
+  nativo.
 
 A cabruca (ENEM 2023, q. 67, cacau à sombra da Mata Atlântica no sul da Bahia) pode entrar na fase 1 como o jeito de a
 produtora ganhar dinheiro com a mata em pé.
@@ -243,13 +247,14 @@ Mesmo vale, mesmos verbos.
 **Fechadas em 29/11/2026:** encontro 6.2 / E4b no vale do Hu; jogo por turnos com "Chover"; "Ler o terreno"
 opcional e recomendado; no máximo 4 ferramentas por fase, uma de cada vez no 6º ano; erro com "Tentar de novo" e
 fantasma do turno errado; reciclagem final mantida; introdução dentro do motor, em 4 cenas; camada de umidade só na
-Amazônia; relatório ao aluno depois, com o registro de erros desde o início; plataforma só do professor.
+Amazônia; fases vale do Hu, Pampa e Amazônia, com o Cerrado na versão final; fim com a família produzindo; cada bioma
+como jogo separado, reunidos numa única entrada "Restaurar o vale" na vitrine; relatório ao aluno em tela e PDF, com
+cópia para o professor; plataforma só do professor.
+
+**Erros da turma.** O professor não tem essa lista (formação em História). Solução: o jogo registra os erros dos
+primeiros alunos reais, e a lista final sai desses dados. Enquanto isso, usam-se como erros os distratores do caderno
+e das questões oficiais de ENEM e UFRGS, que mostram o que os candidatos realmente erram.
 
 **Abertas:**
-1. **Erros da turma:** os do mapa vêm dos distratores do caderno e de hipóteses minhas (dragar o rio, plantar rio
-   abaixo, eucalipto, cercar tudo). Quais o senhor já viu em sala, e qual falta?
-2. **Fases:** vale do Hu (Mata Atlântica), Pampa e Amazônia, com o Cerrado fora por enquanto: aprova a troca?
-3. **Fim com a família produzindo**, em vez do vale vazio do *Terra Nil*: aprova?
-4. **Cada bioma como jogo separado** na vitrine, por causa do peso: aprova?
-5. **Conferência de geografia física:** as afirmações que não vêm do caderno (barraginha, paliçada, faixas de 30 e
-   50 m, evapotranspiração) passam por uma ficha com fonte antes de ir ao jogo.
+1. **Ficha de conferência de geografia física:** em `notas/design/restauracao-conferencia.md`. Quem confere o que não
+   tem fonte? Um colega de Geografia, ou o professor lê as fontes citadas?
