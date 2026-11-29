@@ -94,6 +94,18 @@ Testes de validação:
 
 ## 3. Ciclo, progressão e fases
 
+**Introdução (antes da primeira partida, 40 a 50 s, com botão "Pular").** Mostra como o jogo se liga à aula, em
+quatro cenas no próprio motor do jogo (câmera passeando pelo vale, textos sobre a imagem, sem vídeo embutido, para não
+pesar no download):
+1. *O vale mudou:* a câmera percorre o vale nas quatro épocas do caderno (1890, 1925, 1975, hoje). Frase: "Você viu a
+   paisagem ser transformada."
+2. *A cadeia:* a câmera segue a água na encosta desmatada: solo exposto, erosão, terra no rio, rio raso, enchente na
+   vila. Frase: a da cena 3 do caderno (6º ano) ou a versão do EM.
+3. *O caminho de volta:* aparecem as ferramentas da fase. Frase: "Agora é você que repara o vale."
+4. *O que você vai usar da aula:* os termos da aula que a missão cobra (erosão, assoreamento, mata ciliar).
+No fim de cada missão há um fecho de 10 s com a frase final e o botão de ver o relatório. A introdução existe em duas
+versões de texto (6º ano e EM). A introdução de cada bioma novo tem só uma cena sobre o que muda ali.
+
 **Núcleo: a água.** O jogo simula uma coisa só: a chuva desce a encosta, leva terra e entrega sedimento ao rio. Tudo
 que o aluno faz muda esse caminho. Entender erosão e assoreamento é a única forma de vencer. A simulação roda numa
 grade de 64 × 64, atualizada poucas vezes por segundo.
@@ -118,8 +130,8 @@ relógio e sem pressa. Cerca de 12 turnos por partida.
    manchas se ligam e a nascente volta. É a "natureza paga" do *Terra Nil*: quanto mais mata, mais mudas.
 7. **Fecho.** No último turno vem uma chuva forte. Se o vale aguentar, o jogo mostra o antes e o depois na mesma
    câmera, com a frase final. A cerca e a paliçada são temporárias: quando a mata se sustenta sozinha, o aluno as
-   retira (a "reciclagem" do *Terra Nil*, aqui como lição de que restaurar é o lugar funcionar sem ajuda). Essa parte
-   é opcional.
+   retira (a "reciclagem" do *Terra Nil*, aqui como lição de que restaurar é o lugar funcionar sem ajuda). Decidido pelo
+   professor: fica no jogo.
 
 **Ferramentas.** Treino: só plantar. Cada fase: no máximo 4 ferramentas, e no 6º ano entram uma de cada vez, com uma
 frase e uma demonstração no próprio mundo. Plantar muda, cercar, fazer barraginha, conter voçoroca. Os distratores
