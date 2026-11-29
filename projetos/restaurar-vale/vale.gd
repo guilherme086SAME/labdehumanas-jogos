@@ -1712,11 +1712,15 @@ func _telas() -> void:
 	linha_m.add_theme_constant_override("separation", 14)
 	vb.add_child(linha_m)
 	var dados := [["Missão 1", "Plantar", "Estrelas: %d de 3" % est1, true],
-		["Missão 2", "Cercar", "Abre com 1 estrela na missão 1" if est1 < 1 else "Chega na próxima versão", false],
-		["Missão 3", "A enchente", "Abre com 1 estrela na missão 2", false]]
+		["Missão 2", "Cercar", "Abre com 1 estrela
+na missão 1" if est1 < 1 else "Chega na
+próxima versão", false],
+		["Missão 3", "A enchente", "Abre com 1 estrela
+na missão 2", false]]
 	for d in dados:
 		var b := _botao("%s\n%s\n%s" % [d[0], d[1], d[2]], _abre_missao.bind(d[3]))
-		b.custom_minimum_size = Vector2(220, 150)
+		b.custom_minimum_size = Vector2(176, 150)
+		b.add_theme_font_size_override("font_size", 17)
 		if not d[3]:
 			b.add_theme_stylebox_override("normal", _estilo(Color("cfcac0"), Color("8c8890")))
 			b.add_theme_stylebox_override("hover", _estilo(Color("cfcac0"), Color("8c8890")))
@@ -1767,6 +1771,10 @@ func _mostra_tela(n: String) -> void:
 	for k in telas:
 		telas[k].visible = k == n
 	hud.visible = n == "jogo" or n == "pausa" or n == "fim"
+	if n == "jogo" and coach < 2 and ano == 1:
+		# a câmera volta ao ângulo inicial (nas telas de menu ela gira devagar)
+		yaw_alvo = deg_to_rad(-35.0)
+		yaw = yaw_alvo
 	if n == "jogo" and coach == 0 and ano == 1:
 		_frase("O vale perdeu a mata. Toque nas sementes douradas para colher.")
 
