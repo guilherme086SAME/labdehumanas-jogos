@@ -53,3 +53,16 @@ Formato: data · decisão · por quê.
   pulsando na encosta ("Toque aqui para plantar") e pelo Chover piscando depois de 3 plantios; frases de até 12
   palavras. Recalibrado: alcance da muda 7 m, 4 mudas por ano + 3 × a fração coberta; rio acima vence (ano 10), rio
   abaixo fica 6 anos parado, ao acaso perde (8/16). Quadros em `notas/quadros/s-*`.
+- 29/11/2026 · **Ciclo de jogo aprovado pelo professor** para "Restaurar o vale" ("Que jogo é esse que não segue um ciclo
+  básico de recolhimento de recurso, emprego de recursos, progressão?"). A cada ano: (1) **recolher** sementes que
+  aparecem sobre a mata já recuperada (tocar para colher; mais mata, mais sementes); (2) **empregar**: capim (1
+  semente, cobre na hora, segura pouco) ou muda nativa (3 sementes, leva 2 anos, segura muito e passa a dar sementes);
+  cerca na missão 2 e barraginha na missão 3; (3) **previsão de chuva** do ano (fraca, média, forte) anunciada antes;
+  a terra que chega ao rio enche a barra de **assoreamento**, e acima do limite a **vila na saída do vale alaga** (3
+  casas; perder as 3 encerra a partida); (4) resultado com frase curta e sementes de bônus por trecho limpo.
+  Progressão: mais mata, mais sementes; mapa de 3 missões com até 3 estrelas (rio limpo, nenhuma casa alagada,
+  sementes sobrando); cada missão destrava a seguinte e uma ferramenta. Telas: inicial (Jogar, Como jogar, Som), mapa
+  das missões, pausa, fim de missão (estrelas, antes e depois, frase da aula).
+- 29/11/2026 · **Pendente: letreiro com o nome do jogo** para a tela inicial (pedido do professor). Precisa ser
+  tipografia (fonte livre, OFL) ou peça de arte de pacote CC0, nunca desenho por código nem imagem de IA. Até lá, a
+  tela inicial usa o nome em texto com a fonte do site.
