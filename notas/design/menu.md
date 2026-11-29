@@ -66,7 +66,7 @@ aparelho (cerca de 10 MB).
   Fira Sans.
 - Celular deitado como padrão; em pé funciona na entrada (HTML) e no fecho.
 - Sem login, sem nome do aluno na tela, sem dado pessoal.
-- Palavra proibida: "mangueira".
+- Vocabulário proibido do lab: ver `CLAUDE.md`.
 
 ## Arte e som necessários
 
