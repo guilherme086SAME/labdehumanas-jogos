@@ -75,3 +75,14 @@ Formato: data · decisão · por quê.
   (continuar, recomeçar, missões) e fim com 3 estrelas (rio limpo, nenhuma casa alagada, 5 sementes no fim) e a frase
   da aula. Progresso salvo no aparelho (`user://progresso.cfg`). Calibração: rio acima 16/16 e 3 casas; rio abaixo
   16/16 e 2 casas; ao acaso 9/16 e 1 casa; sem plantar, a vila alaga três vezes.
+- 29/11/2026 · **Letreiro e interface com cara de jogo** (pedido do professor: "só uma caixa de texto mal escrita").
+  Referências: logo e HUD de Terra Nil (capitulares pesadas direto sobre a cena, contadores compactos com ícone,
+  barra de ferramentas embaixo com custo) e Dorfromantik (interface mínima, quase sem texto). O letreiro pendente
+  fica resolvido pela tipografia: Bricolage Grotesque (OFL, a fonte do site), peso 800, em duas linhas
+  "RESTAURAR / O VALE", com contorno escuro, sombra e degradê creme → laranja num shader (`shaders/letreiro.gdshader`),
+  sem caixa, sobre o vale. Texto da interface em Fira Sans (OFL); ícones da Lucide (licença ISC) usados como fonte.
+  Licenças em `projetos/restaurar-vale/assets/fontes/`. HUD: sementes e previsão no alto à esquerda, faixa da
+  mensagem no alto, metas (rio, fundo do rio, casas) à direita, Capim e Muda embaixo com selo de custo, Chover
+  azul à direita. Três arranjos: largo, celular deitado e celular em pé (largura lógica mínima de 400). A etiqueta
+  "Toque aqui para plantar" passou a ser 2D (em 3D o tonemap apagava o contorno). Textos revisados com a skill
+  `escrita-humana`. O pacote do jogo subiu de 4,7 para 5,9 MB por causa das fontes.
