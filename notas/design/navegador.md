@@ -8,6 +8,21 @@ posição por marcações e corrige o rumo. Cada controle do jogo é um conceito
 cálculo do trajeto é a escala, o ponto na carta é a coordenada. É outro gênero que "Restaurar o vale" (simulação calma
 em tempo real, não turnos) e que o Detetive de lugares (ação contínua, não rodadas de dedução).
 
+## Em cinco frases (versão mínima da primeira missão)
+
+1. Você comanda um barco num rio, de dia, sem vento forte. **Meta:** chegar ao farol.
+2. A carta mostra o **rumo** (uma seta na rosa dos ventos).
+3. Você **vira o leme** para apontar o barco naquela direção.
+4. Quando o barco chega, o farol acende.
+5. Cada missão traz um desafio novo.
+
+**Na tela (3 coisas):** o barco e o farol; a rosa dos ventos com o rumo; o leme (um disco que o polegar gira).
+**Nos primeiros 30 segundos:** uma seta pisca no leme ("Gire até a seta ficar no meio").
+**Entra depois, uma coisa por missão:** missão 2, medir a distância com a escala; missão 3, fixar a posição por duas
+marcações; missão 4, corrente e névoa; missão 5, apagão do GPS.
+**Sai da primeira versão:** vento, corrente, névoa, combustível, relógio e porto que fecha. Princípios e teste em
+`principios-de-clareza.md`.
+
 ## 1. O encontro que o jogo complementa
 
 **Pendente: depende do professor.** O briefing do 6.7 (Localização) e do E8 (Orientação e localização) chega no começo

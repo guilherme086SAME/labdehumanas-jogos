@@ -17,6 +17,21 @@ cenário e outro ritmo que "Restaurar o vale": rodadas curtas, sem 3D, com fotos
    (*Globle* e *Worldle*), conhecimento como progressão (*Outer Wilds*) e verificação sem alternativas (*Return of the
    Obra Dinn*).
 
+## Em cinco frases (versão mínima da primeira missão)
+
+1. Aparece a foto de um lugar do Brasil. **Meta:** descobrir onde fica.
+2. Você **toca no mapa** para colocar um pino.
+3. O jogo responde com **quente ou frio** e uma seta: "Mais ao norte".
+4. Você tenta de novo, até quatro vezes.
+5. Achou? O jogo mostra o lugar e conta uma curiosidade em uma frase.
+
+**Na tela (4 coisas):** a foto; o mapa; o botão "Palpitar"; a resposta (quente ou frio, com seta).
+**Nos primeiros 30 segundos:** uma seta aponta o mapa ("Toque onde você acha que é").
+**Entra depois, uma coisa por missão:** missão 2, ler latitude e longitude do pino; missão 3, marcar indícios na foto;
+missão 4, almanaque e caderno de campo; depois, mundo e hemisférios.
+**Sai da primeira versão:** instrumentos, caderno de campo e almanaque. Princípios e teste em
+`principios-de-clareza.md`.
+
 ## 1. O encontro que o jogo complementa
 
 **Pendente: depende do professor.** O briefing do 6.7 (Localização) e do E8 (Orientação e localização) só chega no

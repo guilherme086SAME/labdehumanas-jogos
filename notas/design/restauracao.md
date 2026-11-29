@@ -8,6 +8,24 @@ poucas ações que se encadeiam. Do *Terra Nil* vem só o funcionamento: cada a�
 destrava a seguinte e o mundo mostra o resultado. A diferença: no fim o vale não fica vazio. A família que vive ali
 continua produzindo, de outro jeito.
 
+## Em cinco frases (versão mínima da primeira missão)
+
+1. O vale está sem árvores e o rio está barrento. **Meta:** deixar o rio limpo antes da chuva forte do ano 12.
+2. Você **planta árvores** tocando na encosta. Aparece um círculo mostrando onde elas vão segurar a terra.
+3. Aperta **Chover**. A chuva cai e você vê onde a terra desceu para o rio.
+4. A barra **Rio limpo** sobe quando as árvores seguram a terra. Uma frase diz o que aconteceu.
+5. Repita por 12 anos. Se o rio estiver limpo na chuva forte, você ganhou.
+
+**Na tela (5 coisas):** o vale; o número de mudas; a barra "Rio limpo"; o botão "Chover"; uma frase.
+**Nos primeiros 30 segundos:** uma seta pisca na encosta ("Toque aqui para plantar"), o aluno planta três vezes, o botão
+"Chover" pisca, a chuva cai e a frase diz "As árvores seguraram a terra".
+**Entra depois, uma coisa por missão:** missão 2, cerca; missão 3, barraginha, voçoroca e a vila com a enchente. Os
+distratores (draga, eucalipto, aterro) aparecem só a partir da missão 2, quando o aluno já domina o básico.
+**Sai da primeira versão** (muda o momento, não a decisão): "Ler o terreno" como ferramenta (a prévia ao tocar já mostra
+para onde a água desce), o fantasma do turno errado, o botão "Por quê?", a família e a produtora, a reciclagem final, a
+pergunta final por toque (missão 3) e a camada de umidade (Amazônia). A introdução de quatro cenas vira um cartão curto
+com a frase da aula e a primeira ação guiada. Princípios e teste em `principios-de-clareza.md`.
+
 ## 1. O encontro que o jogo complementa
 
 Fonte: `conteudo-geografia.zip`, exportado do caderno publicado (arquivo `id10.md`), enviado pelo professor em

@@ -11,6 +11,21 @@ ventos gira junto: aí aparece a diferença entre "esquerda e direita", que muda
 muda. Errar só devolve a encomenda e gasta um pouco do dia. É outro gênero, outro cenário e outro ritmo que "Restaurar o
 vale", o Detetive e o Navegador: brinquedo calmo de raciocínio espacial, com visual sóbrio.
 
+## Em cinco frases (versão mínima da primeira missão)
+
+1. Você vê um bairro de cima, como uma maquete. **Meta:** entregar todos os pacotes.
+2. Chega um pacote com uma pista simples: "A casa azul fica **ao lado da praça**".
+3. Você **toca na casa** que acha certa.
+4. O veículo vai até lá. Se acertou, a luz acende. Se errou, o pacote volta e o dia avança um pouco.
+5. Entregou todos? O dia termina.
+
+**Na tela (4 coisas):** a maquete (câmera fixa); a pista com um ícone; o número de entregas; o botão de ouvir a pista de novo.
+**Nos primeiros 30 segundos:** a primeira pista aponta uma casa a ver; uma seta pisca nos marcos ("praça").
+**Entra depois, uma regra por missão:** missão 2, girar a maquete e a rosa dos ventos; missão 3, direção em cardeais e
+colaterais; missão 4, quadrículas ("C-4"); missão 5, escala.
+**Visual:** peças baixas e simples, ruas legíveis, cor só nas casas-alvo. Os prédios altos do teste escondem as ruas.
+Princípios e teste em `principios-de-clareza.md`.
+
 ## 1. O encontro que o jogo complementa
 
 **Pendente: depende do professor.** O briefing do 6.7 (Localização) e do E8 (Orientação e localização) chega no começo

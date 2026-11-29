@@ -5,6 +5,9 @@ da aula. Os jogos seguem a página de cada um (`notas/design/<jogo>.md`).
 
 ## Estrutura de telas
 
+**Clareza antes de tudo** (`principios-de-clareza.md`): a tela inicial tem um botão grande "Continuar" e o resto fica em
+segundo plano; cada jogo abre com a versão mínima da primeira missão.
+
 Detalhes das telas, em `menu.md`. Resumo: a entrada da plataforma (trilhas, relatórios, ajustes) é em HTML; cada jogo
 (Godot) tem só tela inicial, pausa e fecho da missão.
 

@@ -28,6 +28,9 @@ Testes de validação (todos precisam passar):
 4. **O fim devolve para a aula?** A frase final diz o que o aluno descobriu, com as palavras do conteúdo, e o jogo
    registra quais erros ele cometeu (para o professor ver).
 5. **Geografia correta?** Processos, direções, escalas e dados reais, com fonte quando houver número.
+6. **O aluno de 6º ano entende em 30 segundos?** Cada página abre com "Em cinco frases" e o desenho da tela
+   (até 5 itens), e passa no teste de `notas/design/principios-de-clareza.md`. Primeiro uma versão mínima, uma regra nova
+   por missão.
 
 ## 3. Ciclo, progressão e fases
 ## 4. Ambientação (paleta, luz, som) e arte necessária
