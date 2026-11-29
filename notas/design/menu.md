@@ -29,7 +29,8 @@ Trilha: Transformações da paisagem
 - **Mapa de trilhas:** a trilha atual e as seguintes, bloqueadas. Cada missão mostra estrelas (1 a 3). "Restaurar o
   vale" é uma entrada única, com os biomas como missões dentro dela.
 - **Meus relatórios:** os relatórios guardados no aparelho, para rever e baixar em PDF.
-- **Ajustes:** som, texto grande, modo leve (automático no celular), tema claro ou escuro.
+- **Ajustes:** som, texto grande, modo leve (automático no celular), tema claro ou escuro e **turma** (6º ano ou
+  Ensino Médio, mudável a qualquer momento).
 - **Créditos:** Godot, Quaternius, Kenney, Poly Haven, fotos com autor e licença.
 - **Turma:** o link do site traz `?f=6` ou `?f=em`. Sem isso, o jogo pergunta uma única vez: "Você está no 6º ano
   ou no Ensino Médio?", e guarda a resposta.
@@ -78,7 +79,8 @@ aparelho (cerca de 10 MB).
 O menu da entrada é só HTML, CSS e as capas (poucos KB). A tela inicial do jogo reaproveita o vale que o jogo já
 carrega, sem custo extra de download.
 
-## Decisões abertas
+## Decisões fechadas em 29/11/2026
 
-1. Faixa (6º ano ou EM) mudável depois da primeira vez, em Ajustes?
-2. As estrelas e o "Continuar" ficam só no aparelho; se o aluno trocar de aparelho, recomeça. Aceita?
+1. A turma pode ser mudada depois, em Ajustes.
+2. Estrelas, "Continuar" e relatórios ficam só no aparelho; quem troca de aparelho recomeça. O relatório enviado ao
+   site não se perde.
