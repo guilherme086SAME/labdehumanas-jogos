@@ -51,6 +51,17 @@ Lacuna: a "volta do mar" não foi confirmada nas fontes achadas; não entra em n
 
 Fontes: [Dredge, Game Developer](https://www.gamedeveloper.com/production/leveraging-the-unseen-to-turn-players-worst-fears-against-them-in-dredge), [Unity](https://unity.com/resources/crafting-dredge-cozy-atmospheric-horror), [Xbox Wire](https://news.xbox.com/en-us/2023/03/24/dredge-cozy-fishing-cosmic-horror/) · [Sailaway, preview](https://www.cgmagonline.com/2017/05/30/sailaway-preview-relaxing-sailing-sim/) · [Instrumentos e técnicas de navegação](https://www.infopedia.pt/artigos/$instrumentos-e-tecnicas-de-navegacao), [Sobre a determinação de latitudes](https://ap1.sib.uc.pt/bitstream/10316.2/46843/1/sobre_a_determinacao_de_latitudes.pdf) · [Marinha do Brasil, revista Passadiço](https://portaldeperiodicos.marinha.mil.br/index.php/passadico/article/download/5284/5136/19691), [NORMAM-511](https://www.marinha.mil.br/sites/default/files/atos-normativos/dhn/normam/normam-511.PDF).
 
+## Quarta rodada (29/11/2026): lugar em miniatura
+
+| Ponto | Onde aparece | Como usar |
+|---|---|---|
+| **Inferir uma vida pelos objetos**, sem texto; mexer nos objetos obriga a considerar cada um; falta de resposta definitiva gera hipóteses; sem ramificações | *Unpacking* (GDC 2022, Game Developer) | Cada entrega revela o morador pelos objetos, sem alternativas |
+| **Brinquedo sem resposta errada**: cenas em miniatura com interações simples, símbolos em vez de palavras | *Tiny Glade* e *Townscaper* (PC Gamer, resenhas) | Mundo de bairro que reage ao toque, com poucas palavras na tela |
+| **Sequência de comandos para dirigir um personagem**, dificuldade crescente | *Lightbot*, *Robozzle*, *Human Resource Machine* | Dar direções ("norte, depois leste") como ação do aluno |
+| **Lugar como espaço vivido**: para Yi-Fu Tuan, o lugar vai além da localização e inclui o vínculo afetivo (topofilia); nas escolas, o lugar ainda é ensinado quase só como localização | Revista de Ensino de Geografia (UFU), Ateliê Geográfico (UFG) | Cada entrega liga o endereço ao modo como as pessoas vivem ali |
+
+Fontes: [Unpacking, GDC 2022](https://www.gamedeveloper.com/gdc2022/gdc-2022-unpacking-a-narrative-through-1-000-household-items) · [Townscaper, PC Gamer](https://pcgamer.com/townscapers-developer-on-how-its-radically-casual-design-is-inspiring-a-new-wave-of-low-stress-builders-to-adapt-the-blueprint) · [Lightbot](https://en.wikipedia.org/wiki/Lightbot), [Human Resource Machine](https://en.wikipedia.org/wiki/Human_Resource_Machine) · [O lugar na Geografia (UFU)](https://seer.ufu.br/index.php/revistadeensinodegeografia/article/download/76769/40616/357725), [Ateliê Geográfico (UFG)](https://revistas.ufg.br/atelie/article/download/57540/32762/244688).
+
 ## Sementes de jogo (não são propostas fechadas)
 
 Cada uma muda de gênero, cenário e ritmo. Nenhuma depende do vale do Hu.

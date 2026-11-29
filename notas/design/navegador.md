@@ -53,11 +53,12 @@ Testes de validação:
 **Fases (cenários diferentes, ordem a confirmar):**
 1. **Rio:** marcos visíveis, rumo em cardeais e colaterais; sem névoa. Orientação e localização relativa.
 2. **Costa:** marcações a farol e ilhas, corrente e névoa leve. Escala e posição fixada.
-3. **Mar aberto (EM):** latitude pela altura do Sol ao meio-dia (como os navegadores portugueses, com astrolábio,
-   quadrante e balestilha), longitude estimada. Ponte com História (Grandes Navegações).
-4. **Apagão do GPS:** missão de resgate em que o GPS falha no meio do caminho.
+3. **Apagão do GPS:** missão de resgate em que o GPS falha no meio do caminho.
 
 **Por que jogar de novo:** terminar com sobra de combustível e tempo, desbloquear mares novos, completar o diário de bordo.
+Fica para depois, por decisão do professor: a fase de mar aberto (latitude pela altura do Sol, astrolábio,
+quadrante e balestilha), que pode virar um jogo de História à parte (Grandes Navegações).
+
 Quem repete não vê o mesmo mapa: o vento, a corrente e a névoa mudam.
 
 ## 4. Ambientação e arte necessária
@@ -97,5 +98,6 @@ MB (barcos, ilhas e sons). O mais caro dos três jogos em construção e ajuste.
 ## 7. Decisões para o professor
 
 1. Mapa com litoral real (menos preciso) ou arquipélago fictício em coordenadas reais (mais livre, dito como fictício)?
-2. A fase de mar aberto com astrolábio entra já, ou fica para um jogo de História à parte (Grandes Navegações)?
+2. Ordem dos jogos: o professor indicou o Navegador primeiro, "se for o caso" (29/11). A fase de mar aberto fica para
+   depois.
 3. Quando o briefing chegar, refaço o mapa pedagógico.
