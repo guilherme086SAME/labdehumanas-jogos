@@ -86,3 +86,25 @@ Formato: data · decisão · por quê.
   azul à direita. Três arranjos: largo, celular deitado e celular em pé (largura lógica mínima de 400). A etiqueta
   "Toque aqui para plantar" passou a ser 2D (em 3D o tonemap apagava o contorno). Textos revisados com a skill
   `escrita-humana`. O pacote do jogo subiu de 4,7 para 5,9 MB por causa das fontes.
+- 29/11/2026 · **Novo rumo: "Vale em obras"** (página `notas/design/vale-em-obras.md`). Depois do teste da versão 1
+  ("pouco inteligível, nem desafiador nem divertido") e de uma consulta a outra IA (`notas/PROMPT-CONSULTA-DESIGN.md`),
+  o aluno deixa de restaurar um vale que chegou estragado: ele trabalha a terra para alimentar a vila (2 dias de
+  trabalho por ano, lavoura ou mata) e vê a terra da lavoura descer até o rio. A prévia mostra os cestos e o caminho
+  da terra antes de confirmar. Aprovado pelo professor: missão 1 como descrita; download do Quaternius Nature Crops
+  Pack (CC0) e de uma ponte de madeira CC0; meta inicial de 12 cestos em 3 anos, a calibrar; teste só com o professor.
+  O Restaurar o vale fica no ar como está até o Vale em obras substituí-lo na vitrine.
+- 29/11/2026 · **Vale em obras só com Quaternius** (pedido do professor: "não quero Kenney, troca tudo"). Lavoura:
+  Nature Crops Pack (milho em 4 fases e espiga colhida). Casas da vila: LowPoly Buildings (House a House5).
+  Pessoas: Ultimate Animated Character Pack (moradora Casual_Female, agricultor Cowboy_Male). Vegetação: Stylized
+  Nature MegaKit, como antes. Todos CC0, baixados do OpenGameArt (conta quaternius). Sem ponte: a profundidade do
+  rio aparece numa régua da interface presa ao rio perto da vila.
+- 29/11/2026 · **Vale em obras, missão 1 construída e publicada** (`projetos/vale-em-obras`, no ar em
+  `/vale-em-obras/`, primeiro na vitrine). Sete lugares: Pasto (milho, 2 cestos/ano, terreno plano numa baixada:
+  a terra não chega ao rio), Encosta da serra e Morro (mata; milho 3, 2, 1), Margem do rio (mata ciliar; milho 3,
+  mas fica na várzea e alaga na primeira chuva), Encosta sem mata e as duas beiras do rio no caminho da terra da
+  serra e do morro (só plantar mata). Vale: mata no alto das encostas, pasto embaixo e na beira do rio. Calibração
+  pelas partidas automáticas (`--plano=`): derrubar sem plantar mata alaga a vila no ano 3; mata na beira rio acima
+  e na encosta sem mata no ano 2 dá 12 cestos com a vila seca; mata só na beira perto da vila, quando a terra vem
+  da serra, alaga; a margem deixa faltar comida. A régua "Fundo do rio na vila" mostra a terra no fundo, a faixa
+  laranja da próxima chuva e a linha vermelha em que o rio transborda. A terceira estrela (rio fundo) é difícil
+  de propósito.

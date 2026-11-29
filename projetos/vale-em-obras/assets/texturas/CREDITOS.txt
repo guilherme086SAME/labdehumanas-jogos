@@ -1,0 +1,2 @@
+Texturas: Poly Haven (polyhaven.com), licença CC0.
+cracked_red_ground, brown_mud_02, leafy_grass, forest_floor (1k, cor + normal GL).
