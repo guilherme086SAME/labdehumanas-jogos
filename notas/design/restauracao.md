@@ -181,6 +181,15 @@ próximo bioma. A progressão (estrelas, revisão dos erros, itens para o Hu) fi
 encosta é o campo, e a mata fica só na beira do rio. Amazônia: entra a camada de **umidade** (a mata devolve água ao ar
 e alimenta a chuva do turno seguinte); só ali, para não complicar as outras.
 
+**Fases por localidade.** A fase 1 (vale do Hu, Mata Atlântica) é fixa: é a que fecha com o caderno do 6.2 / E4b. As
+fases seguintes saem de um **catálogo de biomas** e o jogo escolhe a ordem pela localidade do aluno: o bioma onde ele
+mora vem primeiro (fase 2) e os demais depois. Quem mora no Sul começa pelo Pampa; no Norte, pela Amazônia; no
+Centro-Oeste, pelo Cerrado. Quem não tem bioma no catálogo (por exemplo Caatinga ou Pantanal, ainda sem fase) recebe os
+disponíveis, sem Pampa se não for do Sul. A localidade vem do link do site (`u=` com a UF) ou de "Região" em Ajustes. O
+jogo guarda só a UF, nunca o endereço.
+
+Cada bioma novo precisa do seu mapa pedagógico e de questões ligadas ao conteúdo antes de entrar no catálogo.
+
 **Fases**, cada uma um vale e uma partida:
 
 - **0 · Treino (3 min).** Só plantar. Ensina o toque, a prévia e a regra do rio acima.
@@ -190,16 +199,16 @@ e alimenta a chuva do turno seguinte); só ali, para não complicar as outras.
   que fecha com o 6.2 e o E4b. Exemplo real já citado no caderno (cena 4): a Floresta da Tijuca, replantada a partir
   de 1861 "depois que as fazendas de café secaram as nascentes". Outro, para a fala do professor: o Instituto Terra
   (Aimorés, MG, desde 1998).
-- **2 · Pampa, rio com lavoura de arroz** (proposta nova). Liga-se à UFRGS 2024, q. 60: matas ciliares do rio
+- **Catálogo · Pampa, rio com lavoura de arroz** (proposta nova; fase 2 para o Sul). Liga-se à UFRGS 2024, q. 60: matas ciliares do rio
   Ibirapuitã "ameaçadas pela expansão das lavouras de arroz", e a APA como unidade de uso sustentável. A vegetação
-  típica é o campo, não a floresta: a mata fica só na beira do rio. O distrator é plantar árvores no campo nativo. Provavelmente
-  o bioma dos alunos (a confirmar com o professor).
-- **3 · Amazônia, pasto abandonado na borda da floresta.** Liga-se à ENEM 2024, q. 68: a mata recuperada devolve água
+  típica é o campo, não a floresta: a mata fica só na beira do rio. O distrator é plantar árvores no campo nativo. Entra primeiro para
+  quem mora no Sul.
+- **Catálogo · Amazônia, pasto abandonado na borda da floresta.** Liga-se à ENEM 2024, q. 68: a mata recuperada devolve água
   ao ar (evapotranspiração) e as nuvens de chuva convectiva voltam a se formar sobre ela no fim da tarde; e à UFRGS
   2022, q. 59 (a produção depende dessas chuvas). Verbo novo: agrofloresta com a família. Distrator: queimar o pasto
   para "limpar" antes de plantar (a cinza aduba por pouco tempo e depois o solo empobrece). O igarapé é de terra
   firme, porque rio de água branca, como o Madeira, é barrento por natureza. Sem garimpo, que já está no caderno.
-- **4 · Cerrado, chapada com vereda** (entra na versão final, decidido pelo professor). Nenhuma questão do 6.2 / E4b o
+- **Catálogo · Cerrado, chapada com vereda** (entra na versão final, decidido pelo professor). Nenhuma questão do 6.2 / E4b o
   cobra, então a fase espera um encontro próprio para ganhar mapa pedagógico. Ideias já levantadas, todas a conferir
   na ficha de geografia: braquiária no lugar do campo nativo, buritis secando, queima de manejo no começo da seca
   (Prevfogo, ICMBio) e a lição de que o fogo faz parte do bioma na época certa. Distrator: plantar árvores no campo
@@ -266,10 +275,11 @@ Mesmo vale, mesmos verbos.
 
 **Fechadas em 29/11/2026:** encontro 6.2 / E4b no vale do Hu; jogo por turnos com "Chover"; "Ler o terreno"
 opcional e recomendado; no máximo 4 ferramentas por fase, uma de cada vez no 6º ano; erro com "Tentar de novo" e
-fantasma do turno errado; reciclagem final mantida; introdução dentro do motor, em 4 cenas; camada de umidade só na
-Amazônia; fases vale do Hu, Pampa e Amazônia, com o Cerrado na versão final; fim com a família produzindo; cada bioma
-como jogo separado, reunidos numa única entrada "Restaurar o vale" na vitrine; relatório ao aluno em tela e PDF, com
-cópia para o professor; plataforma só do professor.
+fantasma do turno errado; reciclagem final mantida; introdução dentro do motor; camada de umidade só na Amazônia;
+fase 1 fixa (vale do Hu) e fases seguintes por localidade do aluno, com Pampa só para o Sul e o Cerrado na versão final;
+fim com a família produzindo; cada bioma como jogo separado, reunidos numa única entrada "Restaurar o vale" na
+vitrine; relatório ao aluno em tela e PDF, com cópia para o professor; pergunta final por toque no vale como terceira
+estrela no 6º ano e no EM; plataforma só do professor.
 
 **Erros da turma.** O professor não tem essa lista (formação em História). Solução: o jogo registra os erros dos
 primeiros alunos reais, e a lista final sai desses dados. Enquanto isso, usam-se como erros os distratores do caderno
@@ -282,7 +292,4 @@ e das questões oficiais de ENEM e UFRGS, que mostram o que os candidatos realme
    voltam quando a água clareia). Nenhum item passou por um professor de Geografia.
 3. **Habilidades da BNCC:** os códigos (EF06GE01 e EF06GE11) vieram de memória, segundo o pacote; confirmar no texto
    oficial. As do EM ainda não estão mapeadas.
-4. **Pampa:** é o bioma dos alunos? A fase foi escolhida pela UFRGS 2024, q. 60; se a turma for de outro estado, o
-   bioma da fase 2 pode mudar.
-5. **Perguntas finais por toque:** o professor aprova trocar a pergunta de vestibular por um toque no vale, como
-   terceira estrela também no 6º ano?
+4. **Conferência da BNCC pela sessão do PC:** pedida em 29/11. Os códigos do 6º ano e o mapeamento do EM ficam na seção 1.

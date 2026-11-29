@@ -41,8 +41,8 @@ Contas, cadastro, agendamento, e-mail e termo de aceite (incluindo as questões 
 contratação do serviço. O jogo não tem login, não pede dado pessoal e não guarda contato.
 
 **O que o jogo precisa do site** (pedido à sessão que monta o site, a ser repassado pelo professor):
-- O link do jogo leva uma **referência opaca** do aluno e da aula (por exemplo `?r=<código>`) e a turma (`f=6` ou
-  `f=em`), sem nome nem contato.
+- O link do jogo leva uma **referência opaca** do aluno e da aula (por exemplo `?r=<código>`) , a turma (`f=6` ou
+  `f=em`) e a UF do aluno (`u=RS`, por exemplo, que escolhe os biomas da trilha), sem nome nem contato.
 - Um **endereço de recebimento** onde o jogo envia o relatório ao fim de cada missão.
 - O site faz o resto: liga a referência ao aluno e ao responsável, monta a mensagem e envia.
 

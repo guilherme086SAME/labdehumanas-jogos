@@ -29,10 +29,10 @@ Trilha: Transformações da paisagem
 - **Mapa de trilhas:** a trilha atual e as seguintes, bloqueadas. Cada missão mostra estrelas (1 a 3). "Restaurar o
   vale" é uma entrada única, com os biomas como missões dentro dela.
 - **Meus relatórios:** os relatórios guardados no aparelho, para rever e baixar em PDF.
-- **Ajustes:** som, texto grande, modo leve (automático no celular), tema claro ou escuro e **turma** (6º ano ou
+- **Ajustes:** som, texto grande, modo leve (automático no celular), tema claro ou escuro, **região** (UF, usada para escolher os biomas da trilha) e **turma** (6º ano ou
   Ensino Médio, mudável a qualquer momento).
 - **Créditos:** Godot, Quaternius, Kenney, Poly Haven, fotos com autor e licença.
-- **Turma:** o link do site traz `?f=6` ou `?f=em`. Sem isso, o jogo pergunta uma única vez: "Você está no 6º ano
+- **Turma e região:** o link do site traz `?f=6` ou `?f=em` e `u=<UF>`. Sem isso, o jogo pergunta uma única vez: "Você está no 6º ano
   ou no Ensino Médio?", e guarda a resposta.
 - Nenhum botão sem função: "Meu Hu" só aparece quando existir.
 
