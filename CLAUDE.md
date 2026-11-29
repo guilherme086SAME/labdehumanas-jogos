@@ -44,7 +44,8 @@ mesma versão e os modelos de exportação). GitHub CLI: `C:\Program Files\GitHu
   vestibular.
 - Contraste nos temas claro e escuro; fundo fixo sempre com cor de texto fixa.
 - Palavra proibida: "mangueira" (usar "mochila de água").
-- Texto sem marcas de IA (sem metacomentário, resumos de fechamento, tríades vazias).
+- Texto sem marcas de IA (sem metacomentário, resumos de fechamento, tríades vazias). Regras completas e
+  verificador na skill `.claude/skills/escrita-humana/` (base: WP:SINAISDEIA).
 - Rodar em navegador (celular e computador) e, depois, Android. Na web o Godot usa o renderizador Compatibility
   (sem SSAO, DOF, neblina volumétrica): conferir a versão web, não só a de computador.
 - Commits com o e-mail noreply do GitHub (o repositório é público).
