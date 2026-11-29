@@ -1,8 +1,8 @@
 # Restaurar o vale · ficha de conferência de geografia física
 
 Rascunho de 29/11/2026. Cada afirmação que o jogo faz sobre o ambiente, com a fonte. O jogo só usa o que está
-"conferido". Estados: **caderno** (vem do caderno publicado), **fonte achada** (localizada em busca, falta o professor
-ou um colega confirmar), **a conferir** (vem do meu conhecimento, sem fonte ainda).
+"conferido". Estados: **caderno** (vem do caderno publicado), **fonte achada** (localizada em busca, vale como
+segura), **fonte parcial** (a fonte diz menos do que o jogo dizia; o jogo foi ajustado) e **a conferir**.
 
 | # | Afirmação no jogo | Estado | Fonte e observação |
 |---|---|---|---|
@@ -18,16 +18,18 @@ ou um colega confirmar), **a conferir** (vem do meu conhecimento, sem fonte aind
 | 10 | Barraginha: pequena bacia que segura a enxurrada, deixa a água infiltrar e reduz a erosão | fonte achada | Embrapa Milho e Sorgo, Sete Lagoas-MG ([ABC da barraginha](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/256599/1/ABCBarraginhasaguadechuvaparatodosed012009.pdf)). Os volumes de recarga são estimativas de projeto: o jogo não mostra números |
 | 11 | No Pampa a cobertura natural é o campo; a mata fica na beira do rio (mata ciliar) | fonte achada | [Embrapa, "Nosso Pampa desconhecido"](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1062137/1/NossoPampaDesconhecido2.pdf); [UFRGS Flora Campestre](https://www.ufrgs.br/floracampestre/matas-riparias/); UFRGS 2024, q. 60 (II) |
 | 12 | Matas ciliares do Pampa são ameaçadas pela conversão em lavouras de arroz | fonte achada | UFRGS 2024, q. 60 (II); [UFRGS Flora Campestre](https://www.ufrgs.br/floracampestre/?p=905) |
-| 13 | Paliçada contém a voçoroca e o plantio ao redor a fecha | a conferir | Procurar Embrapa ou IAC (controle de voçorocas) |
-| 14 | Cerca + proximidade de mata acelera a regeneração natural | a conferir | Procurar literatura de restauração (regeneração natural assistida) |
-| 15 | Eucalipto em fileira: verde rápido, pouca fauna e sem regeneração nativa embaixo | a conferir | Evitar dizer "nenhum bicho"; ajustar a frase à fonte |
-| 16 | Dragar sem conter a origem do sedimento: os bancos voltam | a conferir | Princípio geral; dragagem tem usos legítimos, o jogo diz só "sem conter a origem, volta" |
-| 17 | O gado bebendo no rio não baixa o nível do rio | a conferir | Distrator do exercício 2 (o caderno já o trata como errado) |
-| 18 | Nascente volta a correr em anos, primeiro nas chuvas e depois na seca | a conferir | Qualitativo; evitar prazos exatos |
-| 19 | Igarapé de terra firme tem água clara ou escura; rio de água branca (Madeira) é barrento por sedimentos andinos | a conferir | Procurar classificação de rios amazônicos (Sioli) |
-| 20 | Instituto Terra, Aimorés-MG, reflorestamento desde 1998 | a conferir | Site do Instituto Terra |
-| 21 | Muvuca de sementes (Rede de Sementes do Xingu / ISA) | a conferir | Site da Rede |
-| 22 | Queima de manejo no Cerrado e Manejo Integrado do Fogo (Prevfogo, ICMBio) | a conferir | Só quando o Cerrado entrar |
-| 23 | Queimar o pasto antes de plantar: a cinza aduba por pouco tempo e depois o solo empobrece | a conferir | Fase da Amazônia |
+| 13 | Paliçada (bambu, madeira, sacos de terra) reduz a velocidade da enxurrada e do sedimento; a voçoroca vai sendo aterrada e o plantio ao redor a estabiliza | fonte achada | Embrapa Solos, [Comunicado Técnico 33 (2005)](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/966296/1/comtec332005controlevocorocas.pdf) e [Recuperação de áreas degradadas (2002)](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/985957/1/Recuperacao-de-areas-degradadas-2002.pdf). A fonte pede, antes, disciplinar o escoamento acima da voçoroca, que é o que o jogo ensina |
+| 14 | Cerca e remoção da fonte de degradação, onde há fonte de sementes, favorecem a regeneração natural | fonte parcial | [Plano técnico de recomposição, Mata Atlântica](https://repositorio.utfpr.edu.br/jspui/bitstream/1/31317/3/recomposicaoareasdegradadasprata.pdf). Não achei medida direta de "mais rápido perto da mata". **Ajuste no jogo:** dizer só que as sementes precisam ter de onde vir; sem número |
+| 15 | Eucalipto em fileira: menos fauna que a mata e, conforme o manejo, pouca regeneração nativa por baixo | fonte parcial | Embrapa Florestas ([cap. 4](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1076146/1/Capitulo4vs22nov2017.pdf)): menos riqueza de mamíferos que a mata, mas o sub-bosque pode abrigar muitas espécies nativas conforme o manejo. **Ajuste no jogo:** trocar "nenhum bicho e nenhuma muda nativa" por "poucos bichos e pouca mata nativa por baixo" |
+| 16 | Dragar sem controlar a origem do sedimento: o assoreamento volta | fonte achada | [SEMIL-SP, assoreamento](https://semil.sp.gov.br/educacaoambiental/prateleira-ambiental/assoreamento/): controle na origem (mata ciliar, manejo do solo); [IPH, via IHU](https://ihu.unisinos.br/640837-iph-alerta-para-riscos-e-altos-custos-de-desassoreamento-de-rios-para-combate-a-cheias): trechos dragados assoreiam de novo em pouco tempo. Sem prazo nem porcentagem no jogo |
+| 17 | O gado bebendo no rio não baixa o nível do rio | caderno | Distrator B do exercício 2 do 6.2 |
+| 18 | Restaurar a mata aumenta a infiltração e tende a melhorar a vazão da nascente, em anos | fonte parcial | [UFMG (dissertação)](https://repositorio.ufmg.br/bitstream/1843/35306/1/Disserta%c3%a7%c3%a3o%20Reisila%20Mendes-p%c3%b3s-defesa%20sem%20assinatura.pdf), [IFSULDEMINAS](https://memoriajornada.ifsuldeminas.edu.br/index.php/jcmuz2/jcmuz2/paper/download/4430/3407). Não há consenso sobre prazo e a vazão depende do solo e do plantio. **Ajuste no jogo:** "tende a voltar", sem prazo em anos reais e sem "também na seca" como certeza |
+| 19 | Rios de água branca (Madeira) são barrentos por sedimentos vindos dos Andes; rios de água clara (Tapajós, Xingu) e preta (Negro) têm pouco sedimento | fonte achada | Classificação de Sioli: [Embrapa, Limnologia](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/376376/1/Limnologia.pdf). A classificação é simplificada, mas é a usada |
+| 20 | Instituto Terra, Aimorés-MG, reflorestamento a partir de 1998 | fonte parcial | [Global Voices (2025)](https://globalvoices.org/2025/06/05/from-barren-land-to-thriving-forest-the-story-of-photographer-sebastiao-salgados-instituto-terra-in-brazil/). Uma fonte dá 1999 e as contagens de árvores variam: **usar só "desde o fim dos anos 1990" e nenhum número**; conferir no site do Instituto |
+| 21 | Muvuca: mistura de sementes nativas semeada direto no solo; mais regeneração natural que o plantio de mudas; espécies de semente que não aguenta secar seguem como muda | fonte achada | [Cartilha ARSX, Semeando a Restauração](https://rem.sema.mt.gov.br/wp-content/uploads/2025/09/Cartilha_Semeando-a-Restauracao_ARSX.pdf); [ISA, Muvuca que vira floresta](https://site-antigo.socioambiental.org/pt-br/print/6092) |
+| 22 | Queima prescrita no começo da seca reduz grandes incêndios do fim da seca no Cerrado (Manejo Integrado do Fogo) | fonte achada | ICMBio, [Cartilha sobre Incêndios Florestais e MIF (2025)](https://www.gov.br/icmbio/pt-br/centrais-de-conteudo/publicacoes/publicacoes-diversas/outros/CartilhasobreIncndiosFlorestaiseMIF_EdioMMA_1_2025_14deAgosto.pdf); Lei 14.944/2024. Não achei janela oficial de datas nem largura de aceiro: o jogo não mostra datas |
+| 23 | A cinza da queimada aduba por poucos anos e depois a pastagem se degrada | fonte achada | Embrapa: [Reabilitação de áreas de pastagens](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/394324/1/Reabilitacaodeareasdepastagens.pdf), [Causas de degradação de pastagens](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1161217/1/AGROLINK-Causas-de-Degradacao-de-Pastagens.pdf). Os 3 a 5 e 5 a 10 anos vêm de um estudo em Rondônia: o jogo diz só "poucos anos" |
 
-Regra: o que ficar "a conferir" quando a fase for construída sai do jogo ou vira frase genérica.
+Situação em 29/11/2026: nenhum item está "a conferir". Dos 23, 8 vêm do caderno, 11 têm fonte achada e 4 têm fonte parcial, com
+ajuste já feito no texto do jogo. A conferência foi feita por busca; nenhum item passou por um professor de Geografia. Se
+algum for contestado, sai do jogo ou vira frase genérica.

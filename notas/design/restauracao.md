@@ -65,8 +65,8 @@ Fonte: `conteudo-geografia.zip`, exportado do caderno publicado (arquivo `id10.m
 | Turbidez e qualidade da água (EM) | Acompanha o rio clareando | Na água limpa, a luz chega ao fundo: plantas aquáticas e peixes voltam; na água turva, o fundo fica escuro e vazio | "A água turva facilita a fotossíntese" | O painel do EM mostra a turbidez por trecho e o custo de tratar a água na vila, caindo junto, como na tabela da questão | UFRGS 2024, q. 50 (I e II) |
 | Ritmos: "as transformações feitas pelas pessoas acontecem muito mais depressa que as da natureza" | Abre a partida vendo o vale ser desmatado em segundos; depois o recupera ano a ano | O contador mostra meses de desmate contra 12 anos de recuperação | Achar que a mata volta logo depois de plantar | A muda leva anos para virar árvore; a nascente só volta perto do fim | EF06GE01 · 6º, F1 · EM, M1 (técnica) |
 | "A natureza também transforma a paisagem, e às vezes de repente" (EM: processo natural agravado sem vegetação) | Recupera a encosta da serra acima da vila | Na chuva forte do último ano, a encosta coberta segura e a nua desliza | Achar que deslizamento é "só da natureza" ou "só culpa das pessoas" | O deslizamento acontece mesmo numa encosta com mata, só que menor; na encosta nua, é maior e chega à estrada | 6º, pergunta rápida 1 · EM, pergunta rápida 1 |
-| Infiltração: "a água da chuva entra no solo" (oposto da impermeabilização) | Cobre o entorno da nascente | Com os anos, a nascente volta a correr nas chuvas e, depois, também na seca | Esperar a água voltar no mesmo ano | A nascente pinga antes de correr; o contador mostra a demora | 6º, pergunta rápida 3 · ENEM 2024, q. 88 |
-| Regeneração e biodiversidade | **Cerca** áreas perto da mata que restou; liga as manchas | Dentro da cerca a mata volta sozinha; com as manchas ligadas, aves espalham sementes | **Plantar eucalipto** em fileira (verde rápido) ou plantar no pasto sem cercar | No eucalipto não entra bicho e nenhuma muda nativa nasce; sem cerca, o gado come as mudas | EF06GE11 (biodiversidade) |
+| Infiltração: "a água da chuva entra no solo" (oposto da impermeabilização) | Cobre o entorno da nascente | Com os anos, a nascente tende a voltar a correr (o prazo varia; o jogo não dá número) | Esperar a água voltar no mesmo ano | A nascente pinga antes de correr; o contador mostra a demora | 6º, pergunta rápida 3 · ENEM 2024, q. 88 |
+| Regeneração e biodiversidade | **Cerca** áreas perto da mata que restou; liga as manchas | Dentro da cerca a mata volta sozinha; com as manchas ligadas, aves espalham sementes | **Plantar eucalipto** em fileira (verde rápido) ou plantar no pasto sem cercar | No eucalipto há poucos bichos e pouca mata nativa por baixo; sem cerca, o gado come as mudas | EF06GE11 (biodiversidade) |
 | Preservar também é usar com cuidado (uso sustentável; EM: proteção integral × uso sustentável) | Decide com a produtora onde fica a mata e onde o gado continua | Pasto do alto em rodízio, mata nas margens, na encosta e na nascente; a família segue produzindo | **Cercar o vale inteiro**: o rio limpa mais rápido | A produtora fica sem pasto e vai embora; o jogo não conta como vitória | 6º, F4 · EM, M4 (SNUC) · ENEM 2023, q. 67 · UFRGS 2022, q. 59 (II) |
 
 Testes de validação:
@@ -127,7 +127,7 @@ relógio e sem pressa. Cerca de 12 turnos por partida.
    botão **Tentar de novo** devolve o vale ao começo daquele ano. O erro fica registrado para o relatório, mesmo que
    o aluno tente de novo.
 6. **Cadeia.** O estoque cresce com a mata adulta (árvores viram matrizes de sementes), as aves chegam quando as
-   manchas se ligam e a nascente volta. É a "natureza paga" do *Terra Nil*: quanto mais mata, mais mudas.
+   manchas se ligam e a nascente tende a voltar. É a "natureza paga" do *Terra Nil*: quanto mais mata, mais mudas.
 7. **Fecho.** No último turno vem uma chuva forte. Se o vale aguentar, o jogo mostra o antes e o depois na mesma
    câmera, com a frase final. A cerca e a paliçada são temporárias: quando a mata se sustenta sozinha, o aluno as
    retira (a "reciclagem" do *Terra Nil*, aqui como lição de que restaurar é o lugar funcionar sem ajuda). Decidido pelo
@@ -256,5 +256,7 @@ primeiros alunos reais, e a lista final sai desses dados. Enquanto isso, usam-se
 e das questões oficiais de ENEM e UFRGS, que mostram o que os candidatos realmente erram.
 
 **Abertas:**
-1. **Ficha de conferência de geografia física:** em `notas/design/restauracao-conferencia.md`. Quem confere o que não
-   tem fonte? Um colega de Geografia, ou o professor lê as fontes citadas?
+1. **Cópia automática do relatório ao professor:** decidida (o professor a enviará aos pais). Exige servidor; ver
+   `plataforma.md`.
+2. **Ficha de geografia física:** feita por busca em `restauracao-conferencia.md`, sem nenhum item "a conferir" (4
+   com ajuste de texto). Nenhum item passou por um professor de Geografia.

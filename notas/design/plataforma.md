@@ -20,17 +20,21 @@ da aula. Os jogos seguem a página de cada um (`notas/design/<jogo>.md`).
 
 ## Relatório
 
-- Todo jogo registra desde a primeira versão: tipo do erro, turno e conceito do mapa pedagógico.
+- Todo jogo registra: tipo do erro, turno e conceito do mapa pedagógico.
 - O relatório diz o que o aluno errou e o que deve reforçar, ligado ao material das aulas particulares (ainda a criar).
-- Formato: **tela** ao fim da missão e **PDF** para guardar. O professor fica com uma cópia.
-- **Ponto técnico em aberto:** sem conta, os dados ficam só no aparelho do aluno, e a cópia do professor depende de o
-  aluno enviar o PDF. Para a cópia chegar sozinha é preciso login e salvamento em servidor (Supabase do site), o que
-  traz cuidados de privacidade para menores.
+- Formato: **tela** ao fim da missão e **PDF**. Decidido: a cópia chega **automaticamente** ao professor, que a
+  encaminha aos pais.
 
-## Dados e privacidade
+## Dados, conta e privacidade
 
-- Muitos alunos são menores. Primeira versão: perfil só com apelido, salvamento no aparelho, sem e-mail.
-- Conta, sincronização e cópia automática ao professor só depois, com atenção à LGPD.
+A cópia automática exige servidor (Supabase do site). Como muitos alunos são menores, proposta a confirmar:
+- O **professor cria o perfil** de cada aluno e entrega um código; o aluno entra só com o código e um apelido, sem
+  e-mail nem senha própria.
+- O servidor guarda só o que o relatório precisa: código, missão, erros, data. Sem nome completo, foto ou localização.
+- Consentimento dos responsáveis antes de o aluno usar (LGPD, dados de menores). O professor guarda o aceite.
+- Painel do professor: lista de alunos, relatório por missão, botão de exportar PDF.
+- Sem servidor, o jogo ainda funciona: os dados ficam no aparelho e o PDF é enviado à mão. É o plano B para a primeira
+  versão, se o servidor atrasar.
 
 ## Mapa de trilhas
 
@@ -49,5 +53,6 @@ vídeo embutido.
 
 ## Decisões abertas
 
-1. A cópia do relatório chega ao professor por envio do PDF pelo aluno (simples, sem conta) ou por login e servidor
-   (automático, mais cuidado com privacidade)?
+1. Perfil criado pelo professor, com código e apelido: serve?
+2. O consentimento dos responsáveis é recolhido por quem e em que formato (ficha impressa, formulário)?
+3. A primeira versão sai com servidor ou com o plano B (dados no aparelho e PDF enviado à mão)?
