@@ -29,9 +29,52 @@ Fonte: `conteudo-geografia.zip`, exportado do caderno publicado (arquivo `id10.m
     erosão" (EM: "erosão laminar e voçorocas") → "a terra vai parar no rio e ele fica mais raso" (EM: "assoreamento")
     → "o rio raso transborda com mais facilidade: enchente". Solução proposta pelo caderno: "**Replantar a vegetação
     das encostas e das margens dos rios (mata ciliar).**" O jogo é essa solução, feita pelo aluno.
-- **Habilidades da BNCC** (do LEIA-ME do pacote, escritas de memória; conferir no texto oficial): EF06GE01 (comparar
-  modificações das paisagens) e EF06GE11 (interações das sociedades com a natureza). EM: área de Ciências Humanas,
-  competências 1 a 3; habilidades EM13CHS ainda sem mapeamento por tópico.
+- **Habilidades da BNCC** (conferidas no texto oficial em 29/11/2026, pela sessão do PC):
+  - Fonte, 6º ano: https://basenacionalcomum.mec.gov.br/abase/#fundamental/geografia-no-ensino-fundamental-anos-finais-unidades-tematicas-objetos-de-conhecimento-e-habilidades
+  - Fonte, EM: https://basenacionalcomum.mec.gov.br/abase/#medio/ciencias-humanas-e-sociais-aplicadas-no-ensino-medio-competencias-especificas-e-habilidades
+  - **6º ano: os dois códigos da página estão certos.**
+    - **EF06GE01** (O sujeito e seu lugar no mundo): "Comparar modificações das paisagens nos lugares de vivência e os
+      usos desses lugares em diferentes tempos."
+    - **EF06GE11** (Natureza, ambientes e qualidade de vida · Biodiversidade e ciclo hidrológico): "Analisar distintas
+      interações das sociedades com a natureza, com base na distribuição dos componentes físico-naturais, incluindo as
+      transformações da biodiversidade local e do mundo."
+  - **6º ano: duas habilidades que o jogo também trabalha e a página não citava** (sugestão; o professor decide):
+    - **EF06GE04** (Conexões e escalas · Relações entre os componentes físico-naturais): "Descrever o ciclo da água,
+      comparando o escoamento superficial no ambiente urbano e rural, reconhecendo os principais componentes da
+      morfologia das bacias e das redes hidrográficas e a sua localização no modelado da superfície terrestre e da
+      cobertura vegetal." Serve às linhas de infiltração, enxurrada e montante e jusante.
+    - **EF06GE10** (Natureza, ambientes e qualidade de vida · Biodiversidade e ciclo hidrológico): "Explicar as
+      diferentes formas de uso do solo (rotação de terras, terraceamento, aterros etc.) e de apropriação dos recursos
+      hídricos (sistema de irrigação, tratamento e redes de distribuição), bem como suas vantagens e desvantagens em
+      diferentes épocas e lugares." Serve às linhas da barraginha, do pasto em rodízio e da produtora.
+  - **EM, E4b (Transformação da paisagem):** das 18 habilidades das competências 1 a 3, estas se aplicam ao tópico e ao
+    jogo:
+    - **EM13CHS206** (competência 2): "Analisar a ocupação humana e a produção do espaço em diferentes tempos,
+      aplicando os princípios de localização, distribuição, ordem, extensão, conexão, arranjos, casualidade, entre
+      outros que contribuem para o raciocínio geográfico." No E4b: escalas de tempo e rugosidades. No jogo: montante e
+      jusante (conexão) e a ordem de restaurar.
+    - **EM13CHS302** (competência 3): "Analisar e avaliar criticamente os impactos econômicos e socioambientais de
+      cadeias produtivas ligadas à exploração de recursos naturais e às atividades agropecuárias em diferentes
+      ambientes e escalas de análise, considerando o modo de vida das populações locais [...] e o compromisso com a
+      sustentabilidade." No jogo: pasto, gado e a produtora que precisa continuar produzindo.
+    - **EM13CHS304** (competência 3): "Analisar os impactos socioambientais decorrentes de práticas de instituições
+      governamentais, de empresas e de indivíduos, discutindo as origens dessas práticas, selecionando, incorporando e
+      promovendo aquelas que favoreçam a consciência e a ética socioambiental e o consumo responsável." É o centro da
+      cadeia desmatamento → erosão → assoreamento → enchente, e dos distratores (dragar, eucalipto, cercar tudo).
+    - **EM13CHS305** (competência 3): "Analisar e discutir o papel e as competências legais dos organismos nacionais e
+      internacionais de regulação, controle e fiscalização ambiental e dos acordos internacionais para a promoção e a
+      garantia de práticas ambientais sustentáveis." No E4b: SNUC (Lei 9.985/2000). No jogo, EM: APP de 30 m nas
+      margens e 50 m na nascente (Código Florestal).
+    - **EM13CHS306** (competência 3): "Contextualizar, comparar e avaliar os impactos de diferentes modelos
+      socioeconômicos no uso dos recursos naturais e na promoção da sustentabilidade econômica e socioambiental do
+      planeta (como a adoção dos sistemas da agrobiodiversidade e agroflorestal por diferentes comunidades, entre
+      outros)." Liga com ENEM 2023 q. 67 (cabruca) e com a fase da Amazônia.
+    - **EM13CHS103** (competência 1): "Elaborar hipóteses, selecionar evidências e compor argumentos [...] com base na
+      sistematização de dados e informações de diversas naturezas (expressões artísticas, textos filosóficos e
+      sociológicos, documentos históricos e geográficos, gráficos, mapas, tabelas, tradições orais, entre outros)." No
+      jogo: "Ler o terreno", o mapa de enxurrada e a turbidez por trecho como evidência antes de agir.
+  - **Outros tópicos do EM:** não mapeados aqui; a lista de tópicos que o professor passou não está nesta máquina.
+    O texto oficial das 18 habilidades (EM13CHS101 a 106, 201 a 206, 301 a 306) está na fonte do EM acima.
 - **Questões que o aluno enfrenta depois:**
   - 6º ano, exercício fixo 2: "Uma encosta foi desmatada para virar pasto. Anos depois, o rio que passa embaixo ficou
     mais raso. O que aconteceu?"
@@ -290,6 +333,6 @@ e das questões oficiais de ENEM e UFRGS, que mostram o que os candidatos realme
    no site (`plataforma.md`).
 2. **Ficha de geografia física:** feita por busca em `restauracao-conferencia.md`; 1 item ainda "a conferir" (peixes
    voltam quando a água clareia). Nenhum item passou por um professor de Geografia.
-3. **Habilidades da BNCC:** os códigos (EF06GE01 e EF06GE11) vieram de memória, segundo o pacote; confirmar no texto
-   oficial. As do EM ainda não estão mapeadas.
-4. **Conferência da BNCC pela sessão do PC:** pedida em 29/11. Os códigos do 6º ano e o mapeamento do EM ficam na seção 1.
+3. **Habilidades da BNCC:** conferidas no texto oficial em 29/11 (seção 1). EF06GE01 e EF06GE11 estão certos;
+   sugeridas também EF06GE04 e EF06GE10. E4b mapeado (EM13CHS103, 206, 302, 304, 305, 306). Falta o professor decidir
+   se as sugestões entram na coluna de habilidades do mapa.
