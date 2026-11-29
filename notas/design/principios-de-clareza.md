@@ -1,10 +1,10 @@
 # Princípios de clareza para os jogos do lab
 
 Pesquisa de 29/11/2026, a pedido do professor: "o aluno precisa de clareza acima de tudo". As propostas anteriores
-acumularam regras, ferramentas e telas, e ficaram difíceis de entender até para um adulto. Aqui estão o que designers e
-pesquisadores dizem sobre isso, o teste que todo jogo do lab passa a fazer e a reforma das propostas.
+acumularam regras, ferramentas e telas, e ficaram difíceis de entender até para um adulto. Esta página reúne o que
+designers e pesquisadores dizem sobre isso, o teste que todo jogo do lab passa a fazer e a reforma das propostas.
 
-Aviso sobre as fontes: a maior parte é prática de designers e artigos de oficio. O que tem pesquisa é o princípio da
+Aviso sobre as fontes: a maior parte é prática de designers e artigos de ofício. O que tem pesquisa é o princípio da
 coerência (Mayer) e as duas revisões de estudos sobre jogos e aprendizagem. Os números de limite (ex.: "no máximo 5
 elementos") são **regras de bolso do lab** para testar com alunos, não resultados científicos.
 
