@@ -34,3 +34,13 @@ Formato: data · decisão · por quê.
   máximo 4 clareiras por vez. Script por quadro no PC: média 12 ms → 0,8 ms; pior quadro 293 ms → 12 ms. Modo leve
   automático no celular (ou `?leve`; `?alto` força o completo): menos capim, sem MSAA, 3D a 75%, sombras 2048, sem
   brilho, uma amostra por textura no chão. `?fps` mostra os quadros por segundo. Câmera segue o dedo com suavidade.
+- 29/11/2026 · Design de "Restaurar o vale" aprovado pelo professor. **Fatia 1 construída** (`projetos/restaurar-vale/`,
+  no ar em `/restaurar-vale/`): turnos de 1 ano (12 anos), "Chover", plantar com prévia e confirmação, estoque que
+  cresce com a mata, água e sedimento numa grade 64 × 64 com 16 trechos de rio de montante para jusante, mapa de
+  enxurrada (marrom com terra, azul limpa), frases do 6º ano e "Tentar de novo". Chuva forte no último ano.
+  Calibração por partidas automáticas (`--chover=12 --estrategia=...`): lendo o mapa e começando rio acima vence
+  (16/16 trechos limpos, 45% de mata); começando rio abaixo vence mais tarde e fica 5 anos com 6 trechos; ao acaso
+  perde (12/16) mesmo com 52% de mata. Falta: cerca, barraginha, voçoroca, distratores, vila e enchente, produtora,
+  introdução, EM, "?" nos termos, som, fantasma do turno errado, pergunta final.
+- 29/11/2026 · Teste do visual de maquete das Entregas renderizado (`notas/quadros/m-maquete-*`), com prédios do
+  Downtown City MegaKit (Quaternius, CC0) em gesso, madeira e papelão. Aguarda a decisão do professor.

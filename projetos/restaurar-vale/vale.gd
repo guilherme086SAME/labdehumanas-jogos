@@ -1,0 +1,1246 @@
+extends Node3D
+## Restaurar o vale · fatia 1 (núcleo da água). Página de design: notas/design/restauracao.md.
+## O vale começa degradado. Cada turno é um ano: o aluno planta (prévia + confirmação) e aperta "Chover".
+## A chuva desce o relevo numa grade 64 × 64, leva terra do solo exposto, a vegetação segura parte dela, e o resto
+## entra no rio, que tem 16 trechos de montante (oeste) para jusante (leste).
+## Convenção: Norte = -Z, Leste = +X, 1 unidade = 1 metro. O rio corre de oeste para leste.
+
+const AREA := 160.0       # lado do terreno (m)
+const JOGO := 46.0        # metade da área jogável (m)
+const RES := 256          # resolução do mapa de vida (cobertura vegetal)
+const PASSO := 0.8        # espaçamento da malha do terreno (m)
+const NIVEL := -1.0       # nível da água
+const ALT_MIN := -4.0
+const ALT_MAX := 16.0
+const ELEV := 42.0
+const RIO := [Vector2(-95, 24), Vector2(-62, 19), Vector2(-40, 26), Vector2(-16, 16), Vector2(4, 4), Vector2(24, 7), Vector2(46, -6), Vector2(95, -14)]
+const ANOS := 12
+const G := 64             # grade da água
+const TRECHOS := 16       # trechos do rio, de oeste (0, montante) para leste (15, jusante)
+const RAIO_MUDA := 9.0    # alcance de uma muda plantada (m)
+const CRESCE_ANO := 70    # quanto a cobertura sobe por ano em direção ao alvo (0-255)
+const SAIDA_LIMPA := 0.35 # turbidez máxima de um trecho limpo
+const CHUVA_FORTE := 1.5  # a chuva do último ano
+
+const SH_TERRENO := preload("res://shaders/terreno.gdshader")
+const SH_AGUA := preload("res://shaders/agua.gdshader")
+const SH_FOLHA := preload("res://shaders/folhagem.gdshader")
+
+var LEVE := false
+var args := {}
+var tempo := 0.0
+
+# ---------- estado do jogo ----------
+enum Fase { AGIR, CHOVENDO, RESULTADO, FIM }
+var fase := Fase.AGIR
+var ano := 1
+var mudas := 6
+var vida := PackedByteArray()      # cobertura vegetal agora (0-255)
+var alvo := PackedByteArray()      # cobertura para onde cada ponto caminha (mudas plantadas)
+var ruido := PackedFloat32Array()
+var borda := PackedFloat32Array()
+var foto_ano := {}                 # estado no começo do ano, para "Tentar de novo"
+var plantios_ano: Array = []       # pontos plantados neste ano (para as frases)
+var turb := PackedFloat32Array()   # turbidez de cada trecho depois da última chuva (0-1)
+var turb_ant := PackedFloat32Array()
+var escala_sed := 1.0              # calibração: a turbidez 1 é a do vale degradado no começo
+var smax_ref := 0.0                # maior carga de terra numa célula, no vale degradado (régua da cor)
+var historico: Array = []          # turbidez da saída, ano a ano
+
+# ---------- grade da água ----------
+var gh := PackedFloat32Array()     # altura de cada célula
+var grecv := PackedInt32Array()    # célula para onde a água escorre (-1 = rio ou poço)
+var gordem := PackedInt32Array()   # células da mais alta para a mais baixa
+var grio := PackedByteArray()      # 1 = célula do rio
+var gtrecho := PackedInt32Array()
+var gq := PackedFloat32Array()     # água acumulada na última chuva
+var gsed := PackedFloat32Array()   # terra levada na última chuva
+
+# ---------- cena ----------
+var img_vida: Image
+var tex_vida: ImageTexture
+var tex_relevo: ImageTexture
+var tex_ruido: NoiseTexture2D
+var img_turb: Image
+var tex_turb: ImageTexture
+var mat_agua: ShaderMaterial
+var grupos: Array = []
+var cache_malhas := {}
+var ladrilhos_sujos := {}
+const LAD := 16
+var mudas_nos: Array = []
+var sol: DirectionalLight3D
+var env: Environment
+var chuva_pt: CPUParticles3D
+var enxurrada: MeshInstance3D
+var previa: MeshInstance3D
+var previa_pos := Vector2(INF, INF)
+var chuva_t := 0.0
+
+var camera: Camera3D
+var attrs: CameraAttributesPractical
+var pivo := Vector3(-8, 0, 6)
+var pivo_alvo := Vector3(-8, 0, 6)
+var yaw := deg_to_rad(-35.0)
+var yaw_alvo := yaw
+var dist := 105.0
+var dist_alvo := 105.0
+var tremor := 0.0
+
+# ---------- interface ----------
+var lbl_titulo: Label
+var lbl_frase: Label
+var lbl_estado: Label
+var btn_plantar: Button
+var btn_chover: Button
+var btn_proximo: Button
+var btn_de_novo: Button
+var lbl_fps: Label
+var arrastando := false
+var moveu := false
+var toque_ini := Vector2.ZERO
+var toques := {}
+var pinca_ant := 0.0
+
+
+func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--"):
+			var kv := a.substr(2).split("=", true, 1)
+			args[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	if OS.has_feature("web"):
+		var q: String = str(JavaScriptBridge.eval("window.location.search", true))
+		for par in q.trim_prefix("?").split("&", false):
+			var kv := par.split("=", true, 1)
+			args[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	var celular := OS.has_feature("web_ios") or OS.has_feature("web_android") or OS.has_feature("mobile")
+	LEVE = (celular or args.has("leve")) and not args.has("alto")
+	if LEVE:
+		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
+		get_viewport().scaling_3d_scale = 0.75
+	if args.has("yaw"): yaw = deg_to_rad(float(args["yaw"])); yaw_alvo = yaw
+	if args.has("dist"): dist = float(args["dist"]); dist_alvo = dist
+	if args.has("pivo"):
+		var c: PackedStringArray = args["pivo"].split(",")
+		pivo = Vector3(float(c[0]), 0, float(c[1]))
+	pivo_alvo = pivo
+	_mapas()
+	_grade()
+	_luz_e_ceu()
+	_terreno()
+	_agua()
+	_vegetacao()
+	_chuva()
+	_previa()
+	_camera()
+	_interface()
+	get_viewport().size_changed.connect(_escala_interface)
+	_escala_interface()
+	# calibração: a primeira chuva no vale degradado define a turbidez 1
+	_simula_chuva(1.0, true)
+	_atualiza_rio()
+	_guarda_ano()
+	_frase("A encosta e as margens perderam a mata. Toque no chão para escolher onde plantar.")
+	_atualiza_hud()
+	# testes por linha de comando: --plantar=x,z;x,z (planta e confirma) --chover=N (N anos com chuva)
+	if args.has("plantar"):
+		for par in args["plantar"].split(";"):
+			var c: PackedStringArray = par.split(",")
+			_confirma_plantio(Vector2(float(c[0]), float(c[1])))
+	if args.has("chover"):
+		_chover_direto(int(args["chover"]))
+
+
+# ---------- relevo e mapas ----------
+func sstep(a: float, b: float, x: float) -> float:
+	var t := clampf((x - a) / (b - a), 0.0, 1.0)
+	return t * t * (3.0 - 2.0 * t)
+
+
+func dist_rio(x: float, z: float) -> float:
+	var d := 1e9
+	var p := Vector2(x, z)
+	for i in RIO.size() - 1:
+		var a: Vector2 = RIO[i]
+		var ab: Vector2 = RIO[i + 1] - a
+		var t := clampf((p - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+		d = minf(d, p.distance_to(a + ab * t))
+	return d
+
+
+func _dist_rio_curvo(x: float, z: float) -> float:
+	return dist_rio(x + 3.0 * sin(z / 9.0) + 1.5 * sin(z / 3.7), z + 2.5 * cos(x / 11.0) + 1.2 * sin(x / 4.3))
+
+
+func altura(x: float, z: float) -> float:
+	var h := 1.1 * sin(x / 17.0) * cos(z / 13.0) + 0.5 * sin((x + z) / 7.0) + 0.9
+	h += 11.0 * exp(-(pow(x + 34.0, 2) + pow(z + 28.0, 2)) / 520.0)   # encosta da serra a noroeste
+	h += 6.0 * exp(-(pow(x - 28.0, 2) + pow(z + 36.0, 2)) / 320.0)    # colina a nordeste
+	h += 7.0 * sstep(48.0, 78.0, absf(z)) + 6.0 * sstep(52.0, 78.0, absf(x))
+	h = lerpf(h, -2.6, 1.0 - sstep(2.5, 9.0, _dist_rio_curvo(x, z)))
+	return h
+
+
+func _px(x: float) -> int:
+	return clampi(int((x / AREA + 0.5) * RES), 0, RES - 1)
+
+
+func vida_em(x: float, z: float) -> float:
+	return vida[_px(z) * RES + _px(x)] / 255.0
+
+
+func _mapas() -> void:
+	var fn := FastNoiseLite.new()
+	fn.seed = 11
+	fn.frequency = 0.035
+	fn.fractal_octaves = 3
+	var fb := FastNoiseLite.new()
+	fb.seed = 23
+	fb.frequency = 0.22
+	ruido.resize(RES * RES)
+	borda.resize(RES * RES)
+	vida.resize(RES * RES)
+	var rel := PackedByteArray()
+	rel.resize(RES * RES)
+	for pz in RES:
+		for px in RES:
+			var x := (px + 0.5) / RES * AREA - AREA / 2.0
+			var z := (pz + 0.5) / RES * AREA - AREA / 2.0
+			var i := pz * RES + px
+			var n := fn.get_noise_2d(x, z)
+			ruido[i] = n
+			borda[i] = fb.get_noise_2d(x, z)
+			# vale degradado: pasto ralo; sobram manchas de mata no alto da colina nordeste e longe do rio
+			var v := 0.12 + 0.1 * n
+			var mancha := sstep(0.35, 0.55, n) * sstep(14.0, 24.0, dist_rio(x, z)) * sstep(-10.0, 10.0, x)
+			v = maxf(v, mancha * 0.95)
+			# fora do vale jogável a mata continua de pé (o rio entra limpo pelo oeste)
+			var fora := maxf(sstep(JOGO + 2.0, JOGO + 10.0, absf(x)), sstep(JOGO + 2.0, JOGO + 10.0, absf(z)))
+			v = maxf(v, fora * 0.92)
+			vida[i] = int(clampf(v, 0.0, 1.0) * 255.0)
+			rel[i] = int(clampf((altura(x, z) - ALT_MIN) / (ALT_MAX - ALT_MIN), 0.0, 1.0) * 255.0)
+	alvo = vida.duplicate()
+	img_vida = Image.create_from_data(RES, RES, false, Image.FORMAT_R8, vida)
+	tex_vida = ImageTexture.create_from_image(img_vida)
+	tex_relevo = ImageTexture.create_from_image(Image.create_from_data(RES, RES, false, Image.FORMAT_R8, rel))
+	tex_ruido = NoiseTexture2D.new()
+	tex_ruido.seamless = true
+	tex_ruido.width = 256
+	tex_ruido.height = 256
+	var fn2 := FastNoiseLite.new()
+	fn2.frequency = 0.02
+	tex_ruido.noise = fn2
+	turb.resize(TRECHOS)
+	turb_ant.resize(TRECHOS)
+	img_turb = Image.create(TRECHOS, 1, false, Image.FORMAT_R8)
+	tex_turb = ImageTexture.create_from_image(img_turb)
+
+
+# ---------- grade da água ----------
+func _cel_x(i: int) -> float:
+	return ((i % G) + 0.5) / G * AREA - AREA / 2.0
+
+
+func _cel_z(i: int) -> float:
+	return ((i / G) + 0.5) / G * AREA - AREA / 2.0
+
+
+func _grade() -> void:
+	var n := G * G
+	gh.resize(n)
+	grecv.resize(n)
+	grio.resize(n)
+	gtrecho.resize(n)
+	gq.resize(n)
+	gsed.resize(n)
+	for i in n:
+		var x := _cel_x(i)
+		var z := _cel_z(i)
+		gh[i] = altura(x, z)
+		grio[i] = 1 if (_dist_rio_curvo(x, z) < 4.0 or gh[i] < NIVEL + 0.2) else 0
+		gtrecho[i] = clampi(int((x + AREA / 2.0) / AREA * TRECHOS), 0, TRECHOS - 1)
+	# para onde cada célula escorre: o vizinho mais baixo (8 direções)
+	for i in n:
+		var cx := i % G
+		var cz := i / G
+		var melhor := -1
+		var queda := 0.0
+		for dz in [-1, 0, 1]:
+			for dx in [-1, 0, 1]:
+				if dx == 0 and dz == 0:
+					continue
+				var nx: int = cx + dx
+				var nz: int = cz + dz
+				if nx < 0 or nz < 0 or nx >= G or nz >= G:
+					continue
+				var j := nz * G + nx
+				var d := (gh[i] - gh[j]) / (1.414 if dx != 0 and dz != 0 else 1.0)
+				if d > queda:
+					queda = d
+					melhor = j
+		grecv[i] = -1 if grio[i] == 1 else melhor
+	var idx: Array = range(n)
+	idx.sort_custom(func(a, b): return gh[a] > gh[b])
+	gordem = PackedInt32Array(idx)
+
+
+func _cobertura_cel(i: int) -> float:
+	# média de 4 amostras do mapa de vida dentro da célula
+	var x := _cel_x(i)
+	var z := _cel_z(i)
+	var c := AREA / G * 0.25
+	return (vida_em(x - c, z - c) + vida_em(x + c, z - c) + vida_em(x - c, z + c) + vida_em(x + c, z + c)) * 0.25
+
+
+## A chuva: a água que não infiltra escorre morro abaixo; no solo exposto ela arranca terra; a vegetação no caminho
+## segura parte da terra; o que chega a uma célula de rio entra no trecho correspondente.
+func _simula_chuva(intensidade: float, calibrar := false) -> PackedFloat32Array:
+	var n := G * G
+	var aporte := PackedFloat32Array()
+	aporte.resize(TRECHOS)
+	var sed_in := PackedFloat32Array()
+	sed_in.resize(n)
+	var cob := PackedFloat32Array()
+	cob.resize(n)
+	for i in n:
+		cob[i] = _cobertura_cel(i)
+		gq[i] = intensidade * (1.0 - 0.85 * cob[i])    # o que não infiltrou
+	for i in gordem:
+		var r := grecv[i]
+		var q := gq[i]
+		var inclin := 0.0
+		if r >= 0:
+			inclin = maxf(0.0, gh[i] - gh[r]) / (AREA / G)
+		var exposto := (1.0 - cob[i]) * (1.0 - cob[i])
+		var erosao := 0.02 * sqrt(q) * (0.15 + inclin) * exposto
+		var s := (sed_in[i] + erosao) * (1.0 - 0.8 * cob[i])   # a vegetação filtra a enxurrada
+		gsed[i] = s
+		if grio[i] == 1 or r < 0:
+			aporte[gtrecho[i]] += s
+			continue
+		gq[r] += q
+		sed_in[r] += s
+	# o rio leva a terra de montante para jusante; cada trecho recebe a de cima e a das próprias margens
+	var acumulado := PackedFloat32Array()
+	acumulado.resize(TRECHOS)
+	var carga := 0.0
+	for t in TRECHOS:
+		carga = carga * 0.93 + aporte[t]   # a terra viaja longe no rio: o que entra em cima chega embaixo
+		acumulado[t] = carga
+	if calibrar:
+		var m := 0.0
+		for t in TRECHOS:
+			m = maxf(m, acumulado[t])
+		escala_sed = 1.0 / maxf(m, 1e-6)
+		for i in n:
+			smax_ref = maxf(smax_ref, gsed[i])
+	for t in TRECHOS:
+		turb[t] = clampf(acumulado[t] * escala_sed, 0.0, 1.0)
+	return aporte
+
+
+func _atualiza_rio() -> void:
+	for t in TRECHOS:
+		img_turb.set_pixel(t, 0, Color(turb[t], 0, 0))
+	tex_turb.update(img_turb)
+
+
+# ---------- plantar ----------
+func _confirma_plantio(p: Vector2) -> void:
+	if mudas <= 0:
+		_frase("Acabaram as mudas deste ano. Aperte Chover para ver o resultado.")
+		return
+	if absf(p.x) > JOGO + 4 or absf(p.y) > JOGO + 4:
+		_frase("Plante dentro do vale.")
+		return
+	var h := altura(p.x, p.y)
+	if h < NIVEL + 0.25:
+		_frase("Aqui é água. Plante na margem.")
+		return
+	mudas -= 1
+	plantios_ano.append(p)
+	_pinta_alvo(p, RAIO_MUDA)
+	# a muda aparece na hora; a mata em volta cresce ano a ano
+	var muda := MeshInstance3D.new()
+	muda.mesh = malha("q/CommonTree_5")
+	add_child(muda)
+	muda.position = Vector3(p.x, h - 0.05, p.y)
+	muda.rotation.y = randf() * TAU
+	var e := 2.6 / maxf(muda.mesh.get_aabb().size.y, 0.01)
+	muda.scale = Vector3.ONE * 0.01
+	create_tween().tween_property(muda, "scale", Vector3.ONE * e, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	mudas_nos.append(muda)
+	_explosao(Vector3(p.x, h + 0.6, p.y))
+	previa.visible = false
+	previa_pos = Vector2(INF, INF)
+	_frase("Muda plantada. A mata em volta cresce a cada ano." if mudas > 0 else "Mudas deste ano plantadas. Aperte Chover.")
+	_atualiza_hud()
+
+
+func _pinta_alvo(c: Vector2, r: float) -> void:
+	var pxm := RES / AREA
+	var cx := (c.x / AREA + 0.5) * RES
+	var cz := (c.y / AREA + 0.5) * RES
+	var fora := (r + 6.0) * pxm
+	for pz in range(maxi(0, int(cz - fora)), mini(RES, int(cz + fora) + 1)):
+		for px in range(maxi(0, int(cx - fora)), mini(RES, int(cx + fora) + 1)):
+			var i := pz * RES + px
+			var d := Vector2(px + 0.5 - cx, pz + 0.5 - cz).length() / pxm
+			var b := int(sstep(r, r - 5.0, d + ruido[i] * 5.0 + borda[i] * 3.0) * 250.0)
+			if b > alvo[i]:
+				alvo[i] = b
+
+
+## Um ano de crescimento: a cobertura anda em direção ao alvo das mudas.
+func _cresce() -> void:
+	var mudou := false
+	for i in RES * RES:
+		if alvo[i] > vida[i]:
+			vida[i] = mini(alvo[i], vida[i] + CRESCE_ANO)
+			ladrilhos_sujos[(i / RES / LAD) * (RES / LAD) + (i % RES) / LAD] = true
+			mudou = true
+	if mudou:
+		img_vida.set_data(RES, RES, false, Image.FORMAT_R8, vida)
+		tex_vida.update(img_vida)
+		_confere_plantas()
+
+
+# ---------- turnos ----------
+func _guarda_ano() -> void:
+	foto_ano = {"vida": vida.duplicate(), "alvo": alvo.duplicate(), "mudas": mudas, "turb": turb.duplicate(), "n_mudas": mudas_nos.size()}
+	plantios_ano.clear()
+
+
+func tentar_de_novo() -> void:
+	vida = foto_ano.vida.duplicate()
+	alvo = foto_ano.alvo.duplicate()
+	mudas = foto_ano.mudas
+	turb = foto_ano.turb.duplicate()
+	while mudas_nos.size() > foto_ano.n_mudas:
+		mudas_nos.pop_back().queue_free()
+	img_vida.set_data(RES, RES, false, Image.FORMAT_R8, vida)
+	tex_vida.update(img_vida)
+	ladrilhos_sujos[-1] = true
+	_confere_plantas()
+	_atualiza_rio()
+	enxurrada.visible = false
+	plantios_ano.clear()
+	fase = Fase.AGIR
+	_frase("O vale voltou ao começo do ano %d. Escolha de novo onde plantar." % ano)
+	_atualiza_hud()
+
+
+func chover() -> void:
+	if fase != Fase.AGIR:
+		return
+	fase = Fase.CHOVENDO
+	turb_ant = turb.duplicate()
+	previa.visible = false
+	_cresce()
+	var aporte := _simula_chuva(CHUVA_FORTE if ano == ANOS else 1.0)
+	_desenha_enxurrada()
+	chuva_t = 0.0
+	chuva_pt.emitting = true
+	_atualiza_hud()
+	_frase("Chovendo...")
+	# o rio muda de cor no meio da chuva
+	get_tree().create_timer(1.6).timeout.connect(_atualiza_rio)
+	get_tree().create_timer(3.6).timeout.connect(_fim_da_chuva.bind(aporte))
+
+
+func _fim_da_chuva(aporte: PackedFloat32Array) -> void:
+	chuva_pt.emitting = false
+	historico.append(turb[TRECHOS - 1])
+	_frase(_frase_resultado(aporte))
+	if ano >= ANOS:
+		fase = Fase.FIM
+		_frase(_frase_fim())
+	else:
+		fase = Fase.RESULTADO
+	_atualiza_hud()
+
+
+func proximo_ano() -> void:
+	if fase != Fase.RESULTADO:
+		return
+	ano += 1
+	# a mata adulta vira fonte de sementes: o estoque cresce com a terra coberta
+	mudas = 2 + int(_terra_coberta() * 5.0)
+	enxurrada.visible = false
+	_guarda_ano()
+	fase = Fase.AGIR
+	_frase("Ano %d. Você tem %d mudas." % [ano, mudas])
+	_atualiza_hud()
+
+
+## Testes de calibração: planta sozinho a cada ano, com uma estratégia (--estrategia=montante | jusante | acaso).
+func _planta_auto(estrategia: String, rng: RandomNumberGenerator) -> void:
+	var cands: Array = []
+	if estrategia == "acaso":
+		for k in 200:
+			cands.append(Vector2(rng.randf_range(-JOGO, JOGO), rng.randf_range(-JOGO, JOGO)))
+	else:
+		# como um aluno que lê o mapa da enxurrada: primeiro onde a água marrom entra no rio, depois onde ela nasce
+		_simula_chuva(1.0)
+		var entradas: Array = []
+		var fontes: Array = []
+		for i in G * G:
+			var r := grecv[i]
+			if gsed[i] <= 0.0 or absf(_cel_x(i)) > JOGO or absf(_cel_z(i)) > JOGO or grio[i] == 1:
+				continue
+			var item := [gtrecho[i], gsed[i], Vector2(_cel_x(i), _cel_z(i))]
+			if r >= 0 and grio[r] == 1:
+				entradas.append(item)
+			else:
+				fontes.append(item)
+		var ordem := func(a, b):
+			if a[0] != b[0]:
+				return a[0] < b[0] if estrategia == "montante" else a[0] > b[0]
+			return a[1] > b[1]
+		entradas.sort_custom(ordem)
+		fontes.sort_custom(func(a, b): return a[1] > b[1])
+		for pt in entradas + fontes:
+			cands.append(pt[2])
+	var feitos := 0
+	for p in cands:
+		if mudas <= 0:
+			break
+		if vida_em(p.x, p.y) > 0.5 or alvo[_px(p.y) * RES + _px(p.x)] > 150:
+			continue   # já coberto ou já plantado
+		_confirma_plantio(p)
+		feitos += 1
+
+
+func _chover_direto(n: int) -> void:   # testes: N anos seguidos sem animação
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var est: String = args.get("estrategia", "")
+	var linha := ""
+	for k in n:
+		if est != "":
+			_planta_auto(est, rng)
+		turb_ant = turb.duplicate()
+		_cresce()
+		var aporte := _simula_chuva(CHUVA_FORTE if ano == ANOS else 1.0)
+		historico.append(turb[TRECHOS - 1])
+		_frase(_frase_resultado(aporte))
+		linha += "%d " % _trechos_limpos()
+		if k < n - 1:
+			ano += 1
+			mudas = 2 + int(_terra_coberta() * 5.0)
+			_guarda_ano()
+	_atualiza_rio()
+	_desenha_enxurrada()
+	fase = Fase.RESULTADO
+	_atualiza_hud()
+	print("TESTE %s anos=%d limpos=%d/16 coberta=%.0f%% limpos_por_ano=[%s]" % [est, n, _trechos_limpos(), _terra_coberta() * 100.0, linha])
+	var ap := _simula_chuva(1.0)
+	print("  turb=", Array(turb).map(func(v): return snappedf(v, 0.01)))
+	print("  aporte=", Array(ap).map(func(v): return snappedf(v * escala_sed, 0.01)))
+
+
+func _terra_coberta() -> float:
+	var tot := 0.0
+	var k := 0
+	var lim := _px(JOGO)
+	var ini := _px(-JOGO)
+	for pz in range(ini, lim, 4):
+		for px in range(ini, lim, 4):
+			tot += vida[pz * RES + px]
+			k += 1
+	return tot / maxf(k, 1) / 255.0
+
+
+# ---------- frases (6º ano, com as palavras do caderno) ----------
+func _frase_resultado(aporte: PackedFloat32Array) -> String:
+	var saida := turb[TRECHOS - 1]
+	var antes := turb_ant[TRECHOS - 1]
+	# de onde veio a terra: metade de cima (oeste, montante) ou de baixo (leste, jusante)?
+	var cima := 0.0
+	var baixo := 0.0
+	for t in TRECHOS:
+		if t < TRECHOS / 2:
+			cima += aporte[t]
+		else:
+			baixo += aporte[t]
+	var plantou_baixo := false
+	var plantou_cima := false
+	for p in plantios_ano:
+		if p.x > 0.0:
+			plantou_baixo = true
+		else:
+			plantou_cima = true
+	if _venceu():
+		return "O rio está limpo do começo ao fim do vale. A mata está segurando a terra."
+	if plantou_baixo and not plantou_cima and cima > baixo:
+		return "A lama vem de rio acima: lá a encosta e as margens continuam sem proteção, e a terra desce até aqui."
+	if saida < antes - 0.08:
+		return "Menos terra chegou ao rio este ano. A chuva ainda leva terra onde o solo está exposto."
+	if plantios_ano.is_empty():
+		return "Sem proteção, a chuva levou a terra da encosta para o rio, e ele ficou barrento."
+	return "A chuva levou a terra do solo exposto para o rio. A mata nova ainda é pequena; ela cresce a cada ano."
+
+
+func _trechos_limpos() -> int:
+	var n := 0
+	for t in TRECHOS:
+		if turb[t] < SAIDA_LIMPA:
+			n += 1
+	return n
+
+
+func _venceu() -> bool:
+	return _trechos_limpos() == TRECHOS
+
+
+func _frase_fim() -> String:
+	if _venceu():
+		return "Fim dos 12 anos. Com a encosta e a mata ciliar de volta, a chuva parou de levar a terra e o rio chegou limpo à saída do vale."
+	return "Fim dos 12 anos. O rio ainda chega barrento à saída do vale: rio acima, a chuva continua levando terra. Tente começar pela encosta e pelas margens de cima."
+
+
+# ---------- luz, céu, terreno, água ----------
+func _luz_e_ceu() -> void:
+	sol = DirectionalLight3D.new()
+	sol.rotation_degrees = Vector3(-36, -128, 0)
+	sol.light_color = Color("ffdcae")
+	sol.light_energy = 1.7
+	sol.shadow_enabled = true
+	sol.shadow_blur = 1.6
+	sol.directional_shadow_max_distance = 280.0
+	if LEVE:
+		RenderingServer.directional_shadow_atlas_set_size(2048, true)
+		sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		sol.directional_shadow_max_distance = 200.0
+	add_child(sol)
+	env = Environment.new()
+	var ceu := ProceduralSkyMaterial.new()
+	ceu.sky_top_color = Color("5b8fca")
+	ceu.sky_horizon_color = Color("ecdcbc")
+	ceu.ground_horizon_color = Color("ecdcbc")
+	ceu.ground_bottom_color = Color("6d5a44")
+	var sky := Sky.new()
+	sky.sky_material = ceu
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.9
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_exposure = 1.05
+	env.ssao_enabled = true
+	env.ssao_radius = 2.5
+	env.ssao_intensity = 1.6
+	env.glow_enabled = not LEVE
+	env.glow_intensity = 0.35
+	env.glow_bloom = 0.04
+	env.fog_enabled = true
+	env.fog_light_color = Color("e6d8bd")
+	env.fog_density = 0.0011
+	env.fog_aerial_perspective = 0.15
+	env.adjustment_enabled = true
+	env.adjustment_saturation = 1.22
+	env.adjustment_contrast = 1.05
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+
+
+func _terreno() -> void:
+	var n := int(AREA / PASSO)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for iz in n + 1:
+		for ix in n + 1:
+			var x := -AREA / 2.0 + ix * PASSO
+			var z := -AREA / 2.0 + iz * PASSO
+			st.set_uv(Vector2(x, z))
+			st.add_vertex(Vector3(x, altura(x, z), z))
+	for iz in n:
+		for ix in n:
+			var a := iz * (n + 1) + ix
+			st.add_index(a)
+			st.add_index(a + 1)
+			st.add_index(a + n + 1)
+			st.add_index(a + 1)
+			st.add_index(a + n + 2)
+			st.add_index(a + n + 1)
+	st.generate_normals()
+	st.generate_tangents()
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	var m := ShaderMaterial.new()
+	m.shader = SH_TERRENO
+	m.set_shader_parameter("tex_seco", load("res://assets/texturas/cracked_red_ground_cor.jpg"))
+	m.set_shader_parameter("tex_lama", load("res://assets/texturas/brown_mud_02_cor.jpg"))
+	m.set_shader_parameter("tex_grama", load("res://assets/texturas/leafy_grass_cor.jpg"))
+	m.set_shader_parameter("tex_mata", load("res://assets/texturas/forest_floor_cor.jpg"))
+	m.set_shader_parameter("nor_seco", load("res://assets/texturas/cracked_red_ground_normal.jpg"))
+	m.set_shader_parameter("nor_grama", load("res://assets/texturas/leafy_grass_normal.jpg"))
+	m.set_shader_parameter("mapa_vida", tex_vida)
+	m.set_shader_parameter("mapa_ruido", tex_ruido)
+	m.set_shader_parameter("area", AREA)
+	m.set_shader_parameter("nivel_agua", NIVEL)
+	m.set_shader_parameter("simples", LEVE)
+	mi.material_override = m
+	add_child(mi)
+
+
+func _agua() -> void:
+	var pl := PlaneMesh.new()
+	pl.size = Vector2(AREA, AREA)
+	var mi := MeshInstance3D.new()
+	mi.mesh = pl
+	mi.position.y = NIVEL
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mat_agua = ShaderMaterial.new()
+	mat_agua.shader = SH_AGUA
+	var ondas := NoiseTexture2D.new()
+	ondas.seamless = true
+	ondas.as_normal_map = true
+	ondas.bump_strength = 6.0
+	ondas.width = 256
+	ondas.height = 256
+	var fn := FastNoiseLite.new()
+	fn.frequency = 0.03
+	ondas.noise = fn
+	mat_agua.set_shader_parameter("ondas", ondas)
+	mat_agua.set_shader_parameter("mapa_relevo", tex_relevo)
+	mat_agua.set_shader_parameter("turbidez", tex_turb)
+	mat_agua.set_shader_parameter("area", AREA)
+	mat_agua.set_shader_parameter("alt_min", ALT_MIN)
+	mat_agua.set_shader_parameter("alt_max", ALT_MAX)
+	mat_agua.set_shader_parameter("nivel", NIVEL)
+	mi.material_override = mat_agua
+	add_child(mi)
+
+
+# ---------- vegetação (instanciada, crescimento na placa de vídeo) ----------
+func _acha_malha(n: Node) -> MeshInstance3D:
+	if n is MeshInstance3D:
+		return n
+	for c in n.get_children():
+		var r := _acha_malha(c)
+		if r:
+			return r
+	return null
+
+
+func malha(nome: String) -> Mesh:
+	if cache_malhas.has(nome):
+		return cache_malhas[nome]
+	var arq := "res://assets/quaternius/%s.gltf" % nome.substr(2)
+	var cena: Node = (load(arq) as PackedScene).instantiate()
+	var mi := _acha_malha(cena)
+	var m: Mesh = mi.mesh.duplicate()
+	for i in m.get_surface_count():
+		var orig := mi.get_active_material(i)
+		var cor := Color(1, 1, 1)
+		var nm := ""
+		var tex: Texture2D = null
+		var recorte := false
+		if orig is BaseMaterial3D:
+			var bm := orig as BaseMaterial3D
+			cor = bm.albedo_color
+			nm = orig.resource_name.to_lower()
+			tex = bm.albedo_texture
+			recorte = bm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
+			if nm.contains("leaves_twistedtree"):
+				tex = load("res://assets/quaternius/Leaves_NormalTree_C.png")
+		var duro := nm.contains("wood") or nm.contains("bark") or nm.contains("trunk") or nm.contains("stone") or nm.contains("rock")
+		var sm := ShaderMaterial.new()
+		sm.shader = SH_FOLHA
+		sm.set_shader_parameter("cor", cor)
+		sm.set_shader_parameter("flexivel", 0.12 if duro else 1.0)
+		sm.set_shader_parameter("usa_tex", tex != null)
+		if tex:
+			sm.set_shader_parameter("tex", tex)
+		sm.set_shader_parameter("recorte", 0.5 if recorte else 0.0)
+		m.surface_set_material(i, sm)
+	cena.free()
+	cache_malhas[nome] = m
+	return m
+
+
+func _ladrilho(idx: int) -> int:
+	return (idx / RES / LAD) * (RES / LAD) + (idx % RES) / LAD
+
+
+func _grupo(nomes: Array, total: int, alt: Vector2, lim: Vector2, inv: bool, rng: RandomNumberGenerator, longe_rio: float, vel: float, sombra: bool, tinta: float) -> void:
+	var por := int(ceil(float(total) / nomes.size()))
+	for nome in nomes:
+		var m := malha(nome)
+		var aabb := m.get_aabb()
+		var lista: Array = []
+		var tentativas := 0
+		while lista.size() < por and tentativas < por * 30:
+			tentativas += 1
+			var x := rng.randf_range(-JOGO - 18, JOGO + 18)
+			var z := rng.randf_range(-JOGO - 18, JOGO + 18)
+			var h := altura(x, z)
+			if h < NIVEL + 0.35 or dist_rio(x, z) < longe_rio:
+				continue
+			var idx := _px(z) * RES + _px(x)
+			if longe_rio > 3.0 and ruido[idx] < -0.15:
+				continue
+			var esc := rng.randf_range(alt.x, alt.y) / maxf(aabb.size.y, 0.7 * maxf(aabb.size.x, aabb.size.z))
+			lista.append({"pos": Vector3(x, h - aabb.position.y * esc - 0.05, z), "rot": rng.randf() * TAU, "esc": esc,
+				"idx": idx, "lim": int(rng.randf_range(lim.x, lim.y) * 255.0), "atraso": rng.randf() * (1.6 if longe_rio > 3.0 else 0.6)})
+		var n := lista.size()
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.use_custom_data = true
+		mm.mesh = m
+		mm.instance_count = n
+		var g := {"mm": mm, "inv": inv, "vel": vel, "idx": PackedInt32Array(), "lim": PackedByteArray(),
+			"alvo": PackedByteArray(), "atraso": PackedFloat32Array(), "ladrilhos": {}}
+		g.idx.resize(n)
+		g.lim.resize(n)
+		g.alvo.resize(n)
+		g.atraso.resize(n)
+		for i in n:
+			var it: Dictionary = lista[i]
+			mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, it.rot).scaled(Vector3.ONE * it.esc), it.pos))
+			var b := rng.randf_range(1.0 - tinta, 1.0 + tinta)
+			mm.set_instance_color(i, Color(b * rng.randf_range(0.97, 1.06), b, b * rng.randf_range(0.85, 1.0)))
+			g.idx[i] = it.idx
+			g.lim[i] = it.lim
+			g.atraso[i] = it.atraso
+			var v: int = vida[it.idx]
+			var vis: bool = (v < it.lim) if inv else (v > it.lim)
+			g.alvo[i] = 1 if vis else 0
+			mm.set_instance_custom_data(i, Color(-100.0, 1.0 if vis else 0.0, 1.0, 0.0))
+			var lad: int = _ladrilho(it.idx)
+			if not g.ladrilhos.has(lad):
+				g.ladrilhos[lad] = PackedInt32Array()
+			g.ladrilhos[lad].append(i)
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if sombra else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mmi)
+		grupos.append(g)
+
+
+func _vegetacao() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var dens := 0.45 if LEVE else 1.0
+	_grupo(["q/Grass_Common_Tall", "q/Grass_Common_Short", "q/Grass_Wispy_Tall", "q/Clover_2", "q/Fern_1"], int(6500 * dens), Vector2(1.1, 1.9) * (1.2 if LEVE else 1.0), Vector2(0.22, 0.5), false, rng, 0.0, 2.2, false, 0.12)
+	_grupo(["q/Flower_3_Group", "q/Flower_4_Group", "q/Bush_Common_Flowers"], int(600 * (0.7 if LEVE else 1.0)), Vector2(0.35, 0.55), Vector2(0.45, 0.7), false, rng, 0.0, 1.8, false, 0.05)
+	_grupo(["q/Bush_Common", "q/Bush_Common_Flowers", "q/Plant_1"], 440, Vector2(1.3, 2.6), Vector2(0.55, 0.8), false, rng, 1.0, 1.4, true, 0.1)
+	_grupo(["q/CommonTree_1", "q/CommonTree_2", "q/CommonTree_3", "q/CommonTree_4", "q/CommonTree_5"], 320, Vector2(8.0, 13.0), Vector2(0.72, 0.93), false, rng, 4.0, 0.9, true, 0.15)
+	_grupo(["q/DeadTree_1", "q/DeadTree_2", "q/DeadTree_3"], 45, Vector2(5.0, 8.0), Vector2(0.25, 0.45), true, rng, 4.0, 1.2, true, 0.08)
+	_grupo(["q/Rock_Medium_1", "q/Rock_Medium_2", "q/Rock_Medium_3", "q/Pebble_Round_1", "q/Pebble_Round_2"], 90, Vector2(0.5, 1.2), Vector2(2.0, 2.0), true, rng, 0.0, 1.0, true, 0.08)
+
+
+func _confere_plantas() -> void:
+	var todos := ladrilhos_sujos.has(-1)
+	for g in grupos:
+		var mm: MultiMesh = g.mm
+		var inv: bool = g.inv
+		var idx: PackedInt32Array = g.idx
+		var lim: PackedByteArray = g.lim
+		var al: PackedByteArray = g.alvo
+		var lads: Array = g.ladrilhos.keys() if todos else ladrilhos_sujos.keys()
+		for lad in lads:
+			if not g.ladrilhos.has(lad):
+				continue
+			for i in g.ladrilhos[lad]:
+				var v := vida[idx[i]]
+				var a := 1 if ((v < lim[i]) if inv else (v > lim[i])) else 0
+				if a != al[i]:
+					al[i] = a
+					mm.set_instance_custom_data(i, Color(tempo, float(a), g.vel, g.atraso[i] if a == 1 else 0.0))
+		g.alvo = al
+	ladrilhos_sujos.clear()
+
+
+# ---------- chuva e enxurrada ----------
+func _material_particula(cor: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.vertex_color_use_as_albedo = true
+	m.albedo_color = cor
+	return m
+
+
+func _chuva() -> void:
+	chuva_pt = CPUParticles3D.new()
+	chuva_pt.emitting = false
+	chuva_pt.amount = 900 if not LEVE else 400
+	chuva_pt.lifetime = 0.9
+	chuva_pt.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	chuva_pt.emission_box_extents = Vector3(JOGO + 10, 1, JOGO + 10)
+	chuva_pt.position = Vector3(0, 40, 0)
+	chuva_pt.direction = Vector3(0.15, -1, 0)
+	chuva_pt.spread = 3
+	chuva_pt.gravity = Vector3(0, -30, 0)
+	chuva_pt.initial_velocity_min = 30
+	chuva_pt.initial_velocity_max = 38
+	var q := QuadMesh.new()
+	q.size = Vector2(0.08, 1.6)
+	var m := _material_particula(Color(0.8, 0.86, 0.95, 0.45))
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	q.material = m
+	chuva_pt.mesh = q
+	add_child(chuva_pt)
+	enxurrada = MeshInstance3D.new()
+	var em := StandardMaterial3D.new()
+	em.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	em.vertex_color_use_as_albedo = true
+	em.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	em.cull_mode = BaseMaterial3D.CULL_DISABLED
+	enxurrada.material_override = em
+	enxurrada.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(enxurrada)
+
+
+## Linhas da enxurrada: marrom onde a água leva terra, azul onde está limpa; mais larga onde junta mais água.
+func _desenha_enxurrada() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var qmax := 0.0
+	var smax := 0.0
+	for i in G * G:
+		qmax = maxf(qmax, gq[i])
+		smax = maxf(smax, gsed[i])
+	smax = maxf(smax, 1e-6)
+	for i in G * G:
+		var r := grecv[i]
+		if r < 0 or gq[i] < 5.0:
+			continue
+		var a := Vector3(_cel_x(i), gh[i] + 0.35, _cel_z(i))
+		var b := Vector3(_cel_x(r), gh[r] + 0.35, _cel_z(r))
+		var dir := (b - a)
+		dir.y = 0
+		var lado := Vector3(-dir.z, 0, dir.x).normalized() * clampf(0.2 + sqrt(gq[i] / maxf(qmax, 1.0)) * 1.2, 0.2, 1.4)
+		# marrom onde a água leva terra, azul onde está limpa (a régua é a maior carga do vale degradado)
+		var carga := clampf(gsed[i] / (0.12 * (smax_ref if smax_ref > 0.0 else smax)), 0.0, 1.0)
+		var cor := Color(0.04, 0.32, 0.78, 0.9).lerp(Color(0.36, 0.17, 0.04, 0.95), carga)
+		for v in [a - lado, a + lado, b + lado, a - lado, b + lado, b - lado]:
+			st.set_color(cor)
+			st.add_vertex(v)
+	enxurrada.mesh = st.commit()
+	enxurrada.visible = true
+
+
+func _explosao(p: Vector3) -> void:
+	var pt := CPUParticles3D.new()
+	pt.one_shot = true
+	pt.amount = 40
+	pt.lifetime = 1.2
+	pt.explosiveness = 0.92
+	pt.direction = Vector3.UP
+	pt.spread = 65
+	pt.initial_velocity_min = 3.0
+	pt.initial_velocity_max = 7.0
+	pt.gravity = Vector3(0, -9.0, 0)
+	pt.scale_amount_min = 0.25
+	pt.scale_amount_max = 0.5
+	var q := QuadMesh.new()
+	q.material = _material_particula(Color(1, 1, 1, 1))
+	pt.mesh = q
+	var ini := Gradient.new()
+	ini.set_color(0, Color("6fae4a"))
+	ini.set_color(1, Color("a7d46a"))
+	ini.add_point(0.75, Color("8a6a46"))
+	pt.color_initial_ramp = ini
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 1))
+	fade.set_color(1, Color(1, 1, 1, 0))
+	pt.color_ramp = fade
+	pt.position = p
+	add_child(pt)
+	pt.emitting = true
+	get_tree().create_timer(2.5).timeout.connect(pt.queue_free)
+
+
+# ---------- prévia do plantio ----------
+func _previa() -> void:
+	previa = MeshInstance3D.new()
+	var tor := TorusMesh.new()
+	tor.inner_radius = RAIO_MUDA - 0.35
+	tor.outer_radius = RAIO_MUDA
+	tor.rings = 48
+	previa.mesh = tor
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color("f9c418")
+	m.no_depth_test = true
+	previa.material_override = m
+	previa.visible = false
+	add_child(previa)
+
+
+func _toque(pos: Vector2) -> void:
+	if fase != Fase.AGIR:
+		return
+	var hit: Variant = _acha_chao(camera.project_ray_origin(pos), camera.project_ray_normal(pos))
+	if hit == null:
+		return
+	var p := Vector2(hit.x, hit.z)
+	# segundo toque perto da prévia confirma; longe dela, a prévia muda de lugar
+	if previa.visible and p.distance_to(previa_pos) < 4.0:
+		_confirma_plantio(previa_pos)
+		return
+	previa_pos = p
+	previa.position = Vector3(p.x, altura(p.x, p.y) + 0.4, p.y)
+	previa.visible = true
+	var perto := dist_rio(p.x, p.y) < 14.0
+	_frase(("Aqui é margem do rio. " if perto else "") + "Toque de novo no círculo para plantar aqui.")
+
+
+# ---------- câmera ----------
+func _camera() -> void:
+	camera = Camera3D.new()
+	camera.fov = 30.0
+	camera.far = 900.0
+	attrs = CameraAttributesPractical.new()
+	attrs.dof_blur_far_enabled = true
+	attrs.dof_blur_near_enabled = true
+	attrs.dof_blur_amount = 0.05
+	camera.attributes = attrs
+	add_child(camera)
+	_posiciona_camera()
+
+
+func _posiciona_camera() -> void:
+	var el := deg_to_rad(ELEV)
+	var off := Vector3(sin(yaw), 0, cos(yaw)) * cos(el) * dist + Vector3.UP * sin(el) * dist
+	var al := pivo + Vector3(0, 2, 0)
+	if tremor > 0.0:
+		al += Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * tremor
+	camera.position = al + off
+	camera.look_at(al)
+	attrs.dof_blur_far_distance = dist + 18.0
+	attrs.dof_blur_far_transition = 70.0
+	attrs.dof_blur_near_distance = dist - 35.0
+	attrs.dof_blur_near_transition = 20.0
+
+
+func girar(s: int) -> void:
+	yaw_alvo += deg_to_rad(45.0) * s
+
+
+func _arrasta(rel: Vector2) -> void:
+	var r := camera.global_transform.basis.x
+	r.y = 0
+	r = r.normalized()
+	var f := -camera.global_transform.basis.z
+	f.y = 0
+	f = f.normalized()
+	pivo_alvo += (-r * rel.x + f * rel.y) * dist * 0.0016
+	pivo_alvo.x = clampf(pivo_alvo.x, -JOGO, JOGO)
+	pivo_alvo.z = clampf(pivo_alvo.z, -JOGO, JOGO)
+
+
+func _acha_chao(o: Vector3, d: Vector3) -> Variant:
+	var t := 1.0
+	var ant := 0.0
+	while t < 700.0:
+		var p := o + d * t
+		if p.y < altura(p.x, p.z):
+			var a := ant
+			var b := t
+			for k in 18:
+				var m := (a + b) * 0.5
+				var q := o + d * m
+				if q.y < altura(q.x, q.z):
+					b = m
+				else:
+					a = m
+			return o + d * b
+		ant = t
+		t += 1.0
+	return null
+
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if ev is InputEventScreenTouch:
+		if ev.pressed:
+			toques[ev.index] = ev.position
+		else:
+			toques.erase(ev.index)
+		if toques.size() >= 2:
+			moveu = true
+			pinca_ant = 0.0
+	elif ev is InputEventScreenDrag:
+		toques[ev.index] = ev.position
+		if toques.size() >= 2:
+			var k: Array = toques.keys()
+			var d: float = (toques[k[0]] as Vector2).distance_to(toques[k[1]])
+			if pinca_ant > 0.0:
+				dist_alvo = clampf(dist_alvo * pinca_ant / d, 45.0, 160.0)
+			pinca_ant = d
+	elif ev is InputEventMouseButton:
+		if ev.button_index == MOUSE_BUTTON_WHEEL_UP and ev.pressed:
+			dist_alvo = clampf(dist_alvo * 0.9, 45.0, 160.0)
+		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN and ev.pressed:
+			dist_alvo = clampf(dist_alvo * 1.1, 45.0, 160.0)
+		elif ev.button_index == MOUSE_BUTTON_LEFT:
+			if ev.pressed:
+				arrastando = true
+				moveu = false
+				toque_ini = ev.position
+			else:
+				arrastando = false
+				if not moveu and toques.size() < 2:
+					_toque(ev.position)
+	elif ev is InputEventMouseMotion and arrastando:
+		if ev.position.distance_to(toque_ini) > 10.0:
+			moveu = true
+		if moveu and toques.size() < 2:
+			_arrasta(ev.relative)
+	elif ev is InputEventMagnifyGesture:
+		dist_alvo = clampf(dist_alvo / ev.factor, 45.0, 160.0)
+	elif ev is InputEventKey and ev.pressed and not ev.echo:
+		if ev.keycode == KEY_Q:
+			girar(-1)
+		elif ev.keycode == KEY_E:
+			girar(1)
+
+
+# ---------- interface ----------
+func _estilo(fundo: Color, bord: Color) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = fundo
+	s.border_color = bord
+	s.set_border_width_all(3)
+	s.set_corner_radius_all(14)
+	s.content_margin_left = 16
+	s.content_margin_right = 16
+	s.content_margin_top = 10
+	s.content_margin_bottom = 10
+	return s
+
+
+func _botao(txt: String, f: Callable) -> Button:
+	var b := Button.new()
+	b.text = txt
+	b.custom_minimum_size = Vector2(52, 52)
+	b.add_theme_font_size_override("font_size", 19)
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(k, Color("1d1c24"))
+	b.add_theme_color_override("font_disabled_color", Color("6b6870"))
+	b.add_theme_stylebox_override("normal", _estilo(Color("f9c418"), Color("1d1c24")))
+	b.add_theme_stylebox_override("hover", _estilo(Color("ffd84a"), Color("1d1c24")))
+	b.add_theme_stylebox_override("pressed", _estilo(Color("e0b010"), Color("1d1c24")))
+	b.add_theme_stylebox_override("disabled", _estilo(Color("cfcac0"), Color("8c8890")))
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.pressed.connect(f)
+	return b
+
+
+func _interface() -> void:
+	var cl := CanvasLayer.new()
+	add_child(cl)
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cl.add_child(raiz)
+	var painel := PanelContainer.new()
+	painel.add_theme_stylebox_override("panel", _estilo(Color(0.114, 0.11, 0.141, 0.92), Color("f9c418")))
+	painel.position = Vector2(16, 16)
+	painel.custom_minimum_size = Vector2(520, 0)
+	painel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var vb := VBoxContainer.new()
+	painel.add_child(vb)
+	lbl_titulo = Label.new()
+	lbl_titulo.add_theme_color_override("font_color", Color("f9c418"))
+	lbl_titulo.add_theme_font_size_override("font_size", 15)
+	vb.add_child(lbl_titulo)
+	lbl_frase = Label.new()
+	lbl_frase.add_theme_color_override("font_color", Color("ffffff"))
+	lbl_frase.add_theme_font_size_override("font_size", 19)
+	lbl_frase.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl_frase.custom_minimum_size = Vector2(488, 0)
+	vb.add_child(lbl_frase)
+	lbl_estado = Label.new()
+	lbl_estado.add_theme_color_override("font_color", Color("a7e08a"))
+	lbl_estado.add_theme_font_size_override("font_size", 17)
+	vb.add_child(lbl_estado)
+	raiz.add_child(painel)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 10)
+	hb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	hb.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	hb.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	hb.offset_right = -16
+	hb.offset_bottom = -16
+	hb.add_child(_botao("<", func(): girar(-1)))
+	hb.add_child(_botao(">", func(): girar(1)))
+	btn_de_novo = _botao("Tentar de novo", tentar_de_novo)
+	btn_proximo = _botao("Próximo ano", proximo_ano)
+	btn_chover = _botao("Chover", chover)
+	hb.add_child(btn_de_novo)
+	hb.add_child(btn_proximo)
+	hb.add_child(btn_chover)
+	raiz.add_child(hb)
+	if args.has("fps"):
+		lbl_fps = Label.new()
+		lbl_fps.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		lbl_fps.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		lbl_fps.offset_right = -16
+		lbl_fps.offset_top = 16
+		lbl_fps.add_theme_font_size_override("font_size", 20)
+		lbl_fps.add_theme_color_override("font_color", Color("ffffff"))
+		lbl_fps.add_theme_color_override("font_outline_color", Color("1d1c24"))
+		lbl_fps.add_theme_constant_override("outline_size", 8)
+		raiz.add_child(lbl_fps)
+
+
+func _escala_interface() -> void:
+	var s := Vector2(get_window().size)
+	var f := maxf(1.0, minf(s.x, s.y) / 600.0)
+	if absf(get_tree().root.content_scale_factor - f) > 0.01:
+		get_tree().root.content_scale_factor = f
+
+
+func _frase(txt: String) -> void:
+	lbl_frase.text = txt
+
+
+func _atualiza_hud() -> void:
+	lbl_titulo.text = "RESTAURAR O VALE · ANO %d DE %d" % [ano, ANOS]
+	var limpo := _trechos_limpos()
+	lbl_estado.text = "Mudas: %d   ·   Terra coberta: %d%%   ·   Rio limpo: %d de %d trechos" % [mudas, int(_terra_coberta() * 100.0), limpo, TRECHOS]
+	btn_chover.visible = fase == Fase.AGIR or fase == Fase.CHOVENDO
+	btn_chover.disabled = fase != Fase.AGIR
+	btn_proximo.visible = fase == Fase.RESULTADO
+	btn_de_novo.visible = fase == Fase.RESULTADO or fase == Fase.FIM
+
+
+# ---------- laço ----------
+func _process(dt: float) -> void:
+	dt = minf(dt, 0.25)
+	tempo += dt
+	RenderingServer.global_shader_parameter_set("agora", tempo)
+	var mv := Vector2.ZERO
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP): mv.y += 1
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): mv.y -= 1
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): mv.x += 1
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): mv.x -= 1
+	if mv != Vector2.ZERO:
+		_arrasta(mv * 600.0 * dt)
+	yaw = lerp_angle(yaw, yaw_alvo, 1.0 - exp(-6.0 * dt))
+	dist = lerpf(dist, dist_alvo, 1.0 - exp(-6.0 * dt))
+	pivo = pivo.lerp(pivo_alvo, 1.0 - exp(-12.0 * dt))
+	tremor = maxf(0.0, tremor - dt)
+	_posiciona_camera()
+	# a chuva escurece a luz e volta ao normal
+	var alvo_luz := 0.55 if fase == Fase.CHOVENDO else 1.7
+	sol.light_energy = lerpf(sol.light_energy, alvo_luz, 1.0 - exp(-3.0 * dt))
+	env.ambient_light_energy = lerpf(env.ambient_light_energy, 0.55 if fase == Fase.CHOVENDO else 0.9, 1.0 - exp(-3.0 * dt))
+	if previa.visible:
+		previa.scale = Vector3.ONE * (1.0 + 0.03 * sin(tempo * 5.0))
+	if lbl_fps:
+		lbl_fps.text = "%d FPS%s" % [Engine.get_frames_per_second(), " · leve" if LEVE else ""]
+	if args.has("foto") and tempo > float(args.get("esperar", "5")):
+		if DisplayServer.get_name() == "headless":   # testes sem tela: não há imagem para salvar
+			get_tree().quit()
+			return
+		get_viewport().get_texture().get_image().save_png(args["foto"])
+		args.erase("foto")
+		get_tree().quit()
