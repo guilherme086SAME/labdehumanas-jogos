@@ -94,7 +94,27 @@ sem profundidade de campo. Dia de 8 a 10 min. Peso estimado: 3 a 5 MB, o mais le
 - **Sem tela de erro dura:** errar só gasta tempo. Precisa de teste para que não vire tentativa e erro.
 - **Para a sessão do PC:** a rotação da câmera já existe na prova de visual; a rosa dos ventos girando junto é nova.
 
+## Teste do visual de maquete (29/11/2026, quadros `m-maquete-geral.png` e `m-maquete-perto.png`)
+
+Feito pela sessão do PC com o Downtown City MegaKit (gratuita): prédios em gesso e madeira clara, ruas em papelão cinza,
+quadras em placa clara, tábua de madeira e cor só nas duas casas-alvo (azul e amarela), com luz alta e desfoque de
+miniatura.
+
+**Lido pela sessão de design:**
+- **O aspecto adulto foi atingido.** A maquete é sóbria, a cor só nos alvos funciona e o desfoque lembra miniatura.
+- **Os prédios altos atrapalham o jogo.** São blocos de 8 a 10 andares. Ao girar a câmera, escondem as ruas e os
+  alvos atrás deles, justamente o que o aluno precisa ver. Proponho prédios baixos (2 a 4 andares) ou câmera mais alta e
+  mais perpendicular ao chão.
+- **Não parece um bairro brasileiro.** É um centro norte-americano. A página já diz que o cenário é fictício; se o
+  professor quiser casas e sobrados mais comuns por aqui, é preciso outro pacote.
+- **As ruas ficaram só uma faixa cinza.** Faltam marcações (faixas, calçadas, nomes) para o índice de ruas e para pistas
+  como "na esquina da praça". Praça, escola e rio, que servem de pontos de referência, não existem no pacote.
+- **As peças de rua do pacote ficaram manchadas** com o material neutro, e a sessão do PC recortou as ruas como faixas.
+
+**Decisão do professor:** seguir com este pacote com esses ajustes, ou testar outro (Medieval Village)?
+
 ## 7. Decisões para o professor
+
 
 **Fechadas em 29/11/2026:** o visual de maquete (materiais neutros, cor só nos alvos) segue **para teste**: a sessão do PC
 renderiza um quadro (`--foto`) com o pacote candidato e o professor decide depois de ver. A ordem dos jogos está

@@ -336,3 +336,22 @@ e das questões oficiais de ENEM e UFRGS, que mostram o que os candidatos realme
 3. **Habilidades da BNCC:** conferidas no texto oficial em 29/11 (seção 1). EF06GE01 e EF06GE11 estão certos;
    sugeridas também EF06GE04 e EF06GE10. E4b mapeado (EM13CHS103, 206, 302, 304, 305, 306). Falta o professor decidir
    se as sugestões entram na coluna de habilidades do mapa.
+
+## Revisão da fatia 1 (29/11/2026, pela sessão de design)
+
+Visto nos quadros `r-ano1.png` e `r-ano12-montante.png` e nos números de calibração enviados pela sessão do PC.
+
+**Funciona:** a frase em português do 6º ano, o contador "Mudas, Terra coberta, Rio limpo", a volta da mata ano a ano e o
+botão "Tentar de novo". O conteúdo do jogo pesa 4,5 MB e o motor 10,1 MB comprimidos, dentro da meta.
+
+**Para ajustar:**
+1. **Teste 1 só passa pela metade.** Começar rio abaixo também vence no fim, só passa cinco anos com o rio sujo. Para o
+   erro "plantar rio abaixo" doer, proponho: uma chuva forte também no ano 6, com a vila alagando se o rio ainda estiver
+   assoreado. Entra junto com a vila e a enxurrada, que ainda não existem.
+2. **O mapa de enxurrada pesa demais na tela.** As linhas marrons e azuis são grossas e cobrem o vale, inclusive onde a
+   mata já voltou (ano 12). Proponho mostrá-las só depois de apertar "Chover" e em "Ler o terreno", mais finas, e
+   com traços diferentes para a limpa e a barrenta, por causa do daltonismo.
+3. **Vitória provisória** (16 trechos limpos) ainda não inclui vila sem alagar nem produtora com pasto, que a página
+   exige. Falta construir.
+4. **O vale ainda é o terreno da prova**, sem serra, estrada, ponte e vila. Antes de o professor jogar, convém ter a vila
+   na saída do rio, para a enchente existir.
