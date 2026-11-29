@@ -155,6 +155,16 @@ O relatório chega ao aluno e diz o que errou e o que reforçar, em material pr�
 **Por que jogar de novo:** terminar com sobra de estoque, aguentar a chuva forte sem nenhum erro registrado, abrir o
 próximo bioma. A progressão (estrelas, revisão dos erros, itens para o Hu) fica para a página da plataforma.
 
+**Como o aluno enxerga o erro.**
+- *Mapa de enxurrada:* as linhas de água ficam marrons onde carregam terra e azuis onde estão limpas.
+- *Tentar de novo com fantasma:* o caminho que a chuva fez no turno errado aparece apagado por cima do novo, para o
+  aluno ver a diferença.
+- *Botão "Por quê?":* abre a frase do caderno que explica a cadeia.
+
+**Núcleo e camadas por fase.** A água e o sedimento valem em todas. Vale do Hu: só isso. Pampa: a cobertura certa da
+encosta é o campo, e a mata fica só na beira do rio. Amazônia: entra a camada de **umidade** (a mata devolve água ao ar
+e alimenta a chuva do turno seguinte); só ali, para não complicar as outras.
+
 **Fases**, cada uma um vale e uma partida:
 
 - **0 · Treino (3 min).** Só plantar. Ensina o toque, a prévia e a regra do rio acima.
@@ -230,12 +240,16 @@ Mesmo vale, mesmos verbos.
 
 ## 7. Decisões para o professor
 
-1. **Encontro 6.2 / E4b, no vale do Hu, começando onde termina *O vale ao longo do tempo*:** aprova?
-2. **Erros da turma:** os do mapa vêm dos distratores do caderno e de hipóteses minhas (dragar o rio, plantar rio
+**Fechadas em 29/11/2026:** encontro 6.2 / E4b no vale do Hu; jogo por turnos com "Chover"; "Ler o terreno"
+opcional e recomendado; no máximo 4 ferramentas por fase, uma de cada vez no 6º ano; erro com "Tentar de novo" e
+fantasma do turno errado; reciclagem final mantida; introdução dentro do motor, em 4 cenas; camada de umidade só na
+Amazônia; relatório ao aluno depois, com o registro de erros desde o início; plataforma só do professor.
+
+**Abertas:**
+1. **Erros da turma:** os do mapa vêm dos distratores do caderno e de hipóteses minhas (dragar o rio, plantar rio
    abaixo, eucalipto, cercar tudo). Quais o senhor já viu em sala, e qual falta?
-3. **Fases:** vale do Hu (Mata Atlântica), Pampa e Amazônia, com o Cerrado fora por enquanto: aprova a troca?
-4. **Fim com a família produzindo**, em vez do vale vazio do *Terra Nil*: aprova?
-5. **Tempo por turnos** (um ano por turno, cerca de 12 por partida, o aluno aperta "Chover"): fechado na conversa de 29/11.
-6. **Cada bioma como jogo separado** na vitrine, por causa do peso: aprova?
-7. **Registro de erros para o professor:** basta aparecer na tela final, ou é preciso guardar (login do site,
-   Supabase)?
+2. **Fases:** vale do Hu (Mata Atlântica), Pampa e Amazônia, com o Cerrado fora por enquanto: aprova a troca?
+3. **Fim com a família produzindo**, em vez do vale vazio do *Terra Nil*: aprova?
+4. **Cada bioma como jogo separado** na vitrine, por causa do peso: aprova?
+5. **Conferência de geografia física:** as afirmações que não vêm do caderno (barraginha, paliçada, faixas de 30 e
+   50 m, evapotranspiração) passam por uma ficha com fonte antes de ir ao jogo.
