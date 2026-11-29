@@ -36,6 +36,21 @@ Lacuna: não achei estudo controlado do GeoGuessr em sala. O que há é prática
 
 Fontes: [Outer Wilds, Game Developer](https://gamedeveloper.com/design/outer-wilds-critical-analysis), [Dualshockers](https://www.dualshockers.com/outer-wilds-emergent-gameplay-design-opinion/) · [Her Story, Wikipedia](https://en.wikipedia.org/wiki/Her_Story_(video_game)), [Game Informer](https://gameinformer.com/games/her_story/b/pc/archive/2015/06/26/her-story-review-game-informer) · [Carmen Sandiego, Wikipedia](https://en.wikipedia.org/wiki/Where_in_the_World_Is_Carmen_Sandiego%3F_(1985_video_game)), [Kotaku](https://kotaku.com/the-making-of-carmen-sandiego-1804490410) · [Oregon Trail, Smithsonian](https://www.smithsonianmag.com/history/forgotten-history-oregon-trail-how-it-was-made-180959851/), [The 74](https://www.the74million.org/article/oregon-trail-at-50-how-three-teachers-created-the-computer-game-that-inspired-and-diverted-generations-of-students/) · [GeoGuessr, Common Sense Education](https://www.commonsense.org/education/reviews/geoguessr) · [Scratch para orientação e coordenadas](https://periodicos.uea.edu.br/index.php/revistageotransfronteirica/article/download/2053/1187), [Jogos digitais no ensino de Geografia](https://seer.ufu.br/index.php/revistadeensinodegeografia/article/view/76315), [Jogo e orientação espacial](https://seer.ufu.br/index.php/revistadeensinodegeografia/article/view/81065).
 
+## Terceira rodada (29/11/2026): navegação
+
+| Ponto | Onde aparece | Como usar |
+|---|---|---|
+| **A névoa como ferramenta de jogo**: no escuro o campo de visão encolhe e a navegação vira erro de rota; o som some para a atmosfera pesar | *Dredge* (Game Developer, Unity, Xbox Wire) | Névoa e noite fazem o aluno depender dos instrumentos, não da vista |
+| **Tempo como moeda**: velejar e pescar fazem o dia passar | *Dredge* (resenhas) | Cada trecho gasta tempo e o porto fecha à noite, então planejar rota rende |
+| Vento que importa, mas legível; jogos que ignoram o vento decepcionam | *Sail Forth*, *Sailwind*, *Sailaway* (resenhas de jogadores) | Vento visível (fitas, setas), com efeito claro no rumo |
+| Dificuldade que some depois das primeiras saídas; ciclo dia-noite rápido demais | Críticas a *Dredge* | Variar o desafio por missão e calibrar o ritmo do dia |
+| **Navegação estimada**: posição obtida na carta por rumo e distância percorrida; linhas de posição por marcações; uma única marcação não fixa a posição; depois de cada posição fixada, nova estimada parte dela | Apostilas da Marinha do Brasil e de escolas náuticas | É o núcleo pedagógico do jogo; as regras da fonte viram regras do jogo |
+| Navegação astronômica antiga: latitude pela **altura meridiana do Sol**, com astrolábio, quadrante e balestilha | Infopédia, estudo da Univ. de Coimbra sobre latitudes | Ponte com História (Grandes Navegações) e com latitude |
+
+Lacuna: a "volta do mar" não foi confirmada nas fontes achadas; não entra em nenhum texto até haver fonte.
+
+Fontes: [Dredge, Game Developer](https://www.gamedeveloper.com/production/leveraging-the-unseen-to-turn-players-worst-fears-against-them-in-dredge), [Unity](https://unity.com/resources/crafting-dredge-cozy-atmospheric-horror), [Xbox Wire](https://news.xbox.com/en-us/2023/03/24/dredge-cozy-fishing-cosmic-horror/) · [Sailaway, preview](https://www.cgmagonline.com/2017/05/30/sailaway-preview-relaxing-sailing-sim/) · [Instrumentos e técnicas de navegação](https://www.infopedia.pt/artigos/$instrumentos-e-tecnicas-de-navegacao), [Sobre a determinação de latitudes](https://ap1.sib.uc.pt/bitstream/10316.2/46843/1/sobre_a_determinacao_de_latitudes.pdf) · [Marinha do Brasil, revista Passadiço](https://portaldeperiodicos.marinha.mil.br/index.php/passadico/article/download/5284/5136/19691), [NORMAM-511](https://www.marinha.mil.br/sites/default/files/atos-normativos/dhn/normam/normam-511.PDF).
+
 ## Sementes de jogo (não são propostas fechadas)
 
 Cada uma muda de gênero, cenário e ritmo. Nenhuma depende do vale do Hu.
