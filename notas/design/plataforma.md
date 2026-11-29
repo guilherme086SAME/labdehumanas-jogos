@@ -73,6 +73,14 @@ Ordem proposta, por lógica de aprendizado (a base antes da aplicação) e confo
 O professor tinha indicado o Navegador como primeiro "se for o caso"; ao deixar a ordem a critério do design, a ordem
 acima prevalece. Cada jogo depende do briefing do 6.7 e do E8. Ordem aprovada pelo professor em 29/11/2026.
 
+## Tecnologia por jogo (resposta da sessão do PC, 29/11/2026)
+
+- **Godot** quando há mundo 3D, simulação ou muita animação (Restaurar o vale, Entregas, Navegador).
+- **HTML leve** para jogos de pistas, fotos e mapa, sem 3D nem simulação (Detetive de lugares): abre na hora e divide o
+  armazenamento com a entrada da plataforma.
+- **Motor compartilhado:** a sessão do PC servirá o `.wasm` do Godot de um caminho comum (algo como `/motor/4.7.2/`) e os
+  jogos apontarão para ele, para o navegador baixar o motor uma só vez. É da construção e não muda o design.
+
 ## Mapa de trilhas
 
 Mostra a trilha atual e as seguintes, bloqueadas. Cada tema de aula é uma trilha; "Restaurar o vale" é uma entrada

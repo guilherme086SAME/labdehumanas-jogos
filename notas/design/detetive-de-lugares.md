@@ -10,7 +10,7 @@ cenário e outro ritmo que "Restaurar o vale": rodadas curtas, sem 3D, com fotos
 ## Por que esta semente
 
 1. **Os tópicos de localização, escala, fusos e projeções são todos "medir e comparar em mapa real"**, que a lista de
-   conteúdos aponta como o único jeito aceitável de jogar esses temas. O mesmo motor serve a 6.7, E8, 6.9, E10, E9 e E11,
+   conteúdos aponta como o único jeito aceitável de jogar esses temas. O mesmo jogo serve a 6.7, E8, 6.9, E10, E9 e E11,
    cada um com um instrumento diferente.
 2. É leve: sem modelos 3D, cabe nos 8 MB, roda bem no celular.
 3. Combina o que a pesquisa mostrou funcionar: caso por pistas (*Carmen Sandiego*, GeoGuessr), feedback gradual
@@ -88,7 +88,7 @@ Testes de validação:
 ## 6. Celular, duração e peso
 
 Tela deitada ou em pé (tem muito texto e toque); toque para marcar indícios e pinos; zoom por pinça. Missão de 8 a 10
-min, rodadas de 2 min. Peso estimado: 4 a 5 MB.
+min, rodadas de 2 min. Peso estimado: 3 a 4 MB, sem motor (página HTML).
 
 ## Riscos e perguntas técnicas
 
@@ -98,7 +98,10 @@ min, rodadas de 2 min. Peso estimado: 4 a 5 MB.
 - **Fotos:** cada licença e autor registrados; fotos de lugares, não de pessoas.
 - **Duplicar o 6.1:** o caderno já tem uma "caça em fotos reais" no 6.1. Aqui a foto é meio, não fim: o aluno deduz onde
   fica.
-- **Para a sessão do PC:** este jogo pode ser Godot 2D ou página HTML leve; qual compensa em peso e em manutenção?
+- **Tecnologia (resposta da sessão do PC, 29/11/2026):** HTML. Cada jogo Godot exportado traz o próprio motor (10 MB
+  comprimidos), baixado de novo a cada jogo. Num jogo de pistas, fotos e mapa, sem 3D nem simulação, o HTML abre na hora,
+  divide o armazenamento com a entrada da plataforma e é mais simples de manter. O Godot compensa quando há mundo 3D,
+  simulação ou muita animação.
 
 ## 7. Decisões para o professor
 
