@@ -61,6 +61,18 @@ contratação do serviço. O jogo não tem login, não pede dado pessoal e não 
 Sem a referência no link (acesso direto, demonstração), o jogo funciona normalmente, guarda o relatório só no aparelho
 e mostra o PDF para baixar.
 
+## Ordem dos jogos de orientação e localização (29/11/2026)
+
+Ordem proposta, por lógica de aprendizado (a base antes da aplicação) e conforme o professor deixou a critério:
+1. **Entregas no bairro:** orientação (cardeais e referencial) e localização relativa, depois quadrículas e escala. É a
+   base de todo o resto, a mais leve e a que mais serve ao 6º ano (6.6 e 6.7).
+2. **Detetive de lugares:** localização absoluta (latitude e longitude, hemisférios), em mapas e fotos reais.
+3. **Navegador:** reúne orientação, escala e localização em tempo real. É o jogo de síntese e o mais caro, a fazer por
+   último. A fase de mar aberto (astrolábio) fica de fora, por decisão do professor.
+
+O professor tinha indicado o Navegador como primeiro "se for o caso"; ao deixar a ordem a critério do design, a ordem
+acima prevalece. Cada jogo depende do briefing do 6.7 e do E8.
+
 ## Mapa de trilhas
 
 Mostra a trilha atual e as seguintes, bloqueadas. Cada tema de aula é uma trilha; "Restaurar o vale" é uma entrada

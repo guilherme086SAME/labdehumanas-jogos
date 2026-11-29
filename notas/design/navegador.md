@@ -98,6 +98,5 @@ MB (barcos, ilhas e sons). O mais caro dos três jogos em construção e ajuste.
 ## 7. Decisões para o professor
 
 1. Mapa com litoral real (menos preciso) ou arquipélago fictício em coordenadas reais (mais livre, dito como fictício)?
-2. Ordem dos jogos: o professor indicou o Navegador primeiro, "se for o caso" (29/11). A fase de mar aberto fica para
-   depois.
+2. Ordem dos jogos: o Navegador fica por último (síntese), ver `plataforma.md`. A fase de mar aberto fica para depois.
 3. Quando o briefing chegar, refaço o mapa pedagógico.
