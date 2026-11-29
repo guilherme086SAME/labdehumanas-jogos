@@ -55,7 +55,7 @@ Regras de bolso a calibrar com alunos reais:
 | Uma coisa nova | Cada missão ou turno acrescenta no máximo 1 regra ou ferramenta |
 | Toque | Alvos de pelo menos 48 px, com 8 px de espaço, na parte de baixo da tela |
 | Leitura | O 6º ano usa frases curtas; o vocabulário técnico entra com "?" |
-| Teste real | Três alunos do 6º ano jogam a primeira missão sem ajuda; se algum não souber o que fazer em 2 minutos, o jogo volta para o desenho |
+| Teste real | Três alunos do 6º ano jogam a primeira missão sem ajuda; se algum não souber o que fazer em 2 minutos, o jogo volta para o desenho. **Enquanto o professor não tem alunos** (decidido em 29/11/2026): três adultos que não participaram do design jogam a primeira missão sem ajuda e sem ler nada antes, e quem trava é a medida. O teste com alunos fica para quando houver turma |
 
 ## Reforma das propostas (resumo; detalhes no início de cada página de design)
 
