@@ -16,8 +16,8 @@ Detalhes das telas, em `menu.md`. Resumo: a entrada da plataforma (trilhas, rela
 
 ## Progressão
 
-- Por entendimento, não por velocidade. 1 estrela: terminou. 2 estrelas: sem erro conceitual. 3 estrelas: respondeu,
-  no próprio mundo, a pergunta no formato de vestibular (só no EM).
+- Por entendimento, não por velocidade. 1 estrela: terminou. 2 estrelas: sem erro conceitual. 3 estrelas: respondeu
+  à pergunta final tocando no vale (6º ano: frase simples; EM: formato de vestibular).
 - Um erro cometido volta como situação nova nas missões seguintes, não como o mesmo exercício.
 - Recompensas: carimbos no mapa e itens para o Hu. Sem ranking entre alunos.
 

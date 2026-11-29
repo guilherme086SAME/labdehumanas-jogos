@@ -71,9 +71,9 @@ Fonte: `conteudo-geografia.zip`, exportado do caderno publicado (arquivo `id10.m
 
 Testes de validação:
 
-1. **Dá para vencer sem entender?** A vitória pede o rio limpo até a saída do vale e a nascente correndo na seca no
-   último ano, com a família ainda produzindo. O estoque de mudas e sementes cobre cerca de metade do vale; só vence
-   quem aplica montante, mata ciliar, cerca e regeneração natural. Plantar ao acaso, dragar ou começar rio abaixo
+1. **Dá para vencer sem entender?** A vitória (ver "Vitória" na seção 3) pede o rio limpo até a saída do vale, a vila
+   sem alagar na chuva forte e a família ainda produzindo. O estoque de mudas e sementes cobre só uma parte do vale; só
+   vence quem aplica montante, mata ciliar, cerca e regeneração natural. Plantar ao acaso, dragar ou começar rio abaixo
    esgota o estoque antes. _A confirmar no protótipo: medir se um jogador que planta ao acaso perde._
 2. **O erro típico é tentador?** Dragar, plantar rio abaixo, plantar eucalipto e cercar tudo dão resultado imediato
    e visível; o custo só aparece na chuva seguinte ou anos depois, e aparece no mundo.
@@ -97,8 +97,9 @@ Testes de validação:
 **Introdução (antes da primeira partida, 40 a 50 s, com botão "Pular").** Mostra como o jogo se liga à aula, em
 quatro cenas no próprio motor do jogo (câmera passeando pelo vale, textos sobre a imagem, sem vídeo embutido, para não
 pesar no download):
-1. *O vale mudou:* a câmera percorre o vale nas quatro épocas do caderno (1890, 1925, 1975, hoje). Frase: "Você viu a
-   paisagem ser transformada."
+1. *O vale mudou:* a câmera mostra o vale com mata e, em seguida, desmatado, com a legenda "1890 → hoje". Dois estados,
+   não quatro: o vale do caderno é em three.js e o do jogo é refeito no Godot, e quatro épocas custariam estradas,
+   pontes e vila em cada uma. Frase: "Você viu a paisagem ser transformada."
 2. *A cadeia:* a câmera segue a água na encosta desmatada: solo exposto, erosão, terra no rio, rio raso, enchente na
    vila. Frase: a da cena 3 do caderno (6º ano) ou a versão do EM.
 3. *O caminho de volta:* aparecem as ferramentas da fase. Frase: "Agora é você que repara o vale."
@@ -133,9 +134,24 @@ relógio e sem pressa. Cerca de 12 turnos por partida.
    retira (a "reciclagem" do *Terra Nil*, aqui como lição de que restaurar é o lugar funcionar sem ajuda). Decidido pelo
    professor: fica no jogo.
 
-**Ferramentas.** Treino: só plantar. Cada fase: no máximo 4 ferramentas, e no 6º ano entram uma de cada vez, com uma
-frase e uma demonstração no próprio mundo. Plantar muda, cercar, fazer barraginha, conter voçoroca. Os distratores
-ficam na mesma barra, com a mesma cara dos outros: dragar o rio e plantar eucalipto.
+**Ferramentas.** Treino: só plantar. Cada fase: no máximo 4 ferramentas reais (plantar muda, cercar, fazer barraginha,
+conter voçoroca); "Ler o terreno" não conta. No 6º ano elas entram uma de cada vez, nos turnos 1, 3, 5 e 7, com uma frase
+e uma demonstração no próprio mundo.
+
+**Distratores.** Têm a mesma cara das ferramentas, mas não somam ao limite de 4: **dragar** é um botão "Draga" sempre
+visível; **eucalipto** é um tipo de muda dentro de "Plantar" (nativa ou eucalipto); **aterrar a voçoroca** é uma opção
+dentro de "Conter voçoroca" (paliçada ou aterro). Assim o aluno do 6º ano nunca vê uma barra com sete botões.
+
+**Vitória.** Ao fim do último turno, a chuva forte testa três coisas: o rio chega limpo à saída do vale, a vila não
+alaga e a produtora ainda tem pasto. Cumpridas as três, a missão termina e vêm as estrelas. Se uma falhar, o jogo mostra
+qual e oferece "Tentar de novo" a partir do turno em que a causa nasceu, não da missão inteira. A nascente é indicador
+de progresso, não condição de vitória.
+
+**Pergunta final, por toque no vale.** Sem caixas de escolha: no 6º ano, "toque onde a terra começou a descer"; no EM,
+uma afirmação no estilo vestibular que o aluno confirma ou nega apontando o lugar no vale. Vale para a terceira estrela.
+
+**Parâmetros a calibrar no protótipo** (a sessão do PC ajusta e mede): estoque inicial de mudas, crescimento do estoque
+por árvore adulta, fração do vale que o estoque cobre, limiar de sedimento na saída, tamanho da chuva forte.
 
 **Registro para o relatório** (a plataforma monta depois, mas o jogo já registra desde a primeira versão): para cada
 erro, o tipo (por exemplo "dragou antes de cobrir a encosta"), o turno e o conceito do mapa pedagógico que ele toca.
@@ -168,16 +184,16 @@ e alimenta a chuva do turno seguinte); só ali, para não complicar as outras.
 **Fases**, cada uma um vale e uma partida:
 
 - **0 · Treino (3 min).** Só plantar. Ensina o toque, a prévia e a regra do rio acima.
-- **1 · O vale do Hu, Mata Atlântica.** O mesmo vale das cenas do caderno: serra e mata a oeste, estrada e ponte, vila
-  a leste, na saída do rio (o rio corre de oeste para leste, como na prova de visual). Começa como o vale termina em
+- **1 · O vale do Hu, Mata Atlântica.** O mesmo cenário das cenas do caderno, refeito no Godot (o do caderno é em three.js):
+  serra e mata a oeste, estrada e ponte, vila a leste, na saída do rio (o rio corre de oeste para leste, como na prova de visual). Começa como o vale termina em
   *O vale ao longo do tempo*, com a encosta da serra e as margens desmatadas. É a fase descrita no mapa acima e a única
   que fecha com o 6.2 e o E4b. Exemplo real já citado no caderno (cena 4): a Floresta da Tijuca, replantada a partir
   de 1861 "depois que as fazendas de café secaram as nascentes". Outro, para a fala do professor: o Instituto Terra
   (Aimorés, MG, desde 1998).
 - **2 · Pampa, rio com lavoura de arroz** (proposta nova). Liga-se à UFRGS 2024, q. 60: matas ciliares do rio
   Ibirapuitã "ameaçadas pela expansão das lavouras de arroz", e a APA como unidade de uso sustentável. A vegetação
-  típica é o campo, não a floresta: a mata fica só na beira do rio. O distrator é plantar árvores no campo nativo. É
-  o bioma dos alunos.
+  típica é o campo, não a floresta: a mata fica só na beira do rio. O distrator é plantar árvores no campo nativo. Provavelmente
+  o bioma dos alunos (a confirmar com o professor).
 - **3 · Amazônia, pasto abandonado na borda da floresta.** Liga-se à ENEM 2024, q. 68: a mata recuperada devolve água
   ao ar (evapotranspiração) e as nuvens de chuva convectiva voltam a se formar sobre ela no fim da tarde; e à UFRGS
   2022, q. 59 (a produção depende dessas chuvas). Verbo novo: agrofloresta com a família. Distrator: queimar o pasto
@@ -228,12 +244,14 @@ Mesmo vale, mesmos verbos.
 |---|---|---|
 | Frases | Curtas, uma por vez, com "?" nos termos: "A chuva levou a terra para o rio." | Termo técnico: "Escoamento superficial carrega sedimento ao canal; a turbidez sobe a jusante." |
 | Indicadores | Só o que se vê: cor do rio, peixes, nascente correndo, "terra coberta: 40%". | Mais um painel: turbidez por trecho, vazão da nascente na seca e área de APP recuperada, ano a ano. |
-| Meta | Aguentar a chuva forte do ano 12 com a família produzindo. | A mesma, cumprindo a APP: 30 m nas margens e 50 m na nascente. |
-| Fecho | Antes e depois, com a frase final. | Antes e depois, mais uma pergunta no formato de vestibular respondida no próprio vale, apontando o lugar com o dedo. |
+| Meta | Aguentar a chuva forte do último turno com a família produzindo. | A mesma, cumprindo a APP: 30 m nas margens e 50 m na nascente (perene). |
+| Fecho | Antes e depois, com a frase final e a pergunta por toque ("toque onde a terra começou a descer"). | Antes e depois, mais uma pergunta no formato de vestibular respondida no próprio vale, apontando o lugar com o dedo. |
 
 ## 6. Celular, duração e peso estimado
 
-- Tela deitada; barra de verbos embaixo, com no máximo quatro botões por fase, mais o distrator. Primeiro toque
+- Tela deitada; barra de ferramentas embaixo, com no máximo 4 ferramentas por fase mais a Draga. Cores nunca são a única
+  pista: as linhas do mapa de enxurrada também mudam de traço (cheia para terra, tracejada para limpa), por causa do
+  daltonismo. Primeiro toque
   mostra a prévia; segundo confirma. Arrastar gira, pinça aproxima. Um texto por vez, em painel de fundo e cor de
   texto fixos.
 - Modo leve automático, como na prova. A partida salva no fim de cada ano.
@@ -241,6 +259,8 @@ Mesmo vale, mesmos verbos.
 - Peso: a prova tem 4,7 MB. Gado, aves, peixes, palmeiras e os sons (OGG curtos, em laço) devem somar uns 2 a 3 MB,
   o que dá perto de 7 a 8 MB por bioma. Três biomas no mesmo jogo passariam da meta de 8 MB; por isso a proposta é
   publicar cada bioma como jogo separado, compartilhando o motor.
+  Pergunta técnica para a sessão do PC: as texturas e os modelos em comum (Quaternius, Kenney) podem virar um pacote
+  compartilhado que o navegador baixa uma vez, em vez de repetir em cada bioma?
 
 ## 7. Decisões para o professor
 
@@ -258,5 +278,11 @@ e das questões oficiais de ENEM e UFRGS, que mostram o que os candidatos realme
 **Abertas:**
 1. **Relatório:** o jogo envia ao site, que o encaminha ao responsável e ao professor. Contas e questões legais ficam
    no site (`plataforma.md`).
-2. **Ficha de geografia física:** feita por busca em `restauracao-conferencia.md`, sem nenhum item "a conferir" (4
-   com ajuste de texto). Nenhum item passou por um professor de Geografia.
+2. **Ficha de geografia física:** feita por busca em `restauracao-conferencia.md`; 1 item ainda "a conferir" (peixes
+   voltam quando a água clareia). Nenhum item passou por um professor de Geografia.
+3. **Habilidades da BNCC:** os códigos (EF06GE01 e EF06GE11) vieram de memória, segundo o pacote; confirmar no texto
+   oficial. As do EM ainda não estão mapeadas.
+4. **Pampa:** é o bioma dos alunos? A fase foi escolhida pela UFRGS 2024, q. 60; se a turma for de outro estado, o
+   bioma da fase 2 pode mudar.
+5. **Perguntas finais por toque:** o professor aprova trocar a pergunta de vestibular por um toque no vale, como
+   terceira estrela também no 6º ano?

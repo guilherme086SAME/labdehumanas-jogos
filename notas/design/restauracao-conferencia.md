@@ -29,7 +29,8 @@ segura), **fonte parcial** (a fonte diz menos do que o jogo dizia; o jogo foi aj
 | 21 | Muvuca: mistura de sementes nativas semeada direto no solo; mais regeneração natural que o plantio de mudas; espécies de semente que não aguenta secar seguem como muda | fonte achada | [Cartilha ARSX, Semeando a Restauração](https://rem.sema.mt.gov.br/wp-content/uploads/2025/09/Cartilha_Semeando-a-Restauracao_ARSX.pdf); [ISA, Muvuca que vira floresta](https://site-antigo.socioambiental.org/pt-br/print/6092) |
 | 22 | Queima prescrita no começo da seca reduz grandes incêndios do fim da seca no Cerrado (Manejo Integrado do Fogo) | fonte achada | ICMBio, [Cartilha sobre Incêndios Florestais e MIF (2025)](https://www.gov.br/icmbio/pt-br/centrais-de-conteudo/publicacoes/publicacoes-diversas/outros/CartilhasobreIncndiosFlorestaiseMIF_EdioMMA_1_2025_14deAgosto.pdf); Lei 14.944/2024. Não achei janela oficial de datas nem largura de aceiro: o jogo não mostra datas |
 | 23 | A cinza da queimada aduba por poucos anos e depois a pastagem se degrada | fonte achada | Embrapa: [Reabilitação de áreas de pastagens](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/394324/1/Reabilitacaodeareasdepastagens.pdf), [Causas de degradação de pastagens](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1161217/1/AGROLINK-Causas-de-Degradacao-de-Pastagens.pdf). Os 3 a 5 e 5 a 10 anos vêm de um estudo em Rondônia: o jogo diz só "poucos anos" |
+| 24 | Quando a água clareia e o rio se firma, os peixes voltam ao trecho | a conferir | O caderno liga esgoto e lixo à mortandade de peixes (menos oxigênio dissolvido); falta fonte para o retorno após a restauração. Sem ela, o cardume vira apenas indicador visual sem texto causal |
 
-Situação em 29/11/2026: nenhum item está "a conferir". Dos 23, 8 vêm do caderno, 11 têm fonte achada e 4 têm fonte parcial, com
-ajuste já feito no texto do jogo. A conferência foi feita por busca; nenhum item passou por um professor de Geografia. Se
-algum for contestado, sai do jogo ou vira frase genérica.
+Situação em 29/11/2026: dos 24 itens, 8 vêm do caderno, 11 têm fonte achada, 4 têm fonte parcial (com ajuste já feito no
+texto do jogo) e 1 está a conferir (24). A conferência foi feita por busca; nenhum item passou por um professor de
+Geografia. Se algum for contestado, sai do jogo ou vira frase genérica.
