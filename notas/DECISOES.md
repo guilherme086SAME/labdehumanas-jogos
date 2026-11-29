@@ -66,3 +66,12 @@ Formato: data · decisão · por quê.
 - 29/11/2026 · **Pendente: letreiro com o nome do jogo** para a tela inicial (pedido do professor). Precisa ser
   tipografia (fonte livre, OFL) ou peça de arte de pacote CC0, nunca desenho por código nem imagem de IA. Até lá, a
   tela inicial usa o nome em texto com a fonte do site.
+- 29/11/2026 · **Ciclo de jogo construído** em "Restaurar o vale": sementes douradas sobre a mata adulta (tocar para
+  colher; as não colhidas se perdem na chuva), viveiro que manda 5 por ano, capim (1) e muda (3), previsão de chuva do
+  ano (fraca, média, forte; 12 anos fixos: 0,8 1,0 0,8 1,2 0,9 1,0 1,3 0,9 1,2 1,0 1,3 1,6), barra "terra no fundo do
+  rio" (assoreamento; o rio limpo esvazia o fundo aos poucos), vila de 3 casas que alaga quando assoreamento ×
+  chuva ≥ 1, bônus de sementes por trecho limpo, três manchas de mata remanescente de onde vêm as primeiras sementes.
+  Telas: inicial (nome em texto; letreiro pendente), como jogar, missões (1 jogável; 2 e 3 com cadeado), pausa
+  (continuar, recomeçar, missões) e fim com 3 estrelas (rio limpo, nenhuma casa alagada, 5 sementes no fim) e a frase
+  da aula. Progresso salvo no aparelho (`user://progresso.cfg`). Calibração: rio acima 16/16 e 3 casas; rio abaixo
+  16/16 e 2 casas; ao acaso 9/16 e 1 casa; sem plantar, a vila alaga três vezes.

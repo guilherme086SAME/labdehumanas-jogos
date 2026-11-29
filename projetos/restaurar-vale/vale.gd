@@ -20,7 +20,18 @@ const TRECHOS := 16       # trechos do rio, de oeste (0, montante) para leste (1
 const RAIO_MUDA := 7.0    # alcance de uma muda plantada (m)
 const CRESCE_ANO := 70    # quanto a cobertura sobe por ano em direção ao alvo (0-255)
 const SAIDA_LIMPA := 0.35 # turbidez máxima de um trecho limpo
-const CHUVA_FORTE := 1.5  # a chuva do último ano
+const CHUVA_FORTE := 1.6  # a chuva do último ano
+# ciclo de jogo (aprovado em 29/11/2026): colher sementes, gastar em capim ou muda, enfrentar a chuva prevista
+const CUSTO_CAPIM := 1
+const CUSTO_MUDA := 3
+const RAIO_CAPIM := 5.0
+const SEMENTES_INICIO := 12
+const RENDA_VIVEIRO := 5     # sementes que chegam todo ano do viveiro da vila
+const CASAS := 3
+const K_ASSOREA := 0.19      # quanto da terra que chega ao rio fica no fundo
+const PREVISOES := [0.8, 1.0, 0.8, 1.2, 0.9, 1.0, 1.3, 0.9, 1.2, 1.0, 1.3, 1.6]
+const ARQ_PROGRESSO := "user://progresso.cfg"
+static var ir_direto := false   # "Recomeçar" e "Jogar de novo" pulam a tela inicial
 
 const SH_TERRENO := preload("res://shaders/terreno.gdshader")
 const SH_AGUA := preload("res://shaders/agua.gdshader")
@@ -34,7 +45,15 @@ var tempo := 0.0
 enum Fase { AGIR, CHOVENDO, RESULTADO, FIM }
 var fase := Fase.AGIR
 var ano := 1
-var mudas := 6
+var mudas := SEMENTES_INICIO      # sementes guardadas (o recurso do jogo)
+var ferramenta := "muda"           # "muda" ou "capim"
+var casas := CASAS
+var assoreamento := 0.0            # terra acumulada no fundo do rio (1 = transborda com chuva média)
+var coletaveis: Array = []         # sementes douradas para colher neste ano
+var casas_nos: Array = []
+var tela := "inicio"               # inicio, como, missoes, jogo, pausa, fim
+var telas := {}
+var perdidas_ano := 0
 var vida := PackedByteArray()      # cobertura vegetal agora (0-255)
 var alvo := PackedByteArray()      # cobertura para onde cada ponto caminha (mudas plantadas)
 var ruido := PackedFloat32Array()
@@ -86,6 +105,16 @@ var coach := 0                     # primeiros 30 s: 0 seta na encosta, 1 planto
 var plantios_total := 0
 var seta: Node3D                   # marcador "Toque aqui para plantar"
 var lbl_mudas: Label
+var btn_capim: Button
+var btn_muda: Button
+var lbl_vila: Label
+var barra_fundo: ProgressBar
+var btn_menu: Button
+var fim_titulo: Label
+var fim_frase: Label
+var fim_estrelas: Array = []
+var cartoes: Array = []
+var hud: Control
 var lbl_rio: Label
 var anel_t := 0.0                  # o círculo no chão aparece por um instante depois de plantar
 var ultimo_ruim := false           # "Tentar de novo" só aparece depois de um resultado ruim
@@ -156,9 +185,17 @@ func _ready() -> void:
 	# calibração: a primeira chuva no vale degradado define a turbidez 1
 	_simula_chuva(1.0, true)
 	_atualiza_rio()
+	_vila()
+	_novo_ano_sementes(true)
 	_guarda_ano()
-	_frase("O vale perdeu a mata e o rio ficou barrento. Toque na encosta para plantar.")
+	_frase("O vale perdeu a mata. Toque nas sementes douradas para colher.")
 	_atualiza_hud()
+	_telas()
+	if ir_direto or args.has("chover") or args.has("plantar") or args.has("chovendo") or args.has("jogo"):
+		ir_direto = false
+		_mostra_tela("jogo")
+	else:
+		_mostra_tela(args.get("tela", "inicio"))
 	# testes por linha de comando: --plantar=x,z;x,z (planta e confirma) --chover=N (N anos com chuva)
 	if args.has("plantar"):
 		for par in args["plantar"].split(";"):
@@ -234,6 +271,9 @@ func _mapas() -> void:
 			var v := 0.12 + 0.1 * n
 			var mancha := sstep(0.35, 0.55, n) * sstep(14.0, 24.0, dist_rio(x, z)) * sstep(-10.0, 10.0, x)
 			v = maxf(v, mancha * 0.95)
+			# o que sobrou da mata: três manchas de onde vêm as primeiras sementes
+			for rc in [Vector2(-40, -14), Vector2(6, -30), Vector2(-14, 34)]:
+				v = maxf(v, sstep(9.0, 5.0, Vector2(x, z).distance_to(rc) + n * 3.0) * 0.95)
 			# fora do vale jogável a mata continua de pé (o rio entra limpo pelo oeste)
 			var fora := maxf(sstep(JOGO + 2.0, JOGO + 10.0, absf(x)), sstep(JOGO + 2.0, JOGO + 10.0, absf(z)))
 			v = maxf(v, fora * 0.92)
@@ -381,8 +421,9 @@ func _envia_rio() -> void:
 
 # ---------- plantar ----------
 func _confirma_plantio(p: Vector2) -> void:
-	if mudas <= 0:
-		_frase("Acabaram as mudas deste ano. Aperte Chover para ver o resultado.")
+	var custo := CUSTO_MUDA if ferramenta == "muda" else CUSTO_CAPIM
+	if mudas < custo:
+		_frase("Faltam sementes. Colha mais ou aperte Chover." if mudas > 0 else "Acabaram as sementes. Aperte Chover.")
 		return
 	if absf(p.x) > JOGO + 4 or absf(p.y) > JOGO + 4:
 		_frase("Plante dentro do vale.")
@@ -391,41 +432,47 @@ func _confirma_plantio(p: Vector2) -> void:
 	if h < NIVEL + 0.25:
 		_frase("Aqui é água. Plante na margem.")
 		return
-	mudas -= 1
+	mudas -= custo
 	plantios_ano.append(p)
-	_pinta_alvo(p, RAIO_MUDA)
-	# a muda aparece na hora; a mata em volta cresce ano a ano
-	var muda := MeshInstance3D.new()
-	muda.mesh = malha("q/CommonTree_5")
-	add_child(muda)
-	muda.position = Vector3(p.x, h - 0.05, p.y)
-	muda.rotation.y = randf() * TAU
-	var e := 2.6 / maxf(muda.mesh.get_aabb().size.y, 0.01)
-	muda.scale = Vector3.ONE * 0.01
-	create_tween().tween_property(muda, "scale", Vector3.ONE * e, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	mudas_nos.append(muda)
+	var raio := RAIO_MUDA
+	if ferramenta == "muda":
+		# a muda aparece na hora; a mata em volta cresce ano a ano e passa a dar sementes
+		_pinta_alvo(p, RAIO_MUDA)
+		var muda := MeshInstance3D.new()
+		muda.mesh = malha("q/CommonTree_5")
+		add_child(muda)
+		muda.position = Vector3(p.x, h - 0.05, p.y)
+		muda.rotation.y = randf() * TAU
+		var e := 2.6 / maxf(muda.mesh.get_aabb().size.y, 0.01)
+		muda.scale = Vector3.ONE * 0.01
+		create_tween().tween_property(muda, "scale", Vector3.ONE * e, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		mudas_nos.append(muda)
+		_brota(p, 3.0)
+	else:
+		# o capim cobre na hora, mas segura menos terra e não vira mata
+		raio = RAIO_CAPIM
+		_brota(p, RAIO_CAPIM, 165)
 	_explosao(Vector3(p.x, h + 0.6, p.y))
-	_brota(p, 4.5)
-	# o círculo mostra no chão a área que esta muda vai proteger
-	mat_terreno.set_shader_parameter("previa", Vector4(p.x, p.y, RAIO_MUDA, 1.0))
+	# o círculo mostra no chão a área que foi protegida
+	mat_terreno.set_shader_parameter("previa", Vector4(p.x, p.y, raio, 1.0))
 	anel_t = 1.6
 	plantios_total += 1
 	if coach < 2:
 		coach = 1
 		if seta and seta.visible:
 			seta.visible = false
-		if plantios_total >= 3:
+		if plantios_total >= 3 or mudas < CUSTO_CAPIM:
 			coach = 2
 			_frase("Muito bem. Agora aperte Chover.")
 		else:
-			_frase("A muda vai segurar a terra em volta. Plante mais %d." % (3 - plantios_total))
+			_frase("Isso! A muda vai segurar a terra em volta. Plante mais.")
 	else:
-		_frase("Muda plantada." if mudas > 0 else "Acabaram as mudas deste ano. Aperte Chover.")
+		_frase("Plantado." if mudas > 0 else "Acabaram as sementes. Aperte Chover.")
 	_atualiza_hud()
 
 
 ## Logo depois do plantio, o capim brota num círculo pequeno em volta da muda.
-func _brota(c: Vector2, r: float) -> void:
+func _brota(c: Vector2, r: float, valor := 150) -> void:
 	var pxm := RES / AREA
 	var cx := (c.x / AREA + 0.5) * RES
 	var cz := (c.y / AREA + 0.5) * RES
@@ -434,7 +481,7 @@ func _brota(c: Vector2, r: float) -> void:
 		for px in range(maxi(0, int(cx - fora)), mini(RES, int(cx + fora) + 1)):
 			var i := pz * RES + px
 			var d := Vector2(px + 0.5 - cx, pz + 0.5 - cz).length() / pxm
-			var b := int(sstep(r, r - 3.0, d + borda[i] * 2.0) * 150.0)
+			var b := int(sstep(r, r - 3.0, d + borda[i] * 2.0) * float(valor))
 			if b > vida[i]:
 				vida[i] = b
 				ladrilhos_sujos[(pz / LAD) * (RES / LAD) + px / LAD] = true
@@ -471,9 +518,154 @@ func _cresce() -> void:
 		_confere_plantas()
 
 
+# ---------- sementes: a mata recuperada paga a recuperação ----------
+func _mata_madura() -> Array:
+	var pontos: Array = []
+	var z := -JOGO
+	while z <= JOGO:
+		var x := -JOGO
+		while x <= JOGO:
+			if vida_em(x, z) > 0.78 and dist_rio(x, z) > 5.0:
+				pontos.append(Vector2(x, z))
+			x += 5.0
+		z += 5.0
+	return pontos
+
+
+## No começo de cada ano: o viveiro manda algumas sementes e a mata adulta solta outras, que é preciso colher.
+func _novo_ano_sementes(primeiro := false) -> void:
+	for c in coletaveis:
+		c.queue_free()
+	coletaveis.clear()
+	if not primeiro:
+		mudas += RENDA_VIVEIRO
+	var pontos := _mata_madura()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 100 + ano
+	var n := mini(18, 3 + int(pontos.size() / 5))
+	for k in n:
+		if pontos.is_empty():
+			break
+		var p: Vector2 = pontos.pop_at(rng.randi() % pontos.size())
+		_cria_semente(p)
+
+
+func _cria_semente(p: Vector2) -> void:
+	var n := Node3D.new()
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 1.4
+	sm.height = 2.8
+	mi.mesh = sm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color("ffcf33")
+	m.emission_enabled = true
+	m.emission = Color("ffb800")
+	m.emission_energy_multiplier = 1.6
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(mi)
+	# facho de luz até o chão, para a semente ser vista de longe
+	var facho := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.25
+	cm.bottom_radius = 0.25
+	cm.height = 6.5
+	facho.mesh = cm
+	var fm := StandardMaterial3D.new()
+	fm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	fm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	fm.albedo_color = Color(1.0, 0.85, 0.3, 0.35)
+	facho.material_override = fm
+	facho.position.y = -3.25
+	facho.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(facho)
+	n.position = Vector3(p.x, altura(p.x, p.y) + 6.5, p.y)
+	n.set_meta("base_y", n.position.y)
+	n.set_meta("fase", randf() * TAU)
+	add_child(n)
+	coletaveis.append(n)
+
+
+func _colhe(n: Node3D) -> void:
+	coletaveis.erase(n)
+	mudas += 1
+	var tw := create_tween()
+	tw.tween_property(n, "position:y", n.position.y + 4.0, 0.35).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(n, "scale", Vector3.ONE * 0.05, 0.35)
+	tw.tween_callback(n.queue_free)
+	if coach == 0:
+		coach = 1
+		if seta:
+			seta.visible = true
+			mat_terreno.set_shader_parameter("previa", Vector4(-30.0, 8.0, RAIO_MUDA * 0.7, 1.0))
+		_frase("Colheu! Agora escolha Muda e toque na encosta para plantar.")
+	_atualiza_hud()
+
+
+## Toque perto de uma semente dourada (na tela) colhe a semente.
+func _semente_tocada(pos: Vector2) -> Node3D:
+	var melhor: Node3D = null
+	var d := 60.0
+	for c in coletaveis:
+		if camera.is_position_behind(c.global_position):
+			continue
+		var sp := camera.unproject_position(c.global_position)
+		var dd := sp.distance_to(pos)
+		if dd < d:
+			d = dd
+			melhor = c
+	return melhor
+
+
+# ---------- a vila na saída do vale ----------
+func _vila() -> void:
+	var arqs := ["building-type-a", "building-type-c", "building-type-f"]
+	var xs := [24.0, 35.0, 46.0]
+	for k in 3:
+		var x: float = xs[k]
+		var z_rio := 7.0 - 13.0 * (x - 24.0) / 22.0
+		var z := z_rio + 11.0
+		var cena := (load("res://assets/kenney/suburban/%s.glb" % arqs[k]) as PackedScene).instantiate() as Node3D
+		add_child(cena)
+		var mi := _acha_malha(cena)
+		var alt_mod := mi.mesh.get_aabb().size.y if mi else 1.0
+		cena.scale = Vector3.ONE * (6.5 / maxf(alt_mod, 0.01))
+		cena.position = Vector3(x, altura(x, z) - 0.1, z)
+		cena.rotation.y = PI   # porta virada para o rio (norte)
+		casas_nos.append(cena)
+
+
+## Rio raso transborda: a casa mais perto da água alaga.
+func _enchente() -> void:
+	casas -= 1
+	var k := CASAS - casas - 1
+	var casa: Node3D = casas_nos[k]
+	var poca := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 9.0
+	cm.bottom_radius = 9.0
+	cm.height = 0.2
+	poca.mesh = cm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.45, 0.32, 0.18, 0.85)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.roughness = 0.1
+	poca.material_override = m
+	add_child(poca)
+	poca.position = casa.position + Vector3(0, -0.5, 0)
+	create_tween().tween_property(poca, "position:y", casa.position.y + 0.9, 2.0).set_ease(Tween.EASE_OUT)
+	pivo_alvo = Vector3(casa.position.x, 0, casa.position.z)
+	_tremor(0.4)
+
+
 # ---------- turnos ----------
 func _guarda_ano() -> void:
-	foto_ano = {"vida": vida.duplicate(), "alvo": alvo.duplicate(), "mudas": mudas, "turb": turb.duplicate(), "n_mudas": mudas_nos.size(), "sulcos": sulcos.duplicate()}
+	var sem: Array = []
+	for c in coletaveis:
+		sem.append(Vector2(c.position.x, c.position.z))
+	foto_ano = {"vida": vida.duplicate(), "alvo": alvo.duplicate(), "mudas": mudas, "turb": turb.duplicate(), "n_mudas": mudas_nos.size(),
+		"sulcos": sulcos.duplicate(), "sementes": sem, "assoreamento": assoreamento}
 	plantios_ano.clear()
 
 
@@ -488,6 +680,12 @@ func tentar_de_novo() -> void:
 	vida = foto_ano.vida.duplicate()
 	alvo = foto_ano.alvo.duplicate()
 	mudas = foto_ano.mudas
+	assoreamento = foto_ano.assoreamento
+	for c in coletaveis:
+		c.queue_free()
+	coletaveis.clear()
+	for sp in foto_ano.sementes:
+		_cria_semente(sp)
 	turb = foto_ano.turb.duplicate()
 	sulcos = foto_ano.sulcos.duplicate()
 	img_sulcos.set_data(RES, RES, false, Image.FORMAT_R8, sulcos)
@@ -514,13 +712,18 @@ func chover() -> void:
 	foto_antes = foto_ano.duplicate(true)
 	foto_antes["ano"] = ano
 	_cresce()
-	var aporte := _simula_chuva(CHUVA_FORTE if ano == ANOS else 1.0)
+	# sementes não colhidas se perdem com a chuva
+	perdidas_ano = coletaveis.size()
+	for c in coletaveis:
+		create_tween().tween_property(c, "scale", Vector3.ONE * 0.01, 0.6)
+	coletaveis.clear()
+	var aporte := _simula_chuva(_previsao())
 	chuva_pt.emitting = true
 	frente_rio = 0.0   # a onda de lama começa a descer o rio
 	if seta:
 		seta.visible = false
 	_atualiza_hud()
-	_frase("Chuva forte! Veja para onde a água leva a terra." if ano == ANOS else "Chovendo. Veja para onde a água leva a terra.")
+	_frase("Chuva %s! Veja para onde a água leva a terra." % _nome_previsao())
 	get_tree().create_timer(4.5).timeout.connect(_fim_da_chuva.bind(aporte))
 
 
@@ -532,18 +735,61 @@ func _fim_da_chuva(aporte: PackedFloat32Array) -> void:
 	ultimo_ruim = _resultado_ruim()
 	if coach < 3:
 		coach = 3
+	# a terra que chegou ao rio fica no fundo; rio raso transborda com mais facilidade
+	var alagou := _assoreia(aporte, _previsao())
+	if alagou:
+		frase = "O rio raso transbordou e alagou uma casa da vila."
+		ultimo_ruim = true
+	var bonus := _bonus_trechos()
+	if bonus > 0:
+		mudas += bonus
+	if casas <= 0:
+		_termina(false)
+		return
 	if ano >= ANOS:
-		fase = Fase.FIM
-		ultimo_ruim = not _venceu()
-		_frase(_frase_fim())
-	else:
-		# o ano seguinte começa já, com as mudas novas; o aluno lê a frase e planta de novo
-		ano += 1
-		mudas = 4 + int(_terra_coberta() * 3.0)
-		_guarda_ano()
-		fase = Fase.AGIR
-		_frase(frase)
+		_termina(true)
+		return
+	# o ano seguinte começa já: chegam sementes e a mata solta outras
+	ano += 1
+	_novo_ano_sementes()
+	_guarda_ano()
+	fase = Fase.AGIR
+	if bonus > 0 and not alagou:
+		frase += " +%d sementes pelo rio limpo." % bonus
+	_frase(frase)
 	_atualiza_hud()
+
+
+func _previsao() -> float:
+	return float(PREVISOES[clampi(ano - 1, 0, PREVISOES.size() - 1)])
+
+
+func _nome_previsao() -> String:
+	var v := _previsao()
+	return "fraca" if v < 0.9 else ("média" if v < 1.15 else "forte")
+
+
+## Assoreamento do ano. Devolve true se o rio transbordou e alagou uma casa.
+func _assoreia(aporte: PackedFloat32Array, intensidade: float) -> bool:
+	var carga := 0.0
+	for t in TRECHOS:
+		carga += aporte[t] * escala_sed
+	assoreamento += carga * K_ASSOREA
+	# rio limpo: a correnteza leva aos poucos o que ficou no fundo (mais rio limpo, mais limpeza)
+	assoreamento = maxf(0.0, assoreamento - 0.10 * float(_trechos_limpos()) / TRECHOS)
+	if assoreamento * intensidade >= 1.0 and casas > 0:
+		_enchente()
+		assoreamento *= 0.55   # a cheia espalha parte da terra pela várzea
+		return true
+	return false
+
+
+var _limpos_ant := 0
+func _bonus_trechos() -> int:
+	var agora := _trechos_limpos()
+	var b := maxi(0, agora - maxi(_limpos_ant, 6))
+	_limpos_ant = maxi(_limpos_ant, agora)
+	return b
 
 
 ## Ruim = o rio não melhorou, ou a lama ainda vem de rio acima onde o aluno não plantou.
@@ -596,9 +842,17 @@ func _planta_auto(estrategia: String, rng: RandomNumberGenerator) -> void:
 		for pt in entradas + fontes:
 			cands.append(pt[2])
 	var feitos := 0
+	mudas += coletaveis.size()   # o teste colhe tudo
+	for c in coletaveis:
+		c.queue_free()
+	coletaveis.clear()
 	for p in cands:
-		if mudas <= 0:
+		if mudas < CUSTO_CAPIM:
 			break
+		if estrategia == "acaso":
+			ferramenta = "muda" if rng.randf() < 0.5 else "capim"
+		else:
+			ferramenta = "muda" if mudas >= CUSTO_MUDA else "capim"
 		if vida_em(p.x, p.y) > 0.5 or alvo[_px(p.y) * RES + _px(p.x)] > 150:
 			continue   # já coberto ou já plantado
 		_confirma_plantio(p)
@@ -615,23 +869,25 @@ func _chover_direto(n: int) -> void:   # testes: N anos seguidos sem animação
 			_planta_auto(est, rng)
 		turb_ant = turb.duplicate()
 		_cresce()
-		var aporte := _simula_chuva(CHUVA_FORTE if ano == ANOS else 1.0)
+		var aporte := _simula_chuva(_previsao())
 		_marca_sulcos()
+		var alagou := _assoreia(aporte, _previsao())
+		mudas += _bonus_trechos()
 		historico.append(turb[TRECHOS - 1])
 		_frase(_frase_resultado(aporte))
-		linha += "%d " % _trechos_limpos()
+		linha += "%d%s(%.2f) " % [_trechos_limpos(), "A" if alagou else "", assoreamento]
+		if casas <= 0:
+			break
 		if k < n - 1:
 			ano += 1
-			mudas = 4 + int(_terra_coberta() * 3.0)
+			_novo_ano_sementes()
 			_guarda_ano()
-	_marca_sulcos()
 	_atualiza_rio()
 	fase = Fase.RESULTADO
 	_atualiza_hud()
-	print("TESTE %s anos=%d limpos=%d/16 coberta=%.0f%% limpos_por_ano=[%s]" % [est, n, _trechos_limpos(), _terra_coberta() * 100.0, linha])
-	var ap := _simula_chuva(1.0)
-	print("  turb=", Array(turb).map(func(v): return snappedf(v, 0.01)))
-	print("  aporte=", Array(ap).map(func(v): return snappedf(v * escala_sed, 0.01)))
+	if args.has("fimtela"):
+		_termina(casas > 0)
+	print("TESTE %s anos=%d limpos=%d/16 casas=%d sementes=%d coberta=%.0f%% ano_a_ano=[%s]" % [est, ano, _trechos_limpos(), casas, mudas, _terra_coberta() * 100.0, linha])
 
 
 func _terra_coberta() -> float:
@@ -688,9 +944,30 @@ func _venceu() -> bool:
 	return _trechos_limpos() == TRECHOS
 
 
+func _termina(chegou_ao_fim: bool) -> void:
+	fase = Fase.FIM
+	var e1 := chegou_ao_fim and _venceu()
+	var e2 := chegou_ao_fim and casas == CASAS
+	var e3 := chegou_ao_fim and mudas >= 5
+	var n := int(e1) + int(e2) + int(e3)
+	var cfg := ConfigFile.new()
+	cfg.load(ARQ_PROGRESSO)
+	if n > int(cfg.get_value("missao1", "estrelas", 0)):
+		cfg.set_value("missao1", "estrelas", n)
+		cfg.save(ARQ_PROGRESSO)
+	fim_titulo.text = ("Missão cumprida!" if e1 else "Fim dos 12 anos") if chegou_ao_fim else "A vila alagou"
+	fim_frase.text = _frase_fim() if chegou_ao_fim else "O rio ficou raso de tanta terra e transbordou três vezes. Proteja a encosta e as margens rio acima."
+	var marcas := [e1, e2, e3]
+	for k in 3:
+		var linha: Array = fim_estrelas[k]
+		(linha[0] as PanelContainer).add_theme_stylebox_override("panel", _estilo(Color("f9c418") if marcas[k] else Color("3a3946"), Color("1d1c24")))
+	_atualiza_hud()
+	get_tree().create_timer(1.5).timeout.connect(_mostra_tela.bind("fim"))
+
+
 func _frase_fim() -> String:
 	if _venceu():
-		return "Você venceu! As árvores seguraram a terra e o rio ficou limpo."
+		return "Com a encosta e a mata ciliar de volta, a chuva parou de levar a terra, o rio voltou a ser fundo e a enchente não chegou à vila."
 	return "O rio ainda está barrento. Comece plantando rio acima, perto da água."
 
 
@@ -1066,13 +1343,14 @@ func _explosao(p: Vector3) -> void:
 
 # ---------- prévia do plantio ----------
 func _toque(pos: Vector2) -> void:
-	if fase != Fase.AGIR:
+	if fase != Fase.AGIR or tela != "jogo":
+		return
+	var sem := _semente_tocada(pos)
+	if sem:
+		_colhe(sem)
 		return
 	var hit: Variant = _acha_chao(camera.project_ray_origin(pos), camera.project_ray_normal(pos))
 	if hit == null:
-		return
-	if mudas <= 0:
-		_frase("Acabaram as mudas deste ano. Aperte Chover.")
 		return
 	_confirma_plantio(Vector2(hit.x, hit.z))
 
@@ -1103,6 +1381,10 @@ func _posiciona_camera() -> void:
 	attrs.dof_blur_far_transition = 70.0
 	attrs.dof_blur_near_distance = dist - 35.0
 	attrs.dof_blur_near_transition = 20.0
+
+
+func _tremor(f: float) -> void:
+	tremor = maxf(tremor, f)
 
 
 func girar(s: int) -> void:
@@ -1232,22 +1514,22 @@ func _rotulo(txt: String, tam: int, cor: Color) -> Label:
 	return l
 
 
-## A tela tem 5 coisas: o vale, a frase, a barra "Rio limpo", as mudas e o botão Chover.
+## Tela de jogo: a frase, o rio e a vila (meta e ameaça), as sementes e as duas ferramentas, e o Chover.
 func _interface() -> void:
 	var cl := CanvasLayer.new()
 	add_child(cl)
-	var raiz := Control.new()
-	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
-	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cl.add_child(raiz)
-	# a frase (no alto, à esquerda)
-	var painel := _painel(Color(0.114, 0.11, 0.141, 0.92), Color("f9c418"))
-	# frase e barra do rio empilhadas no alto, à esquerda: nunca se sobrepõem, nem no celular em pé
+	hud = Control.new()
+	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cl.add_child(hud)
+	var raiz := hud
+	# no alto, à esquerda: frase e, embaixo dela, o rio e a vila
 	var topo := VBoxContainer.new()
 	topo.position = Vector2(16, 16)
 	topo.add_theme_constant_override("separation", 8)
 	topo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	raiz.add_child(topo)
+	var painel := _painel(Color(0.114, 0.11, 0.141, 0.92), Color("f9c418"))
 	painel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var vb := VBoxContainer.new()
 	painel.add_child(vb)
@@ -1258,34 +1540,62 @@ func _interface() -> void:
 	lbl_frase.custom_minimum_size = Vector2(400, 0)
 	vb.add_child(lbl_frase)
 	topo.add_child(painel)
-	# a meta: barra "Rio limpo" (no alto, à direita)
 	var pr := _painel(Color(0.114, 0.11, 0.141, 0.92), Color("f9c418"))
 	pr.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	pr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var vr := VBoxContainer.new()
 	pr.add_child(vr)
-	lbl_rio = _rotulo("RIO LIMPO", 15, Color("f9c418"))
+	lbl_rio = _rotulo("RIO LIMPO", 14, Color("f9c418"))
 	vr.add_child(lbl_rio)
 	var faixa := HBoxContainer.new()
 	faixa.add_theme_constant_override("separation", 2)
 	vr.add_child(faixa)
 	for t in TRECHOS:
 		var c := ColorRect.new()
-		c.custom_minimum_size = Vector2(16, 26)
+		c.custom_minimum_size = Vector2(16, 22)
 		faixa.add_child(c)
 		regua.append(c)
+	var linha_fundo := HBoxContainer.new()
+	linha_fundo.add_theme_constant_override("separation", 8)
+	linha_fundo.add_child(_rotulo("TERRA NO FUNDO DO RIO", 13, Color("e8d9b8")))
+	barra_fundo = ProgressBar.new()
+	barra_fundo.min_value = 0.0
+	barra_fundo.max_value = 1.0
+	barra_fundo.show_percentage = false
+	barra_fundo.custom_minimum_size = Vector2(120, 16)
+	barra_fundo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var fundo_bg := StyleBoxFlat.new()
+	fundo_bg.bg_color = Color("3a3946")
+	fundo_bg.set_corner_radius_all(6)
+	barra_fundo.add_theme_stylebox_override("background", fundo_bg)
+	linha_fundo.add_child(barra_fundo)
+	vr.add_child(linha_fundo)
+	lbl_vila = _rotulo("", 15, Color("ffffff"))
+	vr.add_child(lbl_vila)
 	topo.add_child(pr)
-	# mudas (embaixo, à esquerda)
-	var pm := _painel(Color(0.114, 0.11, 0.141, 0.92), Color("a7e08a"))
-	pm.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	pm.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	pm.offset_left = 16
-	pm.offset_bottom = -16
+	# embaixo, à esquerda: sementes e ferramentas
+	var baixo := VBoxContainer.new()
+	baixo.add_theme_constant_override("separation", 8)
+	baixo.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	baixo.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	baixo.offset_left = 16
+	baixo.offset_bottom = -16
+	var pm := _painel(Color(0.114, 0.11, 0.141, 0.92), Color("ffcf33"))
+	pm.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	pm.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lbl_mudas = _rotulo("", 24, Color("ffffff"))
+	lbl_mudas = _rotulo("", 23, Color("ffdf70"))
 	pm.add_child(lbl_mudas)
-	raiz.add_child(pm)
-	# Chover (embaixo, à direita); "Tentar de novo" só depois de um resultado ruim
+	baixo.add_child(pm)
+	var ferr := HBoxContainer.new()
+	ferr.add_theme_constant_override("separation", 10)
+	btn_capim = _botao("Capim · 1", func(): _escolhe("capim"))
+	btn_muda = _botao("Muda · 3", func(): _escolhe("muda"))
+	for b in [btn_capim, btn_muda]:
+		b.custom_minimum_size = Vector2(140, 60)
+		ferr.add_child(b)
+	baixo.add_child(ferr)
+	raiz.add_child(baixo)
+	# embaixo, à direita: Chover (e "Tentar de novo" depois de resultado ruim)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	hb.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -1306,6 +1616,14 @@ func _interface() -> void:
 	hb.add_child(btn_de_novo)
 	hb.add_child(btn_chover)
 	raiz.add_child(hb)
+	# no alto, à direita: menu (pausa)
+	btn_menu = _botao("Menu", func(): _mostra_tela("pausa"))
+	btn_menu.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	btn_menu.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	btn_menu.offset_right = -16
+	btn_menu.offset_top = 16
+	btn_menu.add_theme_stylebox_override("normal", _estilo(Color("e8eef5"), Color("1d1c24")))
+	raiz.add_child(btn_menu)
 	if args.has("fps"):
 		lbl_fps = _rotulo("", 20, Color("ffffff"))
 		lbl_fps.add_theme_color_override("font_outline_color", Color("1d1c24"))
@@ -1314,6 +1632,163 @@ func _interface() -> void:
 		lbl_fps.offset_top = 8
 		raiz.add_child(lbl_fps)
 	_seta()
+	seta.visible = false
+
+
+func _escolhe(f: String) -> void:
+	ferramenta = f
+	_frase("Capim: cobre na hora, mas segura pouca terra." if f == "capim" else "Muda: demora 2 anos, segura muita terra e dá sementes.")
+	_atualiza_hud()
+
+
+# ---------- telas: inicial, como jogar, missões, pausa, fim ----------
+func _tela_base(nome: String) -> VBoxContainer:
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var vela := ColorRect.new()
+	vela.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vela.color = Color(0.07, 0.07, 0.09, 0.55)
+	raiz.add_child(vela)
+	var centro := CenterContainer.new()
+	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(centro)
+	var painel := _painel(Color(0.114, 0.11, 0.141, 0.95), Color("f9c418"))
+	centro.add_child(painel)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 14)
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	painel.add_child(vb)
+	telas[nome] = raiz
+	return vb
+
+
+func _telas() -> void:
+	var cl := CanvasLayer.new()
+	cl.layer = 10
+	add_child(cl)
+	# tela inicial (o letreiro definitivo está pendente; por enquanto, o nome em texto)
+	var vb := _tela_base("inicio")
+	var nome := _rotulo("Restaurar o vale", 72, Color("f9c418"))
+	nome.add_theme_color_override("font_outline_color", Color("1d1c24"))
+	nome.add_theme_constant_override("outline_size", 16)
+	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(nome)
+	var sub := _rotulo("Geografia · A paisagem se transforma", 22, Color("ffffff"))
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(sub)
+	var bj := _botao("Jogar", func(): _mostra_tela("missoes"))
+	bj.custom_minimum_size = Vector2(260, 64)
+	bj.add_theme_font_size_override("font_size", 26)
+	vb.add_child(bj)
+	var bc := _botao("Como jogar", func(): _mostra_tela("como"))
+	bc.custom_minimum_size = Vector2(260, 56)
+	bc.add_theme_stylebox_override("normal", _estilo(Color("e8eef5"), Color("1d1c24")))
+	vb.add_child(bc)
+	for k in vb.get_children():
+		if k is Button:
+			k.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	# como jogar
+	vb = _tela_base("como")
+	vb.add_child(_rotulo("COMO JOGAR", 18, Color("f9c418")))
+	for linha in ["1. Toque nas sementes douradas para colher.",
+			"2. Escolha Capim (1 semente) ou Muda (3 sementes).",
+			"3. Toque no chão para plantar.",
+			"4. Veja a previsão e aperte Chover.",
+			"A terra que a chuva leva deixa o rio raso.",
+			"Rio raso transborda e alaga a vila.",
+			"Meta: em 12 anos, rio limpo e vila a salvo."]:
+		var l := _rotulo(linha, 21, Color("ffffff"))
+		vb.add_child(l)
+	var bv := _botao("Voltar", func(): _mostra_tela("inicio"))
+	bv.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	vb.add_child(bv)
+	# missões
+	vb = _tela_base("missoes")
+	vb.add_child(_rotulo("MISSÕES", 18, Color("f9c418")))
+	var cfg := ConfigFile.new()
+	cfg.load(ARQ_PROGRESSO)
+	var est1 := int(cfg.get_value("missao1", "estrelas", 0))
+	var linha_m := HBoxContainer.new()
+	linha_m.add_theme_constant_override("separation", 14)
+	vb.add_child(linha_m)
+	var dados := [["Missão 1", "Plantar", "Estrelas: %d de 3" % est1, true],
+		["Missão 2", "Cercar", "Abre com 1 estrela na missão 1" if est1 < 1 else "Chega na próxima versão", false],
+		["Missão 3", "A enchente", "Abre com 1 estrela na missão 2", false]]
+	for d in dados:
+		var b := _botao("%s\n%s\n%s" % [d[0], d[1], d[2]], _abre_missao.bind(d[3]))
+		b.custom_minimum_size = Vector2(220, 150)
+		if not d[3]:
+			b.add_theme_stylebox_override("normal", _estilo(Color("cfcac0"), Color("8c8890")))
+			b.add_theme_stylebox_override("hover", _estilo(Color("cfcac0"), Color("8c8890")))
+		linha_m.add_child(b)
+	var bv2 := _botao("Voltar", func(): _mostra_tela("inicio"))
+	bv2.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	vb.add_child(bv2)
+	# pausa
+	vb = _tela_base("pausa")
+	vb.add_child(_rotulo("PAUSA", 18, Color("f9c418")))
+	for par in [["Continuar", func(): _mostra_tela("jogo")], ["Recomeçar a missão", _recomeca], ["Missões", _vai_missoes]]:
+		var b := _botao(par[0], par[1])
+		b.custom_minimum_size = Vector2(280, 58)
+		vb.add_child(b)
+	# fim da missão
+	vb = _tela_base("fim")
+	fim_titulo = _rotulo("", 40, Color("f9c418"))
+	fim_titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(fim_titulo)
+	for txt in ["Rio limpo do começo ao fim", "Nenhuma casa alagada", "5 sementes ou mais no fim"]:
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 12)
+		var marca := PanelContainer.new()
+		marca.custom_minimum_size = Vector2(30, 30)
+		marca.add_theme_stylebox_override("panel", _estilo(Color("3a3946"), Color("1d1c24")))
+		h.add_child(marca)
+		var l := _rotulo(txt, 21, Color("ffffff"))
+		h.add_child(l)
+		vb.add_child(h)
+		fim_estrelas.append([marca, l])
+	fim_frase = _rotulo("", 19, Color("e8d9b8"))
+	fim_frase.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	fim_frase.custom_minimum_size = Vector2(520, 0)
+	vb.add_child(fim_frase)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 12)
+	hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	hb.add_child(_botao("Jogar de novo", _recomeca))
+	hb.add_child(_botao("Missões", _vai_missoes))
+	vb.add_child(hb)
+	for t in telas.values():
+		cl.add_child(t)
+		t.visible = false
+
+
+func _mostra_tela(n: String) -> void:
+	tela = n
+	for k in telas:
+		telas[k].visible = k == n
+	hud.visible = n == "jogo" or n == "pausa" or n == "fim"
+	if n == "jogo" and coach == 0 and ano == 1:
+		_frase("O vale perdeu a mata. Toque nas sementes douradas para colher.")
+
+
+func _abre_missao(disponivel: bool) -> void:
+	if not disponivel:
+		return
+	if plantios_total > 0 or ano > 1 or fase == Fase.FIM:
+		_recomeca()
+	else:
+		_mostra_tela("jogo")
+
+
+func _recomeca() -> void:
+	ir_direto = true
+	get_tree().reload_current_scene()
+
+
+func _vai_missoes() -> void:
+	ir_direto = false
+	args["tela"] = "missoes"
+	get_tree().reload_current_scene()
 
 
 ## A seta dos primeiros segundos: aponta para a encosta, rio acima.
@@ -1321,7 +1796,7 @@ func _seta() -> void:
 	seta = Node3D.new()
 	var alvo_p := Vector2(-30.0, 8.0)
 	seta.position = Vector3(alvo_p.x, altura(alvo_p.x, alvo_p.y) + 4.0, alvo_p.y)
-	mat_terreno.set_shader_parameter("previa", Vector4(alvo_p.x, alvo_p.y, RAIO_MUDA * 0.7, 1.0))
+
 	var l := Label3D.new()
 	l.text = "Toque aqui para plantar"
 	l.font_size = 64
@@ -1347,13 +1822,24 @@ func _frase(txt: String) -> void:
 
 
 func _atualiza_hud() -> void:
-	lbl_titulo.text = "ANO %d DE %d" % [ano, ANOS]
-	lbl_mudas.text = "Mudas: %d" % mudas
+	lbl_titulo.text = "ANO %d DE %d  ·  PREVISÃO: CHUVA %s" % [ano, ANOS, _nome_previsao().to_upper()]
+	lbl_mudas.text = "Sementes: %d" % mudas
 	lbl_rio.text = "RIO LIMPO: %d DE %d TRECHOS" % [_trechos_limpos(), TRECHOS]
-	btn_chover.text = "Chover forte" if ano == ANOS else "Chover"
+	lbl_vila.text = "VILA: %d DE %d CASAS A SALVO" % [casas, CASAS]
+	barra_fundo.value = clampf(assoreamento, 0.0, 1.0)
+	var cheio := StyleBoxFlat.new()
+	cheio.bg_color = Color("8a5a2b") if assoreamento < 0.65 else Color("d9482f")
+	cheio.set_corner_radius_all(6)
+	barra_fundo.add_theme_stylebox_override("fill", cheio)
+	for par in [[btn_capim, "capim"], [btn_muda, "muda"]]:
+		var b: Button = par[0]
+		var sel: bool = ferramenta == par[1]
+		b.add_theme_stylebox_override("normal", _estilo(Color("f9c418") if sel else Color("e8eef5"), Color("1d1c24")))
+		b.disabled = fase != Fase.AGIR
+	btn_chover.text = "Chover"
 	btn_chover.visible = fase != Fase.FIM
 	btn_chover.disabled = fase != Fase.AGIR
-	btn_de_novo.visible = ultimo_ruim and (fase == Fase.AGIR or fase == Fase.FIM) and not foto_antes.is_empty()
+	btn_de_novo.visible = ultimo_ruim and fase == Fase.AGIR and not foto_antes.is_empty()
 
 
 # ---------- laço ----------
@@ -1388,6 +1874,15 @@ func _process(dt: float) -> void:
 			mat_terreno.set_shader_parameter("previa", Vector4(0, 0, RAIO_MUDA, 0.0))
 	if seta and seta.visible:
 		seta.position.y += sin(tempo * 4.0) * 0.03
+	for c in coletaveis:
+		var by: float = c.get_meta("base_y")
+		var fz: float = c.get_meta("fase")
+		c.position.y = by + sin(tempo * 2.2 + fz) * 0.45
+		c.rotation.y += dt * 1.5
+		if coach == 0:
+			c.scale = Vector3.ONE * (1.0 + 0.18 * sin(tempo * 6.0))
+	if tela == "inicio" or tela == "como" or tela == "missoes":
+		yaw_alvo += dt * 0.07
 	# a onda de lama desce o rio, trecho a trecho, durante a chuva
 	if frente_rio < TRECHOS + 2.0:
 		frente_rio += dt * 4.5
@@ -1401,7 +1896,7 @@ func _process(dt: float) -> void:
 		(regua[t] as ColorRect).color = Color("2f7fc0").lerp(Color("8a5a2b"), clampf(k, 0.0, 1.0))
 	# primeiro ano guiado: o botão da vez pisca
 	var pisca := 0.75 + 0.25 * sin(tempo * 6.0)
-	var p_chover := pisca if (coach == 2 and fase == Fase.AGIR) else 1.0
+	var p_chover := pisca if (coach == 2 and fase == Fase.AGIR and tela == "jogo") else 1.0
 	btn_chover.modulate = Color(p_chover, p_chover, p_chover, 1.0)
 	if lbl_fps:
 		lbl_fps.text = "%d FPS%s" % [Engine.get_frames_per_second(), " · leve" if LEVE else ""]
