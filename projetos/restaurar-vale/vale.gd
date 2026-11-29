@@ -138,6 +138,10 @@ func _ready() -> void:
 		var c: PackedStringArray = args["pivo"].split(",")
 		pivo = Vector3(float(c[0]), 0, float(c[1]))
 	pivo_alvo = pivo
+	var tela := get_viewport().get_visible_rect().size
+	if tela.x < tela.y and not args.has("pivo"):   # celular em pé: a câmera centra na encosta da seta
+		pivo = Vector3(-24, 0, 8)
+		pivo_alvo = pivo
 	_mapas()
 	_grade()
 	_luz_e_ceu()
@@ -1238,7 +1242,12 @@ func _interface() -> void:
 	cl.add_child(raiz)
 	# a frase (no alto, à esquerda)
 	var painel := _painel(Color(0.114, 0.11, 0.141, 0.92), Color("f9c418"))
-	painel.position = Vector2(16, 16)
+	# frase e barra do rio empilhadas no alto, à esquerda: nunca se sobrepõem, nem no celular em pé
+	var topo := VBoxContainer.new()
+	topo.position = Vector2(16, 16)
+	topo.add_theme_constant_override("separation", 8)
+	topo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.add_child(topo)
 	painel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var vb := VBoxContainer.new()
 	painel.add_child(vb)
@@ -1246,15 +1255,12 @@ func _interface() -> void:
 	vb.add_child(lbl_titulo)
 	lbl_frase = _rotulo("", 21, Color("ffffff"))
 	lbl_frase.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	lbl_frase.custom_minimum_size = Vector2(430, 0)
+	lbl_frase.custom_minimum_size = Vector2(400, 0)
 	vb.add_child(lbl_frase)
-	raiz.add_child(painel)
+	topo.add_child(painel)
 	# a meta: barra "Rio limpo" (no alto, à direita)
 	var pr := _painel(Color(0.114, 0.11, 0.141, 0.92), Color("f9c418"))
-	pr.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	pr.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	pr.offset_right = -16
-	pr.offset_top = 16
+	pr.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	pr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var vr := VBoxContainer.new()
 	pr.add_child(vr)
@@ -1268,7 +1274,7 @@ func _interface() -> void:
 		c.custom_minimum_size = Vector2(16, 26)
 		faixa.add_child(c)
 		regua.append(c)
-	raiz.add_child(pr)
+	topo.add_child(pr)
 	# mudas (embaixo, à esquerda)
 	var pm := _painel(Color(0.114, 0.11, 0.141, 0.92), Color("a7e08a"))
 	pm.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
