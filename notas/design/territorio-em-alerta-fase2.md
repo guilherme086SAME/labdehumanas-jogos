@@ -52,7 +52,7 @@ ficam só as trocas de tela.
 ### Leitura da carta C1
 
 **Funciona:** a composição (assunto no terço de baixo, neblina calma em cima para a interface), o tom adulto, o grão de
-papel, o contraste da terra vermelha com o verde, e a cicatriz de erosão no meio, que conta a história. Serve como âncora de
+papel, o contraste da terra vermelha com o verde, e a cicatriz de erosão no meio, que conta a história. É a âncora de
 estilo para as outras cartas.
 
 **Ajustar numa segunda geração da C1** (não bloqueia o estilo):
