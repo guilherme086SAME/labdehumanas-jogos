@@ -15,6 +15,7 @@ uniform sampler2D mapa_rep : filter_linear;   // replantio: fileiras de mudas co
 uniform float area = 400.0;
 uniform vec2 centro = vec2(0.0, 0.0);
 uniform float nivel = 0.0;
+uniform float chuva = 0.0;   // 1 = chovendo: chão molhado e enxurrada barrenta no solo nu
 
 varying vec3 pm;
 varying vec3 nm;
@@ -65,9 +66,28 @@ void fragment() {
 	float umido = 1.0 - smoothstep(nivel + 0.1, nivel + 1.2, pm.y);
 	cor = mix(cor, cor * 0.72, umido);
 
+	float rough = 0.95 - 0.3 * umido;
+	if (chuva > 0.5) {
+		// tudo molhado: mais escuro e mais brilhante
+		cor *= 0.72;
+		rough = 0.55;
+		// enxurrada: filetes de água barrenta descendo a encosta, onde o solo está nu ou arado
+		// a encosta desce para leste (+x), rumo ao rio: os filetes correm nesse sentido, meio sinuosos
+		float la = pm.z + 3.0 * sin(pm.x * 0.08) + 1.5 * sin(pm.x * 0.21 + pm.z * 0.05);
+		float fio = texture(ruido, vec2(la * 0.05, pm.x * 0.003)).r;
+		float fio2 = texture(ruido, vec2(la * 0.13 + 0.4, pm.x * 0.006)).r;
+		float filete = smoothstep(0.6, 0.64, fio) + 0.6 * smoothstep(0.63, 0.67, fio2);
+		float nu = clamp(max(m.b, m.g) * 1.2, 0.0, 1.0) * smoothstep(0.08, 0.25, 1.0 - nm.y);
+		vec3 barro = pow(vec3(0.40, 0.27, 0.17), vec3(2.2));
+		float lamina = clamp(filete * nu, 0.0, 1.0);
+		// nas partes baixas da encosta nua a água se junta numa lâmina contínua
+		lamina = max(lamina, nu * smoothstep(14.0, 4.0, pm.y) * 0.85);
+		cor = mix(cor * (1.0 - 0.25 * nu), barro, lamina * 0.9);
+		rough = mix(rough, 0.05, lamina);
+	}
 	ALBEDO = cor;
 	NORMAL_MAP = mix(texture(nor_capim, uv).rgb, texture(nor_vermelho, uv * 0.8).rgb, max(m.b, m.g));
 	NORMAL_MAP_DEPTH = 1.0;
-	ROUGHNESS = 0.95 - 0.3 * umido;
+	ROUGHNESS = rough;
 	SPECULAR = 0.2;
 }

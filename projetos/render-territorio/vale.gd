@@ -28,6 +28,9 @@ var cam_alvo := Vector3(25, 0, -45)
 var vp: SubViewport
 ## Cena: hoje, replantio, mata-ciliar, dragagem, expansao-agricola, urbanizacao, conservacao.
 var cena := "hoje"
+## Chuva (cenas de teste T1 e T2): céu fechado, chuva caindo e enxurrada barrenta onde o chão está nu.
+var chuva := false
+var amb: Environment
 
 
 func _ready() -> void:
@@ -36,6 +39,12 @@ func _ready() -> void:
 			var kv := a.substr(2).split("=", true, 1)
 			args[kv[0]] = kv[1] if kv.size() > 1 else "1"
 	cena = args.get("cena", "hoje")
+	# T1: encosta sem vegetação sob chuva. T2: a mesma encosta com vegetação, sob a mesma chuva e a mesma câmera.
+	if cena == "chuva-nua" or cena == "chuva-mata":
+		chuva = true
+		cena = "hoje" if cena == "chuva-nua" else "conservacao"
+		cam_pos = Vector3(88, 52, 30)
+		cam_alvo = Vector3(-25, 24, -55)
 	ruido.seed = 7
 	ruido.frequency = 0.012
 	ruido.fractal_octaves = 4
@@ -50,10 +59,47 @@ func _ready() -> void:
 	# os quadros saem de uma tela interna de tamanho fixo (a janela do PC é menor que 1344 x 896)
 	vp = SubViewport.new()
 	vp.size = Vector2i(1344, 896)
+	if args.has("tam"):   # cartas na vertical: --tam=896x1344
+		var t: PackedStringArray = args["tam"].split("x")
+		vp.size = Vector2i(int(t[0]), int(t[1]))
 	vp.msaa_3d = Viewport.MSAA_4X
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(vp)
 	_luz()
+	if cena == "cidade-chuva":
+		chuva = true
+		amb.fog_density = 0.002
+		amb.ambient_light_energy = 1.15
+	if cena in ["pedra-alta", "esquema", "canal", "parques", "cidade-chuva"]:
+		var cams := {"pedra-alta": [Vector3(-150, 165, 250), Vector3(40, 0, -70)],
+			"esquema": [Vector3(-110, 330, 330), Vector3(30, 10, -170)],
+			"canal": [Vector3(-75, 85, 150), Vector3(40, 0, 10)],
+			"parques": [Vector3(-75, 85, 150), Vector3(40, 0, 10)],
+			"cidade-chuva": [Vector3(-14, 26, 150), Vector3(10, 2, 60)]}
+		if not args.has("cam"):
+			cam_pos = cams[cena][0]
+			cam_alvo = cams[cena][1]
+		var cid := preload("res://cidade.gd").new(self, cena)
+		cid.monta()
+		if chuva:
+			_chuva()
+		_camera()
+		if args.has("papel"):
+			_papel()
+		return
+	if cena.begins_with("corte"):
+		# bloco-diagrama: a fatia do vale sobre fundo cor de papel
+		cam_pos = Vector3(10, 136, 245) if not args.has("cam") else cam_pos
+		cam_alvo = Vector3(8, 22, 0) if not args.has("cam") else cam_alvo
+		amb.background_mode = Environment.BG_COLOR
+		amb.background_color = Color("e7dccb")
+		amb.fog_enabled = false
+		var corte := preload("res://corte.gd").new(self, cena)
+		corte.monta()
+		_camera()
+		if args.has("papel"):
+			_papel()
+		return
 	_mapa()
 	if args.has("mapa"):
 		mapa.save_png(args["mapa"])
@@ -62,12 +108,14 @@ func _ready() -> void:
 	_mata()
 	_capim()
 	_vila()
-	if not args.has("semmilho"):
+	if not args.has("semmilho") and not (chuva and cena == "conservacao"):
 		_lavoura()
 	if cena == "replantio":
 		_replantio()
 	elif cena == "dragagem":
 		_bota_fora()
+	if chuva:
+		_chuva()
 	_camera()
 	if args.has("papel"):
 		_papel()
@@ -168,13 +216,15 @@ func _areas(x: float, z: float) -> Color:
 	if cena == "expansao-agricola":
 		verm = maxf(verm, encosta * sstep(-0.9, -0.5, n))
 	elif cena == "conservacao":
-		verm *= 0.25   # a encosta protegida volta a ter capim e arbustos
+		verm *= 0.25 if not chuva else 0.0   # a encosta protegida volta a ter capim e arbustos
 	# lavoura em talhões na encosta, rio acima da vila
 	var lav := 0.0
 	if s > 0.3 and s < 0.72:
 		var talhao := sstep(-150.0, -140.0, z) * (1.0 - sstep(-78.0, -70.0, z)) * (1.0 - sstep(0.6, 0.65, s))
 		talhao = maxf(talhao, sstep(-40.0, -32.0, z) * (1.0 - sstep(12.0, 20.0, z)) * sstep(0.42, 0.47, s))
 		lav = talhao
+	if chuva and cena == "conservacao":
+		lav = 0.0   # T2: a encosta toda coberta, para comparar com T1
 	if cena == "expansao-agricola" and s > 0.25 and s < 0.93:
 		# lavoura nova subindo a encosta e entrando na mata
 		lav = maxf(lav, sstep(-170.0, -160.0, z) * (1.0 - sstep(10.0, 18.0, z)) * sstep(0.4, 0.8, s + n * 0.15))
@@ -199,13 +249,14 @@ func _luz() -> void:
 	var sol := DirectionalLight3D.new()
 	sol.rotation_degrees = Vector3(-30, 120, 0)
 	sol.light_color = Color("fff0dc")
-	sol.light_energy = 1.6
+	sol.light_energy = 1.6 if not chuva else 0.55
 	sol.shadow_enabled = true
 	sol.shadow_blur = 2.5
 	sol.light_angular_distance = 3.0
 	sol.directional_shadow_max_distance = 420.0
 	add_child(sol)
 	var env := Environment.new()
+	amb = env
 	var ceu := ProceduralSkyMaterial.new()
 	ceu.sky_top_color = Color("b9c4c6")
 	ceu.sky_horizon_color = Color("e6ddcd")
@@ -217,7 +268,11 @@ func _luz() -> void:
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.75
+	env.ambient_light_energy = 0.75 if not chuva else 1.15
+	if chuva:
+		ceu.sky_top_color = Color("8d9496")
+		ceu.sky_horizon_color = Color("b9b8b0")
+		ceu.ground_horizon_color = Color("b9b8b0")
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.tonemap_exposure = 1.08
 	env.ssao_enabled = true
@@ -225,7 +280,7 @@ func _luz() -> void:
 	env.ssao_intensity = 1.8
 	env.fog_enabled = true
 	env.fog_light_color = Color("e2d8c6")
-	env.fog_density = 0.00035
+	env.fog_density = 0.00035 if not chuva else 0.0011
 	env.fog_aerial_perspective = 0.25
 	env.fog_sky_affect = 0.6
 	env.adjustment_enabled = true
@@ -276,6 +331,7 @@ func _terreno() -> void:
 	m.set_shader_parameter("area", AREA)
 	m.set_shader_parameter("centro", CENTRO)
 	m.set_shader_parameter("nivel", NIVEL)
+	m.set_shader_parameter("chuva", 1.0 if chuva else 0.0)
 	m.set_shader_parameter("mapa_rep", ImageTexture.create_from_image(mapa_rep))
 	mat_chao = m
 	mi.material_override = m
@@ -501,6 +557,33 @@ func _vila() -> void:
 		add_child(raiz)
 	# árvores de quintal
 	_espalha("res://assets/q/CommonTree_2.gltf", 1500, Vector2(7.0, 10.0), func(x, z2): return z2 > 30.0 and z2 < 150.0 and x > pe_encosta(z2) + 8.0 and x < x_rio(z2) - LARG_RIO * 0.5 - 6.0 and rng.randf() < 0.6, 0.15)
+
+
+## Chuva: riscos de água caindo em volta da área que a câmera olha.
+func _chuva() -> void:
+	var pt := CPUParticles3D.new()
+	pt.amount = 5000
+	pt.lifetime = 1.2
+	pt.preprocess = 3.0
+	pt.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	pt.emission_box_extents = Vector3(60, 2, 60)
+	pt.position = Vector3(cam_alvo.x + 10, 80, cam_alvo.z + 10)   # longe da câmera, para não haver riscos enormes
+	pt.direction = Vector3(0.12, -1, 0.05)
+	pt.spread = 2.0
+	pt.gravity = Vector3(0, -20, 0)
+	pt.initial_velocity_min = 45.0
+	pt.initial_velocity_max = 55.0
+	var q := QuadMesh.new()
+	q.size = Vector2(0.05, 1.8)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = Color(0.86, 0.88, 0.9, 0.16)
+	q.material = m
+	pt.mesh = q
+	add_child(pt)
+	pt.emitting = true
 
 
 ## Lavoura: milho em fileiras (Quaternius Nature Crops Pack) nos talhões do mapa.
