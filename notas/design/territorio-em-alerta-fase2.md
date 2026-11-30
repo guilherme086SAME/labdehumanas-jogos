@@ -4,26 +4,32 @@ Fase 2 de 30/11/2026, depois da aprovação do conteúdo da Fase 1 (`territorio-
 referências de composição, a estrutura das telas, as listas de imagens (fotos reais e Midjourney), os prompts prontos e a
 lista de sons. Nada foi gerado: o professor aprova esta lista antes de qualquer imagem sair.
 
-## 1. Identidade visual: a mesa de campo da Central
+## 1. Identidade visual: a mesa de campo da Central (revisada com a carta C1)
 
-Ideia: o estudante trabalha numa mesa de investigação. Sobre um fundo escuro de grafite ficam documentos de papel,
+O professor gerou a carta C1 (`notas/quadros/mj-c1-teste.jpg`) e pediu para ver a identidade, não só lê-la. A paleta e
+as letras abaixo saem dessa imagem e estão montadas em seis telas na página publicada
+(https://claude.ai/artifact/8NqVUEdM9aZ9WvPBGW1d7F, privada). A versão anterior, com fundo grafite azulado e verde frio,
+foi trocada: combinava pouco com a imagem.
+
+Ideia: o estudante trabalha numa mesa de investigação. Sobre um fundo marrom escuro ficam documentos de papel areia,
 fotografias, fichas de hipótese e cartas. A interface quase some; quem aparece é a evidência.
 
-**Paleta** (cores fixas, com contraste conferido nos dois temas do aparelho; o texto de cada fundo tem cor fixa):
+**Paleta** (cores fixas; o texto de cada fundo tem cor fixa):
 
-| Uso | Cor | Texto sobre ela |
-|---|---|---|
-| Fundo da Central (mesa) | grafite azulado `#161A20` | papel claro `#EFE7D6` |
-| Papel dos documentos | `#EFE7D6` | tinta escura `#1E1B16` |
-| Natural, hipótese sustentada | verde mata `#4E8F5B` | `#0F1A12` |
-| Trabalho humano, atenção | âmbar `#D9822B` | `#1E1B16` |
-| Água e rio | azul `#3E7CA6` | `#0B1722` |
-| Hipótese não sustentada (carimbo) | vermelho terra `#B5412F` | `#EFE7D6` |
-| Linhas e apoio | cinza pedra `#8A8F94` | `#161A20` |
+| Uso | Cor | Texto sobre ela | Contraste |
+|---|---|---|---|
+| Mesa (fundo) | marrom escuro `#1F1710` | papel `#E7DCCB` | 13,0 |
+| Papel (fichas, documentos) | areia `#E7DCCB` | tinta `#231B12` | 12,5 |
+| Terra (trabalho humano, alerta) | terra vermelha `#B4512C` | só como preenchimento, sem texto | n/a |
+| Terra clara (botões, destaques) | `#E08A5E` | tinta `#231B12` | 7 |
+| Mata (natural, recuperação) | verde `#55682F` | só como preenchimento | n/a |
+| Mata clara (carimbo "sustentada") | `#9DB36A` | sobre a mesa | 7,6 |
+| Bruma (linhas e apoio) | `#A9B3B0` | sobre a mesa | 8,2 |
+| Rio (água) | azul `#6FA0B3` | sobre a mesa | a conferir |
 
 **Tipografia** (fontes livres, em arquivo):
-- Títulos e nomes de cartas: Bricolage Grotesque (já usada na vitrine do lab).
-- Texto corrido: Fira Sans (idem).
+- Títulos e nomes de cartas: Fraunces.
+- Texto corrido: Fira Sans (a mesma da vitrine do lab).
 - Carimbos, números de registro e etiquetas dos documentos: IBM Plex Mono (licença OFL).
 - Tamanho mínimo do texto corrido no celular: 17 px.
 
@@ -42,6 +48,21 @@ ficam só as trocas de tela.
 - Fotografias reais, sempre com a etiqueta "Foto: autor, lugar, ano" e a licença nos créditos.
 - Ilustrações do Midjourney, sempre com a etiqueta "Ilustração". Nenhuma ilustração é apresentada como registro real.
 - Texturas de papel, madeira e cortiça: fotografias CC0 (Poly Haven, ambientCG), não geradas por IA.
+
+### Leitura da carta C1
+
+**Funciona:** a composição (assunto no terço de baixo, neblina calma em cima para a interface), o tom adulto, o grão de
+papel, o contraste da terra vermelha com o verde, e a cicatriz de erosão no meio, que conta a história. Serve como âncora de
+estilo para as outras cartas.
+
+**Ajustar numa segunda geração da C1** (não bloqueia o estilo):
+1. As mudas parecem de café, com folha larga e brilhante, em fileiras de lavoura. A carta fala em recuperar a vegetação, e
+   a muda precisa parecer de espécie nativa: pedir mudas de 30 a 40 cm, de espécies e alturas variadas, em coroas de
+   palha, com estacas de bambu.
+2. As mãos estão confusas: duas luvas apoiadas, sem muda entre elas. Pedir uma muda segura por uma mão, ou tirar as mãos.
+3. O visual é um pouco de foto retocada. Para ficar mais perto de ilustração editorial, acrescentar "less cinematic,
+   flatter shading, visible brush texture".
+4. A parte de baixo da imagem está cheia (mãos e terra). O nome da carta fica sobre um degradê escuro, como na página.
 
 ## 2. Referências de composição
 
