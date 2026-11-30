@@ -10,3 +10,6 @@ Quadros (a janela pode ser menor; a imagem sai sempre em 1344 × 896, pela mesma
     godot --path . --resolution 1008x672 -- --foto=../../notas/quadros/render-hoje.png
     godot --path . --resolution 1008x672 -- --foto=../../notas/quadros/render-replantio.png --cena=replantio
     (acrescente --papel para o acabamento de papel)
+
+Cenas (`--cena=`): hoje, replantio, mata-ciliar, dragagem, expansao-agricola, urbanizacao, conservacao.
+O vale é sorteado sempre do mesmo jeito: só a área da intervenção muda entre os quadros.

@@ -6,7 +6,7 @@ shader_type canvas_item;
 uniform sampler2D tela : hint_screen_texture, filter_linear_mipmap;
 uniform sampler2D grao : filter_linear, repeat_enable;     // ruído fino (grão do papel)
 uniform sampler2D manchas : filter_linear, repeat_enable;  // ruído largo (pigmento irregular)
-uniform int raio = 4;
+uniform int raio = 3;
 uniform float forca_tinta = 0.35;
 uniform vec3 papel : source_color = vec3(0.91, 0.86, 0.78);
 
@@ -44,9 +44,10 @@ void fragment() {
 
 	// paleta: menos saturação e menos contraste, sombras quentes, luzes cor de papel
 	float l = dot(cor, vec3(0.299, 0.587, 0.114));
-	cor = mix(vec3(l), cor, 0.78);
-	cor = mix(vec3(0.16, 0.12, 0.09), papel, cor * 0.92 + 0.04);
-	cor = pow(cor, vec3(1.05, 1.0, 0.95));
+	cor = mix(vec3(l), cor, 0.92);
+	// sombras puxadas para o marrom quente, luzes para o papel, sem apagar o contraste
+	cor = cor * vec3(1.02, 0.98, 0.9) + vec3(0.03, 0.02, 0.0);
+	cor = mix(cor, cor * papel * 1.1, 0.35);
 
 	// contorno de tinta: diferença de luminância entre vizinhos
 	float lx = dot(textureLod(tela, uv + vec2(px.x * 1.5, 0.0), 0.0).rgb - textureLod(tela, uv - vec2(px.x * 1.5, 0.0), 0.0).rgb, vec3(0.333));
@@ -60,6 +61,6 @@ void fragment() {
 	cor *= 0.94 + 0.12 * mch;
 	float g = texture(grao, uv * asp * 9.0).r;
 	cor = mix(cor, cor * (0.86 + 0.28 * g), 0.55);
-	cor = mix(cor, papel, 0.06);
+	cor = mix(cor, papel, 0.03);
 	COLOR = vec4(cor, 1.0);
 }

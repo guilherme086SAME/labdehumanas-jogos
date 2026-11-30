@@ -43,10 +43,10 @@ void fragment() {
 	verm *= 0.85 + 0.3 * rn2;
 	vec3 mata = dupla(tex_mata, uv) * vec3(0.55, 0.62, 0.42);
 	// lama úmida da margem, acinzentada, e areia clara onde secou
-	vec3 areia = mix(dupla(tex_lama, uv * 1.2) * vec3(0.62, 0.62, 0.62), vec3(0.62, 0.55, 0.42), smoothstep(0.4, 0.7, rn2));
+	vec3 areia = mix(dupla(tex_lama, uv * 1.2) * vec3(0.5, 0.48, 0.46), pow(vec3(0.55, 0.47, 0.34), vec3(2.2)), smoothstep(0.4, 0.7, rn2));
 	// lavoura: leiras seguindo a curva de nível (ao longo de z), terra mais clara entre as fileiras
-	float leira = 0.5 + 0.5 * sin(pm.x * 1.6 + rn * 3.0);
-	vec3 lav = mix(verm * vec3(0.8, 0.72, 0.66), vec3(0.3, 0.34, 0.17), 0.6 * leira);
+	float leira = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(pm.x * 1.9 + rn * 2.0));
+	vec3 lav = mix(pow(vec3(0.48, 0.27, 0.16), vec3(2.2)), pow(vec3(0.36, 0.44, 0.2), vec3(2.2)), leira);
 
 	vec3 cor = capim;
 	cor = mix(cor, mata, smoothstep(0.2, 0.8, m.r));
@@ -58,7 +58,7 @@ void fragment() {
 	if (rep > 0.01) {
 		float fila = smoothstep(0.62, 0.8, 0.5 + 0.5 * sin(pm.x * 1.396));
 		float cova = smoothstep(0.55, 0.85, 0.5 + 0.5 * sin(pm.z * 2.094));
-		vec3 palha = vec3(0.78, 0.68, 0.45) * (0.9 + 0.2 * rn2);
+		vec3 palha = pow(vec3(0.78, 0.68, 0.45), vec3(2.2)) * (0.9 + 0.2 * rn2);
 		cor = mix(cor, palha, fila * mix(0.45, 0.95, cova) * rep);
 	}
 	// junto da água o chão é úmido e mais escuro

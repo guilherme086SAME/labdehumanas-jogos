@@ -26,6 +26,8 @@ var mat_chao: ShaderMaterial
 var cam_pos := Vector3(-70, 150, 235)
 var cam_alvo := Vector3(25, 0, -45)
 var vp: SubViewport
+## Cena: hoje, replantio, mata-ciliar, dragagem, expansao-agricola, urbanizacao, conservacao.
+var cena := "hoje"
 
 
 func _ready() -> void:
@@ -33,6 +35,7 @@ func _ready() -> void:
 		if a.begins_with("--"):
 			var kv := a.substr(2).split("=", true, 1)
 			args[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	cena = args.get("cena", "hoje")
 	ruido.seed = 7
 	ruido.frequency = 0.012
 	ruido.fractal_octaves = 4
@@ -59,8 +62,12 @@ func _ready() -> void:
 	_mata()
 	_capim()
 	_vila()
-	if args.get("cena", "hoje") == "replantio":
+	if not args.has("semmilho"):
+		_lavoura()
+	if cena == "replantio":
 		_replantio()
+	elif cena == "dragagem":
+		_bota_fora()
 	_camera()
 	if args.has("papel"):
 		_papel()
@@ -110,11 +117,14 @@ func altura(x: float, z: float) -> float:
 	var d := absf(x - x_rio(z))
 	var leito := 1.0 - sstep(LARG_RIO * 0.5, LARG_RIO * 0.5 + 7.0, d)
 	h = lerpf(h, -2.4, leito)
-	# bancos de areia junto à margem oeste
-	var lado_oeste := x < x_rio(z)
-	if lado_oeste and d > LARG_RIO * 0.5 - 18.0 and d < LARG_RIO * 0.5 - 1.0:
-		var banco := sstep(-0.05, 0.3, ruido2.get_noise_2d(x * 0.5, z * 0.12)) * sstep(LARG_RIO * 0.5 - 18.0, LARG_RIO * 0.5 - 12.0, d)
-		h = maxf(h, lerpf(h, 0.35, banco))
+	# bancos de areia (sedimento) no leito, colados à margem oeste e em ilhas compridas; a dragagem tira
+	if cena != "dragagem" and d < LARG_RIO * 0.5:
+		var faixa := 0.0
+		if x < x_rio(z):
+			faixa = sstep(LARG_RIO * 0.5 - 14.0, LARG_RIO * 0.5 - 6.0, d) * sstep(-0.3, 0.1, ruido2.get_noise_2d(x * 0.4, z * 0.08))
+		var ilha := sstep(0.05, 0.35, ruido2.get_noise_2d(x * 0.35, z * 0.06)) * (1.0 - sstep(6.0, 12.0, d)) * 0.8
+		var banco := ilha   # (a faixa da beira fica só na cor da água: em relevo, a grade de 2 m serrilhava a borda)
+		h = maxf(h, lerpf(h, 0.25, banco))
 	return h
 
 
@@ -132,29 +142,49 @@ func _areas(x: float, z: float) -> Color:
 	var s := subida(x, z)
 	var n := ruido2.get_noise_2d(x, z)
 	var d := x - x_rio(z)
-	var mata := sstep(0.86, 0.95, s + n * 0.06)
+	var lim_mata := 0.86
+	if cena == "expansao-agricola":
+		lim_mata = 0.95
+	elif cena == "conservacao":
+		lim_mata = 0.74
+	var mata := sstep(lim_mata, lim_mata + 0.09, s + n * 0.06)
 	# morro da câmera e outra margem com mata
 	mata = maxf(mata, sstep(0.45, 0.6, exp(-(pow(x + 80.0, 2) + pow(z - 175.0, 2)) / 3000.0) + n * 0.1))
 	mata = maxf(mata, sstep(LARG_RIO * 0.5 + 40.0, LARG_RIO * 0.5 + 70.0, d) * sstep(-0.2, 0.2, n + 0.15))
 	# mata ciliar: faixa estreita na margem oeste, com falhas
 	var ciliar := sstep(-LARG_RIO * 0.5 - 18.0, -LARG_RIO * 0.5 - 12.0, d) * (1.0 - sstep(-LARG_RIO * 0.5 - 6.0, -LARG_RIO * 0.5 - 2.0, d))
-	ciliar *= sstep(-0.25, 0.05, ruido.get_noise_2d(x * 2.0, z * 0.5))
-	ciliar *= 1.0 - sstep(15.0, 40.0, z)   # perto da vila a margem está ocupada
+	if cena == "mata-ciliar":
+		# faixa recuperada: contínua e mais larga, de rio acima até a vila
+		ciliar = sstep(-LARG_RIO * 0.5 - 30.0, -LARG_RIO * 0.5 - 24.0, d) * (1.0 - sstep(-LARG_RIO * 0.5 - 3.0, -LARG_RIO * 0.5 + 1.0, d))
+	else:
+		ciliar *= sstep(-0.25, 0.05, ruido.get_noise_2d(x * 2.0, z * 0.5))
+		ciliar *= 1.0 - sstep(15.0, 40.0, z)   # perto da vila a margem está ocupada
+		if cena == "urbanizacao":
+			ciliar *= 1.0 - sstep(-110.0, -90.0, z)   # as casas tomaram a margem
 	mata = maxf(mata, ciliar)
 	# encosta: terra vermelha onde a mata foi tirada
 	var encosta := sstep(0.12, 0.22, s) * (1.0 - sstep(0.84, 0.9, s))
 	var verm := encosta * sstep(-0.6, -0.2, n)
+	if cena == "expansao-agricola":
+		verm = maxf(verm, encosta * sstep(-0.9, -0.5, n))
+	elif cena == "conservacao":
+		verm *= 0.25   # a encosta protegida volta a ter capim e arbustos
 	# lavoura em talhões na encosta, rio acima da vila
 	var lav := 0.0
 	if s > 0.3 and s < 0.72:
 		var talhao := sstep(-150.0, -140.0, z) * (1.0 - sstep(-78.0, -70.0, z)) * (1.0 - sstep(0.6, 0.65, s))
 		talhao = maxf(talhao, sstep(-40.0, -32.0, z) * (1.0 - sstep(12.0, 20.0, z)) * sstep(0.42, 0.47, s))
 		lav = talhao
+	if cena == "expansao-agricola" and s > 0.25 and s < 0.93:
+		# lavoura nova subindo a encosta e entrando na mata
+		lav = maxf(lav, sstep(-170.0, -160.0, z) * (1.0 - sstep(10.0, 18.0, z)) * sstep(0.4, 0.8, s + n * 0.15))
 	# sedimento: bancos de areia e lama na margem oeste
 	var sed := sstep(-LARG_RIO * 0.5 - 9.0, -LARG_RIO * 0.5 - 3.0, d) * (1.0 - sstep(-LARG_RIO * 0.5 + 16.0, -LARG_RIO * 0.5 + 18.0, d))
 	sed *= sstep(-0.5, 0.0, n + 0.1)
 	if z > 25.0:
 		sed *= 0.3
+	if cena == "dragagem":
+		sed *= 0.15
 	return Color(mata, lav, maxf(verm, lav * 0.6), sed)
 
 
@@ -195,7 +225,7 @@ func _luz() -> void:
 	env.ssao_intensity = 1.8
 	env.fog_enabled = true
 	env.fog_light_color = Color("e2d8c6")
-	env.fog_density = 0.0005
+	env.fog_density = 0.00035
 	env.fog_aerial_perspective = 0.25
 	env.fog_sky_affect = 0.6
 	env.adjustment_enabled = true
@@ -261,6 +291,7 @@ func _agua() -> void:
 	var sh := Shader.new()
 	sh.code = """
 shader_type spatial;
+// água barrenta não espelha o céu: sem reflexo especular
 uniform sampler2D ondas : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D faixas : filter_linear, repeat_enable;
 varying vec3 pm;
@@ -268,14 +299,26 @@ void vertex() { pm = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
 	// rio barrento, cor de areia, com faixas de sedimento que descem com a correnteza (para o sul)
 	float f = texture(faixas, pm.xz * vec2(0.03, 0.008)).r;
-	vec3 cor = mix(vec3(0.36, 0.28, 0.18), vec3(0.47, 0.38, 0.25), f);
+	float xr = 96.0 + 0.2 * pm.z + 7.0 * sin(pm.z / 45.0);
+	float meio = 1.0 - smoothstep(4.0, 22.0, abs(pm.x - xr));
+	vec3 cor = mix(vec3(0.60, 0.50, 0.37), vec3(0.52, 0.42, 0.30), f);
+	cor = mix(cor, COR_CANAL, meio * 0.6);
+	// bancos de areia e lama: manchas compridas junto à margem oeste e no meio do leito
+	float n1 = texture(faixas, pm.xz * vec2(0.008, 0.0016) + vec2(0.3, 0.1)).r;
+	float beira = 1.0 - smoothstep(4.0, 13.0, pm.x - (xr - 23.0));
+	float banco = smoothstep(0.42, 0.55, n1) * max(beira, 0.5 * meio) * BANCOS;
+	vec3 areia = mix(vec3(0.70, 0.63, 0.50), vec3(0.40, 0.38, 0.35), smoothstep(0.62, 0.75, n1));
 	NORMAL_MAP = texture(ondas, pm.xz * 0.05).rgb;
 	NORMAL_MAP_DEPTH = 0.35;
-	ALBEDO = cor;
-	ROUGHNESS = 0.85;
-	SPECULAR = 0.08;
+	// cor escura de propósito: o plano da água pega sol cheio e o tonemap clareia bastante
+	cor = mix(cor, areia, banco);
+	ALBEDO = pow(cor, vec3(2.2));   // cores escritas em sRGB; o ALBEDO é linear
+	ROUGHNESS = mix(0.7, 0.95, banco);
+	SPECULAR = mix(0.1, 0.03, banco);
 }
 """
+	sh.code = sh.code.replace("COR_CANAL", "vec3(0.30, 0.29, 0.25)" if cena == "dragagem" else "vec3(0.44, 0.35, 0.25)")
+	sh.code = sh.code.replace("BANCOS", "0.15" if cena == "dragagem" else "1.0")
 	var m := ShaderMaterial.new()
 	m.shader = sh
 	var o := NoiseTexture2D.new()
@@ -324,28 +367,37 @@ func _modelo(arq: String) -> Array:
 		if o is BaseMaterial3D:
 			var bm := (o as BaseMaterial3D).duplicate() as BaseMaterial3D
 			bm.cull_mode = BaseMaterial3D.CULL_DISABLED
+			# troncos menos avermelhados; folhas de arbusto que vêm em tom outonal voltam ao verde
+			var nome := bm.resource_name.to_lower()
+			if nome.contains("bark") or nome.contains("wood") or nome.contains("trunk"):
+				bm.albedo_color = bm.albedo_color * Color(0.62, 0.55, 0.5)
+			# a textura das folhas da árvore retorcida é outonal (vermelha): os arbustos usam a verde
+			if bm.albedo_texture and bm.albedo_texture.resource_path.contains("TwistedTree"):
+				bm.albedo_texture = load("res://assets/q/Leaves_NormalTree_C.png")
 			if bm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
 				bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 				bm.alpha_scissor_threshold = 0.5
 			m.surface_set_material(i, bm)
 	cena.free()
-	cache[arq] = [m, tr, m.get_aabb()]
+	cache[arq] = [m, tr, tr * m.get_aabb()]
 	return cache[arq]
 
 
 ## Espalha um modelo onde o teste aceita. alt = altura desejada (min, max) em metros.
-func _espalha(arq: String, quantos: int, alt: Vector2, aceita: Callable, tinta := 0.12, sombra := true) -> void:
+## Sorteia `sorteios` pontos (sempre os mesmos, para todas as cenas) e fica com os que o teste aceita. Assim uma
+## intervenção muda só a área dela, e o resto do vale sai idêntico nos quadros de antes e depois.
+func _espalha(arq: String, sorteios: int, alt: Vector2, aceita: Callable, tinta := 0.12, sombra := true) -> void:
 	var d := _modelo(arq)
-	var aabb: AABB = d[2]
+	rng.seed = hash(arq + str(sorteios) + str(alt))
 	var pts: Array = []
-	var tent := 0
-	while pts.size() < quantos and tent < quantos * 40:
-		tent += 1
+	for k in sorteios:
 		var x := rng.randf_range(CENTRO.x - AREA * 0.48, CENTRO.x + AREA * 0.48)
 		var z := rng.randf_range(CENTRO.y - AREA * 0.48, CENTRO.y + AREA * 0.48)
-		if altura(x, z) < NIVEL + 0.4:
-			continue
-		if not aceita.call(x, z):
+		var estado := rng.state
+		var ok: bool = altura(x, z) >= NIVEL + 0.4 and aceita.call(x, z)
+		rng.state = estado
+		rng.randf()
+		if not ok:
 			continue
 		if Vector2(x, z).distance_to(Vector2(cam_pos.x, cam_pos.z)) < 45.0:
 			continue   # nada encostado na câmera
@@ -362,6 +414,7 @@ func _instancia(d: Array, pts: Array, alt: Vector2, tinta: float, sombra: bool) 
 	mm.instance_count = pts.size()
 	for k in pts.size():
 		var p: Vector2 = pts[k]
+		rng.seed = hash(p)   # escala, giro e tom presos ao lugar da planta
 		var e := rng.randf_range(alt.x, alt.y) / maxf(aabb.size.y, 0.01)
 		var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * e)
 		mm.set_instance_transform(k, Transform3D(b, Vector3(p.x, altura(p.x, p.y) - 0.1, p.y)) * (d[1] as Transform3D))
@@ -376,59 +429,119 @@ func _instancia(d: Array, pts: Array, alt: Vector2, tinta: float, sombra: bool) 
 func _mata() -> void:
 	var arvores := ["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5"]
 	for a in arvores:
-		_espalha("res://assets/q/%s.gltf" % a, 900, Vector2(11.0, 19.0), func(x, z): return _area(x, z).r > 0.55 + rng.randf() * 0.3, 0.18)
+		_espalha("res://assets/q/%s.gltf" % a, 2800, Vector2(11.0, 19.0), func(x, z): return _area(x, z).r > 0.55 + rng.randf() * 0.3, 0.18)
 	for a in ["Bush_Common", "Bush_Common_Flowers", "Plant_1_Big", "Fern_1"]:
-		_espalha("res://assets/q/%s.gltf" % a, 900, Vector2(1.5, 3.5), func(x, z): return _area(x, z).r > 0.4 + rng.randf() * 0.4, 0.15)
+		_espalha("res://assets/q/%s.gltf" % a, 2800, Vector2(1.5, 3.5), func(x, z): return _area(x, z).r > 0.4 + rng.randf() * 0.4, 0.15)
+	# mata ciliar: árvores mais juntas na faixa da margem
+	for a in ["CommonTree_1", "CommonTree_3", "CommonTree_5"]:
+		_espalha("res://assets/q/%s.gltf" % a, 16000, Vector2(9.0, 15.0), func(x, z): return _area(x, z).r > 0.5 and absf(x - x_rio(z)) < LARG_RIO * 0.5 + 32.0, 0.18)
+	_espalha("res://assets/q/Bush_Common.gltf", 20000, Vector2(2.0, 3.5), func(x, z): return _area(x, z).r > 0.4 and absf(x - x_rio(z)) < LARG_RIO * 0.5 + 32.0, 0.15)
+	if cena == "conservacao":
+		# regeneração: arbustos e árvores jovens na encosta protegida
+		for a in ["Bush_Common", "Plant_1_Big", "CommonTree_4"]:
+			_espalha("res://assets/q/%s.gltf" % a, 3000, Vector2(2.0, 6.0), func(x, z): return _area(x, z).g < 0.1 and subida(x, z) > 0.2 and subida(x, z) < 0.9 and rng.randf() < 0.55, 0.15)
 	# árvores soltas no pasto e na encosta
-	_espalha("res://assets/q/CommonTree_4.gltf", 60, Vector2(8.0, 13.0), func(x, z): var c := _area(x, z); return c.r < 0.2 and c.g < 0.1 and c.b < 0.3 and rng.randf() < 0.5, 0.15)
+	_espalha("res://assets/q/CommonTree_4.gltf", 900, Vector2(8.0, 13.0), func(x, z): var c := _area(x, z); return c.r < 0.2 and c.g < 0.1 and c.b < 0.3 and rng.randf() < 0.5, 0.15)
 
 
 func _capim() -> void:
 	for a in ["Grass_Common_Tall", "Grass_Wispy_Tall", "Grass_Common_Short"]:
-		_espalha("res://assets/q/%s.gltf" % a, 2600, Vector2(1.0, 1.8), func(x, z): var c := _area(x, z); return c.b < 0.35 and c.g < 0.1 and c.a < 0.4 and x < x_rio(z) + 60.0, 0.12, false)
+		_espalha("res://assets/q/%s.gltf" % a, 7000, Vector2(1.0, 1.8), func(x, z): var c := _area(x, z); return c.b < 0.35 and c.g < 0.1 and c.a < 0.4 and x < x_rio(z) + 60.0, 0.12, false)
 	# tufos ralos na terra vermelha
-	_espalha("res://assets/q/Grass_Wispy_Short.gltf", 700, Vector2(0.6, 1.1), func(x, z): var c := _area(x, z); return c.b > 0.4 and c.g < 0.1 and rng.randf() < 0.35, 0.1, false)
+	_espalha("res://assets/q/Grass_Wispy_Short.gltf", 6000, Vector2(0.6, 1.1), func(x, z): var c := _area(x, z); return c.b > 0.4 and c.g < 0.1 and rng.randf() < 0.35, 0.1, false)
 
 
 func _vila() -> void:
-	var casas := [["House", "HouseTexture1"], ["House2", "HouseTexture2"], ["House3", "HouseTexture3"], ["House4", "HouseTexture4"], ["House5", "HouseTexture1"]]
-	var mats := {}
-	var qt := 0
+	rng.seed = 2024
+	var lista: Array = []
 	var z := 34.0
 	while z < 150.0:
 		var x := pe_encosta(z) + 14.0
 		while x < x_rio(z) - LARG_RIO * 0.5 - 9.0:
 			if rng.randf() < 0.78:
-				var c: Array = casas[rng.randi() % casas.size()]
-				var d := _modelo("res://assets/casas/%s.fbx" % c[0])
-				var mi := MeshInstance3D.new()
-				mi.mesh = d[0]
-				if not mats.has(c[1]):
-					var mt := StandardMaterial3D.new()
-					mt.albedo_texture = load("res://assets/casas/%s.png" % c[1])
-					mt.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-					mt.roughness = 0.9
-					mt.albedo_color = Color(0.82, 0.78, 0.72)
-					mats[c[1]] = mt
-				mi.material_override = mats[c[1]]
-				var raiz := Node3D.new()
-				raiz.add_child(mi)
-				mi.transform = d[1]
-				raiz.scale = Vector3.ONE * rng.randf_range(4.2, 5.2)
-				var px := x + rng.randf_range(-2.0, 2.0)
-				var pz := z + rng.randf_range(-2.0, 2.0)
-				raiz.position = Vector3(px, altura(px, pz) - 0.15, pz)
-				raiz.rotation.y = deg_to_rad(90.0) * (rng.randi() % 4) + rng.randf_range(-0.08, 0.08)
-				add_child(raiz)
-				qt += 1
+				lista.append([x + rng.randf_range(-2.0, 2.0), z + rng.randf_range(-2.0, 2.0), rng.randi(), rng.randf_range(4.2, 5.2), rng.randi() % 4, rng.randf_range(-0.08, 0.08)])
 			x += rng.randf_range(10.0, 13.0)
 		z += rng.randf_range(11.0, 14.0)
+	if cena == "urbanizacao":
+		# casas novas na beira do rio, rio acima da vila, ocupando a margem
+		rng.seed = 77
+		z = -110.0
+		while z < 34.0:
+			var x := x_rio(z) - LARG_RIO * 0.5 - 32.0
+			while x < x_rio(z) - LARG_RIO * 0.5 - 4.0:
+				if rng.randf() < 0.85:
+					lista.append([x + rng.randf_range(-1.5, 1.5), z + rng.randf_range(-2.0, 2.0), rng.randi(), rng.randf_range(4.2, 5.2), rng.randi() % 4, rng.randf_range(-0.08, 0.08)])
+				x += rng.randf_range(9.5, 11.5)
+			z += rng.randf_range(10.0, 12.0)
+	var casas := [["House", "HouseTexture1"], ["House2", "HouseTexture2"], ["House3", "HouseTexture3"], ["House4", "HouseTexture4"], ["House5", "HouseTexture1"]]
+	var mats := {}
+	for it in lista:
+		var px: float = it[0]
+		var pz: float = it[1]
+		if cena == "mata-ciliar" and px > x_rio(pz) - LARG_RIO * 0.5 - 28.0:
+			continue   # a faixa de mata ciliar ocupa a beira
+		var c: Array = casas[int(it[2]) % casas.size()]
+		var d := _modelo("res://assets/casas/%s.fbx" % c[0])
+		var mi := MeshInstance3D.new()
+		mi.mesh = d[0]
+		if not mats.has(c[1]):
+			var mt := StandardMaterial3D.new()
+			mt.albedo_texture = load("res://assets/casas/%s.png" % c[1])
+			mt.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			mt.roughness = 0.9
+			mt.albedo_color = Color(0.82, 0.78, 0.72)
+			mats[c[1]] = mt
+		mi.material_override = mats[c[1]]
+		var raiz := Node3D.new()
+		raiz.add_child(mi)
+		mi.transform = d[1]
+		raiz.scale = Vector3.ONE * float(it[3])
+		raiz.position = Vector3(px, altura(px, pz) - 0.15, pz)
+		raiz.rotation.y = deg_to_rad(90.0) * int(it[4]) + float(it[5])
+		add_child(raiz)
 	# árvores de quintal
-	_espalha("res://assets/q/CommonTree_2.gltf", 40, Vector2(7.0, 10.0), func(x, z2): return z2 > 30.0 and z2 < 150.0 and x > pe_encosta(z2) + 8.0 and x < x_rio(z2) - LARG_RIO * 0.5 - 6.0 and rng.randf() < 0.6, 0.15)
+	_espalha("res://assets/q/CommonTree_2.gltf", 1500, Vector2(7.0, 10.0), func(x, z2): return z2 > 30.0 and z2 < 150.0 and x > pe_encosta(z2) + 8.0 and x < x_rio(z2) - LARG_RIO * 0.5 - 6.0 and rng.randf() < 0.6, 0.15)
+
+
+## Lavoura: milho em fileiras (Quaternius Nature Crops Pack) nos talhões do mapa.
+func _lavoura() -> void:
+	var pts: Array = []
+	var x := -140.0
+	while x < 90.0:
+		var z := -200.0
+		while z < 40.0:
+			if _area(x, z).g > 0.6:
+				pts.append(Vector2(x + rng.randf_range(-0.2, 0.2), z + rng.randf_range(-0.3, 0.3)))
+			z += 1.6
+		x += 2.6
+	_instancia(_modelo("res://assets/lavoura/Corn_4.fbx"), pts, Vector2(2.4, 3.0), 0.1, true)
+
+
+## Dragagem: a terra tirada do leito fica em montes na margem (bota-fora).
+func _bota_fora() -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = load("res://assets/texturas/brown_mud_02_cor.jpg")
+	mat.uv1_scale = Vector3(3, 2, 3)
+	mat.albedo_color = Color(1.25, 1.0, 0.72)
+	mat.roughness = 0.95
+	rng.seed = 5
+	for z in range(-150, 30, 26):
+		var px := x_rio(z) - LARG_RIO * 0.5 - 10.0 + rng.randf_range(-3.0, 3.0)
+		var pz := z + rng.randf_range(-4.0, 4.0)
+		var mi := MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = 6.0
+		sm.height = 5.0
+		mi.mesh = sm
+		mi.material_override = mat
+		mi.scale = Vector3(rng.randf_range(0.9, 1.3), rng.randf_range(0.9, 1.3), rng.randf_range(1.2, 1.8))
+		mi.position = Vector3(px, altura(px, pz) - 0.6, pz)
+		add_child(mi)
 
 
 ## Replantio: mudas nativas em fileiras na encosta nua, seguindo a curva de nível (fileiras no sentido norte-sul).
 func _replantio() -> void:
+	rng.seed = 11
 	var pts: Array = []
 	var x := -110.0
 	while x < 80.0:
