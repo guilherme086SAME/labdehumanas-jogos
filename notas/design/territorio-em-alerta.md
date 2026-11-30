@@ -1,210 +1,288 @@
-# Território em Alerta · Fase 1: projeto pedagógico
+# Território em Alerta · Fase 1: projeto pedagógico (versão 2)
 
-Rascunho de 30/11/2026, a partir do brief do professor. Aula: 6.2 Transformações da paisagem (6º ano) e E4b (1ª série
-do EM). Nada se programa antes de o professor aprovar este conteúdo. Este jogo é uma página web comum (sem Godot, sem
-3D, sem simulação). O texto dos casos é fictício e baseado em processos reais.
+Versão 2 de 30/11/2026, depois das observações do professor: perguntas e alternativas revistas, texto escrito com a skill
+de escrita humana, jogo com animação, som e música, e cartas feitas no Midjourney. Aula: 6.2 Transformações da paisagem
+(6º ano) e E4b (1ª série do EM). Nada se programa antes de o professor aprovar este conteúdo. O jogo é uma página web
+comum, sem Godot, sem 3D e sem simulação de física. Os casos são fictícios e baseados em processos reais.
 
 ## Em cinco frases
 
-1. Uma cidade chama a Central: o rio está mais raso e barrento. Você é o especialista.
-2. Você investiga: olha as fotos, responde e vai montando, passo a passo, a cadeia de causas.
-3. Você escolhe 3 intervenções para o território.
-4. Um relatório mostra o que cada escolha muda e o que ela não resolve.
-5. Um segundo caso testa se você sabe raciocinar sobre uma situação nova, não se decorou as respostas.
+1. Uma cidade chama a Central: o rio está mais raso e barrento. O estudante é o especialista chamado para investigar.
+2. Ele examina fotos e documentos, levanta hipóteses e vê cada hipótese ser testada numa pequena cena animada.
+3. A cada teste que a evidência sustenta, um elo da cadeia de causas se acende no painel.
+4. Escolhe 3 cartas de intervenção, lê o relatório do plano e vê o território antes e depois.
+5. Um segundo caso mostra se ele sabe raciocinar numa situação nova.
 
-**Em toda tela:** uma imagem, um texto curto e até quatro opções. No canto, o quadro da cadeia de causas, com cinco
-espaços que se acendem conforme o estudante acerta. Sem cronômetro. A pontuação não depende de velocidade.
+## 1. Como as perguntas foram revistas
 
-## 1. Estrutura das cinco etapas
+Fonte: Haladyna, Downing e Rodriguez (2002), *A Review of Multiple-Choice Item-Writing Guidelines for Classroom
+Assessment*, Applied Measurement in Education 15(3), com 31 regras de redação. Resumo dos achados da busca em
+[UNM](https://cpl.health.unm.edu/AssetListing/Writing-Questions-for-Learning-and-Assessment-2573/Rules-for-Multiple-Choice-Items-Haladyna-et-al-2002-5943)
+e [Penn State](https://www.schreyerinstitute.psu.edu/pdf/Multiple_Choice_Item_Writing_Rules.pdf). Não li o artigo
+completo; a numeração das regras deve ser conferida no original (DOI 10.1207/s15324818ame1503_5).
 
-| Etapa | O que o estudante vê e faz | Interações | Pontos |
+Regras aplicadas a todas as perguntas desta versão:
+
+- **Alternativas do mesmo tamanho.** Em cada pergunta, a maior alternativa tem no máximo 25% mais palavras que a menor.
+  A resposta adequada nunca é a mais longa por padrão. O relatório de tamanho está abaixo.
+- **Todos os distratores são plausíveis.** Cada um reproduz um erro de raciocínio comum (a chuva como causa única, o
+  rio que produz a própria terra, a mata ciliar que "impede" enchentes, a dragagem como solução final), e não uma
+  afirmação absurda.
+- **Estrutura paralela.** As quatro alternativas têm a mesma forma gramatical e tratam do mesmo assunto.
+- **Enunciado completo e positivo.** O enunciado traz o problema por inteiro, sem "NÃO" nem "EXCETO".
+- **Sem pistas.** Sem "sempre", "nunca", "apenas" e "somente" como sinal de erro; sem "todas as anteriores".
+- **Ordem embaralhada** em cada partida. As letras abaixo servem só para esta página.
+
+## 2. Experiência: o jogo não pode parecer um exercício
+
+Cinco decisões que valem para todas as etapas:
+
+1. **Cada pergunta é uma ação de investigação**, com nome e gesto próprios: examinar, consultar, seguir a água, medir.
+   O estudante toca na evidência (a foto dá zoom, o documento desliza para a tela) antes de ver as hipóteses.
+2. **As alternativas são hipóteses.** Aparecem como fichas de hipótese sobre a mesa da Central, e o estudante escolhe
+   uma para testar.
+3. **Cada hipótese é testada numa cena animada de 3 a 4 segundos.** Se a evidência sustenta, a cena confirma e o elo da
+   cadeia acende, com som. Se não sustenta, a cena mostra o que realmente acontece e a ficha recebe o carimbo "não
+   sustentada". O estudante vê a prova antes de ler a explicação.
+4. **O texto de explicação tem no máximo duas frases** e chega depois da cena.
+5. **A decisão é feita com cartas ilustradas** que o estudante levanta e coloca numa mesa de planejamento, e o resultado
+   aparece num painel com a paisagem antes e depois.
+
+### Animação, som e música por etapa
+
+| Etapa | Cena e animação | Efeitos sonoros | Música |
 |---|---|---|---|
-| 1 · Diagnóstico | Lê o chamado de Vila Salgueiro, observa uma foto e escolhe a hipótese que explica o rio raso e barrento | 2 perguntas | até 200 |
-| 2 · Investigação | Recebe quatro registros (fotos e documentos). Cada um acende uma parte da cadeia de causas | 4 perguntas | até 400 |
-| 3 · Decisão | Lê seis cartas de intervenção e monta um plano com 3 | 1 plano | até 300 |
-| 4 · Consequências | Recebe o relatório visual do plano: efeito, limite e prazo de cada escolha | leitura | 0 (só aprende) |
-| 5 · Desafio final | Novo caso (Pedra Alta): enchentes na cidade. Escolhe a causa, avalia uma medida e monta um plano com 2 intervenções | 2 perguntas + 1 plano | até 300 |
+| Abertura | Foto do rio com chuva leve, aproximação lenta da câmera, título "Território em Alerta" surgindo | Chuva suave, toque de alerta de rádio, carimbo ao aceitar o caso | Tema de mistério leve, sem percussão |
+| 1 · Diagnóstico | Zoom na foto; as fichas de hipótese caem sobre a mesa; cena de teste de 3 s | Papel, ficha batendo, carimbo | Mesmo tema, com um pulso suave |
+| 2 · Investigação | Foto da encosta com chuva caindo e terra descendo; documento deslizando; sonda medindo o fundo do rio; os cinco elos do painel acendem um a um | Gotas na terra, terra escorrendo, água corrente, bipe da sonda, "clique" de cada elo | Entra uma camada de ritmo; fica mais tensa a cada elo |
+| 3 · Decisão | Mesa de planejamento com três espaços; as cartas levantam, giram e entram no espaço com carimbo; a carta animada pelo Midjourney respira num laço curto | Carta sendo levantada, carimbo, madeira na mesa | Camada de tensão baixa, sem pressa |
+| 4 · Consequências | Relatório como painel: página virando, antes e depois por deslizar o dedo, linha de prazo (efeito rápido ou em anos) | Papel, página virando, ambiente de campo | A música abaixa e fica calma |
+| 5 · Desafio final | Nova chamada com alerta; foto de rua alagada com chuva forte; cenas de teste mais rápidas | Sirene distante, chuva, água subindo | Pulso mais forte do que na Etapa 2 |
+| Tela final | Pontuação contando, barras por etapa, selo de missão cumprida, síntese do caso | Contagem, selo | Tema conclusivo |
 
-Tempo estimado: 6 a 8 minutos. Pontuação máxima: **1.200**.
+### Regras técnicas de animação e som
 
-## 2. Pontuação
+- O áudio começa no toque em "Aceitar o caso" (o iPhone só libera som depois de um toque do usuário). Botão de som sempre
+  visível, com o estado lembrado no aparelho.
+- A opção de movimento reduzido do aparelho desliga as animações de câmera e deixa só as trocas de tela.
+- Efeitos sonoros e música em arquivos CC0 (Kenney Audio, Freesound com filtro CC0, OpenGameArt), em formatos leves.
+  Música em três camadas que entram e saem conforme a etapa.
+- Animações das cartas: laços curtos de vídeo gerados no Midjourney, em tamanho reduzido; cenas de teste: quadros
+  e movimento em CSS e canvas, sem vídeo.
+- Vibração curta nos celulares que a aceitam (Android); no iPhone, só som e imagem.
+- Orçamento de peso: até 8 MB. Estimativa: imagens 2 MB, laços de carta 2 MB, áudio 2,5 MB, código 0,2 MB.
 
-- Pergunta: resposta adequada vale 100. Resposta inadequada vale 0 e vem com explicação. Não há desconto por tentar.
-- Plano da Etapa 3: soma das cartas (tabela na seção 4), até 300.
-- Plano da Etapa 5: soma das intervenções, até 100.
-- Nada depende de velocidade de leitura.
-- Tela final: pontuação total, desempenho por etapa (porcentagem), principal conceito aprendido e uma síntese do caso.
+## 3. As cinco etapas
 
-## 3. Conteúdo
+| Etapa | O que o estudante faz | Interações | Pontos |
+|---|---|---|---|
+| 1 · Diagnóstico | Abre o caso de Vila Salgueiro, observa a paisagem e levanta a hipótese que explica o rio raso e barrento | 2 | 200 |
+| 2 · Investigação | Examina o solo, consulta o registro de chuva, segue a água e mede o fundo do rio | 4 | 400 |
+| 3 · Decisão | Lê seis cartas e monta um plano com 3 | 1 plano | 300 |
+| 4 · Consequências | Lê o relatório do plano e vê o território antes e depois | leitura | 0 |
+| 5 · Desafio final | Novo caso, Pedra Alta: escolhe a causa, avalia uma obra e monta um plano com 2 intervenções | 2 + 1 plano | 300 |
 
-Convenção: **(correta)** marca a resposta adequada. Cada resposta traz uma explicação. Os textos abaixo são do 6º ano; a
-versão do EM vem marcada **[EM]**.
+Tempo estimado: 6 a 8 minutos. Pontuação máxima: **1.200** (6º ano). A pontuação nunca depende de velocidade de leitura
+e um erro nunca tira pontos. O EM tem quatro perguntas a mais.
+
+## 4. Conteúdo das perguntas
+
+Convenção: **(correta)** marca a hipótese que a evidência sustenta. O jogo embaralha a ordem. Cada pergunta traz a cena
+do teste: o que a animação mostra quando a hipótese é sustentada e quando não é.
 
 ### Abertura
 
-Foto de abertura: o rio de Vila Salgueiro.
+Foto de abertura: o rio de Vila Salgueiro sob chuva leve.
 Texto: "Chamado urgente. Em Vila Salgueiro, o rio está mais raso e barrento. A comunidade quer entender por quê. Você é o
 especialista da Central. Vamos investigar."
 Botão: "Aceitar o caso".
 
 ### Etapa 1 · Diagnóstico
 
-**Pergunta 1.1 · Observar a paisagem**
-Evidência: foto de uma encosta com lavoura e trechos sem vegetação ao lado de um rio.
-"Observe a paisagem do caso. Qual frase descreve melhor o que existe nela?"
-- A. Tudo na paisagem é natural. As pessoas não mudaram nada.
-- B. O rio e a encosta são naturais. A lavoura e os trechos sem vegetação vieram do trabalho humano. (correta)
-- C. Tudo na paisagem foi construído pelas pessoas.
-- D. A paisagem só tem elementos que não mudam com o tempo.
+**1.1 · Abrir o caso: observar a paisagem**
+Evidência: foto de uma encosta com lavoura e trechos sem vegetação ao lado de um rio. O estudante toca na foto e
+cada elemento recebe um contorno: rio, encosta, lavoura, trecho sem vegetação.
+Enunciado: "Observe a paisagem do caso. Qual frase separa corretamente o que é natural do que veio do trabalho humano?"
+- A. O rio e a encosta são naturais; a lavoura e os trechos sem vegetação vieram do trabalho humano. (correta)
+- B. O rio e a lavoura são naturais; a encosta e os trechos sem vegetação vieram do trabalho humano.
+- C. A encosta e os trechos sem vegetação são naturais; o rio e a lavoura vieram do trabalho humano.
+- D. O rio, a encosta e a lavoura são naturais; só os trechos sem vegetação vieram do trabalho humano.
 
-Explicação da correta: "Paisagem é o que se vê num lugar. Nela há elementos naturais, como o rio e a encosta, e elementos feitos ou
-mudados pelas pessoas, como a lavoura. A paisagem muda com o tempo."
-A: "Há lavoura e trechos sem vegetação. O trabalho humano mudou a encosta."
-C: "O rio e o relevo existem sem as pessoas. Elas transformaram só parte da paisagem."
-D: "As paisagens mudam. A natureza e as pessoas as transformam, em ritmos diferentes."
-**[EM]** Texto: "A paisagem resulta da interação entre elementos naturais e ações sociais ao longo do tempo. Qual afirmação
-descreve a paisagem do caso?" As alternativas mantêm a mesma lógica, com vocabulário de "elementos naturais e
-humanizados" e "transformação ao longo do tempo".
+Cena do teste: os contornos mudam de cor, com natural em verde e humanizado em âmbar. Na hipótese errada, o contorno que
+estava no lugar errado pisca e troca de cor.
+Explicação (correta): "O rio e a encosta existem sem as pessoas. A lavoura e os trechos sem vegetação vieram do trabalho
+humano. A paisagem junta os dois tipos de elementos e muda com o tempo."
+B: "Uma lavoura é uma plantação, feita e cuidada por pessoas. A encosta é relevo natural."
+C: "O contrário: a encosta é natural e a lavoura foi feita por pessoas."
+D: "A lavoura também veio do trabalho humano. Ela só existe porque alguém abriu e cultivou o terreno."
+**[EM]** O enunciado fala em "elementos naturais e humanizados" e em "interação entre natureza e sociedade ao longo do
+tempo". As alternativas seguem o mesmo molde.
 
-**Pergunta 1.2 · A hipótese**
-Evidência: foto do rio raso e barrento; depoimento da comunidade (documento).
-"Uma comunidade percebeu que o rio está ficando mais raso e barrento. Rio acima, a vegetação foi retirada para ampliar
-as lavouras. Qual hipótese explica melhor o problema?"
-- A. O rio produz sedimentos sozinho, sem ajuda de nada.
-- B. A erosão leva terra das encostas para o rio. (correta)
-- C. A chuva é a única responsável.
-- D. A retirada de água do rio faz a terra se acumular.
+**1.2 · Levantar a hipótese**
+Evidência: foto do rio raso e barrento; depoimento da comunidade, em documento que desliza para a tela.
+Enunciado: "Moradores de Vila Salgueiro notaram que o rio ficou mais raso e barrento. Rio acima, a vegetação foi retirada
+para ampliar as lavouras. Qual hipótese explica melhor essa mudança?"
+- A. Sem a vegetação, a erosão leva terra das encostas até o rio. (correta)
+- B. O próprio rio produz mais terra e a espalha pelo seu leito.
+- C. O aumento da chuva trouxe terra para o rio, sem relação com as lavouras.
+- D. A retirada de água do rio para irrigação deixou a terra parada no fundo.
 
-Explicação da correta: "Sem a vegetação, o solo fica mais exposto à erosão. A água da chuva pode arrastar partículas de terra pelas
-encostas até o rio. É uma hipótese. Nas próximas etapas, você vai procurar evidências."
-A: "Os rios carregam um pouco de terra naturalmente. Isso não explica a mudança recente. O que mudou foi a retirada da
-vegetação rio acima."
-C: "A chuva faz parte do processo, mas sozinha ela não explica a mudança. O rio já recebeu chuva antes. O que mudou foi a
-cobertura do solo."
-D: "Retirar água muda a vazão do rio, mas não coloca terra dentro dele. O caso fala de vegetação retirada."
-**[EM]** Mesma pergunta, com "escoamento superficial" e "aporte de sedimentos" no lugar de "a água arrasta terra".
+Cena do teste: chuva cai numa encosta nua, escorre pela superfície e a água do rio escurece. Nas hipóteses erradas, a
+cena mostra o que sobra sem a causa proposta (por exemplo, a chuva caindo na encosta com vegetação e o rio limpo).
+Explicação (correta): "Sem vegetação, o solo fica mais exposto. A água da chuva escorre pela encosta e pode levar
+partículas de terra até o rio. Ainda é uma hipótese, e a próxima etapa busca evidências."
+B: "O rio transporta e deposita sedimentos, mas a terra vem de fora: das encostas e das margens."
+C: "A chuva participa do processo, mas o caso não diz que choveu mais. O que mudou foi o solo rio acima."
+D: "Tirar água reduz a vazão e pode favorecer o depósito, mas o caso não cita essa retirada e ela não explica de onde vem a terra."
+**[EM]** A alternativa correta usa "escoamento superficial" e "sedimentos".
 
 ### Etapa 2 · Investigação
 
-O quadro da cadeia tem cinco espaços vazios: *solo exposto → erosão → sedimentos no rio → assoreamento → risco maior de
-enchente*. Cada registro acende um espaço. O estudante nunca vê a cadeia pronta.
+O painel da cadeia tem cinco elos escondidos: solo exposto, erosão, sedimentos no rio, assoreamento e risco maior de
+enchente. Cada registro acende um ou dois elos. O estudante nunca vê a cadeia pronta.
 
-**Registro 2.1 · O solo (acende "solo exposto" e "erosão")**
-Evidência: foto de uma encosta com solo exposto e sulcos.
-"Nesta encosta, o solo está à mostra. O que uma chuva forte pode fazer com ele?"
-- A. Arrastar partículas de solo encosta abaixo. (correta)
-- B. Nada. O solo exposto absorve a água como se tivesse mata.
-- C. Fazer a vegetação nascer na hora.
-- D. Deixar o solo mais firme e protegido.
+**2.1 · Examinar o solo** (acende "solo exposto" e "erosão")
+Evidência: foto de uma encosta com solo exposto e sulcos. O estudante dá zoom nos sulcos.
+Enunciado: "Esta encosta perdeu a vegetação e o solo ficou à mostra. O que acontece com ele numa chuva forte?"
+- A. A água escorre pela superfície e arrasta partículas de solo encosta abaixo. (correta)
+- B. A água entra no solo com a mesma facilidade de antes e não arrasta nada.
+- C. A água para no topo da encosta e o solo fica mais firme.
+- D. A água escorre rápido, mas só molha a superfície e não leva terra.
 
-Explicação da correta: "Sem cobertura, a chuva bate direto no solo e a água escorre pela superfície, levando terra. Esse desgaste e
-transporte do solo é a erosão. A vegetação protege o solo."
+Cena do teste: gotas batem no solo nu, formam filetes marrons e descem. Com a hipótese D, o filete leva grãos de terra que
+passam pelo "só molha a superfície".
+Explicação (correta): "Sem cobertura, a chuva bate direto no solo e a água escorre sobre ele, levando partículas. Esse
+desgaste e transporte do solo é a erosão."
 B: "Com vegetação, a água entra mais devagar no solo. Sem ela, mais água escorre pela superfície."
-C: "A vegetação leva tempo para crescer. A chuva não a faz nascer na hora."
-D: "Sem cobertura, o solo fica mais frágil, não mais firme."
-**[EM]** Inclui os termos "infiltração" e "escoamento superficial": "Com menos cobertura vegetal, a infiltração tende a
-diminuir e o escoamento superficial aumenta."
+C: "A água corre pela inclinação, para baixo. Ela não fica parada no alto."
+D: "A água que escorre pela superfície arrasta partículas, principalmente num solo sem proteção."
+**[EM]** Pede os termos "infiltração" e "escoamento superficial" no enunciado.
 
-**Registro 2.2 · A chuva (acende "erosão" como processo que pode ser intensificado)**
-Evidência: documento da Central, "Registro de chuva: os totais dos últimos 30 anos são parecidos" (caso fictício).
-"Erosão e sedimentação também existem na natureza, e o rio sempre carregou um pouco de terra. A chuva dos últimos anos
-é parecida com a de antes. Por que o caso de Vila Salgueiro chama a atenção?"
-- A. A retirada da vegetação rio acima pode ter intensificado um processo natural. (correta)
-- B. Rios nunca carregam terra.
-- C. A erosão só existe onde há pessoas.
-- D. A chuva é a única explicação possível.
+**2.2 · Consultar o registro de chuva** (reforça "erosão" e separa processo natural de intensificado)
+Evidência: documento da Central, "Registro de chuva: totais e intensidade parecidos nos últimos 30 anos" (caso fictício).
+Enunciado: "O rio sempre carregou um pouco de terra, e a chuva dos últimos 30 anos foi parecida. O que torna o caso de
+Vila Salgueiro diferente?"
+- A. A retirada da vegetação das encostas pode ter intensificado a erosão que já existia. (correta)
+- B. O rio passou a ter mais terra por um ciclo natural, não pelas lavouras.
+- C. As pessoas criaram a erosão, que não existia antes de as lavouras chegarem.
+- D. A chuva é a causa principal; a vegetação só muda a cor da paisagem.
 
-Explicação da correta: "Erosão, sedimentação, enchentes e desgaste das rochas são processos da natureza. O trabalho humano, como
-retirar a vegetação, pode intensificá-los. A chuva continua parecida; o que mudou foi o solo."
-B: "Todo rio transporta algum sedimento. O que preocupa é o aumento."
-C: "A erosão acontece sem pessoas. Com pessoas, ela pode aumentar."
-D: "Os registros mostram chuva parecida. Algo mais mudou: a cobertura do solo."
-**[EM]** Acrescenta: "Diferencie o processo natural de base do processo intensificado por ações sociais."
+Cena do teste: duas encostas lado a lado sob a mesma chuva, uma com vegetação e outra sem. A da esquerda perde pouca terra; a
+da direita perde muita.
+Explicação (correta): "O rio sempre carregou terra, e a chuva ficou parecida. O que mudou foi a vegetação das encostas.
+Sem ela, a erosão pode aumentar."
+B: "Existem ciclos naturais, mas o caso aponta uma mudança na paisagem logo acima do rio: a vegetação retirada."
+C: "A erosão existe na natureza, mesmo sem pessoas. O trabalho humano pode intensificá-la."
+D: "A chuva participa, mas a vegetação protege o solo. Com a mesma chuva, um solo coberto perde menos terra do que um solo exposto."
+**[EM]** O enunciado fala em "processos naturais" e "intensificação por ações sociais".
 
-**Registro 2.3 · O rio (acende "sedimentos no rio")**
-Evidência: esquema do ribeirão com a nascente em cima, a lavoura no meio e a cidade embaixo (ilustração editorial).
-"A cidade fica rio abaixo, em direção à foz. A lavoura fica rio acima, em direção à nascente. O que isso significa para o
-problema?"
-- A. A terra solta rio acima pode ser levada pela água e se acumular rio abaixo, na cidade. (correta)
-- B. O que acontece rio acima não afeta a cidade.
-- C. A terra sobe o rio até a nascente.
-- D. O problema só pode vir da própria cidade.
+**2.3 · Seguir a água** (acende "sedimentos no rio")
+Evidência: foto aérea com o ribeirão, a lavoura acima e a cidade abaixo; as legendas "nascente", "foz", "rio acima" e "rio
+abaixo" aparecem sobre a foto quando o estudante toca nela.
+Enunciado: "A lavoura fica rio acima, em direção à nascente. A cidade fica rio abaixo, em direção à foz. Como isso pode ligar
+a lavoura ao rio raso na cidade?"
+- A. A água leva a terra solta rio abaixo, e ela se acumula na cidade. (correta)
+- B. A terra solta fica onde está e só afeta o solo da própria lavoura.
+- C. A terra solta só afeta o trecho do rio que passa ao lado da lavoura.
+- D. A terra solta só chega à cidade se uma enchente levar a lavoura inteira.
 
-Explicação da correta: "A água corre da nascente para a foz. Montante é o lado da nascente. Jusante é o lado da foz. A terra que
-entra no rio a montante pode chegar a jusante."
-B: "O rio liga os lugares. O que entra nele a montante pode chegar a jusante."
-C: "A água corre da nascente para a foz, não ao contrário."
-D: "A cidade pode contribuir, mas as pistas do caso apontam para a lavoura a montante."
-**[EM]** O enunciado usa "montante" e "jusante" direto, sem "rio acima" e "rio abaixo".
+Cena do teste: uma gota marrom entra no rio perto da lavoura e a câmera a acompanha corrente abaixo até a cidade, onde ela
+se deposita no fundo.
+Explicação (correta): "Montante é o lado da nascente. Jusante é o lado da foz. A água corre de montante para jusante e leva
+a terra solta. O que entra no rio a montante pode se acumular a jusante."
+B: "A água da chuva pode levar a terra solta até o rio. Ela não fica parada."
+C: "O rio liga os trechos. A terra que entra num ponto desce a corrente e pode se depositar bem mais adiante."
+D: "Não precisa de enchente. A água de chuvas comuns já carrega partículas de solo exposto."
+**[EM]** O enunciado usa "montante" e "jusante" direto.
 
-**Registro 2.4 · O fundo (acende "assoreamento" e "risco de enchente")**
-Evidência: foto do leito do rio com banco de areia e sedimentos acumulados.
-"O fundo do rio na cidade está cheio de terra acumulada. O que isso provoca?"
-- A. O rio fica mais raso e cabe menos água. Em chuvas fortes, ele pode transbordar com mais facilidade. (correta)
-- B. O rio fica mais fundo e nunca transborda.
-- C. Nada muda no rio.
-- D. O rio para de correr.
+**2.4 · Medir o fundo do rio** (acende "assoreamento" e "risco maior de enchente")
+Evidência: foto do leito com banco de areia e terra acumulada. A sonda desce e marca a profundidade no painel.
+Enunciado: "O fundo do rio, na cidade, está coberto por terra acumulada. O que isso muda no rio?"
+- A. O leito fica mais raso, cabe menos água e aumenta o risco de transbordar. (correta)
+- B. O leito fica mais fundo, e a água corre mais rápido, sem risco de transbordar.
+- C. O leito não muda, porque a correnteza leva toda a terra embora.
+- D. O leito fica mais raso, mas isso só afeta a cor da água.
 
-Explicação da correta: "Esse acúmulo de terra no leito é o assoreamento. Com o leito mais raso, o canal comporta menos água, e as
-enchentes podem ficar mais frequentes ou mais fortes. A chuva e a ocupação das margens também influenciam."
-B: "Terra acumulada diminui a profundidade."
-C: "O acúmulo muda a forma do leito e a quantidade de água que ele comporta."
-D: "O rio continua correndo, só com menos espaço para a água."
-**[EM]** Acrescenta uma quinta pergunta, **2.5**: "Com menos vegetação, o que acontece com a infiltração e o escoamento superficial na
-bacia?" (correta) "A infiltração diminui e o escoamento aumenta, o que pode elevar o transporte de sedimentos e o pico das
-cheias." As demais alternativas apresentam o contrário ou a falta de efeito.
+Cena do teste: corte lateral do rio com a água na altura da margem. Com o fundo coberto de terra, a linha da água sobe e passa
+da margem numa chuva forte.
+Explicação (correta): "Esse acúmulo de terra no leito é o assoreamento. Com o fundo mais raso, o canal comporta menos
+água e o rio pode transbordar mais cedo. A chuva e a ocupação das margens também influenciam."
+B: "Terra acumulada diminui a profundidade. Ela não aumenta."
+C: "A correnteza leva parte da terra, mas outra parte se deposita, principalmente onde o rio corre devagar."
+D: "Um leito mais raso muda a capacidade do rio, não só a cor da água."
+**[EM]** Pergunta extra **2.5 · Medir a bacia.** Enunciado: "Em uma bacia, a vegetação nativa foi substituída por solo exposto.
+Qual é o efeito esperado sobre a infiltração e o escoamento superficial?"
+- A. A infiltração tende a diminuir e o escoamento superficial tende a aumentar. (correta)
+- B. A infiltração tende a aumentar e o escoamento superficial tende a diminuir.
+- C. A infiltração e o escoamento tendem a diminuir juntos, pois a água evapora.
+- D. A infiltração se mantém e o escoamento aumenta só quando chove mais.
+Explicação (correta): "Sem cobertura vegetal, o solo recebe mais impacto das gotas e absorve menos água. Mais água escorre
+e leva sedimentos, o que pode aumentar o pico das cheias."
 
-**Ao fim da Etapa 2:** o quadro mostra a cadeia completa: *solo exposto → erosão → sedimentos no rio → assoreamento →
-risco maior de enchente*. Frase: "Cada elo pode acontecer. Nenhum acontece sozinho nem na mesma medida em todo lugar."
+**Fim da Etapa 2:** o painel mostra a cadeia completa: *solo exposto, erosão, sedimentos no rio, assoreamento, risco maior
+de enchente.* Frase: "Cada elo pode acontecer. Nenhum acontece sozinho nem na mesma medida em todo lugar."
 
 ### Etapa 3 · Decisão
 
 Texto: "A prefeitura aceita 3 intervenções. Leia as seis cartas e escolha as que respondem melhor ao caso. Nenhuma carta
 resolve tudo."
-O estudante toca em três cartas e confirma. Cada carta tem imagem, nome, descrição curta e consequência esperada.
+O estudante levanta uma carta, vê o verso com a descrição, e a coloca num dos três espaços da mesa. O botão "Entregar o
+plano" fica ativo quando os três espaços estão cheios.
 
 | Carta | Descrição | Consequência esperada | Pontos |
 |---|---|---|---|
-| **Replantio das encostas** | Recuperar a vegetação nas áreas inclinadas. | Protege o solo e pode reduzir a erosão e o transporte de terra para o rio. O efeito aparece aos poucos, ao longo de anos. | 100 |
-| **Recuperação da mata ciliar** | Recuperar a vegetação nas margens do rio. | Protege as margens e os ambientes do rio e ajuda a segurar parte da terra que desce. Não impede sozinha as enchentes. | 100 |
-| **Dragagem do rio** | Retirar a terra acumulada no fundo do rio. | Aumenta a profundidade do canal por um tempo. Se a terra continuar chegando, o rio assorea de novo. | 60 se o plano tem replantio, mata ciliar ou conservação; 30 sozinha |
-| **Expansão agrícola sobre encostas** | Abrir mais lavouras nas áreas inclinadas, retirando vegetação. | Dá mais área para plantar, mas deixa o solo mais exposto e o risco de erosão cresce, principalmente sem práticas de conservação. | 0 |
-| **Urbanização das margens** | Construir casas e ruas perto do rio. | Expõe mais gente e mais construções às cheias e tira vegetação das margens. | 0 |
-| **Conservação da vegetação existente** | Manter a vegetação que ainda existe e evitar novos desmatamentos. | Mantém a proteção do solo onde ela já existe e evita que o problema aumente. Não recupera o que já foi perdido. | 100 |
+| **Replantio das encostas** | Recuperar a vegetação nas áreas inclinadas do território. | Protege o solo e pode reduzir a erosão e a chegada de terra ao rio. O efeito aparece aos poucos, ao longo de anos. | 100 |
+| **Recuperação da mata ciliar** | Recuperar a vegetação nas margens do rio. | Protege as margens e segura parte da terra que desce. Não impede sozinha as enchentes, e a mata leva anos para se formar. | 100 |
+| **Dragagem do rio** | Retirar a terra acumulada no fundo do rio. | Deixa o canal mais fundo por um tempo. Se a terra continuar chegando, o fundo se enche de novo. | 60 com replantio, mata ciliar ou conservação no plano; 30 sozinha |
+| **Expansão agrícola sobre encostas** | Abrir mais lavouras nas encostas, retirando a vegetação. | Dá mais área para plantar, mas deixa o solo mais exposto. O risco de erosão aumenta, principalmente sem conservação do solo. | 0 |
+| **Urbanização das margens** | Construir casas e ruas perto do rio. | Expõe mais gente e mais construções às cheias e remove a vegetação das margens. | 0 |
+| **Conservação da vegetação existente** | Manter a vegetação que ainda existe e evitar novos desmatamentos. | Mantém a proteção do solo onde ela já existe e evita que o problema cresça. Não recupera o que já foi perdido. | 100 |
 
-Pontuação máxima do plano: 300 (replantio, mata ciliar e conservação). A dragagem vale pontos como complemento, nunca
-como solução sozinha. Regra interna: o jogo não mostra ao estudante qual carta "pertence" a qual grupo.
+Pontuação máxima: 300 (replantio, mata ciliar e conservação). A dragagem vale pontos como complemento e vale menos como
+solução única. O jogo não mostra ao estudante a que grupo cada carta pertence.
+Imagem: cada carta é uma ilustração vertical feita no Midjourney, em estilo editorial, sem texto. O nome e os textos são
+da interface. Cada carta tem um laço animado curto que roda quando ela é levantada.
 
 ### Etapa 4 · Consequências
 
-O relatório de missão tem uma página por carta escolhida, com imagem, **o que muda**, **o limite** e **o prazo**, e uma
-página final com o veredito do plano.
+O relatório tem uma página por carta escolhida e uma página final com o veredito. Cada página mostra a paisagem antes e
+depois (o estudante desliza o dedo para comparar) e três linhas: o que muda, o limite e o prazo.
 
 | Carta | O que muda | O limite | Prazo |
 |---|---|---|---|
-| Replantio das encostas | O solo fica mais protegido e a erosão tende a cair. | Árvores plantadas levam tempo para proteger o solo. Mudar o manejo da lavoura também conta. | Anos |
+| Replantio das encostas | O solo fica mais protegido e a erosão tende a cair. | A vegetação plantada leva tempo para proteger o solo, e o manejo da lavoura também conta. | Anos |
 | Mata ciliar | As margens ficam mais protegidas. | A mata ciliar não impede enchentes por si só. | Anos |
-| Dragagem | O canal fica mais fundo e o rio comporta mais água. | Sem medidas na origem da terra, os sedimentos voltam e o rio assorea de novo. | Efeito rápido, mas temporário |
-| Expansão agrícola | Mais área produtiva no começo. | Solo mais exposto e mais erosão, principalmente sem conservação. | Piora com o tempo |
+| Dragagem | O canal fica mais fundo e comporta mais água. | Sem medidas na origem da terra, os sedimentos voltam e o rio assorea de novo. | Efeito rápido, mas temporário |
+| Expansão agrícola | Há mais área produtiva no começo. | O solo fica mais exposto e a erosão cresce, principalmente sem conservação. | Piora com o tempo |
 | Urbanização das margens | Mais moradias perto do rio. | Mais gente exposta a inundações e menos vegetação nas margens. | Imediato |
 | Conservação | O que ainda protege o solo continua protegendo. | Não recupera áreas já degradadas. | Contínuo |
 
-**Veredito do plano** (aplica-se a primeira regra que servir):
+**Veredito do plano** (vale a primeira regra que servir):
 1. Se o plano tem expansão agrícola ou urbanização: "**Parte do plano agrava o problema.** [Carta] aumenta a exposição do
    solo ou das pessoas. Uma boa medida não compensa totalmente uma que piora a causa."
-2. Se tem dragagem e nenhuma de replantio, mata ciliar ou conservação: "**Alívio temporário.** O rio fica mais fundo
-   por um tempo, mas a terra continua chegando e ele assorea de novo."
-3. Se tem (replantio ou conservação) e mata ciliar: "**Plano forte.** Ele age na origem da terra e protege o rio.
-   Os efeitos aparecem aos poucos, em anos."
+2. Se tem dragagem e nenhuma carta de replantio, mata ciliar ou conservação: "**Alívio temporário.** O rio fica mais
+   fundo por um tempo, mas a terra continua chegando e ele assorea de novo."
+3. Se tem (replantio ou conservação) e mata ciliar: "**Plano forte.** Ele age na origem da terra e protege o rio. Os
+   efeitos aparecem aos poucos, em anos."
 4. Nos demais casos: "**Plano parcial.** Ele ajuda, mas deixa uma parte do problema sem resposta."
 
-**[EM]** O relatório acrescenta duas perguntas de leitura:
-- **4.1 Escalas de tempo.** "Depois do replantio, quando se espera o efeito sobre o rio?" (correta) "De forma gradual, ao longo de
-  anos. A vegetação precisa crescer e o solo precisa se recuperar." As outras opções falam em efeito imediato, em prazo
-  exato de um ano ou em efeito nunca.
-- **4.2 Causa imediata e estrutural.** "Qual alternativa aponta uma causa estrutural do assoreamento em Vila
-  Salgueiro?" (correta) "A ocupação de encostas por lavouras sem práticas de conservação do solo." As outras citam a chuva de um
-  dia, um fato isolado e uma coincidência.
+**[EM]** O relatório traz duas perguntas de leitura.
+**4.1 · Escalas de tempo.** "Uma encosta foi replantada hoje. Quando se espera que a proteção do solo já seja
+significativa?"
+- A. Em anos, conforme a vegetação cresce e o solo se recupera. (correta)
+- B. Em poucos dias, assim que as mudas são plantadas e regadas na encosta.
+- C. Só depois de várias décadas, e nenhum efeito aparece antes desse prazo.
+- D. No primeiro ano, de forma completa, desde que a chuva seja moderada.
+Explicação (correta): "A vegetação precisa crescer e o solo precisa se recuperar. O efeito é gradual, e a medida mais
+rápida é a conservação do que ainda existe."
+**4.2 · Causa imediata e causa estrutural.** "Em Vila Salgueiro, o assoreamento apareceu depois de uma chuva forte. Qual
+alternativa aponta uma causa estrutural, e não só imediata?"
+- A. A ocupação das encostas por lavouras sem práticas de conservação do solo. (correta)
+- B. A chuva forte que caiu na semana anterior ao registro do assoreamento.
+- C. A cheia do rio na semana seguinte, que espalhou a terra pela cidade.
+- D. O vento forte daquele dia, que soprou terra das lavouras para o rio.
+Explicação (correta): "Causas estruturais vêm do modo como o território é usado e duram no tempo. A chuva, a cheia e o vento
+são fatos pontuais."
 
 ### Etapa 5 · Desafio final
 
@@ -212,49 +290,59 @@ Texto: "Novo chamado. Em Pedra Alta, as enchentes ficaram mais frequentes. Nos �
 que antes absorviam a chuva, e rio acima houve expansão agrícola. As chuvas intensas continuam parecidas com as de antes."
 Evidências: foto de rua alagada; foto aérea de cidade com áreas pavimentadas ao lado de lavouras; documento da Central.
 
-**Pergunta 5.1 · As causas**
-"Quais fatores, juntos, ajudam a explicar o aumento das enchentes em Pedra Alta?"
-- A. A impermeabilização do solo na cidade e a retirada de vegetação a montante, que mudam o escoamento da água e o
-  transporte de sedimentos. (correta)
-- B. Apenas a quantidade de chuva.
-- C. A mata ciliar, que sempre causa enchentes.
-- D. O fato de o rio ter nascente.
+**5.1 · As causas**
+Enunciado: "Pedra Alta cresceu sobre áreas que antes absorviam a chuva, e rio acima a vegetação foi retirada para lavouras.
+As chuvas intensas continuam parecidas. O que melhor explica o aumento das enchentes?"
+- A. O solo pavimentado acelera a água, e a terra das lavouras assorea o rio. (correta)
+- B. A chuva continua parecida, então o aumento das enchentes não tem causa local.
+- C. A mata ciliar que restou retém água demais e faz o rio transbordar.
+- D. O rio ganhou mais nascentes e por isso recebe mais água do que antes.
 
-Explicação da correta: "Asfalto e concreto impedem a água de entrar no solo, e ela escorre mais rápido até o rio. A montante, o solo
-exposto leva sedimentos que podem assorear o leito. A chuva intensa é o gatilho, não a única causa."
-B: "A chuva faz parte, mas os registros mostram chuvas parecidas. O que mudou foi o uso do solo."
-C: "A mata ciliar protege as margens. Ela não causa enchentes."
-D: "Todo rio tem nascente. Isso não explica o aumento."
-**[EM]** Pergunta 5.1 usa "infiltração", "escoamento superficial" e "pico de cheia".
+Cena do teste: corte da cidade, com a chuva escorrendo pelo asfalto para o rio e, rio acima, a terra da lavoura entrando na
+água. O nível do rio sobe.
+Explicação (correta): "O asfalto e o concreto impedem a água de entrar no solo, e ela chega mais rápido ao rio. A terra
+das lavouras a montante assorea o leito. A chuva intensa é o gatilho, não a única causa."
+B: "Chuva parecida não elimina causas locais. O solo da cidade e o das lavouras mudou."
+C: "A mata ciliar protege as margens. Ela não causa enchente."
+D: "O uso do solo mudou. Nada indica que o número de nascentes aumentou."
+**[EM]** A alternativa correta usa "infiltração", "escoamento superficial" e "pico de cheia".
 
-**Pergunta 5.2 · Uma medida**
-"A prefeitura propõe canalizar e concretar o leito do rio no centro da cidade, para a água passar mais rápido. Qual é o
-principal risco?"
-- A. A água pode chegar mais rápido ao trecho rio abaixo e levar o problema para lá, sem tratar as causas. (correta)
-- B. O rio vai secar na hora.
-- C. O concreto cria mata ciliar.
-- D. Não há risco: canalizar sempre resolve.
+**5.2 · Uma obra**
+Enunciado: "A prefeitura propõe revestir de concreto o leito do rio no centro, para a água passar mais rápido. Qual é o
+principal risco dessa obra?"
+- A. A água passa mais rápido e pode levar a cheia ao trecho rio abaixo. (correta)
+- B. A água passa mais devagar e se acumula no centro, causando mais enchentes ali.
+- C. A obra elimina a causa do assoreamento, mas aumenta o custo de manutenção.
+- D. A obra não tem risco, porque o concreto impede a erosão das margens.
 
-Explicação da correta: "Canalizar pode aliviar um trecho, mas a água segue mais rápida para jusante. As causas, como o solo
+Cena do teste: o rio de concreto leva a água depressa pelo centro e a cheia aparece no bairro rio abaixo.
+Explicação (correta): "Canalizar pode aliviar um trecho, mas a água segue mais rápida para jusante. As causas, como o solo
 impermeabilizado e os sedimentos a montante, continuam."
-B: "O rio continua recebendo água."
-C: "Concreto não faz vegetação nascer. Retira a vegetação das margens."
-D: "Cada obra muda o caminho da água e pode mudar o problema de lugar."
+B: "Num canal revestido a água passa mais rápido, e não mais devagar."
+C: "O concreto trata o canal, não a origem da terra. A causa do assoreamento continua."
+D: "O concreto protege as margens num ponto, mas pode transferir o problema para o trecho de baixo."
 
-**Plano 5.3 · Pedra Alta.** "Escolha 2 intervenções."
+**5.3 · Plano de Pedra Alta.** "Escolha 2 intervenções."
 | Intervenção | Consequência esperada | Pontos |
 |---|---|---|
 | Recuperar a vegetação nas cabeceiras e encostas a montante | Protege o solo e reduz o transporte de sedimentos. Efeito em anos. | 50 |
-| Criar parques e áreas permeáveis na cidade | A água entra mais no solo e escorre menos. Ajuda a atenuar enchentes. | 50 |
-| Canalizar e concretar o rio no centro | Alivia o trecho, mas pode levar a cheia para jusante. | 20 |
-| Permitir novas construções na margem do rio | Mais gente exposta às cheias. | 0 |
+| Criar parques e áreas permeáveis na cidade | A água entra mais no solo e escorre menos. Ajuda a atenuar as cheias. | 50 |
+| Canalizar e concretar o rio no centro | Alivia o trecho, mas pode levar a cheia para o trecho de baixo. | 20 |
+| Permitir novas construções na margem do rio | Mais gente exposta às cheias e menos vegetação nas margens. | 0 |
 
 Veredito: "Plano forte" com as duas primeiras; "Alívio local" se incluir a canalização; "Parte do plano agrava" se incluir
 construções na margem.
-**[EM]** Acrescenta a pergunta **5.4 · Unidades de Conservação.** "Para proteger nascentes e manter comunidades que vivem
-do território, qual categoria combina conservação e uso direto com regras?" (correta) "Unidade de Uso Sustentável (por exemplo,
-reserva extrativista ou área de proteção ambiental)." As alternativas citam Proteção Integral, que admite apenas uso
-indireto, e outras opções sem relação.
+
+**[EM]** Pergunta extra **5.4 · Unidades de Conservação.** Enunciado: "Uma comunidade vive nas cabeceiras de um rio e usa a
+floresta com regras. Qual afirmação descreve corretamente a diferença entre os dois grupos de Unidades de Conservação do
+SNUC?"
+- A. Uso sustentável admite uso direto com regras; proteção integral admite só uso indireto. (correta)
+- B. Proteção integral admite uso direto com regras; uso sustentável admite só uso indireto.
+- C. Ambos admitem moradia, mas só o uso sustentável permite pesquisa científica.
+- D. Ambos proíbem qualquer uso, e só mudam o órgão que administra a área.
+Explicação (correta): "Parques e estações ecológicas são de proteção integral e admitem só visita, pesquisa e educação.
+Reservas extrativistas, reservas de desenvolvimento sustentável e áreas de proteção ambiental admitem presença humana e uso
+direto, com manejo."
 
 ### Tela final
 
@@ -265,23 +353,12 @@ indireto, e outras opções sem relação.
 - **Síntese do caso.** Modelo: "Em Vila Salgueiro, a retirada da vegetação rio acima expôs o solo. A chuva levou terra ao
   rio, que ficou mais raso. Seu plano foi [lista de cartas]. Veredito: [veredito]."
 
-## 4. Decisões que tomei sem consultar
-
-- **Nomes fictícios:** Vila Salgueiro, Pedra Alta e Ribeirão do Salgueiro, avisando no jogo que os casos são fictícios.
-- **Cinco etapas com 8 interações no 6º ano** (2 + 4 + plano + 2 + plano), 12 no EM, para caber em 5 a 8 minutos.
-- **O quadro da cadeia de causas** é o fio condutor visual: sai do estudante, nunca vem pronto.
-- **Plano de 3 cartas** na Etapa 3 e de 2 intervenções na Etapa 5, com veredito por regras fixas, sem porcentagens
-  universais de redução.
-- **Dragagem** vale pontos como complemento (60) e menos como solução única (30), porque é uma medida válida e limitada.
-- **Pontos:** pergunta = 100; planos variáveis; máximo de 1.200 no 6º ano.
-- **Técnica:** página web única, em HTML, CSS e JavaScript, sem Godot.
-
 ## 5. Os 12 objetivos pedagógicos: onde são trabalhados
 
 | # | Objetivo | Onde |
 |---|---|---|
 | 1 | Paisagem tem elementos naturais e humanizados | 1.1 |
-| 2 | Paisagens são dinâmicas | 1.1, 2.2, Etapa 4 (prazos) |
+| 2 | Paisagens são dinâmicas | 1.1, 2.2, prazos da Etapa 4 |
 | 3 | A natureza transforma a paisagem | 2.2 |
 | 4 | O trabalho humano transforma a paisagem | 1.1, 2.2, cartas 4 e 5 |
 | 5 | Transformações humanas podem intensificar processos naturais | 2.2 |
@@ -293,33 +370,31 @@ indireto, e outras opções sem relação.
 | 11 | Recuperar a vegetação nas encostas pode reduzir a erosão | carta 1, Etapa 4 |
 | 12 | A dragagem remove sedimentos, mas não resolve a causa | carta 3, Etapa 4 |
 
-**EM:** infiltração e escoamento (2.1, 2.5, 5.1); montante e jusante (2.3); causa imediata e estrutural (4.2); escalas de
-tempo (4.1); Unidades de Conservação (5.4).
+**EM:** infiltração e escoamento (2.1, 2.5, 5.1), montante e jusante (2.3), causa imediata e estrutural (4.2), escalas de
+tempo (4.1), Unidades de Conservação (5.4).
 
-## 6. Conferência de precisão geográfica
+## 6. Precisão geográfica
 
 | # | Regra do brief | Como o conteúdo a cumpre |
 |---|---|---|
-| 1 | A chuva não é, sozinha, a causa das enchentes | 1.2 (C), 2.2 e 5.1: chuva parecida, uso do solo mudou |
-| 2 | Desmatar não produz enchente automática | Textos usam "pode", "tende a" |
+| 1 | A chuva não é, sozinha, a causa das enchentes | 1.2 (C), 2.2 e 5.1: chuva parecida, uso do solo diferente |
+| 2 | Desmatar não produz enchente automática | Textos usam "pode" e "tende a" |
 | 3 | A erosão pode levar sedimentos ao rio | 2.1 e 2.3 |
 | 4 | O assoreamento é acúmulo de sedimentos no leito | 2.4 |
 | 5 | A mata ciliar não impede por completo as enchentes | Carta 2 e Etapa 4 |
 | 6 | O reflorestamento não é instantâneo | Cartas 1 e 2, prazos, 4.1 |
-| 7 | A dragagem não é definitiva | Carta 3, Etapa 4, veredito |
-| 8 | Localização e efeitos das intervenções | 2.3, 5.2, Etapa 5 |
-| 9 | Montante é o lado da nascente; jusante, o da foz | 2.3, 5.2 |
-| 10 | Nenhum número fixo de redução da erosão | Nenhuma carta tem porcentagem |
+| 7 | A dragagem não é definitiva | Carta 3, Etapa 4 e veredito |
+| 8 | Localização e efeitos das intervenções | 2.3, 5.2 e Etapa 5 |
+| 9 | Montante é o lado da nascente; jusante, o da foz | 2.3 e 5.2 |
+| 10 | Nenhum número fixo de redução da erosão | Nenhuma carta traz porcentagem |
 
-Pontos a conferir com fonte antes do jogo ir ao ar: o efeito do plantio sobre a erosão e a vazão (ver
-`restauracao-conferencia.md`, itens 13 a 18), o risco de transferir cheia a jusante com canalização, e o efeito de áreas
-permeáveis urbanas. Os dois últimos ainda não têm fonte pesquisada.
+Itens sem fonte pesquisada: o efeito do plantio sobre a erosão (ver `restauracao-conferencia.md`, itens 13 a 18), o risco de
+transferir cheia a jusante com canalização, o efeito de áreas permeáveis urbanas e a alternativa D de 1.2. Essas afirmações
+precisam de fonte antes de o jogo ir ao ar.
 
 ## 7. Relatório para o responsável e o professor
 
-Cada erro registra o conceito, para ligar ao relatório da plataforma (`plataforma.md`):
-
-| Pergunta | Conceito se errar | Tópico |
+| Pergunta | Conceito, se errar | Tópico |
 |---|---|---|
 | 1.1 | Paisagem: elementos naturais e humanizados | 6.2 |
 | 1.2 | Hipótese: vegetação, erosão e sedimentos | 6.2 |
@@ -327,16 +402,45 @@ Cada erro registra o conceito, para ligar ao relatório da plataforma (`platafor
 | 2.2 | Processo natural e processo intensificado | 6.2 |
 | 2.3 | Montante e jusante | 6.2 |
 | 2.4 | Assoreamento e enchente | 6.2 |
-| 5.1 | Causas das enchentes (impermeabilização e uso do solo) | 6.2 |
+| 5.1 | Causas das enchentes: impermeabilização e uso do solo | 6.2 |
 | 5.2 | Efeito de uma obra no trecho e a jusante | 6.2 |
-| Etapas 3 e 5 | Planos que agravam o problema ou tratam só o efeito | 6.2 |
+| Etapas 3 e 5 | Planos que tratam só o efeito ou que agravam o problema | 6.2 |
 
-## 8. Para o professor confirmar
+## 8. Pendências
 
-O brief e o `CLAUDE.md` do repositório divergem em dois pontos. Não alterei o `CLAUDE.md`.
-1. **Cartas:** o `CLAUDE.md` diz "sem cartas". O brief pede cartas de intervenção, não colecionáveis. Neste jogo elas são as
-   opções de uma decisão.
-2. **Imagens geradas por IA:** o `CLAUDE.md` proíbe. O brief permite o Midjourney, com lista de artes antes e sem passar
-   por fotografia. Na Fase 2, tratarei o Midjourney como permitido só para cartas e cenas hipotéticas, mantendo fotos
-   reais com crédito para os fenômenos geográficos. Se o brief substitui a regra do repositório, o `CLAUDE.md` precisa
-   ser atualizado.
+- **`CLAUDE.md` desatualizado.** Diz "sem cartas" e proíbe imagem gerada por IA. O professor decidiu usar cartas e
+  Midjourney neste jogo (30/11/2026). O arquivo precisa de uma linha que diga isso, e quem decide é o professor.
+- **Fase 2** (direção visual): lista das artes, prompts do Midjourney e proposta de interface. Começa quando este
+  conteúdo for aprovado.
+
+## 9. Fases seguintes
+
+1. **Fase 2:** identidade visual, estrutura das telas, lista de fotografias reais com fonte e licença, lista de artes do
+   Midjourney com prompts completos, lista de sons e músicas CC0.
+2. **Fase 3:** protótipo funcional da Etapa 1 e da Etapa 2 para o celular.
+3. **Fase 4:** jogo completo. **Fase 5:** testes, sem declarar teste em aparelho real quando ele não tiver sido feito.
+
+## 10. Verificações feitas
+
+- Tamanho das alternativas: relatório da seção 11.
+- Verificador de marcas de IA (`.claude/skills/escrita-humana/verificar.py`): rodado sobre este arquivo.
+- Plausibilidade dos distratores e coerência com os 12 objetivos: conferidas à mão, uma pergunta por vez.
+
+## 11. Relatório de tamanho das alternativas
+
+Palavras por alternativa (A, B, C, D) e razão entre a maior e a menor. Regra: razão até 1,25 e a correta nunca a única mais longa. As 12 perguntas, na ordem do arquivo: 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 2.5 (EM), 4.1 (EM), 4.2 (EM), 5.1, 5.2, 5.4 (EM).
+
+| Pergunta | Palavras | Razão | Situação |
+|---|---|---|---|
+| 1.1 | 18, 18, 18, 18 | 1.00 | ok |
+| 1.2 | 12, 12, 14, 14 | 1.17 | ok |
+| 2.1 | 12, 15, 13, 13 | 1.25 | ok |
+| 2.2 | 14, 14, 13, 14 | 1.08 | ok |
+| 2.3 | 14, 14, 15, 14 | 1.07 | ok |
+| 2.4 | 14, 15, 12, 13 | 1.25 | ok |
+| 2.5 | 12, 12, 13, 12 | 1.08 | ok |
+| 4.1 | 11, 13, 12, 12 | 1.18 | ok |
+| 4.2 | 12, 12, 13, 13 | 1.08 | ok |
+| 5.1 | 14, 13, 13, 14 | 1.08 | ok |
+| 5.2 | 14, 14, 13, 13 | 1.08 | ok |
+| 5.4 | 13, 13, 11, 13 | 1.18 | ok |
