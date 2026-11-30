@@ -64,6 +64,68 @@ estilo para as outras cartas.
    flatter shading, visible brush texture".
 4. A parte de baixo da imagem está cheia (mãos e terra). O nome da carta fica sobre um degradê escuro, como na página.
 
+### Rodada de estilo 2: áreas que se leem (30/11/2026)
+
+O professor olhou a C1 e não reconheceu uma encosta. A leitura dele está certa: a cena é um close do chão, sem topo, sem
+base e sem rio, então o declive vira "terreno com montanhas ao fundo". Para ler uma encosta é preciso ver o perfil: onde
+ela começa, onde inclina e onde acaba. O estilo pode seguir como está (tom adulto, grão de papel, terra vermelha), mas as
+imagens passam a ser mais didáticas quanto às áreas.
+
+**As seis áreas do jogo** (as mesmas palavras em todas as imagens e telas):
+
+| Área | O que é | Onde aparece na imagem |
+|---|---|---|
+| Topo | Parte alta do morro, com mata | Canto superior esquerdo |
+| Encosta | Terreno inclinado, com lavoura e trechos sem vegetação | No meio, à esquerda |
+| Margem | Faixa ao lado do rio (onde fica a mata ciliar) | Entre a encosta e o rio |
+| Rio | O leito, que corre da nascente para a foz | Do canto superior esquerdo ao inferior direito |
+| Vila ou cidade | Parte baixa e plana, rio abaixo | Canto inferior direito |
+| Lavoura | Área cultivada, geralmente na encosta | Sobre a encosta |
+
+O rio sempre corre do alto à esquerda para o baixo à direita. Assim o aluno vê na própria imagem o que é montante (rio
+acima, no alto) e jusante (rio abaixo, embaixo).
+
+**Como a interface ensina as áreas:** na primeira vez que uma cena aparece, as seis áreas se acendem uma a uma, cada uma com
+o nome em Fraunces e uma frase curta ("Encosta: terreno inclinado por onde a água desce"). Depois disso, o toque numa área
+destaca a faixa e repete o nome. Os nomes são texto da interface, nunca parte da imagem.
+
+**Três estilos para testar** (mesma cena e mesmo vale em cada um, para comparar):
+
+*Base de estilo para os três:*
+```
+educational atlas illustration, gouache and ink on textured paper, muted earth palette of terracotta red soil, olive
+green forest, sand haze and slate-blue water, soft overcast light, fine paper grain, flat clear shapes, readable at small
+size, uncluttered, not cinematic, no text, no letters, no numbers, no logos
+```
+
+**Estilo A · Bloco-diagrama** (o mais didático; recomendado)
+```
+[base de estilo], isometric block diagram of a river valley in Brazil seen from above at 45 degrees, clearly separated
+areas: forested hilltop at the upper left, a steep red slope with crop rows and bare patches in the middle left, a narrow
+strip of riverbank, a shallow muddy river flowing from the upper left to the lower right, a small town on flat land at
+the lower right, cutaway side of the terrain showing soil layers --ar 3:2 --style raw --stylize 150 --no text, lettering, captions, border, frame
+```
+
+**Estilo B · Vista panorâmica oblíqua** (mais bonito, menos técnico)
+```
+[base de estilo], oblique bird's-eye painted panorama of a river valley in Brazil, a forested hilltop in the upper left,
+a steep red slope with crop rows and bare patches below it, a shallow muddy river flowing from the upper left to the
+lower right, a small town on flat land at the lower right, distinct bands for hilltop, slope, riverbank, river and town
+--ar 3:2 --style raw --stylize 150 --no text, lettering, captions, border, frame
+```
+
+**Estilo C · Perfil em corte lateral** (o mais direto para erosão)
+```
+[base de estilo], side cross-section profile of a hillside: forested hilltop at the left, a steep slope in the middle
+with bare red soil and crop rows, a flat floodplain and a shallow muddy river at the right, a small town on the far
+right, soil layers visible beneath the surface, sky above --ar 16:9 --style raw --stylize 150 --no text, lettering, captions, border, frame
+```
+
+**Como isso muda as cartas.** Em vez de cartas soltas, cada carta é o mesmo vale em bloco-diagrama, na vertical (2:3), com a
+área da intervenção em destaque: replantio na encosta, mata ciliar na margem, dragagem no rio, expansão agrícola na
+encosta, urbanização na margem, conservação no topo. O estudante reconhece o mesmo lugar em todas as cartas e vê onde
+cada intervenção age. As cenas de antes e depois seguem o mesmo método.
+
 ## 2. Referências de composição
 
 Referências para o desenho das telas, só pelo modo de organizar (não se copia arte):
