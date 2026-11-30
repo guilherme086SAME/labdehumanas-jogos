@@ -121,6 +121,14 @@ with bare red soil and crop rows, a flat floodplain and a shallow muddy river at
 right, soil layers visible beneath the surface, sky above --ar 16:9 --style raw --stylize 150 --no text, lettering, captions, border, frame
 ```
 
+**Resultado da rodada (30/11/2026).** O professor gostou do estilo e mandou quatro imagens. A escolhida é a **primeira** (`notas/quadros/mj-vale-escolhido.jpg`). Motivos, comparando com as outras três:
+- Cores mais naturais: terra vermelha sem tom de tinta, mata em verde-oliva, rio cor de areia (barrento).
+- Traz as seis áreas: mata no topo, encosta com fileiras de lavoura e trechos sem vegetação, faixa de vegetação e bancos de sedimento na margem, rio, e a vila ao fundo à direita.
+- A segunda tem faixa branca irreal na beira e a vila é uma mancha cinza. A terceira mostra lavoura, mas o rio sai azul-esverdeado, não barrento. A quarta é a mais didática para ver a encosta, mas o paredão é quase vertical e não tem lavoura.
+- Limite da escolha: foi feita pelo aspecto, não por conferência geológica. O vermelho vem de solos comuns no Sudeste, e uma encosta tão exposta é exagerada.
+
+Ajustes para a imagem final (mestra): rio mais estreito e raso, com bancos de areia visíveis; vila maior e mais perto, rio abaixo; faixa de mata ciliar bem marcada; regra de direção trocada para "rio acima ao fundo, rio abaixo perto de quem olha".
+
 **Como isso muda as cartas.** Em vez de cartas soltas, cada carta é o mesmo vale em bloco-diagrama, na vertical (2:3), com a
 área da intervenção em destaque: replantio na encosta, mata ciliar na margem, dragagem no rio, expansão agrícola na
 encosta, urbanização na margem, conservação no topo. O estudante reconhece o mesmo lugar em todas as cartas e vê onde
