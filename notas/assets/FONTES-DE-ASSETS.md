@@ -2,8 +2,7 @@
 
 Lista enviada pelo professor em 01/12/2026, registrada com as categorias dele. As colunas "Licença típica" e "Uso no Lab" são
 minhas, escritas de memória sobre cada site. **Nenhuma licença foi conferida agora.** Cada arquivo tem a sua licença e precisa
-ser conferido antes do uso, com autor, endereço e licença anotados no inventário (`notas/assets/inventario.csv`, a criar com o
-primeiro asset novo).
+ser conferido antes do uso, com autor, endereço e licença anotados no inventário (`notas/assets/inventario.csv`).
 
 ## Regras do Lab para usar qualquer fonte
 
@@ -135,6 +134,6 @@ particulares; **Só se o estilo pedir**, não combina com o visual atual.
 
 ## O que falta fazer com esta lista
 
-1. Criar `notas/assets/inventario.csv` com as colunas descritas acima, a partir da última tabela.
+1. Manter o `inventario.csv` em dia: uma linha nova para cada asset novo, com a licença conferida.
 2. Confirmar o endereço e a licença das fontes marcadas "a confirmar".
 3. Escolher as fontes de som e música CC0 dos jogos e registrar cada arquivo escolhido.
