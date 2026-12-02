@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de integração</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #1d2430; font-family: system-ui, sans-serif; }
+  #palco { position: absolute; inset: 0; }
+  #relatorio {
+    position: absolute; left: 16px; top: 16px; max-width: min(420px, calc(100% - 32px));
+    background: #0e1218; color: #f2f4f7; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.45;
+  }
+  #relatorio h1 { font-size: 15px; margin: 0 0 6px; }
+  .ok { color: #7ee2a0; } .falha { color: #ff9b8a; }
+</style>
+<script type="importmap">{"imports":{"three":"../vendor/three-0.170.0/build/three.module.js","three/addons/":"../vendor/three-0.170.0/addons/"}}</script>
+</head>
+<body>
+<div id="palco"></div>
+<div id="relatorio"><h1>Blender → GLB → three.js</h1><div id="itens">Carregando…</div></div>
+<script type="module">
+import * as THREE from 'three';
+import { criarPalco, carregarModelo } from '../componentes/visualizador.js';
+
+const palco = criarPalco(document.getElementById('palco'));
+const itens = [];
+const conferir = (texto, ok) => itens.push(`<div class="${ok ? 'ok' : 'falha'}">${ok ? '✔' : '✘'} ${texto}</div>`);
+
+try {
+  const g = await carregarModelo(palco, './integracao.glb');
+  const pos = (nome) => g.scene.getObjectByName(nome)?.getWorldPosition(new THREE.Vector3());
+  const norte = pos('marcador_norte'), leste = pos('marcador_leste');
+  conferir(`GLB carregado (${g.scene.children.length} objetos)`, g.scene.children.length === 4);
+  conferir(`Norte em −Z: (${norte.x.toFixed(1)}; ${norte.y.toFixed(1)}; ${norte.z.toFixed(1)})`, Math.abs(norte.z + 8) < 0.01 && Math.abs(norte.x) < 0.01);
+  conferir(`Leste em +X: (${leste.x.toFixed(1)}; ${leste.y.toFixed(1)}; ${leste.z.toFixed(1)})`, Math.abs(leste.x - 8) < 0.01);
+  const aresta = new THREE.Box3().setFromObject(g.scene.getObjectByName('marcador_leste')).getSize(new THREE.Vector3());
+  conferir(`Escala em metros: cubo de ${aresta.x.toFixed(2)} × ${aresta.y.toFixed(2)} × ${aresta.z.toFixed(2)} m (1,2 m no Blender)`,
+    [aresta.x, aresta.y, aresta.z].every((v) => Math.abs(v - 1.2) < 0.001));
+  const dados = g.scene.getObjectByName('marcador_norte').userData;
+  conferir(`Propriedade do Blender lida: direcao = "${dados.direcao}"`, dados.direcao === 'Norte');
+  conferir(`Animação recebida: ${g.animations.length} clipe(s), ${g.animations[0]?.duration.toFixed(2)} s`, g.animations.length > 0);
+  window.resultado = itens.map((s) => s.replace(/<[^>]+>/g, ''));
+} catch (e) {
+  conferir('Erro: ' + e.message, false);
+}
+document.getElementById('itens').innerHTML = itens.join('');
+window.pronto = true;
+</script>
+</body>
+</html>

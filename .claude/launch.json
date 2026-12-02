@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hu",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "assets/hu"],
+      "port": 8765
+    },
+    {
+      "name": "lab3d",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8766", "--directory", "lab3d/web"],
+      "port": 8766
+    }
+  ]
+}

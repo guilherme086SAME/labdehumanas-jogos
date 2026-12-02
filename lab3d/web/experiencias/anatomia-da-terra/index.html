@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anatomia da Terra</title>
+<style>
+  :root { --painel: #0d121b; --borda: #26324a; --texto: #eef2f8; --suave: #a9b6cc; --ciano: #7fe0ff; --verde: #7ee2a0; --vermelho: #ff9b8a; --amarelo: #ffd27a; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #05070d; color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #palco { position: absolute; inset: 0; touch-action: none; }
+  #palco canvas { display: block; width: 100%; height: 100%; }
+  .topo { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); pointer-events: none; }
+  .topo small { display: block; font-size: 11px; letter-spacing: .12em; color: var(--suave); }
+  .topo h1 { margin: 2px 0 8px; font-size: 24px; font-weight: 800; }
+  .selo { display: inline-block; font-size: 12px; padding: 4px 9px; border-radius: 999px; background: #1a2333; color: var(--amarelo); border: 1px solid #3b4660; }
+  #rotulos { position: absolute; inset: 0; pointer-events: none; }
+  .rotulo { position: absolute; left: 0; top: 0; font-size: 13px; font-weight: 700; color: #fff; padding: 3px 8px; border-radius: 6px; background: rgba(8, 10, 16, .72); white-space: nowrap; }
+
+  #painel { position: absolute; right: calc(16px + env(safe-area-inset-right)); top: 16px; width: 380px; max-height: calc(100% - 32px); overflow: auto;
+    background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 14px 16px 16px; box-sizing: border-box; }
+  .cab { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--suave); }
+  #recolher { background: none; border: 0; color: var(--ciano); font: inherit; cursor: pointer; padding: 6px 0 6px 10px; min-height: 32px; }
+  .trilho { height: 5px; background: #1c2536; border-radius: 3px; margin: 8px 0 12px; overflow: hidden; }
+  #barra { height: 100%; width: 0; background: var(--ciano); transition: width .4s; }
+  #passo-t { margin: 0 0 4px; font-size: 19px; }
+  #passo-i { margin: 0 0 10px; font-size: 15px; line-height: 1.45; color: var(--texto); }
+  .retorno { font-size: 14px; line-height: 1.45; min-height: 0; margin: 0 0 10px; }
+  .retorno:empty { display: none; }
+  .retorno.certo { color: var(--verde); } .retorno.errado { color: var(--vermelho); } .retorno.aviso { color: var(--amarelo); }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+  button.bt { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto); font: 600 15px system-ui, sans-serif; cursor: pointer; }
+  button.bt.prim { background: #2c7da0; border-color: #49a3c8; color: #fff; }
+  #bt-proxima { animation: pulsa 1.2s infinite; }
+  @keyframes pulsa { 50% { box-shadow: 0 0 0 6px rgba(127, 224, 255, .25); } }
+  label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--suave); min-height: 44px; }
+
+  #dados { border-top: 1px solid var(--borda); margin-top: 10px; padding-top: 10px; }
+  #d-camada { font-size: 18px; font-weight: 800; margin: 0; }
+  #d-prof { font-size: 14px; color: var(--suave); margin: 2px 0 8px; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 13px; }
+  .grade dt { color: var(--suave); } .grade dd { margin: 0 0 4px; font-weight: 700; font-size: 15px; }
+  .estado.liq { color: var(--ciano); } .estado.sol { color: var(--amarelo); }
+  #d-comp, #d-texto { font-size: 14px; line-height: 1.45; margin: 8px 0 0; }
+  #d-comp { color: var(--suave); }
+  .regua { margin-top: 12px; }
+  .regua .rotulos-r { display: flex; justify-content: space-between; font-size: 11px; color: var(--suave); }
+  #regua-faixas { display: flex; height: 12px; border-radius: 4px; overflow: hidden; position: relative; }
+  .regua .caixa { position: relative; }
+  #regua-marca { position: absolute; top: -4px; width: 3px; height: 20px; background: var(--ciano); transform: translateX(-1px); border-radius: 2px; }
+  .creditos { font-size: 11px; color: var(--suave); margin: 12px 0 0; line-height: 1.4; }
+
+  body.cel #painel, body.estreito #painel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 52%; border-radius: 14px 14px 0 0;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+  body.recolhido #painel .corpo { display: none; }
+  @media (max-width: 899px) { #painel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 52%; border-radius: 14px 14px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); } .topo h1 { font-size: 20px; } }
+</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three-0.170.0/build/three.module.js","three/addons/":"../../vendor/three-0.170.0/addons/"}}</script>
+</head>
+<body>
+<div id="palco"></div>
+<div id="rotulos"></div>
+<div class="topo">
+  <small>GEOLOGIA · ESTRUTURA INTERNA</small>
+  <h1>Anatomia da Terra</h1>
+  <span class="selo" id="selo-escala">Crosta ampliada 10 vezes</span>
+</div>
+
+<section id="painel" aria-live="polite">
+  <div class="cab"><span>Etapa <b id="passo-n">1 de 4</b></span><button id="recolher" type="button">Recolher ▾</button></div>
+  <div class="corpo">
+    <div class="trilho"><div id="barra"></div></div>
+    <h2 id="passo-t"></h2>
+    <p id="passo-i"></p>
+    <p id="retorno" class="retorno"></p>
+    <div class="botoes">
+      <button class="bt prim" id="bt-proxima" type="button" hidden>Próxima etapa</button>
+      <button class="bt" id="bt-abrir" type="button" hidden>Abrir a Terra</button>
+      <button class="bt" id="bt-escala" type="button" hidden>Ver a crosta em escala real</button>
+      <label class="chk" id="ctl-nomes" hidden><input type="checkbox" id="nomes" checked> Nomes das camadas</label>
+    </div>
+
+    <div id="dados" hidden>
+      <p id="d-camada"></p>
+      <p id="d-prof"></p>
+      <dl class="grade">
+        <div><dt>Estado</dt><dd id="d-estado" class="estado"></dd></div>
+        <div><dt>Temperatura</dt><dd id="d-temp"></dd></div>
+        <div><dt>Pressão</dt><dd id="d-pressao"></dd></div>
+        <div><dt>Densidade</dt><dd id="d-dens"></dd></div>
+      </dl>
+      <p id="d-comp"></p>
+      <p id="d-texto"></p>
+      <div class="regua">
+        <div class="caixa"><div id="regua-faixas"></div><div id="regua-marca" hidden></div></div>
+        <div class="rotulos-r"><span>superfície</span><span>centro: 6.371 km</span></div>
+      </div>
+    </div>
+    <p class="creditos">Camadas, densidade e pressão: modelo PREM (Dziewonski e Anderson, 1981). Temperatura do núcleo: Anzellini e outros (2013); temperaturas profundas são estimativas. Superfície: NASA Blue Marble, domínio público.</p>
+  </div>
+</section>
+<script type="module" src="./anatomia-da-terra.js"></script>
+</body>
+</html>
