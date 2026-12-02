@@ -841,7 +841,7 @@ const HIST = EM ? {
   cone: { t: 'Lambert, 1772: países de latitude média',
     p: 'Johann Heinrich Lambert publicou a cônica conforme em 1772. Ela ganhou uso no século XX: guarda os ângulos e mantém a escala quase exata numa faixa em torno do paralelo de contato, o que serve a regiões mais largas de leste a oeste do que de norte a sul. Por isso aparece em cartas de aviação e na Carta Internacional do Mundo ao Milionésimo, a série de mapas na escala 1:1.000.000 que o IBGE produz para o Brasil.' },
   plano: { t: 'Estereográfica: dos astrônomos gregos aos polos',
-    p: 'É a mais antiga das três. É atribuída a Hiparco, no século II a.C., que a usava para desenhar o céu, e está nos astrolábios medievais. O nome veio em 1613, com François d\'Aguilon. Como guarda os ângulos e quase não deforma perto do ponto de contato, é a projeção das regiões polares nos mapas militares e científicos: a grade UPS cobre o que a UTM não alcança, acima de 84° N e abaixo de 80° S.' },
+    p: 'É a mais antiga das três. A descrição mais antiga que sobreviveu está no Planisfério de Ptolomeu, do século II, um tratado para desenhar o céu. Por volta do ano 400, o filósofo Sinésio a atribuiu a Hiparco (século II a.C.), mas a pista é vaga. Ela é a base matemática do astrolábio, o instrumento astronômico mais usado na Idade Média, e ganhou o nome atual em 1613, com François d\'Aguilon. Como guarda os ângulos e quase não deforma perto do ponto de contato, é a projeção das regiões polares: a Carta ao Milionésimo e a grade UPS a usam acima de 84° N e abaixo de 80° S.' },
 } : {
   merc: { t: 'Mercator, 1569: um mapa para navegar',
     p: 'Gerardus Mercator fez este mapa em 1569 para os navegadores. Nele, quem segue sempre a mesma direção da bússola anda em linha reta no papel. Por isso ele foi usado nos navios por séculos. Depois foi parar nas paredes das escolas, e muita gente cresceu achando que a Europa e a Groenlândia eram enormes.' },
@@ -850,9 +850,9 @@ const HIST = EM ? {
   cone: { t: 'Lambert, 1772: para países do meio do mapa',
     p: 'Johann Heinrich Lambert inventou este mapa em 1772. Ele é bom para lugares que ficam longe do Equador e dos polos, porque ali quase não deforma. Até hoje é usado em mapas de aviões.' },
   plano: { t: 'Estereográfica: um mapa do céu',
-    p: 'É a mais antiga das três: os gregos já a usavam há mais de 2 mil anos para desenhar as estrelas. Hoje ela serve para mapear as regiões polares, onde os outros mapas deformam demais.' },
+    p: 'É a mais antiga das três: há quase 2 mil anos, o astrônomo Ptolomeu já a usava para desenhar as estrelas. Hoje ela serve para mapear as regiões polares, onde os outros mapas deformam demais.' },
 };
-const FONTE_HIST = 'Fontes: Snyder, Flattening the Earth (1993); Monmonier, Rhumb Lines and Map Wars (2004).';
+const FONTE_HIST = 'Fontes: Snyder, Flattening the Earth (1993); Monmonier, Rhumb Lines and Map Wars (2004); IBGE, Carta Internacional do Mundo ao Milionésimo.';
 const TOTAL = 5;
 const E = { passo: 0, sub: 'a', fim: false, certas: 0 };
 const ALVOS = ['brasil', 'groenlandia', 'africa'];

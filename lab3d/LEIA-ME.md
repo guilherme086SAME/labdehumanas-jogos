@@ -13,7 +13,7 @@ no navegador com three.js. Regras da frente em `CLAUDE.md`.
 | `web/componentes/` | peças comuns. `visualizador.js` monta o palco, a luz, a câmera e carrega GLB |
 | `web/modelos/` | GLB exportados, um por modelo ou cena |
 | `web/experiencias/<nome>/` | uma experiência: `index.html`, `<nome>.js`, `DESIGN.md`, `media/` |
-| `web/teste/` | teste de integração Blender → GLB → three.js |
+| `web/teste/` | teste de integração Blender → GLB → three.js; `caderno.html`, ensaio de como o caderno abre a cena |
 | `referencias/` | dados e fontes (relevo, mapas, efemérides) com crédito |
 
 ## Fluxo
@@ -42,6 +42,14 @@ no navegador com three.js. Regras da frente em `CLAUDE.md`.
 |---|---|---|
 | Anatomia da Terra | `http://localhost:8766/experiencias/anatomia-da-terra/` (EM: `?etapa=anatomia-m`) | `blender/scripts/anatomia_da_terra.py` → `blender/cenas/anatomia-da-terra.blend` |
 | Projete o globo (E11) | `http://localhost:8766/experiencias/projecoes/?etapa=projecoes-m` (6º ano: `?etapa=projecoes`) | nenhuma: geometria calculada pelas fórmulas; dados em `referencias/natural-earth/preparar.py` |
+
+## Ensaio do caderno
+
+Antes de mandar uma experiência para o caderno, abrir `http://localhost:8766/teste/caderno.html`. A página imita o
+contrato do caderno (`_pacote-lab/docs/jogos/TECNICO.md`, seção 3): capa, toque, iframe com `?etapa=`, quadro de
+`min(82vh, 720px)` com "Ampliar" no computador e tela inteira com "✕ Fechar a cena" no celular (até 700 px). Embaixo,
+"O que o caderno recebeu" lista as mensagens `acerto` e `fim`, avisa se o nome do lab vier errado e mostra se
+`window.pronto` chegou. Não guarda nada.
 
 ## Teste de integração (02/12/2026)
 

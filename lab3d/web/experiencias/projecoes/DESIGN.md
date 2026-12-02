@@ -70,8 +70,12 @@ projetado); `fim` com certas = descobertas feitas, total = 5.
   sul). Mercator fica no Equador e o plano no polo. Mover a linha conta como descoberta das etapas 3 e 4.
 - Bloco "Por que esta projeção?" no painel, depois que o aluno descobre cada uma: Mercator (navegação, 1569; paredes
   das escolas; mapas da internet), Gall-Peters (Gall 1855, Peters 1973, a disputa com os cartógrafos), Lambert (1772;
-  aviação; Carta Internacional do Mundo ao Milionésimo do IBGE) e estereográfica (Hiparco; astrolábios; grade UPS
-  nos polos). Versão curta para o 6º ano.
+  aviação; Carta Internacional do Mundo ao Milionésimo do IBGE) e estereográfica (Planisfério de Ptolomeu, com
+  atribuição vaga a Hiparco; astrolábios; regiões polares acima de 84° N e abaixo de 80° S). Versão curta para o 6º ano.
+- Conferido nas fontes em 02/12/2026: o IBGE faz a Carta ao Milionésimo na cônica conforme de Lambert, pela norma da
+  Conferência Técnica da ONU (Bonn, 1962), e usa a estereográfica polar além de 84° N e 80° S. A descrição mais
+  antiga da estereográfica que sobreviveu é a do Planisfério de Ptolomeu (século II); a atribuição a Hiparco vem de
+  Sinésio (c. 400) e é considerada vaga.
 
 ## 4. Estratégia matemática (fórmulas de Snyder, 1987)
 
@@ -164,7 +168,8 @@ Polo Norte, com ponto de vista no Polo Sul. Correção do professor: as indicatr
 - Área esférica dos polígonos: Chamberlain e Duquette (2007), JPL Publication 07-03.
 - Sons: Kenney, Interface Sounds 1.0 (CC0), kenney.nl.
 - História das projeções: Snyder, J. P. Flattening the Earth: Two Thousand Years of Map Projections (1993);
-  Monmonier, M. Rhumb Lines and Map Wars (2004).
+  Monmonier, M. Rhumb Lines and Map Wars (2004). IBGE, especificações da Carta Internacional do Mundo ao
+  Milionésimo (biblioteca.ibge.gov.br) e errata do Atlas Geográfico Escolar, 9ª edição.
 
 ## 9. Como testar
 

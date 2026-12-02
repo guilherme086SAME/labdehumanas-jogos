@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ensaio do caderno · lab3d</title>
+<style>
+  /* Página de ensaio: imita como o caderno abre uma experiência (_pacote-lab/docs/jogos/TECNICO.md, seção 3).
+     Capa → toque → iframe com ?etapa=. Computador: quadro de min(82vh, 720px) com "Ampliar".
+     Celular (≤ 700 px): tela inteira, com a faixa "✕ Fechar a cena" fora do quadro, embaixo. */
+  :root { --fundo: #f4f1ea; --texto: #1d232c; --suave: #5b6573; --borda: #d6d0c4; --azul: #1f5f8b; --verde: #1f7a4a; --vermelho: #a3362b; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--fundo); color: var(--texto); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .aviso { font-size: 14px; color: var(--suave); margin: 0 0 16px; }
+  .escolha { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 16px; }
+  .escolha label { display: flex; flex-direction: column; font-size: 13px; color: var(--suave); gap: 4px; }
+  select, button { font: 600 15px system-ui, sans-serif; min-height: 44px; border-radius: 10px; border: 1px solid var(--borda); background: #fff; color: var(--texto); padding: 0 12px; cursor: pointer; }
+  button.prim { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .caderno { background: #fff; border: 1px solid var(--borda); border-radius: 14px; padding: 18px; }
+  .caderno h2 { font-size: 18px; margin: 0 0 8px; }
+  .caderno p { margin: 0 0 12px; color: var(--suave); }
+
+  /* capa e quadro, como no caderno */
+  .capa { position: relative; display: flex; align-items: center; justify-content: center; height: min(82vh, 720px); border-radius: 12px;
+    background: #0c111b; color: #eef2f8; cursor: pointer; border: 0; width: 100%; font: inherit; }
+  .capa span { font: 700 18px system-ui, sans-serif; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .35); padding: 12px 22px; border-radius: 999px; }
+  .quadro { position: relative; height: min(82vh, 720px); border-radius: 12px; overflow: hidden; background: #0c111b; }
+  .quadro iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .barra { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .quadro.ampliado { position: fixed; inset: 0 0 56px 0; height: auto; border-radius: 0; z-index: 10; }
+  .barra.ampliado { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; margin: 0; z-index: 11; background: #1d232c;
+    align-items: center; justify-content: center; }
+  .fechar { display: none; }
+  @media (max-width: 700px) {
+    .quadro.aberto { position: fixed; inset: 0 0 calc(56px + env(safe-area-inset-bottom)) 0; height: auto; border-radius: 0; z-index: 10; }
+    .barra { display: none; }
+    .fechar.aberto { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: calc(56px + env(safe-area-inset-bottom)); z-index: 11;
+      align-items: center; justify-content: center; background: #1d232c; color: #fff; border: 0; border-radius: 0; font-size: 16px; padding-bottom: env(safe-area-inset-bottom); }
+  }
+
+  /* registro das mensagens */
+  .registro { margin-top: 18px; }
+  .registro h2 { font-size: 16px; margin: 0 0 6px; }
+  .placar { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; margin-bottom: 8px; }
+  .placar b { font-variant-numeric: tabular-nums; }
+  .ok { color: var(--verde); } .ruim { color: var(--vermelho); }
+  ol#mensagens { margin: 0; padding: 0 0 0 22px; font: 13px/1.6 ui-monospace, Consolas, monospace; max-height: 260px; overflow: auto; background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 8px 8px 8px 34px; }
+  ol#mensagens:empty::before { content: "Nenhuma mensagem ainda."; color: var(--suave); margin-left: -26px; }
+  ol#mensagens li.fim { color: var(--verde); font-weight: 700; }
+  ol#mensagens li.erro { color: var(--vermelho); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ensaio do caderno</h1>
+  <p class="aviso">Página só de teste, fora do caderno. Abre a experiência do jeito que o caderno abre e mostra as mensagens que ela
+    manda (<code>acerto</code>, <code>fim</code>). Não guarda nada.</p>
+
+  <div class="escolha">
+    <label><span>Experiência</span>
+      <select id="exp">
+        <option value="projecoes" data-etapas="projecoes-m,projecoes" data-lab="projecoes">Projete o globo (E11)</option>
+        <option value="anatomia-da-terra" data-etapas="anatomia-m,anatomia" data-lab="anatomia-da-terra">Anatomia da Terra</option>
+      </select>
+    </label>
+    <label><span>Etapa (<code>?etapa=</code>)</span>
+      <select id="etapa"></select>
+    </label>
+    <button id="recomecar" type="button">Recomeçar</button>
+  </div>
+
+  <section class="caderno">
+    <h2 id="titulo-cena">Cena interativa</h2>
+    <p>No caderno, este trecho fica no meio do texto do encontro. Toque na capa para abrir a cena.</p>
+    <div id="lugar"></div>
+    <button class="fechar" id="fechar" type="button">✕ Fechar a cena</button>
+  </section>
+
+  <section class="registro" aria-live="polite">
+    <h2>O que o caderno recebeu</h2>
+    <div class="placar">
+      <span>Carregou (<code>window.pronto</code>): <b id="pronto">—</b></span>
+      <span>Acertos: <b id="n-acertos">0</b></span>
+      <span>Fim: <b id="fim">—</b></span>
+      <span>Nome do lab nas mensagens: <b id="nome-lab">—</b></span>
+    </div>
+    <ol id="mensagens"></ol>
+  </section>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const estado = { acertos: 0, inicio: 0, vigia: null };
+
+  function preencherEtapas() {
+    const op = $('exp').selectedOptions[0];
+    $('etapa').innerHTML = op.dataset.etapas.split(',').map((e) => `<option>${e}</option>`).join('');
+    $('titulo-cena').textContent = op.textContent;
+  }
+
+  function zerarRegistro() {
+    estado.acertos = 0;
+    $('mensagens').innerHTML = '';
+    $('n-acertos').textContent = '0';
+    $('fim').textContent = '—'; $('fim').className = '';
+    $('pronto').textContent = '—'; $('pronto').className = '';
+    $('nome-lab').textContent = '—'; $('nome-lab').className = '';
+  }
+
+  function mostrarCapa() {
+    clearInterval(estado.vigia);
+    $('fechar').classList.remove('aberto');
+    $('lugar').innerHTML = '<button class="capa" id="capa" type="button"><span>▶ Abrir a cena</span></button>';
+    $('capa').addEventListener('click', abrirCena);
+  }
+
+  function abrirCena() {
+    zerarRegistro();
+    const exp = $('exp').value, etapa = $('etapa').value;
+    const quadro = document.createElement('div');
+    quadro.className = 'quadro aberto';
+    quadro.innerHTML = `<iframe title="Cena interativa" allow="fullscreen; autoplay"></iframe>`;
+    const barra = document.createElement('div');
+    barra.className = 'barra';
+    barra.innerHTML = '<button class="ampliar" type="button">Ampliar</button>';
+    const ifr = quadro.querySelector('iframe');
+    ifr.src = `../experiencias/${exp}/index.html?etapa=${encodeURIComponent(etapa)}`;
+    $('lugar').replaceChildren(quadro, barra);
+    $('fechar').classList.add('aberto');
+    // "Ampliar": tela cheia sem recarregar o iframe
+    barra.querySelector('.ampliar').addEventListener('click', (e) => {
+      const amp = quadro.classList.toggle('ampliado');
+      barra.classList.toggle('ampliado', amp);
+      e.target.textContent = amp ? 'Reduzir' : 'Ampliar';
+    });
+    // window.pronto: a página de ensaio está na mesma origem, então pode ler direto
+    estado.inicio = performance.now();
+    estado.vigia = setInterval(() => {
+      let ok = false;
+      try { ok = ifr.contentWindow && ifr.contentWindow.pronto === true; } catch (e) {}
+      const seg = (performance.now() - estado.inicio) / 1000;
+      if (ok) {
+        clearInterval(estado.vigia);
+        $('pronto').textContent = `sim, em ${seg.toFixed(1).replace('.', ',')} s`;
+        $('pronto').className = 'ok';
+      } else if (seg > 20) {
+        clearInterval(estado.vigia);
+        $('pronto').textContent = 'não chegou em 20 s';
+        $('pronto').className = 'ruim';
+      } else $('pronto').textContent = 'carregando…';
+    }, 200);
+  }
+
+  window.addEventListener('message', (ev) => {
+    const m = ev.data;
+    if (!m || typeof m !== 'object' || !('evento' in m)) return;
+    const esperado = $('exp').selectedOptions[0].dataset.lab;
+    const li = document.createElement('li');
+    const hora = new Date().toLocaleTimeString('pt-BR');
+    li.textContent = `${hora}  ${JSON.stringify(m)}`;
+    if (m.lab !== esperado) {
+      li.className = 'erro';
+      li.textContent += `  ← esperava lab: '${esperado}'`;
+      $('nome-lab').textContent = `errado (${m.lab})`; $('nome-lab').className = 'ruim';
+    } else if ($('nome-lab').className !== 'ruim') { $('nome-lab').textContent = `'${m.lab}'`; $('nome-lab').className = 'ok'; }
+    if (m.evento === 'acerto') $('n-acertos').textContent = String(++estado.acertos);
+    if (m.evento === 'fim') {
+      li.className = li.className || 'fim';
+      const certo = Number.isInteger(m.certas) && Number.isInteger(m.total) && m.certas <= m.total;
+      $('fim').textContent = `${m.certas} de ${m.total}`;
+      $('fim').className = certo ? 'ok' : 'ruim';
+    }
+    $('mensagens').appendChild(li);
+    li.scrollIntoView({ block: 'nearest' });
+  });
+
+  $('fechar').addEventListener('click', mostrarCapa);
+  $('recomecar').addEventListener('click', mostrarCapa);
+  $('exp').addEventListener('change', () => { preencherEtapas(); mostrarCapa(); zerarRegistro(); });
+  $('etapa').addEventListener('change', () => { mostrarCapa(); zerarRegistro(); });
+  preencherEtapas();
+  mostrarCapa();
+</script>
+</body>
+</html>
