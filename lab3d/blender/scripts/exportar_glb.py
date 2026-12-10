@@ -21,8 +21,11 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PASTA_MODELOS = os.path.join(RAIZ, "web", "modelos")
 
 
-def exportar(nome, colecao=None, animacoes=True, exportar_luzes=False, pasta=PASTA_MODELOS):
-    """Grava <pasta>/<nome>.glb e devolve o caminho e o tamanho em KB."""
+def exportar(nome, colecao=None, animacoes=True, exportar_luzes=False, pasta=PASTA_MODELOS, draco=False, **extra):
+    """Grava <pasta>/<nome>.glb e devolve o caminho e o tamanho em KB.
+
+    draco=True comprime a geometria (o three.js precisa do DRACOLoader com vendor/.../libs/draco/gltf/).
+    """
     os.makedirs(pasta, exist_ok=True)
     caminho = os.path.join(pasta, nome + ".glb")
     opcoes = dict(
@@ -36,6 +39,11 @@ def exportar(nome, colecao=None, animacoes=True, exportar_luzes=False, pasta=PAS
         export_extras=True,         # propriedades personalizadas viram userData no three.js
         use_active_scene=True,
     )
+    opcoes.update(extra)               # outras opções do exportador glTF (ex.: export_image_format="WEBP")
+    if draco:
+        opcoes.update(export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7,
+                      export_draco_position_quantization=16, export_draco_normal_quantization=8,
+                      export_draco_texcoord_quantization=12, export_draco_color_quantization=8)
     if colecao:
         camada = _achar_camada(bpy.context.view_layer.layer_collection, colecao)
         if camada is None:

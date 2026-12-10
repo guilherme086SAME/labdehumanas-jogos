@@ -42,6 +42,7 @@ no navegador com three.js. Regras da frente em `CLAUDE.md`.
 |---|---|---|
 | Anatomia da Terra | `http://localhost:8766/experiencias/anatomia-da-terra/` (EM: `?etapa=anatomia-m`) | `blender/scripts/anatomia_da_terra.py` → `blender/cenas/anatomia-da-terra.blend` |
 | Projete o globo (E11) | `http://localhost:8766/experiencias/projecoes/?etapa=projecoes-m` (6º ano: `?etapa=projecoes`) | nenhuma: geometria calculada pelas fórmulas; dados em `referencias/natural-earth/preparar.py` |
+| Elementos da paisagem (6.1), **em design** | quadros-chave: `http://localhost:8766/experiencias/paisagem/quadros.html?quadro=1` (1 a 6; EM: `&etapa=paisagem-m`) | `blender/scripts/paisagem_montar.py` (usa `paisagem.py` e `paisagem_objetos.py`); cena "Paisagem" |
 
 ## Ensaio do caderno
 

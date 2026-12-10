@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elementos da paisagem</title>
+<style>
+  /* Elementos da paisagem: o vale renderizado no Cycles (360 graus), visto do mirante e da ponte, em quatro momentos.
+     ?etapa=paisagem | paisagem-m   ·   ?momento=1..4   ·   ?ponto=mirante | ponte */
+  html, body { margin: 0; height: 100%; background: #0c111b; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #palco { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+  #palco.arrastando { cursor: grabbing; }
+  #palco canvas { width: 100%; height: 100%; display: block; }
+  #ui { position: absolute; inset: 0; pointer-events: none; }
+  #ui button { pointer-events: auto; }
+
+  /* fundo escuro fixo com texto claro fixo: igual nos temas claro e escuro */
+  .instrucao { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: max-content; max-width: min(78vw, 720px);
+    background: rgba(12, 17, 27, .84); color: #f4f6fa; font: 600 17px/1.35 system-ui, sans-serif; padding: 10px 18px;
+    border-radius: 22px; text-align: center; box-shadow: 0 4px 18px rgba(0, 0, 0, .25); }
+  .instrucao small { display: block; font-weight: 500; font-size: 14px; color: #c9d3e0; }
+  [hidden] { display: none !important; }
+
+  /* ondas de som do momento 1: anéis que se abrem sobre a fonte */
+  .onda { position: absolute; left: -28px; top: -28px; width: 56px; height: 56px; border-radius: 50%; border: 0; padding: 0;
+    background: rgba(12, 17, 27, .35); cursor: pointer; will-change: transform; }
+  .onda span { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #fff; opacity: 0;
+    animation: onda 2.4s ease-out infinite; box-shadow: 0 0 6px rgba(0, 0, 0, .5); }
+  .onda span:nth-child(2) { animation-delay: .8s; }
+  .onda span:nth-child(3) { animation-delay: 1.6s; }
+  .onda.ouvida { background: rgba(255, 255, 255, .35); }
+  @keyframes onda { from { transform: scale(.3); opacity: .95; } to { transform: scale(1.25); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .onda span { animation: none; opacity: .9; transform: scale(.7); }
+    .onda span + span { display: none; }
+  }
+
+  .rot { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+  .rot .caixa { position: absolute; left: 0; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+  .rot .eti { background: #fff; color: #17202b; font: 700 15px/1.25 system-ui, sans-serif; padding: 7px 12px 7px 10px; border-radius: 10px;
+    white-space: nowrap; box-shadow: 0 3px 12px rgba(0, 0, 0, .3); display: flex; align-items: center; gap: 7px; }
+  .rot .eti i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; }
+  .rot .eti em { display: block; font: 500 13px/1.3 system-ui, sans-serif; color: #3b4654; font-style: normal; }
+  .rot .haste { width: 2px; height: 22px; background: #fff; box-shadow: 0 0 4px rgba(0, 0, 0, .4); }
+  .rot .pino { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; margin-bottom: -6px; box-shadow: 0 0 0 4px rgba(255, 255, 255, .25); }
+  .rot.abaixo .caixa { bottom: auto; top: 0; flex-direction: column-reverse; }
+  .rot.abaixo .pino { margin-bottom: 0; margin-top: -6px; }
+  .natural i, .natural .pino { background: #1f9d55; }
+  .cultural i, .cultural .pino { background: #e07b00; }
+  .plano0 i, .plano0 .pino { background: #e0730d; }
+  .plano1 i, .plano1 .pino { background: #18935a; }
+  .plano2 i, .plano2 .pino { background: #2f62d8; }
+
+  .barra { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 6px; align-items: center;
+    background: rgba(12, 17, 27, .84); padding: 6px; border-radius: 16px; max-width: calc(100vw - 20px); flex-wrap: wrap; justify-content: center; }
+  .barra button { min-height: 48px; min-width: 48px; padding: 0 14px; border-radius: 12px; border: 0; background: transparent; color: #e8edf4;
+    font: 700 15px system-ui, sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .barra button.ativo { background: #f4f6fa; color: #111a26; }
+  .barra button i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .barra button.proxima { background: #ffd23f; color: #111a26; }
+
+  /* comparação dos dois pontos */
+  .cmp-titulo { position: absolute; left: 0; top: 0; background: rgba(12, 17, 27, .84); color: #f4f6fa; border-radius: 10px;
+    padding: 6px 12px; font: 700 15px system-ui, sans-serif; }
+  .cmp-divisor { position: absolute; background: #f4f6fa; z-index: 0; }
+  .barra, .instrucao, .contador { z-index: 2; }
+  .cmp-divisor.vertical { left: calc(50% - 1px); top: 0; bottom: 0; width: 3px; }
+  .cmp-divisor.horizontal { top: calc(50% - 1px); left: 0; right: 0; height: 3px; }
+
+  /* fim */
+  .fim { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+    width: min(680px, calc(100vw - 20px)); display: flex; flex-direction: column; gap: 8px; }
+  .fim ul { margin: 0; padding: 10px 14px; list-style: none; background: rgba(12, 17, 27, .84); color: #c9d3e0; border-radius: 14px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font: 500 14px/1.35 system-ui, sans-serif; }
+  .fim li::before { content: "○"; display: inline-block; width: 1.3em; color: #8b97a8; }
+  .fim li.feita { color: #f4f6fa; }
+  .fim li.feita::before { content: "✓"; color: #6ee39a; font-weight: 800; }
+  .frases { display: flex; flex-direction: column; gap: 6px; }
+  .frases button { pointer-events: auto; min-height: 48px; text-align: left; padding: 8px 14px; border-radius: 12px; border: 0;
+    background: rgba(12, 17, 27, .84); color: #f4f6fa; font: 600 15px/1.3 system-ui, sans-serif; cursor: pointer; }
+  .frases button.ativo { background: #f4f6fa; color: #111a26; }
+  .contador { position: absolute; left: 12px; top: 12px; background: rgba(12, 17, 27, .84); color: #f4f6fa; border-radius: 12px;
+    padding: 8px 12px; font: 600 14px/1.3 system-ui, sans-serif; }
+  .carregando { position: absolute; inset: 0; display: grid; place-items: center; color: #e8edf4; font: 600 16px system-ui, sans-serif; background: #0c111b; }
+  @media (max-width: 560px) {
+    .instrucao { font-size: 15px; top: 70px; max-width: calc(100vw - 24px); }
+    .instrucao small { font-size: 13px; }
+    .barra { gap: 2px; padding: 4px; flex-wrap: nowrap; }
+    .barra button { padding: 0 8px; font-size: 13px; gap: 5px; min-width: 44px; }
+    .barra button i { width: 9px; height: 9px; }
+    .fim ul { grid-template-columns: 1fr; font-size: 13px; }
+    .frases button { font-size: 14px; min-height: 44px; }
+    .cmp-titulo { font-size: 13px; }
+  }
+</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three-0.170.0/build/three.module.js","three/addons/":"../../vendor/three-0.170.0/addons/"}}</script>
+</head>
+<body>
+<div id="palco"></div>
+<div id="ui"></div>
+<div class="carregando" id="carregando">Carregando a paisagem…</div>
+<script type="module" src="panorama.js"></script>
+</body>
+</html>
