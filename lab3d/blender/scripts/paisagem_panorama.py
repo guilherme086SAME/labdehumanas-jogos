@@ -736,6 +736,12 @@ def montar(semente=7):
             perto_ponte = abs(pos[0] - P["PONTE_X"]) < 30 and abs(pos[1] - float(P["rio_y"](pos[0]))) < 60
             if perto_ponte and p in ("pessoa_a", "pessoa_b", "carro", "caminhonete", "onibus"):
                 continue
+            # os veículos da estrada e os urubus andam no visor (panorama.js); no render ficariam parados
+            if p == "urubu":
+                continue
+            na_estrada = abs(pos[1] - (float(P["rio_y"](pos[0])) + 58.0 + 6 * np.sin(pos[0] / 300.0))) < 8
+            if na_estrada and p in ("carro", "caminhonete", "onibus"):
+                continue
         ox, oy, _ = olho("mirante")
         dx, dy = pos[0] - ox, pos[1] - oy
         perto_deque = abs(np.degrees(np.arctan2(dx, dy))) < 60

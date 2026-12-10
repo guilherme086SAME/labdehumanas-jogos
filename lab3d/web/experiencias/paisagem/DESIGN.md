@@ -1,8 +1,8 @@
 # Elementos da paisagem (6.1) · página de design
 
-Situação: **planejamento para aprovação** (02/12/2026). Nada da interação foi programado. O que existe é a cena
-montada no Blender, exportada em GLB e mostrada no three.js em seis quadros-chave (`quadros/quadro-1.png` a
-`quadro-6.png`), com a interface que a experiência terá.
+Situação: **programada; sequência revista depois do teste no celular** (10/12/2026). O visor é
+`panorama.html`; a seção 3 descreve as 9 perguntas e o movimento. Falta a aprovação final do professor antes
+de publicar no site.
 
 Em cinco frases: o aluno chega a um mirante sobre um vale da Mata Atlântica e, antes de qualquer nome, olha e
 escuta. Depois toca no rio, na serra, na mata, nas casas, na ponte e nas plantações, e cada toque acende o
@@ -74,7 +74,69 @@ Testes de validação:
 6. O aluno do 6º ano entende em 30 segundos: uma frase por vez no alto, um botão de som, nada mais na tela no
    momento 1.
 
-## 3. Sequência (5 a 7 minutos)
+## 3. Revisão depois do teste no celular (10/12/2026, aprovada e programada)
+
+Esta seção substitui a sequência original, mantida logo abaixo como registro.
+
+O teste num celular de verdade mostrou três problemas. No mirante, a atividade funcionava. Da ponte em diante ela
+confundia: no celular em pé a comparação lado a lado ficava estreita e o mirante sumia; a frase perguntava se a
+cachoeira estava perto ou longe e não havia onde responder; e a vista chegava à ponte sem apontar para a cachoeira.
+Além disso, nada se movia, e o vale parecia uma foto aérea parada.
+
+### Atividades: uma pergunta curta por vez
+
+No celular, a paisagem fica na parte de cima da tela e continua girando; embaixo, um cartão com a pergunta, de duas
+a cinco opções com caixa de marcar e o botão "Conferir". No computador, o cartão fica no canto inferior esquerdo. O
+aluno marca na caixa ou tocando no elemento na paisagem. Ao conferir, cada opção certa acende o elemento no
+panorama com uma etiqueta, e cada opção errada ganha uma linha que explica o erro. A pergunta só avança quando tudo
+estiver certo. O professor aprovou a caixa de marcar como exceção à regra do lab, porque toda opção aponta para algo
+que está na tela e a correção aparece na paisagem.
+
+Mirante:
+
+1. "Quais destes sons vêm da natureza?" Rio, pássaros, sino da igreja, motor do caminhão. Cada opção tem um botão
+   para ouvir, e ondas na paisagem marcam de onde vem cada som. Certas: rio e pássaros.
+2. "Marque o que a natureza fez." Rio, serra, mata, estrada, casas. Certas: rio, serra e mata.
+3. "Marque o que as pessoas fizeram." Milharal, igreja, estrada, mata, pinheiral. Certas: milharal, igreja, estrada
+   e pinheiral. Se deixar o pinheiral de fora: "Parece mata, mas foi plantado em fileiras."
+4. "Perto, no meio ou longe?" A cerca do mirante, as casas e a serra, cada linha com três botões. As respostas saem
+   do mapa de planos do render (o plano onde fica a maior parte dos pixels do elemento): cerca perto, casas no meio,
+   serra longe. Ao conferir, os planos acendem com as cores.
+5. "O que se move nesta paisagem?" A água do rio, os carros na estrada, as nuvens e as sombras delas, os urubus no
+   céu, a serra. Certas: as quatro primeiras. As etiquetas dos carros e dos urubus acompanham o objeto.
+
+Troca de ponto: o botão "Descer até a ponte" leva à ponte com a vista já apontada para a cachoeira.
+
+Ponte:
+
+6. "Daqui aparece algo que não aparecia no mirante. O quê?" A cachoeira, a igreja, a serra. Certa: a cachoeira.
+7. "Daqui, a cachoeira está perto, no meio ou longe?" Resposta do mapa de planos da ponte: no meio.
+8. "No mirante, a ponte ficava no meio. E daqui?" Uma janela pequena no canto mostra a vista do mirante com a ponte
+   acesa; um toque amplia. Resposta: perto.
+9. 6º ano: "Por que a paisagem mudou, se o vale é o mesmo?" Certa: mudou o lugar de onde eu olho. EM: "Qual frase
+   define paisagem?"
+
+São 9 perguntas, de 6 a 8 minutos. Mensagem `acerto` a cada pergunta concluída (com `primeira` verdadeiro quando o
+acerto veio na primeira tentativa) e `fim` com `certas` (acertos na primeira tentativa) e `total` 9.
+
+### Movimento no vale
+
+O panorama é uma imagem fixa; o visor anima por cima dela em duas camadas.
+
+1. Shader dentro das máscaras do render: a água do rio corre para leste com reflexos, a cachoeira cai em faixas, o
+   vento passa pelo milharal e pelo pasto, as nuvens oscilam e as sombras delas atravessam o vale (cada ponto do
+   chão, achado pelo mapa de distância, é projetado na direção do sol até uma camada de nuvens a 1500 m).
+2. Modelos 3D desenhados do mesmo ponto de vista, escondidos atrás do relevo pelo mapa de distância: seis veículos
+   (carro, caminhonete e ônibus, de 11 a 16 m/s) na estrada, cada um na sua mão, e quatro urubus voando em círculos.
+   Os veículos são os mesmos modelados no Blender para a cena (`web/modelos/paisagem-moveis.glb`, 18 kB); o
+   percurso da estrada e os círculos saem de `blender/scripts/paisagem_movimento.py` para `dados/movimento.json`.
+   O render do panorama deixa de fora os veículos da estrada e os urubus, para não aparecerem em dobro.
+
+O gado ficou de fora. O pasto está a 150 m ou mais do mirante; nessa distância uma vaca andando a passo ocupa dois
+ou três pixels e o movimento não se percebe. Por isso não foi preciso baixar o pacote de animais da Quaternius, e os
+urubus entraram no lugar do gado na pergunta 5.
+
+## 3a. Sequência original, substituída (5 a 7 minutos)
 
 Desenho da tela, nos quatro momentos: faixa de instrução no alto (uma linha e uma linha menor), botão de som no
 canto (48 px), a cena ocupando tudo, e embaixo só os controles do momento (planos no 3, pontos de observação no
@@ -212,10 +274,11 @@ sem tocar nas outras.
 
 ## 8. Som
 
-Pendente de decisão (seção 10): os sons ambientes precisam vir de gravações CC0 (água corrente, vento, pássaros
-da Mata Atlântica, sino, motor ao longe). Os sons de interface reaproveitam o pacote Kenney Interface Sounds
-(CC0), já baixado em `lab3d/referencias/`. Peso previsto: 5 laços de 15 a 30 s em OGG mono 64 kbps, cerca de
-1,2 MB. Som espacial com `PositionalAudio` do three.js, cada laço preso à sua fonte; botão de mudo sempre visível.
+Oito gravações do BigSoundBank (CC0, sem cadastro), cortadas no Blender com entrada e saída suaves e salvas em
+MP3 de 64 kbps em `sons/` (1,7 MB no total): rio, cachoeira, mata, vento, sino, caminhão, vaca e galo. O ambiente
+toca em laço baixo e muda com o ponto (no mirante, vento e mata; na ponte, rio e cachoeira); o som de cada fonte
+toca por cima quando o aluno a escolhe. O botão "Som" fica no canto de cima, à direita, e lembra a escolha.
+Créditos na seção final.
 
 ## 9. Desempenho no celular
 
@@ -269,3 +332,5 @@ Renderizados no three.js (o mesmo motor da experiência) a 1280 × 720, em `quad
   pachira_aquatica_01, shrub_01, shrub_02, shrub_04, grass_medium_01, fern_02, boulder_01, leafy_grass, sparse_grass,
   rock_face_03, forrest_ground_01, clay_roof_tiles, white_plaster_rough_01, rocky_trail e
   kloofendal_38d_partly_cloudy_puresky.
+- Sons: BigSoundBank (bigsoundbank.com), CC0. Joseph Sardin: rio (n.º 1354), mata (100), vento (904), sino (830),
+  caminhão (2999) e vaca (2383); gamin: cachoeira (219); Denis Chardonnet: galo (283).

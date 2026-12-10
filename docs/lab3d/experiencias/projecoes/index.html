@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projete o globo</title>
+<style>
+  :root { --painel: #0d121b; --borda: #26324a; --texto: #eef2f8; --suave: #a9b6cc; --ciano: #7fe0ff; --verde: #7ee2a0; --vermelho: #ff9b8a; --amarelo: #ffd27a; }
+  html, body { height: 100%; margin: 0; overflow: hidden; color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(120% 90% at 40% 40%, #1a2436 0%, #0c111b 55%, #06080d 100%); }
+  #palco { position: absolute; inset: 0; touch-action: none; }
+  #palco canvas { display: block; width: 100%; height: 100%; }
+  #rotulos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .rotulo { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 13px; color: #eef2f8; background: rgba(8, 11, 18, .82);
+    padding: 4px 9px; border-radius: 7px; border-left: 3px solid var(--c, #fff); transition: opacity .25s; }
+  .rotulo b { color: var(--amarelo); }
+
+  .topo { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); pointer-events: none; max-width: calc(100% - 120px); }
+  .topo small { display: block; font-size: 11px; letter-spacing: .12em; color: var(--suave); }
+  .topo h1 { margin: 2px 0 8px; font-size: 24px; font-weight: 800; }
+  .selo { display: inline-block; font-size: 12px; padding: 4px 9px; border-radius: 999px; background: #1a2333; color: var(--amarelo); border: 1px solid #3b4660; }
+  #som { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); min-width: 44px; min-height: 44px;
+    border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto); font: 600 14px system-ui, sans-serif; cursor: pointer; padding: 0 12px; z-index: 3; }
+  .legenda-cores { position: absolute; left: calc(16px + env(safe-area-inset-left)); bottom: calc(14px + env(safe-area-inset-bottom)); font-size: 12px; color: #cdd6e4; display: flex; gap: 12px; pointer-events: none; }
+  .legenda-cores span[hidden] { display: none; }
+  .legenda-cores i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  #painel { position: absolute; right: calc(16px + env(safe-area-inset-right)); top: 68px; width: 360px; max-height: calc(100% - 84px); overflow: auto;
+    background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 12px 16px 14px; box-sizing: border-box; }
+  .cab { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--suave); }
+  #recolher { background: none; border: 0; color: var(--ciano); font: inherit; cursor: pointer; padding: 6px 0 6px 10px; min-height: 44px; }
+  .trilho { height: 5px; background: #1c2536; border-radius: 3px; margin: 2px 0 12px; overflow: hidden; }
+  #barra { height: 100%; width: 0; background: var(--ciano); transition: width .4s; }
+  #passo-t { margin: 0 0 4px; font-size: 19px; }
+  #passo-i { margin: 0 0 10px; font-size: 15px; line-height: 1.45; }
+  .retorno { font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
+  .retorno:empty { display: none; }
+  .retorno.certo { color: var(--verde); } .retorno.errado { color: var(--vermelho); } .retorno.aviso { color: var(--amarelo); }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+  [hidden] { display: none !important; }
+  button.bt { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto); font: 600 15px system-ui, sans-serif; cursor: pointer; }
+  button.bt.prim { background: #2c7da0; border-color: #49a3c8; color: #fff; }
+  button.bt[aria-pressed="true"] { background: #2b3f63; border-color: var(--ciano); color: #fff; }
+  button.bt:disabled { opacity: .45; cursor: default; }
+  button.bt.chama { animation: pulsa 1.2s infinite; }
+  @keyframes pulsa { 50% { box-shadow: 0 0 0 6px rgba(127, 224, 255, .25); } }
+  .grupo { display: flex; gap: 0; }
+  .grupo button.bt { border-radius: 0; margin-left: -1px; }
+  .grupo button.bt:first-child { border-radius: 10px 0 0 10px; margin-left: 0; }
+  .grupo button.bt:last-child { border-radius: 0 10px 10px 0; }
+  label.chk { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--suave); min-height: 44px; cursor: pointer; }
+  label.chk input { width: 20px; height: 20px; }
+  .frase { font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--amarelo); margin: 6px 0 10px; }
+  .frase:empty { display: none; }
+  .deslizador { margin: 8px 0 4px; padding: 8px 10px 4px; border: 1px solid #4a2a2e; border-radius: 10px; background: #1a1418; }
+  .deslizador.chama { animation: pulsa 1.2s infinite; }
+  .deslizador label { display: block; font-size: 14px; color: var(--suave); }
+  .deslizador label b { color: #ff8a80; }
+  .deslizador .marca { display: inline-block; width: 14px; height: 4px; border-radius: 2px; background: #ff2a1f; margin-right: 7px; vertical-align: 3px; }
+  .deslizador input { width: 100%; height: 44px; margin: 0; accent-color: #ff2a1f; cursor: pointer; }
+  #historia { border-top: 1px solid var(--borda); margin-top: 10px; padding-top: 10px; }
+  #historia h3 { margin: 0 0 4px; font-size: 15px; color: var(--ciano); }
+  #historia p { margin: 0; font-size: 14px; line-height: 1.5; }
+  #historia .fonte { margin-top: 6px; font-size: 11px; color: var(--suave); }
+  .creditos { font-size: 11px; color: var(--suave); margin: 12px 0 0; line-height: 1.4; }
+
+  body.recolhido #painel .corpo { display: none; }
+  @media (max-width: 899px) {
+    #painel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 46%; border-radius: 14px 14px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .topo h1 { font-size: 20px; margin-bottom: 6px; }
+    .legenda-cores { top: calc(86px + env(safe-area-inset-top)); bottom: auto; }
+    #passo-t { font-size: 17px; } #passo-i { font-size: 15px; }
+  }
+</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three-0.170.0/build/three.module.js","three/addons/":"../../vendor/three-0.170.0/addons/"}}</script>
+</head>
+<body>
+<div id="palco"></div>
+<div id="rotulos"></div>
+<div class="topo">
+  <small>GEOGRAFIA · PROJEÇÕES CARTOGRÁFICAS</small>
+  <h1>Projete o globo</h1>
+  <span class="selo" id="selo">Globo</span>
+</div>
+<button id="som" type="button" aria-pressed="true">Som ligado</button>
+<div class="legenda-cores">
+  <span id="leg-brasil" hidden><i style="background:#34d17a"></i>Brasil</span>
+  <span id="leg-groenlandia" hidden><i style="background:#12a8ff"></i>Groenlândia</span>
+  <span id="leg-africa" hidden><i style="background:#ffb13d"></i>África</span>
+  <span id="leg-contato" hidden><i style="background:#ff2a1f"></i>Contato com o globo</span>
+</div>
+
+<section id="painel" aria-live="polite">
+  <div class="cab"><span>Etapa <b id="passo-n">1 de 5</b></span><button id="recolher" type="button">Recolher ▾</button></div>
+  <div class="corpo">
+    <div class="trilho"><div id="barra"></div></div>
+    <h2 id="passo-t"></h2>
+    <p id="passo-i"></p>
+    <p id="retorno" class="retorno"></p>
+    <p id="frase" class="frase"></p>
+    <div class="botoes">
+      <button class="bt prim chama" id="bt-proxima" type="button" hidden>Próxima etapa</button>
+    </div>
+    <div class="botoes grupo" id="g-sup" hidden>
+      <button class="bt" id="bt-cil" type="button" aria-pressed="false">Cilindro</button>
+      <button class="bt" id="bt-cone" type="button" aria-pressed="false">Cone</button>
+      <button class="bt" id="bt-plano" type="button" aria-pressed="false">Plano</button>
+    </div>
+    <div class="botoes">
+      <button class="bt" id="bt-projetar" type="button" hidden>Projetar</button>
+      <button class="bt" id="bt-abrir" type="button" hidden>Abrir</button>
+    </div>
+    <div class="botoes grupo" id="g-proj" hidden>
+      <button class="bt" id="bt-merc" type="button" aria-pressed="true">Mercator</button>
+      <button class="bt" id="bt-peters" type="button" aria-pressed="false">Gall-Peters</button>
+    </div>
+    <div class="deslizador" id="ctl-contato" hidden>
+      <label for="contato"><span class="marca"></span><span id="contato-r">Onde encosta</span>: <b id="contato-v"></b></label>
+      <input type="range" id="contato" min="0" max="60" step="0.5" value="45">
+    </div>
+    <div class="botoes">
+      <label class="chk" id="ctl-tissot" hidden><input type="checkbox" id="tissot"> Indicatrizes de Tissot</label>
+    </div>
+    <div id="historia" hidden>
+      <h3 id="hist-t"></h3>
+      <p id="hist-p"></p>
+      <p id="hist-f" class="fonte"></p>
+    </div>
+    <p class="creditos">Contornos: Natural Earth 1:50m. Superfície: NASA Blue Marble. Ambos de domínio público. Fórmulas: Snyder (1987),
+      USGS. Sons: Kenney (CC0).</p>
+  </div>
+</section>
+<script type="module" src="./projecoes.js"></script>
+</body>
+</html>

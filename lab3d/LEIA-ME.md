@@ -42,7 +42,13 @@ no navegador com three.js. Regras da frente em `CLAUDE.md`.
 |---|---|---|
 | Anatomia da Terra | `http://localhost:8766/experiencias/anatomia-da-terra/` (EM: `?etapa=anatomia-m`) | `blender/scripts/anatomia_da_terra.py` → `blender/cenas/anatomia-da-terra.blend` |
 | Projete o globo (E11) | `http://localhost:8766/experiencias/projecoes/?etapa=projecoes-m` (6º ano: `?etapa=projecoes`) | nenhuma: geometria calculada pelas fórmulas; dados em `referencias/natural-earth/preparar.py` |
-| Elementos da paisagem (6.1), **em design** | quadros-chave: `http://localhost:8766/experiencias/paisagem/quadros.html?quadro=1` (1 a 6; EM: `&etapa=paisagem-m`) | `blender/scripts/paisagem_montar.py` (usa `paisagem.py` e `paisagem_objetos.py`); cena "Paisagem" |
+| Elementos da paisagem (6.1) | `http://localhost:8766/experiencias/paisagem/panorama.html` (EM: `?etapa=paisagem-m`; `?pergunta=1..9` abre numa pergunta, `?depurar` expõe o estado no console) | `blender/scripts/paisagem_panorama.py` (panoramas e mapas) e `paisagem_movimento.py` (estrada e voos para `dados/movimento.json`); cena em `blender/cenas/paisagem.blend` |
+
+## Publicação
+
+`python lab3d/publicar.py` copia para `docs/lab3d/` só o que o navegador carrega (lista no começo do script).
+Depois do push, as experiências ficam em `https://jogos.labdehumanas.com.br/lab3d/experiencias/<nome>/`. Para
+conferir a cópia antes do push, o servidor `site` (porta 8767) serve a pasta `docs/`.
 
 ## Ensaio do caderno
 

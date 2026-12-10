@@ -1,0 +1,1 @@
+{"largura": 4096, "altura": 2048, "elementos": {"rio": [0, 0], "relevo": [0, 1], "morro": [0, 2], "mata": [1, 0], "ponte": [1, 1], "estrada": [1, 2], "casas": [2, 0], "igreja": [2, 1], "plantacao": [2, 2], "pinus": [3, 0], "mirante": [3, 1], "pasto": [3, 2]}, "arquivos": ["mirante-mascaras-0.png", "mirante-mascaras-1.png", "mirante-mascaras-2.png", "mirante-mascaras-3.png"]}

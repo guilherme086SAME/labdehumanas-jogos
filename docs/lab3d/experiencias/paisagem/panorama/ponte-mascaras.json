@@ -1,0 +1,1 @@
+{"largura": 4096, "altura": 2048, "elementos": {"rio": [0, 0], "relevo": [0, 1], "morro": [0, 2], "mata": [1, 0], "cachoeira": [1, 1], "ponte": [1, 2], "estrada": [2, 0], "casas": [2, 1], "igreja": [2, 2], "plantacao": [3, 0], "pinus": [3, 1], "pasto": [3, 2]}, "arquivos": ["ponte-mascaras-0.png", "ponte-mascaras-1.png", "ponte-mascaras-2.png", "ponte-mascaras-3.png"]}
