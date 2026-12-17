@@ -1,0 +1,11 @@
+-- Vale da aula de paisagens naturais e humanizadas (Lab de Humanas)
+-- No Luanti, Norte = +Z (minimapa e bússola do jogo), Leste = +X, 1 bloco = 1 metro.
+
+vale_paisagem = {}
+local caminho = core.get_modpath("vale_paisagem")
+
+dofile(caminho .. "/terreno.lua")
+dofile(caminho .. "/decoracao.lua")
+dofile(caminho .. "/captura.lua")
+dofile(caminho .. "/mapa.lua")
+
