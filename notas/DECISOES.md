@@ -149,3 +149,9 @@ Formato: data · decisão · por quê.
   vale qualquer dos dois planos). Na parada 3 a luneta aproxima a vista (botão direito): o pinheiral do fundo,
   visto de perto, mostra as fileiras plantadas, e a conclusão do caderno fecha o roteiro. O painel conta, por
   parada, quantos acertaram o plano e quantos clicaram em natural ou cultural.
+- 18/12/2026 · **Linha do tempo do vale (P-6.2-L2) aprovada e construída** (página
+  `notas/design/luanti-linha-do-tempo.md`). Quatro épocas com as datas da cena 3D do caderno (1890, 1925, 1975,
+  hoje). A capela e a ponte velha aparecem em 1925 e ficam até hoje; em 1890 há só a trilha. Deslizamento na
+  clareira em 1975. O vale se repete a cada 1000 m em X e cada época é uma cópia; o vale da aula (x = 0) não muda,
+  e o deslizamento de 1975 não aparece nele, para não antecipar a `/chuva` do L3. O pacote da sessão do caderno
+  (versão de 18/12) está em `notas/caderno/PACOTE-SESSAO-MODELOS.md`.

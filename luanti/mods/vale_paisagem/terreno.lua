@@ -18,6 +18,17 @@ local function suave(t)
 end
 V.clamp, V.suave = clamp, suave
 
+-- O vale se repete a cada 1000 m em X: a cópia 0 (x perto de 0) é o vale da aula
+-- de hoje; as cópias 1 a 4 (x perto de 1000, 2000, 3000 e 4000) são as épocas da
+-- linha do tempo (P-6.2-L2). Toda conta de relevo usa o x local, entre -500 e 499.
+V.COPIA = 1000
+function V.copia(x)
+	return floor((x + V.COPIA / 2) / V.COPIA)
+end
+function V.lx(x)
+	return x - V.COPIA * floor((x + V.COPIA / 2) / V.COPIA)
+end
+
 V.APP = 30 -- faixa de mata ciliar, em metros (Código Florestal, rio com menos de 10 m)
 V.FUNDO = -32
 
@@ -43,7 +54,7 @@ local q = {x = 0, y = 0}
 
 function V.rocha(x, z)
 	ruidos()
-	q.x, q.y = x, z
+	q.x, q.y = V.lx(x), z
 	return p_rocha:get_2d(q)
 end
 
@@ -73,6 +84,7 @@ end
 -- distância da margem (t), distância assinada do centro do rio (d)
 function V.perfil(x, z)
 	ruidos()
+	x = V.lx(x)
 	local W = V.nivel(z)
 	local d = x - V.centro(z)
 	local rw = V.meia_largura(z)
@@ -110,6 +122,12 @@ function V.perfil(x, z)
 	local k = suave(s / 14)
 	h = h + k * (p_relevo:get_2d(q) * 5 + p_morro:get_2d(q) * 11)
 	local H = floor(W + h + 0.5)
+	-- perto da emenda entre duas cópias, as duas encostas chegam à mesma altura
+	local ax = abs(x)
+	if ax > 420 then
+		local b = suave((ax - 420) / 80)
+		H = floor((W + h) * (1 - b) + (W + 42) * b + 0.5)
+	end
 
 	local vl = V.VILA
 	local ox = max(vl.x1 - x, 0, x - vl.x2)

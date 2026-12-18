@@ -1,6 +1,8 @@
 # Linha do tempo do vale (P-6.2-L2, Luanti) · página de design
 
-Situação (18/12/2026): rascunho para o professor aprovar. Nada programado.
+Situação (18/12/2026): aprovada pelo professor com as quatro decisões da seção 7 e construída (commit local).
+Espera a aprovação das capturas `vale-30` a `vale-33`. Comandos testados em
+`notas/quadros/luanti/comandos-testados-epocas.txt`.
 
 ## Em cinco frases
 
@@ -105,3 +107,7 @@ turma em computadores ou celulares; a transmissão do professor mostra a mesma v
 2. **Datas** 1890, 1925, 1975 e hoje, as mesmas da cena 3D do caderno.
 3. **Quatro cópias do vale lado a lado**, em vez de trocar o vale no mesmo lugar (seção 3).
 4. **Deslizamento na época de 1975**, na clareira que já existe.
+
+Aprovadas as quatro em 18/12/2026. Ajustes feitos depois das primeiras capturas: os prédios entre o mirante e a
+capela têm 2 ou 3 andares e os altos ficam ao sul, para a capela e a ponte velha aparecerem do mirante; em 1925, o
+plano oeste fica com árvores esparsas, como no vale da aula, para a capela e as primeiras casas aparecerem.

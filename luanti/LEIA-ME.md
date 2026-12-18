@@ -67,9 +67,11 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/painel` | Mostra os números da turma: bandeiras certas e erradas por elemento, votos em cada uma das três respostas e quantos ficaram na água na cheia e, no roteiro do mirante, os cliques de cada parada. |
 | `/parada 1`, `/parada 2`, `/parada 3` | Roteiro do mirante (P-6.1-L1): todos vão ao mirante, recebem a luneta e leem o pedido da parada (primeiro plano, segundo plano, plano de fundo). Tira as bandeiras de outro trecho. |
 | `/parada fim` | Mostra a conclusão do caderno para o roteiro. |
+| `/epoca 1`, `/epoca 2`, `/epoca 3`, `/epoca 4` | Linha do tempo (P-6.2-L2): leva todos ao mirante do vale em 1890, 1925, 1975 ou hoje, com a luneta. |
+| `/epoca fim` | Abre a pergunta final sobre o tempo do rio e o da cidade; quem responde vê a conclusão do caderno. |
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
 
-`/teste_bandeira`, `/teste_voto`, `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
+`/teste_bandeira`, `/teste_voto`, `/teste_tempo v|c|i`, `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
 para o script de captura conferir as atividades sem alunos. Os testes do pacote do caderno estão em `testes.lua`:
 
 | Comando | O que faz |
@@ -108,6 +110,28 @@ e o plano: "Rio: 107 m de você. Fica no segundo plano." Embaixo vem a frase de 
 bandeiras. O botão direito aproxima e afasta a vista. Neste vale, o primeiro plano vai até 60 m do mirante e o
 segundo até 180 m; perto dessas divisas (10 m para cada lado), vale qualquer dos dois. `/parada fim` mostra a
 conclusão do caderno.
+
+### Linha do tempo (P-6.2-L2)
+
+O vale existe cinco vezes no mesmo mundo, a cada 1000 m em X: o da aula em x = 0 e as quatro épocas em x = 1000
+(1890), 2000 (1925), 3000 (1975) e 4000 (hoje). Relevo, rio e mirante são idênticos; muda o que as pessoas
+fizeram. `/epoca` leva a turma ao mirante da cópia certa, e a troca é imediata.
+
+- 1890: mata no vale inteiro e uma trilha de terra onde a estrada vai passar.
+- 1925: estrada de terra, ponte de madeira (a ponte velha), capela, duas casas, roça e o plano leste derrubado,
+  com tocos; a clareira na encosta oeste.
+- 1975: o vale da aula, com a estrada asfaltada e um deslizamento na clareira.
+- hoje: prédios, calçada, avenida com ponte nova e o rio entre muros de concreto. A capela e a ponte velha
+  continuam.
+
+Nas três primeiras épocas o aluno clica com a luneta numa coisa que apareceu naquela época; hoje, em duas coisas
+feitas pelas pessoas que já estavam no vale em 1925 (capela, ponte velha, o traçado da estrada e da rua). A linha
+amarela diz o ano de cada coisa. As épocas são montadas uma vez, logo depois do vale da aula (cerca de 20 s cada);
+num mundo criado antes delas, o mod monta só as épocas na próxima abertura.
+
+Ao montar as épocas, o Mineclonia mostra no chat de quem joga sozinho o erro "Maximum number of queued redstone
+events": são os avisos de redstone das dezenas de milhares de blocos trocados de uma vez. Ele só apaga eventos
+pendentes (o vale não tem redstone) e aparece uma vez, na criação do mundo.
 
 ### Trecho 5: a cheia
 
@@ -149,6 +173,7 @@ vila, as lavouras e a mata (uns 20 segundos).
 .\luanti\ferramentas\capturar.ps1 -Vistas .\luanti\ferramentas\vistas-fatia1.txt   # atividades da fatia 1
 .\luanti\ferramentas\capturar.ps1 -Recriar -Vistas .\luanti\ferramentas\vistas-fatia1-10a16.txt   # só 10 a 16
 .\luanti\ferramentas\capturar.ps1 -Recriar -Vistas .\luanti\ferramentas\vistas-roteiro.txt   # roteiro e painel (17, 20 a 24)
+.\luanti\ferramentas\capturar.ps1 -Recriar -Vistas .\luanti\ferramentas\vistas-epocas.txt    # linha do tempo (30 a 34)
 .\luanti\ferramentas\capturar.ps1 -Ajustes 'enable_dynamic_shadows = false'   # troca uma linha da config de captura
 ```
 
@@ -192,6 +217,7 @@ Erros que só aparecem com o jogo rodando ficam em `%LOCALAPPDATA%\Programs\Luan
   margem sem mata, placas e vegetação.
 - `mods/vale_paisagem/atividades.lua`: comandos do professor, bandeiras, pergunta, roteiro do mirante (luneta),
   cheia e painel.
+- `mods/vale_paisagem/linha_do_tempo.lua`: `/epoca`, a luneta nas épocas, a pergunta final e a parte do painel.
 - `mods/vale_paisagem/testes.lua`: comandos dos quatro testes do pacote do caderno.
 - `mods/vale_paisagem/captura.lua`: modo de captura, só liga quando o script pede.
 - `ferramentas/`: scripts de preparo e captura, configurações de teste e arquivos de vistas.

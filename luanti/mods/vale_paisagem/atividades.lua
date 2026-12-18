@@ -1,7 +1,8 @@
 -- Atividades da aula ao vivo: comandos do professor, trecho 1 (bandeiras e "o que
 -- predomina", com três respostas), trecho 5 (cheia) e o roteiro do mirante em três
 -- paradas (P-6.1-L1: primeiro plano, segundo plano e plano de fundo). Página de design:
--- notas/design/luanti-vale-atividades.md
+-- notas/design/luanti-vale-atividades.md. A linha do tempo (P-6.2-L2, /epoca) fica em
+-- linha_do_tempo.lua e usa o HUD, a luneta e o painel daqui.
 --
 -- Nada aqui guarda nome de aluno (decisão do professor, 18/12/2026): o painel só
 -- tem números da turma. A marca "já respondeu" de uma pergunta fica na memória
@@ -173,6 +174,14 @@ local function frase_todos(txt)
 		p:hud_change(h.fundo, "scale", {x = -62, y = -altura_frase()})
 	end
 end
+A.frase_todos = frase_todos
+
+-- Troca a frase de um jogador só (a dos outros continua a da turma)
+function A.frase_de(player, txt)
+	local h = hud_criar(player)
+	player:hud_change(h.frase, "text", txt)
+	player:hud_change(h.fundo, "scale", {x = -62, y = -5 * math.max(2, linhas(txt))})
+end
 
 -- O retorno (linha amarela sob a frase) é criado a cada mensagem e some sozinho.
 -- No modo de captura (A.sem_prazo) ele fica até a próxima vista, porque a foto
@@ -210,6 +219,8 @@ local function retorno(player, txt, segundos)
 		end
 	end)
 end
+
+A.retorno = retorno
 
 function A.limpar_retorno(player)
 	local h = huds[player:get_player_name()]
@@ -265,6 +276,8 @@ local BANDEIRAS_POR_COR = 8
 -- O roteiro do mirante não é um dos trechos numerados da página de design:
 -- internamente, é a etapa 10.
 A.ROTEIRO = 10
+-- A linha do tempo (P-6.2-L2) é a etapa 20
+A.EPOCA = 20
 
 local function dar_ferramentas(etapa)
 	for _, p in ipairs(core.get_connected_players()) do
@@ -273,11 +286,12 @@ local function dar_ferramentas(etapa)
 		if etapa == 1 then
 			inv:add_item("main", "vale_paisagem:bandeira_verde " .. BANDEIRAS_POR_COR)
 			inv:add_item("main", "vale_paisagem:bandeira_laranja " .. BANDEIRAS_POR_COR)
-		elseif etapa == A.ROTEIRO then
+		elseif etapa == A.ROTEIRO or etapa == A.EPOCA then
 			inv:add_item("main", "vale_paisagem:luneta")
 		end
 	end
 end
+A.dar_ferramentas = dar_ferramentas
 
 ----------------------------------------------------------------------
 -- Estatística da turma (só números)
@@ -290,6 +304,11 @@ local function zerar_numeros()
 		-- [parada] = {dentro, fora, n, c}: marcas no plano pedido, fora dele e,
 		-- das que ficaram no plano, quantas em elemento natural e em cultural
 		planos = {},
+		-- linha do tempo: [época] = {novas, outras}; na época de hoje, marcas de
+		-- 1925 achadas, outras marcas e alunos que acharam duas; pergunta final
+		epocas = {},
+		hoje = {0, 0, 0},
+		tempo = nil,
 	}
 end
 zerar_numeros()
@@ -674,6 +693,9 @@ end
 
 -- O aluno (ou o teste) mira a luneta no ponto pos e clica
 function A.luneta(player, pos, nome_no)
+	if A.etapa == A.EPOCA and A.luneta_epoca then
+		return A.luneta_epoca(player, pos, nome_no)
+	end
 	if A.etapa ~= A.ROTEIRO then
 		retorno(player, tx("sem_roteiro"))
 		return false
@@ -1000,7 +1022,8 @@ end
 function A.painel_texto()
 	local L = {}
 	local function add(s) table.insert(L, s) end
-	local aberta = (A.etapa == A.ROTEIRO) and ("roteiro do mirante, parada " .. tostring(A.parada)) or A.etapa
+	local aberta = (A.etapa == A.ROTEIRO) and ("roteiro do mirante, parada " .. tostring(A.parada))
+		or (A.etapa == A.EPOCA) and ("linha do tempo, época " .. tostring(A.epoca)) or A.etapa
 	add("Etapa aberta: " .. aberta .. "   Série: " .. (A.serie == "em" and "EM" or "6º ano"))
 	add("")
 	add("BANDEIRAS (certas / erradas)")
@@ -1036,6 +1059,10 @@ function A.painel_texto()
 	end
 	if not algum_plano then add("  nenhuma parada feita") end
 	add("")
+	if A.painel_epocas then
+		for _, l in ipairs(A.painel_epocas()) do add(l) end
+		add("")
+	end
 	add("CHEIA")
 	local c = A.num.cheia
 	if not c then
@@ -1074,6 +1101,7 @@ function A.abrir_etapa(n)
 	A.etapa = n
 	A.pergunta = nil
 	A.parada = nil
+	A.epoca = nil
 	for _, p in ipairs(core.get_connected_players()) do A.zoom_desligar(p) end
 	if n == 0 then
 		for _, p in ipairs(core.get_connected_players()) do
@@ -1227,6 +1255,7 @@ cmd("serie", {
 		if A.etapa == 1 then frase_todos(A.lugar == "vila" and tx("e1_vila") or tx("e1")) end
 		if A.etapa == 5 and not A.cheia_ocupada then frase_todos(tx("e5")) end
 		if A.etapa == A.ROTEIRO then frase_todos(tx(tonumber(A.parada) and ("p" .. A.parada) or "pfim")) end
+		if A.etapa == A.EPOCA and A.frase_epoca then frase_todos(A.frase_epoca()) end
 		return true, "Textos de " .. (param == "em" and "EM" or "6º ano") .. "."
 	end,
 })
@@ -1286,6 +1315,11 @@ cmd("teste_luneta", {
 			end
 		end
 		local player = core.get_player_by_name(nome)
+		if A.etapa == A.EPOCA then
+			local ok, chave, ano, certo = A.luneta(player, pos, core.get_node(pos).name)
+			return true, ("%s -> %s, %s, %s"):format(core.pos_to_string(pos), tostring(chave), tostring(ano),
+				ok and (certo == nil and "sem contar" or (certo and "certo" or "outro")) or "não valeu")
+		end
 		local ok, chave, d, no_plano = A.luneta(player, pos, core.get_node(pos).name)
 		return true, ("%s -> %s, %s m, %s"):format(core.pos_to_string(pos), tostring(chave), tostring(d),
 			ok and (no_plano == nil and "sem contar" or (no_plano and "no plano" or "fora do plano")) or "não valeu")

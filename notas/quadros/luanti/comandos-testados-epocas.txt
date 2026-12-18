@@ -1,0 +1,39 @@
+Comandos testados em 18/12/2026: linha do tempo do vale (P-6.2-L2).
+Luanti 5.18.1, Mineclonia 0.124.1, mundo recriado com as quatro épocas. Cada linha: [captura] comando -> resposta.
+Fotos em notas/quadros/luanti/vale-30 a vale-33. As épocas 2 e 4 foram refeitas na segunda rodada, depois de
+baixar os prédios da frente da capela e tirar a mata do plano oeste em 1925.
+
+== Montagem (debug.txt) ==
+vale da aula: 26 talhões, 307 blocos de lavoura na margem sem mata, 74 pinheiros, mirante em 102,36,12 (igual a antes)
+época 1 (1890): trilha, mata no plano e no terraço
+época 2 (1925): capela e 2 casas, 2 talhões de roça, ponte de madeira, 101 tocos no plano leste, clareira com 31 tocos
+época 3 (1975): vila inteira, 26 talhões, 4 cercados, 74 pinheiros, estrada asfaltada, deslizamento (627 colunas de cicatriz, 330 de depósito)
+época 4 (hoje): capela, ponte velha, ponte nova e avenida, 19 prédios, rio entre muros de concreto
+cada época: ~9 s para gerar o terreno e ~9 s para montar
+
+== Primeira rodada ==
+[vale-30-epoca1] /epoca 1 -> ok: Época 1 (1890): todos no mirante, com a luneta.
+[vale-30-epoca1] /teste_luneta 1070,?,16 -> ok: (1070,15,16) -> trilha, 1, certo
+[vale-30-epoca1] /teste_luneta 1001,?,40 -> ok: (1001,11,40) -> rio, 0, outro
+[vale-32-epoca3] /epoca 3 -> ok: Época 3 (1975): todos no mirante, com a luneta.
+[vale-32-epoca3] /teste_luneta 2957,?,58 -> ok: (2957,23,58) -> capela, 2, outro
+[vale-32-epoca3] /teste_luneta 2895,?,-10 -> ok: (2895,46,-10) -> deslizamento, 3, certo
+[vale-34-fim] /epoca fim -> ok: Pergunta final aberta; quem responde vê a conclusão do caderno.
+[vale-34-fim] /teste_tempo v -> ok: Resposta registrada: v
+[vale-34-fim] /painel -> ok: Etapa aberta: linha do tempo, época fim   Série: 6º ano
+    LINHA DO TEMPO (achou algo desta época / outro)
+      1890: 1 / 1
+      1925: 2 / 0
+      1975: 1 / 1
+      hoje: marcas de 1925 achadas 2, outros cliques 1, alunos que acharam duas 1
+      pergunta final (vale / cidade / iguais): 1 / 0 / 0   (resposta: vale)
+    Nenhum nome de aluno é guardado.
+
+== Segunda rodada ==
+[vale-31-epoca2] /epoca 2 -> ok: Época 2 (1925): todos no mirante, com a luneta.
+[vale-31-epoca2] /teste_luneta 2001,?,16 -> ok: (2001,13,16) -> ponte_velha, 2, certo
+[vale-31-epoca2] /teste_luneta 1957,?,58 -> ok: (1957,23,58) -> capela, 2, certo
+[vale-33-epoca4] /epoca 4 -> ok: Época 4 (hoje): todos no mirante, com a luneta.
+[vale-33-epoca4] /teste_luneta 4060,?,30 -> ok: (4060,29,30) -> predio, 4, outro
+[vale-33-epoca4] /teste_luneta 3957,?,58 -> ok: (3957,23,58) -> capela, 2, certo
+[vale-33-epoca4] /teste_luneta 4001,?,16 -> ok: (4001,13,16) -> ponte_velha, 2, certo
