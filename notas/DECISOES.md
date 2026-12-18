@@ -155,3 +155,8 @@ Formato: data · decisão · por quê.
   clareira em 1975. O vale se repete a cada 1000 m em X e cada época é uma cópia; o vale da aula (x = 0) não muda,
   e o deslizamento de 1975 não aparece nele, para não antecipar a `/chuva` do L3. O pacote da sessão do caderno
   (versão de 18/12) está em `notas/caderno/PACOTE-SESSAO-MODELOS.md`.
+- 18/12/2026 · **Trecho 1 do Luanti a pé, com marcos.** O professor jogou o trecho 1 e pediu que o aluno ande pelo
+  vale, sem mirar de longe do mirante. Onze torres de 14 m marcam os lugares (4 naturais e 7 culturais); o
+  aluno vai até cada uma e finca a bandeira no chão em volta. As placas soltas desses lugares
+  saíram do mapa, e o marco ENCOSTA foi para a encosta leste, porque a placa antiga ficava dentro da clareira.
+  As frases da tela quebram sozinhas em linhas de até 56 letras.

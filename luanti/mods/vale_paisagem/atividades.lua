@@ -44,7 +44,11 @@ end
 ----------------------------------------------------------------------
 local T = {
 	["6"] = {
-		e1 = "O que a natureza fez e o que as pessoas fizeram?\nVerde: a natureza fez. Laranja: as pessoas fizeram.",
+		e1 = "Ande até cada marco do vale e finque uma bandeira.\nVerde: a natureza fez. Laranja: as pessoas fizeram.",
+		chegou = "Marco %s. Olhe em volta: a natureza fez ou as pessoas fizeram?\nEscolha a cor (tecla 1 ou 2) e clique.",
+		ja_fincou = "Você já fincou sua bandeira no marco %s.\nOs nomes amarelos na tela mostram os marcos que faltam.",
+		longe = "Aqui não tem marco. Ande até uma das torres com placa\n(os nomes amarelos na tela mostram onde ficam).",
+		todos = "Você passou por todos os marcos!",
 		e1_vila = "Olhe em volta.\nO que predomina aqui?",
 		e5 = "Fique na ponte.\nO rio vai subir: preste atenção ao aviso.",
 		aviso = "O rio vai subir em %d s.\nVá para onde a água não chega!",
@@ -86,7 +90,11 @@ local T = {
 		sem_roteiro = "A luneta só vale no roteiro do mirante.",
 	},
 	em = {
-		e1 = "O que é elemento natural e o que é cultural?\nVerde: natural. Laranja: cultural (humanizado).",
+		e1 = "Percorra os marcos do vale e classifique cada elemento.\nVerde: natural. Laranja: cultural (humanizado).",
+		chegou = "Marco %s. O elemento é natural ou cultural?\nEscolha a cor (tecla 1 ou 2) e clique.",
+		ja_fincou = "Você já classificou o marco %s.\nOs nomes amarelos na tela indicam os marcos restantes.",
+		longe = "Não há marco aqui. Vá até uma das torres com placa\n(os nomes amarelos na tela indicam onde ficam).",
+		todos = "Você classificou todos os marcos.",
 		e1_vila = "Observe a paisagem da rua.\nQue elementos predominam?",
 		e5 = "Fique na ponte.\nO rio vai subir: atenção ao aviso.",
 		aviso = "Cheia em %d s.\nProcure um lugar fora do leito maior do rio!",
@@ -132,10 +140,10 @@ local huds = {}
 A.frase = ""
 
 -- O HUD do Luanti não quebra o texto sozinho: linha que passa da caixa vaza para
--- fora dela. Toda frase passa por aqui antes de ir para a tela. Medido nas capturas
--- (1600 px de largura): a frase, em tamanho 2, ocupa uns 15,6 px por letra e a caixa
--- tem 992 px; o retorno, em tamanho 1,5, uns 11,5 px por letra.
-local MAX_FRASE, MAX_RETORNO = 48, 64
+-- fora dela. Toda frase passa por aqui antes de ir para a tela. Medido na captura
+-- vale-40 (1600 px de largura): a caixa tem 992 px; a frase ocupa uns 16,3 px por
+-- letra (cabem 60) e o retorno uns 12 px (cabem 82). Fica uma folga para letras largas.
+local MAX_FRASE, MAX_RETORNO = 56, 76
 
 local function ulen(txt)
 	return #(txt:gsub("[\128-\191]", ""))
@@ -309,7 +317,8 @@ end
 ----------------------------------------------------------------------
 -- Ferramentas
 ----------------------------------------------------------------------
-local BANDEIRAS_POR_COR = 8
+-- uma bandeira de cada cor para cada marco do trecho 1
+local BANDEIRAS_POR_COR = #V.MARCOS
 -- O roteiro do mirante não é um dos trechos numerados da página de design:
 -- internamente, é a etapa 10.
 A.ROTEIRO = 10
@@ -388,6 +397,10 @@ local E = {
 	mirante = {"c", "Mirante", "Mirante: as pessoas construíram para olhar o vale.", "Mirante: elemento cultural."},
 	placa = {"c", "Placa", "Placa: as pessoas fizeram.", "Placa: elemento cultural."},
 	poste = {"c", "Poste de luz", "Poste de luz: as pessoas construíram.", "Iluminação: elemento cultural."},
+	vila = {"c", "Vila", "Vila: as pessoas construíram as casas, a rua e a capela.",
+		"Vila (espaço urbano): elemento cultural."},
+	criacao = {"c", "Criação de animais", "Criação: as pessoas cercaram os animais e cuidam deles.",
+		"Criação de animais (pecuária): elemento cultural."},
 	clareira = {"c", "Clareira", "Clareira: as pessoas cortaram a mata. Veja os tocos.",
 		"Clareira: desmatamento, modificação feita pela sociedade."},
 }
@@ -556,6 +569,8 @@ local function tirar_bandeiras(menos_trecho)
 		end
 	end
 	A.mastros = ficam
+	-- sem as bandeiras do trecho 1, cada aluno pode fincar de novo em todos os marcos
+	if menos_trecho ~= 1 then A.fincou = {} end
 	return n
 end
 A.tirar_bandeiras = tirar_bandeiras
@@ -579,82 +594,148 @@ end
 
 local LA = {verde = "mcl_wool:lime", laranja = "mcl_wool:orange"}
 
-local function fincar(pos, cor)
-	-- não finca duas bandeiras quase no mesmo lugar
-	for _, m in ipairs(A.mastros) do
-		if abs(pos.x - m.base.x) <= 2 and abs(pos.z - m.base.z) <= 2 and abs(pos.y - m.base.y) <= 6 then
-			for _, q in ipairs(m.pano) do core.set_node(q, {name = LA[cor]}) end
-			return m
-		end
+-- Bandeira pequena (mastro de 2 m e pano de 2 m) no chão, em volta do marco, no
+-- lugar livre mais perto de quem finca
+local function chao_livre(q)
+	local y, n = V.chao_marco(q.x, q.z, (V.perfil(q.x, q.z)) + 20)
+	if not y or n:find("fence") or n:find("wall") or n:find("^mcl_wool:") or n:find("^mcl_signs:") then
+		return nil
 	end
-	local base = vector.copy(pos)
-	if not livre(base) then
-		for _ = 1, 40 do
-			base.y = base.y + 1
-			if livre(base) then break end
-		end
+	local p = {x = q.x, y = y + 1, z = q.z}
+	for dy = 0, 3 do
+		if not livre(vector.offset(p, 0, dy, 0)) then return nil end
 	end
-	local m = {base = vector.copy(base), pano = {}, blocos = {}, trecho = A.etapa}
-	for dy = 0, 2 do
-		local q = vector.offset(base, 0, dy, 0)
-		if livre(q) then
-			guardar_e_por(q, "mcl_fences:oak_fence")
-			table.insert(m.blocos, q)
-		end
-	end
-	-- o pano (3 × 3 m) se abre de norte a sul: quem olha do mirante, a leste,
-	-- vê a bandeira de frente
-	for dy = 3, 5 do
-		for dz = -1, 1 do
-			local q = vector.offset(base, 0, dy, dz)
-			if livre(q) then
-				guardar_e_por(q, LA[cor])
-				table.insert(m.pano, q)
-				table.insert(m.blocos, q)
-			end
-		end
-	end
-	table.insert(A.mastros, m)
-	return m
+	return p
 end
 
--- Um aluno (ou o teste do professor) aponta uma cor para o ponto pos
-function A.bandeira(player, cor, pos, nome_no)
-	if not pos then
-		retorno(player, tx("vago"))
+local function fincar(m, cor, perto)
+	local melhor, dm
+	for _, q in ipairs(V.lugares_bandeira(m)) do
+		local p = chao_livre(q)
+		if p then
+			local d = (p.x - perto.x) ^ 2 + (p.z - perto.z) ^ 2
+			if not dm or d < dm then melhor, dm = p, d end
+		end
+	end
+	if not melhor then return nil end
+	local b = {base = vector.copy(melhor), pano = {}, blocos = {}, trecho = A.etapa}
+	for dy = 0, 3 do
+		local q = vector.offset(melhor, 0, dy, 0)
+		local nome = (dy < 2) and "mcl_fences:oak_fence" or LA[cor]
+		guardar_e_por(q, nome)
+		table.insert(b.blocos, q)
+		if dy >= 2 then table.insert(b.pano, q) end
+	end
+	table.insert(A.mastros, b)
+	return b
+end
+
+-- Quem já fincou em cada marco: [i do marco] = {[nome] = true}. Fica só na memória
+-- enquanto o trecho 1 está aberto, como a marca "já respondeu" das perguntas.
+A.fincou = {}
+
+local function marcos_feitos(nome)
+	local n = 0
+	for _, quem in pairs(A.fincou) do
+		if quem[nome] then n = n + 1 end
+	end
+	return n
+end
+
+-- Nomes dos marcos na tela (com a distância), só os que o aluno ainda não fez
+local guias = {}
+
+local function guias_apagar(player)
+	local nome = player:get_player_name()
+	for _, id in pairs(guias[nome] or {}) do player:hud_remove(id) end
+	guias[nome] = nil
+end
+A.guias_apagar = guias_apagar
+
+local function guias_mostrar(player)
+	guias_apagar(player)
+	local nome = player:get_player_name()
+	local g = {}
+	for _, m in ipairs(V.MARCOS) do
+		if m.y and not (A.fincou[m.i] and A.fincou[m.i][nome]) then
+			g[m.i] = player:hud_add({
+				type = "waypoint", name = m.placa, text = " m", precision = 1, number = 0xFFE680,
+				world_pos = {x = m.x, y = m.y + 15, z = m.z}, z_index = 5,
+			})
+		end
+	end
+	guias[nome] = g
+end
+A.guias_mostrar = guias_mostrar
+
+-- Um aluno (ou o teste do professor) finca a bandeira da cor dada no marco m
+function A.bandeira(player, cor, m)
+	local nome = player:get_player_name()
+	if not m then
+		retorno(player, tx("longe"))
 		return false
 	end
-	local chave = A.classificar(pos, nome_no)
-	if chave == "bandeira" then
-		retorno(player, "Aí já tem uma bandeira. Escolha outro ponto.")
+	A.fincou[m.i] = A.fincou[m.i] or {}
+	if A.fincou[m.i][nome] then
+		retorno(player, tx("ja_fincou"):format(m.placa))
 		return false
 	end
-	local e = chave and E[chave]
-	if not e then
-		retorno(player, tx("vago"))
+	local e = E[m.chave]
+	local b = fincar(m, cor, player:get_pos())
+	if not b then
+		retorno(player, "Não sobrou lugar para bandeira neste marco.")
 		return false
+	end
+	A.fincou[m.i][nome] = true
+	if guias[nome] and guias[nome][m.i] then
+		player:hud_remove(guias[nome][m.i])
+		guias[nome][m.i] = nil
 	end
 	local certa = (e[1] == "n") == (cor == "verde")
-	local num = A.num.bandeiras[chave] or {0, 0}
-	A.num.bandeiras[chave] = num
+	local num = A.num.bandeiras[m.chave] or {0, 0}
+	A.num.bandeiras[m.chave] = num
 	local explic = (A.serie == "em") and e[4] or e[3]
-	local m = fincar(pos, cor)
+	local falta = #V.MARCOS - marcos_feitos(nome)
+	local fim = (falta == 0) and ("\n" .. tx("todos")) or ""
 	if certa then
 		num[1] = num[1] + 1
-		retorno(player, tx("certo") .. explic)
+		retorno(player, tx("certo") .. explic .. fim, fim ~= "" and 9 or nil)
 	else
 		num[2] = num[2] + 1
-		retorno(player, explic, 9)
+		retorno(player, explic .. fim, 9)
 		-- a bandeira errada troca de cor na frente de todos
 		local cor_certa = (e[1] == "n") and "verde" or "laranja"
 		core.after(1.5, function()
-			for _, q in ipairs(m.pano) do core.set_node(q, {name = LA[cor_certa]}) end
+			for _, q in ipairs(b.pano) do core.set_node(q, {name = LA[cor_certa]}) end
 		end)
 		core.chat_send_all(("Bandeira trocada (%s): %s"):format(e[2], explic:gsub("\n", " ")))
 	end
-	log(("bandeira %s em %s: %s (%s)"):format(cor, core.pos_to_string(pos), chave, certa and "certa" or "errada"))
-	return true, chave, certa
+	log(("bandeira %s no marco %s: %s"):format(cor, m.placa, certa and "certa" or "errada"))
+	return true, m.chave, certa
 end
+
+-- Ao chegar perto de um marco, o aluno lê o nome dele e o que fazer
+local perto_de = {}
+local passo_marco = 0
+core.register_globalstep(function(dtime)
+	passo_marco = passo_marco + dtime
+	if passo_marco < 0.5 then return end
+	passo_marco = 0
+	if A.etapa ~= 1 then return end
+	for _, p in ipairs(core.get_connected_players()) do
+		local nome = p:get_player_name()
+		local m = V.marco_perto(p:get_pos())
+		local i = m and m.i or 0
+		if perto_de[nome] ~= i then
+			perto_de[nome] = i
+			if m then
+				local feito = A.fincou[m.i] and A.fincou[m.i][nome]
+				retorno(p, (feito and tx("ja_fincou") or tx("chegou")):format(m.placa))
+			end
+		end
+	end
+end)
+A.onde_marco = perto_de
 
 for cor, def in pairs({
 	verde = {desc = "Bandeira verde: a natureza fez", img = "mcl_wool_lime.png"},
@@ -672,11 +753,19 @@ for cor, def in pairs({
 				retorno(user, "A bandeira só vale durante a etapa 1.")
 				return
 			end
-			local pos, nome_no = A.mirar(user)
-			local ok = A.bandeira(user, cor, pos, nome_no)
+			local ok = A.bandeira(user, cor, V.marco_perto(user:get_pos()))
 			if ok then itemstack:take_item(1) end
 			if itemstack:is_empty() then retorno(user, tx("sem_bandeira")) end
 			return itemstack
+		end,
+		-- o botão direito também finca: no celular e no touchpad, qualquer toque serve
+		on_place = function(itemstack, user)
+			local d = core.registered_items["vale_paisagem:bandeira_" .. cor]
+			return d.on_use(itemstack, user)
+		end,
+		on_secondary_use = function(itemstack, user)
+			local d = core.registered_items["vale_paisagem:bandeira_" .. cor]
+			return d.on_use(itemstack, user)
 		end,
 		on_drop = function(itemstack) return itemstack end,
 	})
@@ -1072,6 +1161,17 @@ function A.painel_texto()
 		local v = A.num.bandeiras[k]
 		add(("  %s (%s): %d / %d"):format(E[k][2], E[k][1] == "n" and "natural" or "cultural", v[1], v[2]))
 	end
+	-- quantos alunos já passaram por todos os marcos (conta nomes da memória, não mostra)
+	local por_aluno = {}
+	for _, quem in pairs(A.fincou) do
+		for n in pairs(quem) do por_aluno[n] = (por_aluno[n] or 0) + 1 end
+	end
+	local completos, comecaram = 0, 0
+	for _, k in pairs(por_aluno) do
+		comecaram = comecaram + 1
+		if k >= #V.MARCOS then completos = completos + 1 end
+	end
+	add(("  alunos que já fincaram: %d; passaram pelos %d marcos: %d"):format(comecaram, #V.MARCOS, completos))
 	add("")
 	add("O QUE PREDOMINA (naturais / culturais / misturados)")
 	local algum = false
@@ -1139,7 +1239,11 @@ function A.abrir_etapa(n)
 	A.pergunta = nil
 	A.parada = nil
 	A.epoca = nil
-	for _, p in ipairs(core.get_connected_players()) do A.zoom_desligar(p) end
+	for _, p in ipairs(core.get_connected_players()) do
+		A.zoom_desligar(p)
+		A.guias_apagar(p)
+	end
+	for k in pairs(A.onde_marco) do A.onde_marco[k] = nil end
 	if n == 0 then
 		for _, p in ipairs(core.get_connected_players()) do
 			hud_apagar(p)
@@ -1151,7 +1255,12 @@ function A.abrir_etapa(n)
 		levar_todos("mirante")
 		dar_ferramentas(1)
 		frase_todos(tx("e1"))
-		return true, "Etapa 1 aberta: todos no mirante, com 8 bandeiras de cada cor."
+		if not V.marcos_prontos then
+			return true, "Etapa 1 aberta, mas os marcos ainda estão sendo construídos: espere uns segundos."
+		end
+		for _, p in ipairs(core.get_connected_players()) do A.guias_mostrar(p) end
+		return true, ("Etapa 1 aberta: todos no mirante, com %d bandeiras de cada cor e %d marcos para visitar.")
+			:format(BANDEIRAS_POR_COR, #V.MARCOS)
 	elseif n == 5 then
 		levar_todos("ponte")
 		dar_ferramentas(5)
@@ -1183,7 +1292,7 @@ function A.restaurar()
 		core.set_node(q, orig)
 		n = n + 1
 	end
-	A.trocados, A.mastros = {}, {}
+	A.trocados, A.mastros, A.fincou = {}, {}, {}
 	zerar_numeros()
 	A.abrir_etapa(0)
 	return true, ("Vale restaurado (%d blocos devolvidos)."):format(n)
@@ -1310,27 +1419,27 @@ cmd("restaurar", {
 	func = function() return A.restaurar() end,
 })
 
--- Só para testes e capturas: finca uma bandeira como se o professor tivesse
--- mirado no ponto x,y,z.
+-- Só para testes e capturas: finca uma bandeira num marco (pelo número ou pelo
+-- nome da placa) como se o professor estivesse ao lado dele. "fora" testa o
+-- clique longe de qualquer marco.
 cmd("teste_bandeira", {
-	params = "<x,y,z> <verde|laranja>",
-	description = "Teste: bandeira num ponto dado",
+	params = "<nº do marco|NOME|fora> <verde|laranja>",
+	description = "Teste: bandeira num marco",
 	func = function(nome, param)
-		local xs, cor = param:match("^(%S+)%s+(%S+)$")
-		local x, y, z = (xs or ""):match("^([%-%d]+),([%-%d%?]+),([%-%d]+)$")
-		if not x or not LA[cor] then return false, "Use /teste_bandeira x,y,z verde (y = ? acha o topo)" end
-		local pos = {x = tonumber(x), y = tonumber(y) or 0, z = tonumber(z)}
-		core.load_area({x = pos.x, y = -40, z = pos.z}, {x = pos.x, y = 130, z = pos.z})
-		if y == "?" then
-			-- o primeiro bloco de cima para baixo: copa, telhado, água ou chão
-			for yy = 130, -40, -1 do
-				local n = core.get_node({x = pos.x, y = yy, z = pos.z}).name
-				if n ~= "air" and n ~= "ignore" then pos.y = yy break end
+		local qual, cor = param:match("^(.-)%s+(%S+)$")
+		if not qual or not LA[cor] then return false, "Use /teste_bandeira 3 verde ou /teste_bandeira PASTO laranja" end
+		local m
+		if qual ~= "fora" then
+			m = V.MARCOS[tonumber(qual) or 0]
+			for _, mm in ipairs(V.MARCOS) do
+				if mm.placa == qual:upper() then m = mm end
 			end
+			if not m then return false, "Marco não encontrado: " .. qual end
 		end
 		local player = core.get_player_by_name(nome)
-		local ok, chave, certa = A.bandeira(player, cor, pos, core.get_node(pos).name)
-		return true, ("%s -> %s, %s"):format(core.pos_to_string(pos), tostring(chave),
+		if m then core.load_area({x = m.x - 6, y = m.y - 10, z = m.z - 6}, {x = m.x + 6, y = m.y + 20, z = m.z + 6}) end
+		local ok, chave, certa = A.bandeira(player, cor, m)
+		return true, ("%s -> %s, %s"):format(m and m.placa or "fora", tostring(chave),
 			ok and (certa and "certa" or "errada") or "não fincou")
 	end,
 })
@@ -1399,6 +1508,7 @@ core.register_on_joinplayer(function(player)
 				inv:set_list("main", {})
 				inv:add_item("main", "vale_paisagem:bandeira_verde " .. BANDEIRAS_POR_COR)
 				inv:add_item("main", "vale_paisagem:bandeira_laranja " .. BANDEIRAS_POR_COR)
+				A.guias_mostrar(player)
 			elseif A.etapa == A.ROTEIRO then
 				inv:set_list("main", {})
 				inv:add_item("main", "vale_paisagem:luneta")
@@ -1412,4 +1522,6 @@ core.register_on_leaveplayer(function(player)
 	huds[nome] = nil
 	retorno_vez[nome] = nil
 	A.zoom_esquecer(nome)
+	A.guias_apagar(player)
+	A.onde_marco[nome] = nil
 end)

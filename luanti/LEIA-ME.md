@@ -21,16 +21,41 @@ da tela, quando um trecho da aula usa aquele lugar; até lá ela fica guardada n
 | Lugar | Placa | Pergunta guardada para a frase da tela |
 |---|---|---|
 | Mirante (onde todos nascem), na encosta leste | MIRANTE | O que é natural e o que é humano? |
-| Beira do rio, margem leste | MATA CILIAR | Por que deixar mata na beira do rio? |
-| Lavouras da margem leste | LAVOURA | Por que a lavoura fica no plano? |
-| Ponte da estrada | PONTE | Para onde corre a água? Por quê? |
-| Corredor dos cercados, ao sul da vila | CRIAÇÃO | Por que cercar os animais? |
-| Entrada da vila | VILA | Por que perto do rio, mas no alto? |
-| Encosta oeste | ENCOSTA | O que segura o solo aqui? |
+| Beira do rio, margem leste | MATA CILIAR (no marco) | Por que deixar mata na beira do rio? |
+| Lavouras da margem leste | LAVOURA (no marco) | Por que a lavoura fica no plano? |
+| Ponte da estrada | PONTE (no marco) | Para onde corre a água? Por quê? |
+| Corredor dos cercados, ao sul da vila | CRIAÇÃO (no marco) | Por que cercar os animais? |
+| Entrada da vila | VILA (no marco) | Por que perto do rio, mas no alto? |
+| Encosta | ENCOSTA (no marco, agora na encosta leste) | O que segura o solo aqui? |
 | Rio acima, ao sul | RIO ACIMA | De onde vem a água deste rio? |
 
-Num mundo criado antes dessa mudança, as placas antigas continuam com a pergunta: gere o mundo de novo com
-`preparar-mundo.ps1 -Recriar`.
+Desde 18/12/2026, seis desses nomes ficam nos marcos do trecho 1 (abaixo), e as placas soltas deles saíram do
+mapa. A placa ENCOSTA ficava dentro da clareira, ao lado do marco CLAREIRA. O marco ENCOSTA foi para um trecho
+da encosta leste quase sem árvores, ao sul do pasto.
+
+### Marcos do trecho 1
+
+São 11 torres de 14 m, com base de pedra de 5 × 5 m, torre de tronco e tábua, lanterna no alto e o nome do lugar
+em placas nos quatro lados da base (`marcos.lua`). A torre passa da copa da mata, e do mirante se veem várias.
+Em volta de cada uma, num raio de 5 m, a mata e a plantação foram tiradas para sobrar chão para as bandeiras.
+
+| Marco | Onde | Certo |
+|---|---|---|
+| RIO | margem leste, na beira da água (z = 35) | verde |
+| MATA CILIAR | margem leste, na borda da mata ciliar, ao sul da ponte | verde |
+| MATA | pé da encosta leste, ao sul do pasto (z = -30) | verde |
+| ENCOSTA | encosta leste quase sem árvores, ao sul do pasto (z = -14) | verde |
+| LAVOURA | lavoura que chega à beira do rio, margem leste (z = 55) | laranja |
+| PASTO | ao lado da cerca do pasto, a oeste dele | laranja |
+| PONTE | cabeceira leste da ponte | laranja |
+| VILA | entrada da vila | laranja |
+| CRIAÇÃO | ponta leste dos cercados | laranja |
+| CLAREIRA | pé da encosta oeste, na clareira | laranja |
+| PINHEIRAL | encosta oeste, na ponta sul do pinheiral | laranja |
+
+`/teste_marcos` confere se dá para chegar a pé do mirante a cada marco (sem voar, subindo um bloco por vez e
+sem pular cerca). Em 18/12/2026, todos foram alcançados: o mais perto é o PASTO (45 passos) e o mais longe, a
+CLAREIRA (267 passos, cerca de um minuto andando).
 
 Ao sul da vila ficam quatro cercados de criação (porcos, galinhas, vacas e ovelhas), com bebedouro e feno.
 Há ainda o pasto com vacas e ovelhas ao lado do mirante, a estrada com a ponte de madeira e a rua da vila com
@@ -55,7 +80,7 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 
 | Comando | O que faz |
 |---|---|
-| `/etapa 1` | Abre o trecho 1: todos vão ao mirante e recebem 8 bandeiras verdes e 8 laranja. Tira as bandeiras de outro trecho. |
+| `/etapa 1` | Abre o trecho 1: todos vão ao mirante e recebem 11 bandeiras verdes e 11 laranja, uma de cada cor por marco. Na tela aparecem os nomes dos marcos com a distância. Tira as bandeiras de outro trecho. |
 | `/etapa 5` | Abre o trecho 5: todos vão à ponte. Tira as bandeiras do trecho 1. |
 | `/etapa 0` | Encerra o trecho aberto (some a frase da tela e as bandeiras do inventário). As bandeiras fincadas ficam no vale. |
 | `/ir mirante`, `/ir ponte`, `/ir vila` | Leva todos a esse lugar. |
@@ -71,7 +96,7 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/epoca fim` | Abre a pergunta final sobre o tempo do rio e o da cidade; quem responde vê a conclusão do caderno. |
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
 
-`/teste_bandeira`, `/teste_voto`, `/teste_tempo v|c|i`, `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
+`/teste_bandeira <nº ou NOME do marco|fora> <cor>`, `/teste_marcos`, `/teste_voto`, `/teste_tempo v|c|i`, `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
 para o script de captura conferir as atividades sem alunos. Os testes do pacote do caderno estão em `testes.lua`:
 
 | Comando | O que faz |
@@ -87,10 +112,17 @@ para o plano de fundo aparecer do mirante.
 
 ### Trecho 1: bandeiras e "o que predomina"
 
-Com `/etapa 1`, a frase no alto da tela pergunta "O que a natureza fez e o que as pessoas fizeram?" e diz que a
-bandeira verde vai no que a natureza fez e a laranja no que as pessoas fizeram. O aluno mira um ponto do vale
-(até 400 m) e clica: a bandeira de 3 × 3 m é fincada ali. Se estiver certa, aparece a explicação em amarelo. Se estiver errada, a explicação aparece, a bandeira troca de
-cor na frente de todos depois de 1,5 s e o chat avisa a turma sem dizer quem fincou. Depois, `/perguntar` no
+Com `/etapa 1`, a turma começa no mirante. A frase no alto da tela pede para andar até cada marco e fincar uma
+bandeira: verde se a natureza fez, laranja se as pessoas fizeram. Os nomes dos marcos aparecem na tela, em
+amarelo, com a distância; o nome some quando o aluno finca a bandeira naquele marco.
+
+O aluno anda até o marco. A até 7 m dele, a linha amarela mostra o nome do lugar e pede a cor (tecla 1 ou 2) e o
+clique. Não é preciso mirar: qualquer clique, com o botão esquerdo ou o direito, finca a bandeira (mastro de
+2 m com pano de 2 m) no chão em volta da torre, no lugar livre mais perto do aluno. Longe de um marco, o clique
+não finca nada e a linha amarela manda andar até uma torre. Cada aluno finca uma bandeira por marco. Se
+estiver certa, aparece a explicação em amarelo. Se estiver errada, a explicação aparece, a bandeira troca de
+cor na frente de todos depois de 1,5 s e o chat avisa a turma sem dizer quem fincou. Quem passa pelos 11 marcos
+lê que terminou. Depois, `/perguntar` no
 mirante e de novo na vila. A janela tem três respostas: predominam elementos naturais; predominam elementos
 culturais (humanos); natureza e trabalho humano misturados quase por igual. No mirante a certa é a mistura,
 como na conclusão do caderno ("de perto, descubro que quase tudo nela mistura natureza e trabalho humano"). Na
@@ -210,8 +242,8 @@ o jogo:
 
 Erros que só aparecem com o jogo rodando ficam em `%LOCALAPPDATA%\Programs\Luanti\debug.txt`.
 
-O HUD do Luanti não quebra linha sozinho. Por isso `atividades.lua` quebra toda frase da tela em linhas de até 48
-letras e todo retorno (a linha amarela) em linhas de até 64. Texto novo pode ser escrito numa linha só: a quebra
+O HUD do Luanti não quebra linha sozinho. Por isso `atividades.lua` quebra toda frase da tela em linhas de até 56
+letras e todo retorno (a linha amarela) em linhas de até 76. Texto novo pode ser escrito numa linha só: a quebra
 sai por palavra, sem cortar nenhuma.
 
 ## Arquivos
@@ -219,6 +251,7 @@ sai por palavra, sem cortar nenhuma.
 - `mods/vale_paisagem/terreno.lua`: relevo, rio e solo.
 - `mods/vale_paisagem/decoracao.lua`: vila, lavouras, estrada, ponte, pasto, mirante, pinheiral, clareira,
   margem sem mata, placas e vegetação.
+- `mods/vale_paisagem/marcos.lua`: os 11 marcos do trecho 1 e o teste de caminho a pé (`/teste_marcos`).
 - `mods/vale_paisagem/atividades.lua`: comandos do professor, bandeiras, pergunta, roteiro do mirante (luneta),
   cheia e painel.
 - `mods/vale_paisagem/linha_do_tempo.lua`: `/epoca`, a luneta nas épocas, a pergunta final e a parte do painel.

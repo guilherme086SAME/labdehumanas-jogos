@@ -6,6 +6,7 @@ local caminho = core.get_modpath("vale_paisagem")
 
 dofile(caminho .. "/terreno.lua")
 dofile(caminho .. "/decoracao.lua")
+dofile(caminho .. "/marcos.lua")
 dofile(caminho .. "/atividades.lua")
 dofile(caminho .. "/linha_do_tempo.lua")
 dofile(caminho .. "/testes.lua")

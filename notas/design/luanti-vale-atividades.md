@@ -86,7 +86,7 @@ nela só as ferramentas da etapa, e o inventário fica fechado para alunos.
 
 | Conceito da aula | O que o aluno faz | O que acontece no mundo | Erro típico que o jogo provoca | Como o jogo mostra o erro | Habilidade / questão |
 |---|---|---|---|---|---|
-| Elementos naturais e culturais | No mirante, recebe duas bandeiras: verde ("a natureza fez") e laranja ("as pessoas fizeram"). Mira um ponto do vale e clica para fincar a bandeira | A bandeira fica ali, visível para a turma e na transmissão. Uma frase diz o que é: "Rio: elemento natural" | 1: fincar a verde na lavoura, no pasto dos cercados ou no pinheiral | A bandeira errada troca de cor na frente de todos, e a frase explica: "Pinheiral: parece mata, mas foi plantado em fileiras." O vale vai se enchendo de verde e laranja lado a lado | EF06GE01; 6.1, exercício 1 e Detetive de erros |
+| Elementos naturais e culturais | Recebe bandeiras verdes ("a natureza fez") e laranja ("as pessoas fizeram"), sai do mirante e anda até os 11 marcos do vale (torres com o nome do lugar). Em cada marco, escolhe a cor e clica para fincar a bandeira | A bandeira fica ali, visível para a turma e na transmissão. Uma frase diz o que é: "Rio: elemento natural" | 1: fincar a verde na lavoura, no pasto dos cercados ou no pinheiral | A bandeira errada troca de cor na frente de todos, e a frase explica: "Pinheiral: parece mata, mas foi plantado em fileiras." O vale vai se enchendo de verde e laranja lado a lado | EF06GE01; 6.1, exercício 1 e Detetive de erros |
 | Paisagem natural × paisagem cultural ou humanizada (pelo que predomina) | Ainda no mirante, responde na janela: "Daqui, o que predomina na paisagem?" O professor dá `/ir vila`, e a mesma pergunta aparece na rua da vila | A janela mostra três opções: predominam elementos naturais; predominam elementos culturais (humanos); natureza e trabalho humano misturados quase por igual. O painel do professor mostra quanto cada opção recebeu | 2: achar que a vila não é paisagem, ou que paisagem natural é a sem nenhuma construção; e, no mirante, ver só a mata e esquecer a lavoura, o pinheiral, a estrada e a vila | No mirante, a resposta é a mistura, como na conclusão do caderno: "de perto, descubro que quase tudo nela mistura natureza e trabalho humano". Na rua da vila, "culturais". Cada opção errada tem a sua frase. Fecho na vila: "As duas são paisagens. Mudou o que predomina, porque mudou o lugar de onde você olha." | EF06GE01; 6.1, pergunta rápida 1 |
 | Os planos dependem do ponto de vista | No mirante e depois na ponte, mira a capela e clica | A janela diz "daqui, a capela está no segundo plano" e, da ponte, "daqui, a capela está no plano de fundo". Distância medida a partir do aluno | 7: o plano é do objeto | A mesma capela muda de plano quando o aluno muda de lugar; a janela mostra as duas respostas lado a lado | 6.1, pergunta rápida 3 e exercício 2 |
 | Primeiro plano, segundo plano e plano de fundo (P-6.1-L1) | No mirante, em três paradas, mira a luneta no que está perto, no meio e longe; na parada 3, aproxima a vista com a luneta antes de clicar | A frase diz o nome do lugar, a distância em metros e o plano: "Rio: 107 m de você. Fica no segundo plano." No fim, a conclusão do caderno | 7: o plano é do objeto; e, na parada 3, chamar o pinheiral do fundo de mata | Quem clica fora do plano da parada lê a distância e o plano certo, e o pedido de novo ("Nesta parada, procure algo no segundo plano"). De perto, a luneta mostra as fileiras do pinheiral, e a frase de natural e cultural aparece junto | EF06GE01; 6.1, cena "Os planos" e passo a passo de descrever uma paisagem |
@@ -124,7 +124,7 @@ ferramenta nova por trecho.
 
 | Trecho | Lugar | Ação do aluno | Evento do professor | Duração |
 |---|---|---|---|---|
-| 1. O que a natureza fez e o que as pessoas fizeram | Mirante, depois rua da vila | Bandeiras verde e laranja; pergunta "o que predomina" | `/ir vila` | 6 a 8 min |
+| 1. O que a natureza fez e o que as pessoas fizeram | Os 11 marcos do vale, a pé; depois mirante e rua da vila | Bandeiras verde e laranja; pergunta "o que predomina" | `/ir mirante`, `/ir vila` | 10 a 14 min |
 | 2. Para onde corre o rio | Ponte | Responder (Norte / Sul) e jogar a folha | nenhum | 3 a 4 min |
 | 3. Onde plantar | Plano leste, várzea, clareira | Milho (3 sacos) | `/chuva` | 6 a 8 min |
 | 4. A mata que segura o solo | Clareira e margem sem mata | Mudas nativas | `/chuva` de novo | 5 a 7 min |
@@ -231,6 +231,17 @@ Mesmos trechos e mesmas ações. Muda o texto, escolhido pelo professor com `/se
    no alto, longe das cheias.
 6. A etapa B (servidor no VPS e mod de personagens) não tem mais a data de 24/01/2027. Ela vem depois das
    atividades do Luanti (L1 a L5) e fica pronta e testada uma semana antes da primeira aula de fevereiro.
+
+### Marcos do trecho 1 (18/12/2026)
+
+Pedido do professor depois de jogar: "Permita que o estudante se locomova pelo mapa. Qual a graça de um mapa onde
+tu precisa ficar preso no mirante?" A bandeira deixou de ser fincada de longe, com mira. Agora há 11 marcos (torres
+de pedra e madeira de 14 m, com o nome do lugar nos quatro lados) e o aluno anda até cada um: RIO, MATA CILIAR,
+MATA, ENCOSTA, LAVOURA, PASTO, PONTE, VILA, CRIAÇÃO, CLAREIRA e PINHEIRAL. Perto do marco, qualquer clique finca a
+bandeira no chão em volta da torre. Os nomes dos marcos que faltam aparecem na tela, com a distância. Cada aluno
+finca uma bandeira por marco, e a bandeira errada continua trocando de cor na frente de todos. Os três
+distratores (pasto, lavoura e pinheiral) seguem no percurso. Todos os marcos são alcançáveis a pé do mirante
+(`/teste_marcos`); o mais longe, a clareira, fica a 267 passos.
 
 ### Roteiro do mirante (P-6.1-L1, 18/12/2026)
 

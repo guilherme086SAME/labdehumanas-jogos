@@ -653,8 +653,15 @@ local function definir_placas()
 		xn, zn, 1, 0)
 end
 
+-- Lugares que ganharam um marco do trecho 1 (marcos.lua): o nome fica no marco, e a
+-- placa antiga não é posta. A pergunta continua guardada aqui.
+V.PLACAS_NOS_MARCOS = {"mata_ciliar", "lavoura", "ponte", "criacao", "vila", "encosta"}
+
 local function colocar_placas()
+	local no_marco = {}
+	for _, n in ipairs(V.PLACAS_NOS_MARCOS) do no_marco[n] = true end
 	for _, p in ipairs(V.PLACAS) do
+		if no_marco[p.nome] then goto proxima end
 		local y
 		if p.nome == "mirante" then
 			y = V.MIRANTE.y
@@ -684,6 +691,7 @@ local function colocar_placas()
 		mcl_signs.update_sign(pos)
 		p.y = y
 		log(("placa %s em %d,%d,%d"):format(p.nome, p.x, y, p.z))
+		::proxima::
 	end
 end
 
