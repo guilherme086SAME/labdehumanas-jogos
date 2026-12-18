@@ -210,6 +210,10 @@ o jogo:
 
 Erros que só aparecem com o jogo rodando ficam em `%LOCALAPPDATA%\Programs\Luanti\debug.txt`.
 
+O HUD do Luanti não quebra linha sozinho. Por isso `atividades.lua` quebra toda frase da tela em linhas de até 48
+letras e todo retorno (a linha amarela) em linhas de até 64. Texto novo pode ser escrito numa linha só: a quebra
+sai por palavra, sem cortar nenhuma.
+
 ## Arquivos
 
 - `mods/vale_paisagem/terreno.lua`: relevo, rio e solo.

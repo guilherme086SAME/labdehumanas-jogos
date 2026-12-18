@@ -131,6 +131,40 @@ end
 local huds = {}
 A.frase = ""
 
+-- O HUD do Luanti não quebra o texto sozinho: linha que passa da caixa vaza para
+-- fora dela. Toda frase passa por aqui antes de ir para a tela. Medido nas capturas
+-- (1600 px de largura): a frase, em tamanho 2, ocupa uns 15,6 px por letra e a caixa
+-- tem 992 px; o retorno, em tamanho 1,5, uns 11,5 px por letra.
+local MAX_FRASE, MAX_RETORNO = 48, 64
+
+local function ulen(txt)
+	return #(txt:gsub("[\128-\191]", ""))
+end
+
+local function quebrar(txt, max)
+	local saida = {}
+	for linha in (txt .. "\n"):gmatch("(.-)\n") do
+		if ulen(linha) <= max then
+			table.insert(saida, linha)
+		else
+			local atual = ""
+			for palavra in linha:gmatch("%S+") do
+				if atual == "" then
+					atual = palavra
+				elseif ulen(atual) + 1 + ulen(palavra) <= max then
+					atual = atual .. " " .. palavra
+				else
+					table.insert(saida, atual)
+					atual = palavra
+				end
+			end
+			if atual ~= "" then table.insert(saida, atual) end
+		end
+	end
+	return table.concat(saida, "\n")
+end
+A.quebrar = quebrar
+
 local function linhas(txt)
 	local _, n = txt:gsub("\n", "")
 	return n + 1
@@ -167,6 +201,7 @@ local function hud_apagar(player)
 end
 
 local function frase_todos(txt)
+	txt = quebrar(txt, MAX_FRASE)
 	A.frase = txt
 	for _, p in ipairs(core.get_connected_players()) do
 		local h = hud_criar(p)
@@ -178,6 +213,7 @@ A.frase_todos = frase_todos
 
 -- Troca a frase de um jogador só (a dos outros continua a da turma)
 function A.frase_de(player, txt)
+	txt = quebrar(txt, MAX_FRASE)
 	local h = hud_criar(player)
 	player:hud_change(h.frase, "text", txt)
 	player:hud_change(h.fundo, "scale", {x = -62, y = -5 * math.max(2, linhas(txt))})
@@ -200,6 +236,7 @@ local function retorno(player, txt, segundos)
 	retorno_tirar(player, h)
 	retorno_vez[nome] = (retorno_vez[nome] or 0) + 1
 	if txt == "" then return end
+	txt = quebrar(txt, MAX_RETORNO)
 	local _, quebras = txt:gsub("\n", "")
 	-- caixa presa pelo topo, logo abaixo da frase: cresce para baixo com as linhas
 	h.fundo2 = player:hud_add({
