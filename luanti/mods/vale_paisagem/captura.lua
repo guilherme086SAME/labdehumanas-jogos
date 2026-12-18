@@ -1,5 +1,10 @@
 -- Modo de captura: só liga se existir captura_pedido.txt na pasta do mundo.
--- Cada linha: nome  x,y,z(câmera)  x,y,z(alvo)  hora(0 a 1)
+-- Cada linha: nome  x,y,z(câmera)  x,y,z(alvo)  hora(0 a 1)  [opções]
+-- Opções, separadas por espaço depois da hora:
+--   hud            mantém o HUD das atividades e a barra de itens na foto
+--   espera=N       segundos de espera antes da foto (padrão 25; a primeira, 70)
+--   cmd=/a x|/b y  comandos rodados pelo jogador da captura antes da espera
+-- Cada comando e a resposta dele vão para comandos_testados.txt, na pasta do mundo.
 -- O mod posiciona a câmera e escreve captura_pronta.txt; o script de fora tira a
 -- foto e responde com captura_feita.txt. No fim, escreve captura_fim.txt.
 
@@ -10,17 +15,28 @@ local f = io.open(wp .. "/captura_pedido.txt", "r")
 if not f then return end
 
 local num = "([%-%d%.]+)"
-local padrao = "^(%S+)%s+" .. num .. "," .. num .. "," .. num .. "%s+" .. num .. "," .. num .. "," .. num .. "%s*([%d%.]*)"
+local padrao = "^(%S+)%s+" .. num .. "," .. num .. "," .. num .. "%s+" .. num .. "," .. num .. "," .. num
+	.. "%s*([%d%.]*)%s*(.*)$"
 local vistas = {}
 for linha in f:lines() do
-	local nome, px, py, pz, tx, ty, tz, hora = linha:match(padrao)
+	linha = linha:gsub("^\239\187\191", "")   -- BOM que o PowerShell 5 grava no UTF-8
+	local nome, px, py, pz, tx, ty, tz, hora, resto = linha:match(padrao)
 	if nome then
-		table.insert(vistas, {
+		local v = {
 			nome = nome,
 			p = vector.new(tonumber(px), tonumber(py), tonumber(pz)),
 			alvo = vector.new(tonumber(tx), tonumber(ty), tonumber(tz)),
 			hora = tonumber(hora) or 0.34,
-		})
+		}
+		resto = resto or ""
+		v.hud = resto:find("%f[%w]hud%f[%W]") ~= nil
+		v.espera = tonumber(resto:match("espera=(%d+)"))
+		local c = resto:match("cmd=(.*)$")
+		if c then
+			v.cmds = {}
+			for um in c:gmatch("[^|]+") do table.insert(v.cmds, (um:gsub("^%s+", ""):gsub("%s+$", ""))) end
+		end
+		table.insert(vistas, v)
 	end
 end
 f:close()
@@ -64,11 +80,46 @@ local function posicionar(player, v)
 	player:set_look_vertical(math.atan2(-d.y, math.sqrt(d.x * d.x + d.z * d.z)))
 end
 
-local function limpar_tela(player)
+local function limpar_tela(player, v)
+	if v and v.hud then
+		-- foto da atividade: fica o HUD do vale, a barra de itens e o chat
+		player:hud_set_flags({hotbar = true, healthbar = false, crosshair = true, wielditem = true,
+			breathbar = false, minimap = false, minimap_radar = false, basic_debug = false, chat = true})
+		player:set_clouds({height = 160, density = 0.35, thickness = 10, speed = {x = -1.5, z = 0.5}})
+		return
+	end
 	player:hud_set_flags({hotbar = false, healthbar = false, crosshair = false, wielditem = false,
 		breathbar = false, minimap = false, minimap_radar = false, basic_debug = false, chat = false})
 	for id = 0, 400 do player:hud_remove(id) end
 	player:set_clouds({height = 160, density = 0.35, thickness = 10, speed = {x = -1.5, z = 0.5}})
+end
+
+local function rodar_comandos(player, v)
+	local nome = player:get_player_name()
+	core.close_formspec(nome, "")
+	if V.ativ then
+		-- cada vista mostra só o retorno dos próprios comandos
+		V.ativ.sem_prazo = true
+		V.ativ.limpar_retorno(player)
+	end
+	if not v.cmds then return end
+	local h = io.open(wp .. "/comandos_testados.txt", "a")
+	for _, linha in ipairs(v.cmds) do
+		local c, param = linha:match("^/(%S+)%s*(.*)$")
+		local def = c and core.registered_chatcommands[c]
+		local ok, msg
+		if not def then
+			ok, msg = false, "comando inexistente"
+		elseif def.privs and not core.check_player_privs(nome, def.privs) then
+			ok, msg = false, "sem privilégio"
+		else
+			ok, msg = def.func(nome, param)
+		end
+		local txt = ("[%s] %s -> %s: %s"):format(v.nome, linha, ok and "ok" or "FALHOU", tostring(msg or ""))
+		core.log("action", "[vale_paisagem] " .. txt)
+		if h then h:write(txt:gsub("\n", " | ") .. "\n") end
+	end
+	if h then h:close() end
 end
 
 local fila, estado, espera = 1, "esperando", 0
@@ -88,14 +139,18 @@ core.register_globalstep(function(dtime)
 		if not v then
 			escrever("captura_fim.txt", "fim")
 			estado = "fim"
+			-- desliga normalmente, para o mod devolver o que as atividades mudaram
+			core.request_shutdown("Capturas prontas.", false, 0)
 			return
 		end
 		core.set_timeofday(v.hora)
 		posicionar(player, v)
-		limpar_tela(player)
+		limpar_tela(player, v)
+		rodar_comandos(player, v)
+		posicionar(player, v)
 		estado, espera = "carregando", 0
-	elseif estado == "carregando" and espera > ((fila == 1) and 70 or 25) then
-		limpar_tela(player)
+	elseif estado == "carregando" and espera > (vistas[fila].espera or ((fila == 1) and 70 or 25)) then
+		limpar_tela(player, vistas[fila])
 		posicionar(player, vistas[fila])
 		estado, espera = "firmando", 0
 	elseif estado == "firmando" and espera > 2 then

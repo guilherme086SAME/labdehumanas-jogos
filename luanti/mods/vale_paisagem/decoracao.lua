@@ -13,7 +13,32 @@ V.ESTRADA_Z = {15, 17}
 V.RUA_X = {-52, -50}
 V.PASTO = {x1 = 78, x2 = 108, z1 = -6, z2 = 34}
 V.MIRANTE = {x = 102, z = 12}
-V.versao = 1
+V.versao = 2
+
+-- Lugares acrescentados para as atividades (fatia 1, aprovados em 18/12/2026):
+-- pinheiral plantado em fileiras e clareira na encosta oeste, de frente para o
+-- mirante, e um trecho da margem leste sem mata ciliar, com lavoura até a beira,
+-- diante da margem oeste com mata.
+V.PINHEIRAL = {x1 = -125, x2 = -45, z1 = 84, z2 = 124, s1 = 3, s2 = 40}
+V.CLAREIRA = {x1 = -135, x2 = -75, z1 = -26, z2 = 6, s1 = 1, s2 = 30}
+V.MARGEM_NUA = {z1 = 33, z2 = 62, x2 = 19}
+
+-- Devolve "pinheiral", "clareira", "margem_nua" ou nil
+function V.zona_extra(x, z)
+	local _, zona, _, s, _, d = V.perfil(x, z)
+	local P, C, M = V.PINHEIRAL, V.CLAREIRA, V.MARGEM_NUA
+	if zona == "encosta" and d < 0 then
+		if x >= P.x1 and x <= P.x2 and z >= P.z1 and z <= P.z2 and s >= P.s1 and s <= P.s2 then
+			return "pinheiral"
+		end
+		if x >= C.x1 and x <= C.x2 and z >= C.z1 and z <= C.z2 and s >= C.s1 and s <= C.s2 then
+			return "clareira"
+		end
+	end
+	if d > 0 and zona ~= "encosta" and zona ~= "rio" and z >= M.z1 and z <= M.z2 and x <= M.x2 then
+		return "margem_nua"
+	end
+end
 
 local function log(msg)
 	core.log("action", "[vale_paisagem] " .. msg)
@@ -209,7 +234,12 @@ local CULTURAS = {
 }
 
 local function pode_plantar(x, z)
-	local H, zona, _, _, t = V.perfil(x, z)
+	local H, zona, _, _, t, d = V.perfil(x, z)
+	local M = V.MARGEM_NUA
+	if d > 0 and z >= M.z1 and z <= M.z2 and zona ~= "encosta" and zona ~= "rio" then
+		-- trecho sem mata ciliar: a lavoura chega até a beira do rio
+		return t >= 1, H
+	end
 	return zona == "plano" and t >= V.APP + 1, H
 end
 V.pode_plantar = pode_plantar
@@ -268,6 +298,19 @@ local function construir_lavoura()
 		end
 	end
 	log("talhões plantados: " .. talhoes)
+	-- trecho sem mata ciliar: da beira do rio até o primeiro talhão
+	local M, n_nua = V.MARGEM_NUA, 0
+	for z = M.z1 + 1, M.z2 - 1 do
+		for x = math.ceil(V.centro(z) + V.meia_largura(z)) + 1, M.x2 - 1 do
+			local ok, H = pode_plantar(x, z)
+			if ok then
+				por(x, H, z, "mcl_farming:soil_wet")
+				por(x, H + 1, z, (x % 2 == 0) and "mcl_farming:wheat" or "mcl_farming:wheat_6")
+				n_nua = n_nua + 1
+			end
+		end
+	end
+	log("lavoura na margem sem mata: " .. n_nua .. " blocos")
 	-- fardos de feno perto da estrada, na ponta leste da lavoura
 	local fardos = {{73, 12}, {74, 12}, {73, 11}, {74, 20}, {75, 20}}
 	for _, f in ipairs(fardos) do
@@ -336,6 +379,7 @@ local function dentro_criacao(x, z)
 	end
 	return false
 end
+V.dentro_criacao = dentro_criacao
 
 ----------------------------------------------------------------------
 -- Estrada, ponte e caminho até o mirante
@@ -487,7 +531,7 @@ local function definir_placas()
 		if zona == "encosta" and s >= 5 then xe = x break end
 	end
 	placa_def("encosta", "ENCOSTA\nO que segura o solo aqui?",
-		"A encosta é íngreme. O que aconteceria com o solo e com o rio se a mata fosse cortada?",
+		"A mata desta encosta foi cortada. Compare com a mata ao lado: o que segura o solo numa chuva forte?",
 		xe or -95, ze, 1, 0)
 	-- cabeceira, ao sul
 	local zn = -96
@@ -573,6 +617,69 @@ local function plantar_arvore(x, z, arquivo)
 	return true
 end
 
+-- Pinheiral: pinheiros do mesmo tipo e da mesma altura, em fileiras de 4 em 4 m,
+-- em talhões retos separados por aceiros (faixas de terra sem árvore, como nos
+-- plantios de verdade). De longe parece mata; a borda reta, os aceiros e as
+-- fileiras mostram que foi plantado.
+local function plantar_pinheiral()
+	local P, conta = V.PINHEIRAL, 0
+	-- aceiros: na borda do pinheiral e a cada 16 m, nas duas direções
+	for z = P.z1, P.z2 do
+		for x = P.x1, P.x2 do
+			if V.zona_extra(x, z) == "pinheiral" then
+				local borda = false
+				for _, o in ipairs({{2, 0}, {-2, 0}, {0, 2}, {0, -2}}) do
+					if V.zona_extra(x + o[1], z + o[2]) ~= "pinheiral" then borda = true end
+				end
+				local aceiro = borda or (x - P.x1) % 12 <= 2 or (z - P.z1) % 16 <= 1
+				local H = V.perfil(x, z)
+				local y, n = topo(x, z, H + 2)
+				if y and SOLO_ARVORE[n] then
+					if aceiro then
+						por(x, y, z, "mcl_core:coarse_dirt")
+					elseif (x - P.x1) % 4 == 3 and (z - P.z1) % 4 == 3 then
+						por(x, y, z, "mcl_core:podzol")
+						core.place_schematic({x = x, y = y + 1, z = z}, sch("spruce_tall"), "0", nil, false,
+							"place_center_x, place_center_z")
+						conta = conta + 1
+					else
+						por(x, y, z, "mcl_core:podzol")
+					end
+				end
+			end
+		end
+	end
+	log("pinheiros em fileiras: " .. conta)
+end
+
+-- Clareira: a mata da encosta foi cortada. Fica o chão de terra e capim, com
+-- tocos das árvores derrubadas.
+local function abrir_clareira()
+	local C = V.CLAREIRA
+	local pr = PcgRandom(1812)
+	local tocos = 0
+	for z = C.z1, C.z2 do
+		for x = C.x1, C.x2 do
+			if V.zona_extra(x, z) == "clareira" then
+				local H = V.perfil(x, z)
+				local y, n = topo(x, z, H + 2)
+				if y and n == "mcl_core:dirt_with_grass" then
+					local r = pr:next(1, 100)
+					if r <= 45 then
+						por(x, y, z, "mcl_core:coarse_dirt")
+					elseif r <= 55 then
+						por(x, y, z, "mcl_core:dirt")
+					elseif r <= 59 and no(x, y + 1, z) == "air" then
+						por(x, y + 1, z, "mcl_trees:tree_oak")
+						tocos = tocos + 1
+					end
+				end
+			end
+		end
+	end
+	log("clareira aberta, tocos: " .. tocos)
+end
+
 local function plantar_mata()
 	local pr = PcgRandom(20261217)
 	local A = V.AREA
@@ -584,7 +691,9 @@ local function plantar_mata()
 				local z = gz + pr:next(0, passo - 1)
 				local _, zona, _, s, t = V.perfil(x, z)
 				local lista, chance, margem = escolha(zona, s, t)
-				if lista and pr:next(1, 100) <= chance and not reservado(x, z, margem) then
+				if lista and pr:next(1, 100) <= chance and not reservado(x, z, margem)
+						and not V.zona_extra(x, z) and not V.zona_extra(x + 2, z) and not V.zona_extra(x - 2, z)
+						and not V.zona_extra(x, z + 2) and not V.zona_extra(x, z - 2) then
 					if plantar_arvore(x, z, sortear(lista, pr)) then conta = conta + 1 end
 				end
 			end
@@ -648,6 +757,24 @@ local function vegetacao()
 		end
 	end
 	local TONS = {13, 4, 0, 12, 13}
+	-- o pinheiral tem um tom só, verde-azulado (índice 2 da paleta de folhas):
+	-- plantio de uma espécie, diferente dos verdes variados da mata
+	local TOM_PINHEIRAL = 2
+	local PN = V.PINHEIRAL
+	local cache_pinheiral = {}
+	local function no_pinheiral(x, z)
+		if x < PN.x1 - 3 or x > PN.x2 + 3 or z < PN.z1 - 3 or z > PN.z2 + 3 then return false end
+		local k = x * 1000 + z
+		local v = cache_pinheiral[k]
+		if v == nil then
+			v = false
+			for _, o in ipairs({{0, 0}, {2, 0}, {-2, 0}, {0, 2}, {0, -2}}) do
+				if V.zona_extra(x + o[1], z + o[2]) == "pinheiral" then v = true end
+			end
+			cache_pinheiral[k] = v
+		end
+		return v
+	end
 
 	local pr = PcgRandom(4242)
 	local A = V.AREA
@@ -667,7 +794,8 @@ local function vegetacao()
 					local vi = area:index(p1.x, y, z)
 					for x = p1.x, p2.x do
 						if folhas[dados[vi]] then
-							local tom = TONS[(floor(x / 6) * 7 + floor(z / 5) * 3 + floor(y / 9)) % #TONS + 1]
+							local tom = no_pinheiral(x, z) and TOM_PINHEIRAL
+								or TONS[(floor(x / 6) * 7 + floor(z / 5) * 3 + floor(y / 9)) % #TONS + 1]
 							dados2[vi] = floor(dados2[vi] / 32) * 32 + tom
 						end
 						vi = vi + 1
@@ -677,7 +805,7 @@ local function vegetacao()
 			-- chão
 			for z = p1.z, p2.z do
 				for x = p1.x, p2.x do
-					local H, zona, _, s, t = V.perfil(x, z)
+					local H, zona, _, _, t = V.perfil(x, z)
 					if H >= p1.y and H + 3 <= p2.y then
 						local vt = area:index(x, H, z)
 						local va = area:index(x, H + 1, z)
@@ -685,7 +813,9 @@ local function vegetacao()
 						local cor = V.cor_grama(zona)
 						local r = pr:next(1, 1000)
 						if dados[vt] == c_grama and dados[va] == c_ar then
-							local mata = (zona == "encosta") or (t < V.APP and zona ~= "vila")
+							local extra = V.zona_extra(x, z)
+							local mata = ((zona == "encosta") or (t < V.APP and zona ~= "vila"))
+								and extra ~= "clareira" and extra ~= "margem_nua"
 							local function por_planta(cid, cid_topo)
 								dados[va] = cid
 								dados2[va] = p2cor[cid] and cor or 0
@@ -785,6 +915,8 @@ local function construir()
 	construir_criacao()
 	construir_estrada()
 	construir_pasto_mirante()
+	plantar_pinheiral()
+	abrir_clareira()
 	plantar_mata()
 	vegetacao()
 	colocar_placas()

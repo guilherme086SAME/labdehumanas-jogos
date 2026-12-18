@@ -108,3 +108,12 @@ Formato: data · decisão · por quê.
   da serra, alaga; a margem deixa faltar comida. A régua "Fundo do rio na vila" mostra a terra no fundo, a faixa
   laranja da próxima chuva e a linha vermelha em que o rio transborda. A terceira estrela (rio fundo) é difícil
   de propósito.
+- 18/12/2026 · **Vale de paisagens no Luanti: atividades aprovadas** (página `notas/design/luanti-vale-atividades.md`,
+  mundo em `luanti/`). Encontro 6.1 com 6.3; valem os termos do caderno. BNCC só EF06GE01 e EF06GE02, e nenhum
+  outro código entra sem conferir o texto oficial. Aprovada a fatia 1: comandos do professor, trecho 1 (bandeiras
+  verde e laranja, "o que predomina" no mirante e na vila) e trecho 5 (cheia grande vista da ponte). No mapa
+  entram o pinheiral em fileiras (o distrator forte), uma margem sem mata ciliar num trecho diferente da placa da
+  mata ciliar e uma clareira de frente para o mirante. A água barrenta será a água do Mineclonia tingida pelo motor,
+  só rio abaixo da margem sem mata e da clareira, voltando a ficar clara quando o professor encerra a chuva. O
+  painel mostra só números da turma, sem nome de aluno e sem registro, nem durante a aula: os alunos são menores e
+  a aula é transmitida. O "antes e depois" fica para o 6.2, como `/epoca 1`, para não perder a surpresa.

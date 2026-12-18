@@ -112,6 +112,8 @@ try {
         Set-Content -Encoding ascii (Join-Path $mundo 'captura_feita.txt') 'ok'
     }
 } finally {
+    # o mod pede o desligamento ao terminar; espera o mapa ser gravado
+    if (-not $proc.HasExited) { $proc.WaitForExit(15000) | Out-Null }
     if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
     foreach ($f in 'captura_pedido.txt','captura_pronta.txt','captura_feita.txt','captura_fim.txt') {
         Remove-Item (Join-Path $mundo $f) -ErrorAction SilentlyContinue

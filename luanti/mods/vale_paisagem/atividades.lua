@@ -1,0 +1,1053 @@
+-- Atividades da aula ao vivo (fatia 1): comandos do professor, trecho 1 (bandeiras
+-- e "o que predomina") e trecho 5 (cheia). Página de design:
+-- notas/design/luanti-vale-atividades.md
+--
+-- Nada aqui guarda nome de aluno (decisão do professor, 18/12/2026): o painel só
+-- tem números da turma. A marca "já respondeu" de uma pergunta fica na memória
+-- enquanto a pergunta está aberta e some quando outra abre.
+
+local V = vale_paisagem
+local floor, abs = math.floor, math.abs
+
+local A = {}
+V.ativ = A
+A.etapa = 0
+A.serie = "6"
+
+local function log(msg)
+	core.log("action", "[vale_paisagem] " .. msg)
+end
+
+core.register_privilege("professor", {
+	description = "Conduz as atividades do vale (etapas, cheia, painel)",
+	give_to_singleplayer = true,
+	give_to_admin = true,
+})
+
+local function e_professor(nome)
+	return core.check_player_privs(nome, {professor = true})
+end
+
+-- Alunos não constroem nem quebram blocos: só usam as ferramentas da etapa.
+local is_protected_antes = core.is_protected
+function core.is_protected(pos, nome)
+	if nome and nome ~= "" and not e_professor(nome) then
+		return true
+	end
+	return is_protected_antes(pos, nome)
+end
+
+----------------------------------------------------------------------
+-- Textos (6º ano e EM). Linhas curtas: o texto do HUD não quebra sozinho.
+----------------------------------------------------------------------
+local T = {
+	["6"] = {
+		e1 = "Finque a bandeira verde no que a natureza fez\ne a laranja no que as pessoas fizeram.",
+		e1_vila = "Olhe em volta.\nO que predomina aqui?",
+		e5 = "Fique na ponte.\nO rio vai subir: preste atenção ao aviso.",
+		aviso = "O rio vai subir em %d s.\nVá para onde a água não chega!",
+		subindo = "O rio está subindo!",
+		parou = "A água parou de subir.\nQuem ficou no seco?",
+		baixou = "O rio não mudou de lugar. A cheia ocupa a várzea,\ne quem constrói ali sofre com ela.",
+		molhado = "A água chegou até você. Aqui é a várzea:\no rio ocupa essa área nas cheias.",
+		molhado_plano = "A água chegou até você. Este plano é baixo:\nnas cheias grandes, o rio chega aqui.",
+		seco = "Você ficou no seco. A vila foi feita no alto,\nlonge da água das cheias.",
+		certo = "Certo. ",
+		vago = "Esse ponto não é claro. Mire num rio, numa mata,\nnuma casa, numa lavoura...",
+		sem_bandeira = "Suas bandeiras desta cor acabaram.",
+		pergunta = "Daqui, o que predomina na paisagem?",
+		op_n = "Elementos naturais",
+		op_c = "Elementos culturais",
+		voto_mirante_certo = "Certo. Daqui, quase tudo é mata, rio e encosta:\npaisagem natural.",
+		voto_mirante_errado = "Olhe de novo: a vila e a lavoura são pequenas perto da mata.\nPredominam elementos naturais: paisagem natural.",
+		voto_vila_certo = "Certo. Aqui predominam casas, rua e horta:\npaisagem cultural ou humanizada.",
+		voto_vila_errado = "Olhe em volta: casas, rua, cercas e horta foram feitas\npelas pessoas. Paisagem cultural ou humanizada.",
+		fecho_vila = "As duas são paisagens. Mudou o que predomina,\nporque mudou o lugar de onde você olha.",
+	},
+	em = {
+		e1 = "Marque com a bandeira verde os elementos naturais\ne com a laranja os culturais (humanizados).",
+		e1_vila = "Observe a paisagem da rua.\nQue elementos predominam?",
+		e5 = "Fique na ponte.\nO rio vai subir: atenção ao aviso.",
+		aviso = "Cheia em %d s.\nProcure um lugar fora do leito maior do rio!",
+		subindo = "O rio está subindo!",
+		parou = "A água parou de subir.\nQuem ficou fora do leito maior?",
+		baixou = "A cheia ocupa o leito maior. A ocupação da várzea expõe a população\nàs cheias: processos naturais e decisões sociais se combinam.",
+		molhado = "A água chegou até você: várzea, planície de inundação.\nÉ o leito maior do rio.",
+		molhado_plano = "A água chegou até você: este plano baixo também\nfaz parte do leito maior nas cheias grandes.",
+		seco = "Você ficou fora do leito maior. A vila foi feita no terraço:\na natureza condiciona, a sociedade escolhe.",
+		certo = "Certo. ",
+		vago = "Ponto ambíguo. Escolha um elemento mais claro\n(rio, mata, casa, lavoura...).",
+		sem_bandeira = "Suas bandeiras desta cor acabaram.",
+		pergunta = "Deste ponto de observação, que elementos predominam?",
+		op_n = "Elementos naturais",
+		op_c = "Elementos culturais",
+		voto_mirante_certo = "Certo. Predominam elementos naturais:\npaisagem natural.",
+		voto_mirante_errado = "A vila e a lavoura ocupam pouco desta vista.\nPredominam elementos naturais: paisagem natural.",
+		voto_vila_certo = "Certo. Predominam elementos culturais:\npaisagem cultural ou humanizada.",
+		voto_vila_errado = "Casas, rua, cercas e horta são elementos culturais.\nAqui a paisagem é cultural ou humanizada.",
+		fecho_vila = "A paisagem é o que se percebe a partir de um ponto de observação:\nmudou o ponto, mudou o que predomina.",
+	},
+}
+local function tx(chave)
+	return T[A.serie][chave] or T["6"][chave]
+end
+
+----------------------------------------------------------------------
+-- HUD: fundo escuro, frase da etapa e linha de retorno
+----------------------------------------------------------------------
+local huds = {}
+A.frase = ""
+
+local function hud_criar(player)
+	local nome = player:get_player_name()
+	if huds[nome] then return huds[nome] end
+	local h = {}
+	h.fundo = player:hud_add({
+		type = "image", position = {x = 0.5, y = 0.2}, alignment = {x = 0, y = 0},
+		scale = {x = -62, y = -10}, text = "[fill:1x1:0,0:#000000A8", z_index = 10,
+	})
+	h.frase = player:hud_add({
+		type = "text", position = {x = 0.5, y = 0.2}, alignment = {x = 0, y = 0},
+		text = A.frase, number = 0xFFFFFF, size = {x = 2, y = 2}, style = 1, z_index = 11,
+	})
+	huds[nome] = h
+	return h
+end
+
+local function hud_apagar(player)
+	local nome = player:get_player_name()
+	local h = huds[nome]
+	if not h then return end
+	for _, id in pairs(h) do
+		if type(id) == "number" then player:hud_remove(id) end
+	end
+	huds[nome] = nil
+end
+
+local function frase_todos(txt)
+	A.frase = txt
+	for _, p in ipairs(core.get_connected_players()) do
+		local h = hud_criar(p)
+		p:hud_change(h.frase, "text", txt)
+	end
+end
+
+-- O retorno (linha amarela sob a frase) é criado a cada mensagem e some sozinho.
+-- No modo de captura (A.sem_prazo) ele fica até a próxima vista, porque a foto
+-- pode sair alguns segundos depois do comando.
+A.sem_prazo = false
+
+local function retorno_tirar(player, h)
+	if h.fundo2 then player:hud_remove(h.fundo2); h.fundo2 = nil end
+	if h.retorno then player:hud_remove(h.retorno); h.retorno = nil end
+end
+
+local retorno_vez = {}
+local function retorno(player, txt, segundos)
+	local nome = player:get_player_name()
+	local h = hud_criar(player)
+	retorno_tirar(player, h)
+	retorno_vez[nome] = (retorno_vez[nome] or 0) + 1
+	if txt == "" then return end
+	local _, quebras = txt:gsub("\n", "")
+	-- caixa presa pelo topo, logo abaixo da frase: cresce para baixo com as linhas
+	h.fundo2 = player:hud_add({
+		type = "image", position = {x = 0.5, y = 0.265}, alignment = {x = 0, y = 1},
+		scale = {x = -62, y = -(3 + 3.6 * (quebras + 1))}, text = "[fill:1x1:0,0:#000000A8", z_index = 10,
+	})
+	h.retorno = player:hud_add({
+		type = "text", position = {x = 0.5, y = 0.265}, alignment = {x = 0, y = 1}, offset = {x = 0, y = 12},
+		text = txt, number = 0xFFE36E, size = {x = 1.5, y = 1.5}, style = 1, z_index = 11,
+	})
+	if A.sem_prazo then return end
+	local vez = retorno_vez[nome]
+	core.after(segundos or 7, function()
+		local p = core.get_player_by_name(nome)
+		if p and retorno_vez[nome] == vez and huds[nome] then
+			retorno_tirar(p, huds[nome])
+		end
+	end)
+end
+
+function A.limpar_retorno(player)
+	local h = huds[player:get_player_name()]
+	if h then retorno_tirar(player, h) end
+end
+
+----------------------------------------------------------------------
+-- Lugares e deslocamento da turma
+----------------------------------------------------------------------
+local function ponte()
+	local zc = 16
+	local cx, rw, W = V.centro(zc), V.meia_largura(zc), V.nivel(zc)
+	return {xa = floor(cx - rw) - 2, xb = math.ceil(cx + rw) + 2, y = W + 2, x = floor(cx), z = zc}
+end
+
+local LUGARES = {
+	mirante = function(i)
+		local y = V.MIRANTE.y or 0
+		local dx = ((i - 1) % 3 - 1) * 1.6
+		local dz = (floor((i - 1) / 3) % 3 - 1) * 1.6
+		return {x = V.MIRANTE.x + dx, y = y + 0.5, z = V.MIRANTE.z + dz}, math.pi / 2
+	end,
+	ponte = function(i)
+		local P = ponte()
+		local dx = ((i - 1) % 5 - 2) * 1.5
+		local dz = (floor((i - 1) / 5) % 3 - 1)
+		return {x = P.x + dx, y = P.y + 0.5, z = P.z + dz}, 0
+	end,
+	vila = function(i)
+		local dx = ((i - 1) % 2) * 1.5
+		local dz = floor((i - 1) / 2) % 8 * 1.5
+		return {x = V.RUA_X[1] + dx, y = V.VILA.y + 1.5, z = 24 + dz}, 0
+	end,
+}
+
+local function levar_todos(lugar)
+	local f = LUGARES[lugar]
+	if not f then return false end
+	for i, p in ipairs(core.get_connected_players()) do
+		local pos, yaw = f(i)
+		p:set_pos(pos)
+		p:set_look_horizontal(yaw)
+		p:set_look_vertical(0.15)
+	end
+	A.lugar = lugar
+	return true
+end
+
+----------------------------------------------------------------------
+-- Ferramentas
+----------------------------------------------------------------------
+local BANDEIRAS_POR_COR = 8
+
+local function dar_ferramentas(etapa)
+	for _, p in ipairs(core.get_connected_players()) do
+		local inv = p:get_inventory()
+		inv:set_list("main", {})
+		if etapa == 1 then
+			inv:add_item("main", "vale_paisagem:bandeira_verde " .. BANDEIRAS_POR_COR)
+			inv:add_item("main", "vale_paisagem:bandeira_laranja " .. BANDEIRAS_POR_COR)
+		end
+	end
+end
+
+----------------------------------------------------------------------
+-- Estatística da turma (só números)
+----------------------------------------------------------------------
+local function zerar_numeros()
+	A.num = {
+		bandeiras = {},  -- [elemento] = {certas, erradas}
+		votos = {},      -- [lugar] = {n = 0, c = 0}
+		cheia = nil,     -- {secos = {[lugar] = n}, molhados = {[lugar] = n}}
+	}
+end
+zerar_numeros()
+
+----------------------------------------------------------------------
+-- O que é este ponto do vale?
+----------------------------------------------------------------------
+local E = {
+	rio = {"n", "Rio", "Rio: a água corre sozinha pelo fundo do vale.", "Rio: elemento natural."},
+	mata = {"n", "Mata", "Mata nativa: nasceu sozinha na encosta.", "Vegetação nativa: elemento natural."},
+	mata_ciliar = {"n", "Mata ciliar", "Mata ciliar: mata nativa na beira do rio.",
+		"Mata ciliar: vegetação nativa, elemento natural."},
+	encosta = {"n", "Encosta", "Encosta: é o relevo do vale. A natureza fez.", "Relevo (encosta): elemento natural."},
+	rocha = {"n", "Rocha", "Rocha da encosta: a natureza fez.", "Afloramento rochoso: elemento natural."},
+	margem = {"n", "Margem do rio", "Margem do rio: a natureza fez.", "Margem fluvial: elemento natural."},
+	areia = {"n", "Areia da margem", "Areia da margem: o rio trouxe.", "Sedimento da margem: elemento natural."},
+	pinheiral = {"c", "Pinheiral", "Pinheiral: parece mata, mas foi plantado em fileiras.",
+		"Silvicultura: árvores plantadas em fileiras. É elemento cultural."},
+	lavoura = {"c", "Lavoura", "Lavoura: é verde, mas as pessoas plantaram.", "Lavoura: elemento cultural."},
+	lavoura_margem = {"c", "Lavoura na beira do rio",
+		"Lavoura: as pessoas plantaram até a beira do rio,\nonde antes havia mata.",
+		"Lavoura sobre a faixa de mata ciliar: elemento cultural."},
+	canal = {"c", "Canal da lavoura", "Canal: as pessoas cavaram para levar água à lavoura.",
+		"Canal de irrigação: elemento cultural."},
+	horta = {"c", "Horta", "Horta: as pessoas plantaram.", "Horta: elemento cultural."},
+	pasto = {"c", "Pasto dos animais", "Pasto: é verde, mas as pessoas cercaram e cuidam dele.",
+		"Pastagem: área modificada pela criação de animais. Elemento cultural."},
+	cerca = {"c", "Cerca", "Cerca: as pessoas construíram.", "Cerca: elemento cultural."},
+	bebedouro = {"c", "Bebedouro", "Bebedouro: as pessoas fizeram para os animais beberem.",
+		"Bebedouro: elemento cultural."},
+	feno = {"c", "Feno", "Feno: capim cortado e guardado pelas pessoas.", "Feno: elemento cultural."},
+	estrada = {"c", "Estrada", "Estrada de terra: as pessoas abriram.", "Estrada: elemento cultural."},
+	rua = {"c", "Rua da vila", "Rua da vila: as pessoas abriram.", "Rua: elemento cultural."},
+	casa = {"c", "Casa", "Casa: as pessoas construíram.", "Casa: elemento cultural."},
+	capela = {"c", "Capela", "Capela: as pessoas construíram.", "Capela: elemento cultural."},
+	biblioteca = {"c", "Biblioteca", "Biblioteca: as pessoas construíram.", "Biblioteca: elemento cultural."},
+	vila_chao = {"c", "Chão da vila", "Chão da vila: as pessoas aplainaram o terreno para construir.",
+		"Terreno aplainado da vila: elemento cultural."},
+	ponte = {"c", "Ponte", "Ponte: as pessoas construíram para atravessar o rio.", "Ponte: elemento cultural."},
+	mirante = {"c", "Mirante", "Mirante: as pessoas construíram para olhar o vale.", "Mirante: elemento cultural."},
+	placa = {"c", "Placa", "Placa: as pessoas fizeram.", "Placa: elemento cultural."},
+	poste = {"c", "Poste de luz", "Poste de luz: as pessoas construíram.", "Iluminação: elemento cultural."},
+	clareira = {"c", "Clareira", "Clareira: as pessoas cortaram a mata. Veja os tocos.",
+		"Clareira: desmatamento, modificação feita pela sociedade."},
+}
+A.ELEMENTOS = E
+
+local PREDIOS = {
+	{-59, 12, "casa"}, {-59, 27, "casa"}, {-59, 42, "casa"}, {-43, 27, "casa"}, {-43, 42, "casa"},
+	{-60, 59, "biblioteca"}, {-43, 58, "capela"}, {-43, 9, "horta"},
+}
+
+local function dentro(r, x, z)
+	return r and x >= r.x1 and x <= r.x2 and z >= r.z1 and z <= r.z2
+end
+
+local function grupo(nome, g)
+	return core.get_item_group(nome, g) > 0
+end
+
+-- Devolve a chave de E, "bandeira" ou nil (ponto ambíguo)
+function A.classificar(pos, nome)
+	local x, z = pos.x, pos.z
+	local _, zona, W, _, t = V.perfil(x, z)
+	local extra = V.zona_extra(x, z)
+	local P = ponte()
+	if A.e_bandeira(pos) then return "bandeira" end
+
+	-- plantas baixas valem pelo chão onde estão
+	if nome:find("^mcl_flowers:") or nome == "mcl_core:reeds" then
+		if zona == "varzea" or zona == "barranco" then return "margem" end
+		if zona == "encosta" then return (extra == "clareira") and "clareira" or "encosta" end
+		if dentro(V.PASTO, x, z) or (V.dentro_criacao and V.dentro_criacao(x, z)) then return "pasto" end
+		if zona == "vila" then return "vila_chao" end
+		if t < V.APP then return "mata_ciliar" end
+		return nil
+	end
+	if extra == "pinheiral" and (grupo(nome, "leaves") or grupo(nome, "tree") or nome == "mcl_core:podzol"
+			or nome == "mcl_core:dirt_with_grass") then
+		return "pinheiral"
+	end
+	if nome:find("water") or nome == "vale_paisagem:cheia" then
+		if zona == "rio" then return "rio" end
+		if V.dentro_criacao and V.dentro_criacao(x, z) then return "bebedouro" end
+		if zona == "plano" then return "canal" end
+		return "rio"
+	end
+	if nome:find("^mcl_farming:") then
+		if nome == "mcl_farming:hay_block" then return "feno" end
+		if zona == "vila" then return "horta" end
+		if extra == "margem_nua" then return "lavoura_margem" end
+		return "lavoura"
+	end
+	if nome:find("^mcl_signs:") then return "placa" end
+	if nome:find("lantern") then return (zona == "vila") and "poste" or "ponte" end
+	local na_ponte = x >= P.xa and x <= P.xb and z >= V.ESTRADA_Z[1] - 1 and z <= V.ESTRADA_Z[2] + 1
+		and pos.y >= W - 6
+	local M = V.MIRANTE
+	local no_mirante = abs(x - M.x) <= 6 and abs(z - M.z) <= 4 and pos.y >= (M.y or 0) - 12
+	if na_ponte and not grupo(nome, "leaves") then return "ponte" end
+	if no_mirante and (nome:find("wood") or nome:find("fence") or nome:find("tree_oak")
+			or nome == "mcl_core:grass_path" or nome == "mcl_core:dirt") then
+		return "mirante"
+	end
+	if zona == "vila" or dentro(V.VILA, x, z) then
+		if nome == "mcl_core:grass_path" then return "rua" end
+		if pos.y > V.VILA.y then
+			for _, b in ipairs(PREDIOS) do
+				if abs(x - b[1]) <= 7 and abs(z - b[2]) <= 7 then return b[3] end
+			end
+			if nome:find("fence") or nome:find("lamp") or nome:find("lantern") then return "poste" end
+		end
+		if grupo(nome, "leaves") or grupo(nome, "tree") then return nil end
+		return "vila_chao"
+	end
+	if nome:find("fence") then return "cerca" end
+	if nome == "mcl_core:grass_path" then
+		return (abs(x - V.RUA_X[1]) <= 3) and "rua" or "estrada"
+	end
+	if extra == "clareira" then return "clareira" end
+	if grupo(nome, "leaves") or grupo(nome, "tree") then
+		if zona == "encosta" then return "mata" end
+		if t < V.APP and not extra then return "mata_ciliar" end
+		return "mata"
+	end
+	if dentro(V.PASTO, x, z) or (V.dentro_criacao and V.dentro_criacao(x, z)) then return "pasto" end
+	if nome == "mcl_core:sand" or nome == "mcl_core:gravel" then return "areia" end
+	if nome:find("stone") or nome:find("andesite") or nome:find("granite") or nome:find("diorite") then
+		return "rocha"
+	end
+	if zona == "encosta" then return "encosta" end
+	if zona == "varzea" or zona == "barranco" then
+		if extra == "margem_nua" then return "lavoura_margem" end
+		return "margem"
+	end
+	if zona == "plano" and t < V.APP then return "mata_ciliar" end
+	return nil
+end
+
+----------------------------------------------------------------------
+-- Mira: segue a linha do olhar até 400 m (o alcance normal da mão é 4 m)
+----------------------------------------------------------------------
+function A.mirar(player)
+	local pos = player:get_pos()
+	local olho = vector.offset(pos, 0, player:get_properties().eye_height or 1.5, 0)
+	local dir = player:get_look_dir()
+	local ultimo
+	for i = 4, 1600 do
+		local p = vector.round(vector.add(olho, vector.multiply(dir, i * 0.25)))
+		if not ultimo or not vector.equals(p, ultimo) then
+			ultimo = p
+			local n = core.get_node_or_nil(p)
+			if not n then
+				core.load_area(p)
+				n = core.get_node(p)
+			end
+			if n.name ~= "air" and n.name ~= "ignore" then
+				return p, n.name
+			end
+		end
+	end
+end
+
+----------------------------------------------------------------------
+-- Bandeiras: mastro de cerca e pano de lã 3 × 3, voltado para o mirante
+----------------------------------------------------------------------
+A.trocados = {}   -- [hash] = {name, param2}: tudo o que as bandeiras e a cheia mudaram
+A.mastros = {}    -- lista de {base, pano = {pos...}}
+
+-- lê o bloco mesmo longe dos jogadores (sem isso a leitura dá "ignore")
+local function ler(pos)
+	local n = core.get_node_or_nil(pos)
+	if not n or n.name == "ignore" then
+		core.load_area(pos)
+		n = core.get_node(pos)
+	end
+	return n
+end
+
+local function guardar_e_por(pos, nome)
+	local h = core.hash_node_position(pos)
+	if not A.trocados[h] then
+		local n = ler(pos)
+		if n.name == "ignore" then n = {name = "air", param2 = 0} end
+		A.trocados[h] = {name = n.name, param2 = n.param2}
+	end
+	core.set_node(pos, {name = nome})
+end
+
+function A.e_bandeira(pos)
+	for _, m in ipairs(A.mastros) do
+		if abs(pos.x - m.base.x) <= 1 and abs(pos.z - m.base.z) <= 1 and pos.y >= m.base.y and pos.y <= m.base.y + 6 then
+			return true
+		end
+	end
+	return false
+end
+
+local function livre(pos)
+	local n = ler(pos).name
+	if n == "ignore" then return false end
+	if n == "air" then return true end
+	local def = core.registered_nodes[n]
+	return def and def.buildable_to and not (def.liquidtype and def.liquidtype ~= "none")
+end
+
+local LA = {verde = "mcl_wool:lime", laranja = "mcl_wool:orange"}
+
+local function fincar(pos, cor)
+	-- não finca duas bandeiras quase no mesmo lugar
+	for _, m in ipairs(A.mastros) do
+		if abs(pos.x - m.base.x) <= 2 and abs(pos.z - m.base.z) <= 2 and abs(pos.y - m.base.y) <= 6 then
+			for _, q in ipairs(m.pano) do core.set_node(q, {name = LA[cor]}) end
+			return m
+		end
+	end
+	local base = vector.copy(pos)
+	if not livre(base) then
+		for _ = 1, 40 do
+			base.y = base.y + 1
+			if livre(base) then break end
+		end
+	end
+	local m = {base = vector.copy(base), pano = {}}
+	for dy = 0, 2 do
+		local q = vector.offset(base, 0, dy, 0)
+		if livre(q) then guardar_e_por(q, "mcl_fences:oak_fence") end
+	end
+	-- o pano (3 × 3 m) se abre de norte a sul: quem olha do mirante, a leste,
+	-- vê a bandeira de frente
+	for dy = 3, 5 do
+		for dz = -1, 1 do
+			local q = vector.offset(base, 0, dy, dz)
+			if livre(q) then
+				guardar_e_por(q, LA[cor])
+				table.insert(m.pano, q)
+			end
+		end
+	end
+	table.insert(A.mastros, m)
+	return m
+end
+
+-- Um aluno (ou o teste do professor) aponta uma cor para o ponto pos
+function A.bandeira(player, cor, pos, nome_no)
+	if not pos then
+		retorno(player, tx("vago"))
+		return false
+	end
+	local chave = A.classificar(pos, nome_no)
+	if chave == "bandeira" then
+		retorno(player, "Aí já tem uma bandeira. Escolha outro ponto.")
+		return false
+	end
+	local e = chave and E[chave]
+	if not e then
+		retorno(player, tx("vago"))
+		return false
+	end
+	local certa = (e[1] == "n") == (cor == "verde")
+	local num = A.num.bandeiras[chave] or {0, 0}
+	A.num.bandeiras[chave] = num
+	local explic = (A.serie == "em") and e[4] or e[3]
+	local m = fincar(pos, cor)
+	if certa then
+		num[1] = num[1] + 1
+		retorno(player, tx("certo") .. explic)
+	else
+		num[2] = num[2] + 1
+		retorno(player, explic, 9)
+		-- a bandeira errada troca de cor na frente de todos
+		local cor_certa = (e[1] == "n") and "verde" or "laranja"
+		core.after(1.5, function()
+			for _, q in ipairs(m.pano) do core.set_node(q, {name = LA[cor_certa]}) end
+		end)
+		core.chat_send_all(("Bandeira trocada (%s): %s"):format(e[2], explic:gsub("\n", " ")))
+	end
+	log(("bandeira %s em %s: %s (%s)"):format(cor, core.pos_to_string(pos), chave, certa and "certa" or "errada"))
+	return true, chave, certa
+end
+
+for cor, def in pairs({
+	verde = {desc = "Bandeira verde: a natureza fez", img = "mcl_wool_lime.png"},
+	laranja = {desc = "Bandeira laranja: as pessoas fizeram", img = "wool_orange.png"},
+}) do
+	core.register_craftitem("vale_paisagem:bandeira_" .. cor, {
+		description = def.desc,
+		inventory_image = def.img .. "^[resize:16x16",
+		wield_image = def.img .. "^[resize:16x16",
+		stack_max = 64,
+		groups = {not_in_creative_inventory = 1},
+		on_use = function(itemstack, user)
+			if not user or not user:is_player() then return end
+			if A.etapa ~= 1 then
+				retorno(user, "A bandeira só vale durante a etapa 1.")
+				return
+			end
+			local pos, nome_no = A.mirar(user)
+			local ok = A.bandeira(user, cor, pos, nome_no)
+			if ok then itemstack:take_item(1) end
+			if itemstack:is_empty() then retorno(user, tx("sem_bandeira")) end
+			return itemstack
+		end,
+		on_drop = function(itemstack) return itemstack end,
+	})
+end
+
+----------------------------------------------------------------------
+-- Pergunta "o que predomina" (mirante e vila)
+----------------------------------------------------------------------
+A.pergunta = nil  -- {lugar = "mirante"|"vila", respondeu = {}}
+
+local function lugar_da_pergunta(nome)
+	local p = core.get_player_by_name(nome)
+	if p then
+		local pos = p:get_pos()
+		if dentro({x1 = V.VILA.x1 - 10, x2 = V.VILA.x2 + 10, z1 = V.VILA.z1 - 10, z2 = V.VILA.z2 + 10}, pos.x, pos.z) then
+			return "vila"
+		end
+	end
+	return "mirante"
+end
+
+local function formspec_pergunta()
+	return table.concat({
+		"formspec_version[6]size[11,5.4]",
+		"style_type[label;font_size=*1.4;font=bold]",
+		"label[0.5,0.8;", core.formspec_escape(tx("pergunta")), "]",
+		"style[n;bgcolor=#2E8B57;font_size=*1.3]style[c;bgcolor=#E07B00;font_size=*1.3]",
+		"button_exit[0.5,1.8;4.8,2.2;n;", core.formspec_escape(tx("op_n")), "]",
+		"button_exit[5.7,1.8;4.8,2.2;c;", core.formspec_escape(tx("op_c")), "]",
+		"label[0.5,4.7;", core.formspec_escape("Toque numa das duas respostas."), "]",
+	})
+end
+
+function A.perguntar(lugar)
+	A.pergunta = {lugar = lugar, respondeu = {}}
+	A.num.votos[lugar] = A.num.votos[lugar] or {n = 0, c = 0}
+	for _, p in ipairs(core.get_connected_players()) do
+		core.show_formspec(p:get_player_name(), "vale_paisagem:pergunta", formspec_pergunta())
+	end
+end
+
+function A.votar(player, opcao)
+	local q = A.pergunta
+	if not q then return end
+	local nome = player:get_player_name()
+	if q.respondeu[nome] then return end
+	q.respondeu[nome] = true
+	local v = A.num.votos[q.lugar]
+	v[opcao] = v[opcao] + 1
+	local certa = (q.lugar == "mirante") == (opcao == "n")
+	local chave = "voto_" .. q.lugar .. (certa and "_certo" or "_errado")
+	local txt = tx(chave)
+	if q.lugar == "vila" then txt = txt .. "\n" .. tx("fecho_vila") end
+	retorno(player, txt, 12)
+end
+
+core.register_on_player_receive_fields(function(player, formname, fields)
+	if formname ~= "vale_paisagem:pergunta" then return end
+	if fields.n then A.votar(player, "n") elseif fields.c then A.votar(player, "c") end
+	return true
+end)
+
+----------------------------------------------------------------------
+-- Cheia: a água sobe metro a metro sobre a várzea e o plano
+----------------------------------------------------------------------
+do
+	local rio = core.registered_nodes["mclx_core:river_water_source"]
+	local def = table.copy(rio)
+	def.description = "Água da cheia"
+	def.liquid_range = 0
+	def.liquid_renewable = false
+	def.liquid_alternative_flowing = "vale_paisagem:cheia"
+	def.liquid_alternative_source = "vale_paisagem:cheia"
+	def.groups = table.copy(rio.groups or {})
+	def.groups.not_in_creative_inventory = 1
+	def.drop = ""
+	def.on_construct, def.after_place_node, def.on_place = nil, nil, nil
+	core.register_node("vale_paisagem:cheia", def)
+end
+
+local colunas_cheia  -- lista de {x, z, H, W}, calculada na primeira cheia
+local function preparar_colunas()
+	if colunas_cheia then return end
+	colunas_cheia = {}
+	local AR = V.AREA
+	for z = AR.z1, AR.z2 do
+		for x = AR.x1, AR.x2 do
+			local H, zona, W = V.perfil(x, z)
+			if (zona == "rio" or zona == "varzea" or zona == "barranco" or zona == "plano") and H < W + 4 then
+				table.insert(colunas_cheia, {x, z, H, W})
+			end
+		end
+	end
+	log("colunas sujeitas à cheia: " .. #colunas_cheia)
+end
+
+A.nivel_cheia = 0
+local function cobre(nome)
+	if nome == "air" or nome == "mclx_core:river_water_flowing" then return true end
+	local def = core.registered_nodes[nome]
+	if not def then return false end
+	if def.buildable_to then return true end
+	-- plantas da lavoura e do capim ficam debaixo d'água (e voltam no /baixar)
+	return core.get_item_group(nome, "plant") > 0 or core.get_item_group(nome, "flora") > 0
+end
+
+-- Muda a água no nível k (1 a 4): subir = true põe, false tira
+local function nivel(k, subir)
+	local pos = {x = 0, y = 0, z = 0}
+	local n = 0
+	for _, c in ipairs(colunas_cheia) do
+		local y = c[4] + k
+		if y > c[3] then
+			pos.x, pos.y, pos.z = c[1], y, c[2]
+			local atual = core.get_node_or_nil(pos)
+			if not atual then
+				core.load_area(pos)
+				atual = core.get_node(pos)
+			end
+			if subir then
+				if cobre(atual.name) and not A.e_bandeira(pos) then
+					guardar_e_por(pos, "vale_paisagem:cheia")
+					n = n + 1
+				end
+			elseif atual.name == "vale_paisagem:cheia" then
+				local h = core.hash_node_position(pos)
+				local orig = A.trocados[h]
+				core.set_node(pos, orig or {name = "air"})
+				A.trocados[h] = nil
+				n = n + 1
+			end
+		end
+	end
+	return n
+end
+
+local function onde_esta(pos)
+	local _, zona, _, _, _, d = V.perfil(floor(pos.x + 0.5), floor(pos.z + 0.5))
+	if zona == "rio" then return "no rio" end
+	if zona == "varzea" or zona == "barranco" then return "várzea" end
+	if zona == "plano" then return (d > 0) and "plano leste" or "terraço oeste" end
+	if zona == "vila" then return "vila" end
+	return "encosta"
+end
+
+local function avaliar_cheia()
+	local r = {secos = {}, molhados = {}}
+	for _, p in ipairs(core.get_connected_players()) do
+		local pos = p:get_pos()
+		local nome_no = core.get_node(vector.round(vector.offset(pos, 0, 0.5, 0))).name
+		local molhado = nome_no == "vale_paisagem:cheia" or nome_no:find("water") ~= nil
+		local lugar = onde_esta(pos)
+		local t = molhado and r.molhados or r.secos
+		t[lugar] = (t[lugar] or 0) + 1
+		if molhado then
+			retorno(p, (lugar == "plano leste") and tx("molhado_plano") or tx("molhado"), 15)
+		else
+			retorno(p, tx("seco"), 15)
+		end
+	end
+	A.num.cheia = r
+	local function soma(t)
+		local s, partes = 0, {}
+		for k, v in pairs(t) do s = s + v; table.insert(partes, k .. " " .. v) end
+		table.sort(partes)
+		return s, table.concat(partes, ", ")
+	end
+	local nm, dm = soma(r.molhados)
+	local ns, ds = soma(r.secos)
+	core.chat_send_all(("Na água: %d%s. No seco: %d%s."):format(nm, nm > 0 and (" (" .. dm .. ")") or "",
+		ns, ns > 0 and (" (" .. ds .. ")") or ""))
+end
+
+A.cheia_ocupada = false
+function A.cheia(espera)
+	if A.cheia_ocupada or A.nivel_cheia > 0 then return false, "A água já está alta. Use /baixar." end
+	preparar_colunas()
+	A.cheia_ocupada = true
+	local faltam = espera or 20
+	local function contar()
+		if faltam > 0 then
+			frase_todos(tx("aviso"):format(faltam))
+			faltam = faltam - 1
+			core.after(1, contar)
+			return
+		end
+		frase_todos(tx("subindo"))
+		local function subir()
+			A.nivel_cheia = A.nivel_cheia + 1
+			local n = nivel(A.nivel_cheia, true)
+			log(("cheia: nível +%d m, %d blocos"):format(A.nivel_cheia, n))
+			if A.nivel_cheia < 4 then
+				core.after(3, subir)
+			else
+				core.after(2, function()
+					avaliar_cheia()
+					frase_todos(tx("parou"))
+					A.cheia_ocupada = false
+				end)
+			end
+		end
+		subir()
+	end
+	contar()
+	return true, "Cheia grande: aviso de " .. (espera or 20) .. " s, depois a água sobe 4 m."
+end
+
+function A.baixar(rapido)
+	if A.nivel_cheia == 0 then return false, "A água já está no nível normal." end
+	if A.cheia_ocupada and not rapido then return false, "Espere a água parar de subir." end
+	A.cheia_ocupada = true
+	local function descer()
+		local n = nivel(A.nivel_cheia, false)
+		log(("cheia: baixou do nível %d, %d blocos"):format(A.nivel_cheia, n))
+		A.nivel_cheia = A.nivel_cheia - 1
+		if A.nivel_cheia > 0 then
+			if rapido then descer() else core.after(2, descer) end
+		else
+			A.cheia_ocupada = false
+			if A.etapa == 5 then frase_todos(tx("baixou")) end
+		end
+	end
+	descer()
+	return true, "A água está baixando."
+end
+
+----------------------------------------------------------------------
+-- Painel do professor
+----------------------------------------------------------------------
+function A.painel_texto()
+	local L = {}
+	local function add(s) table.insert(L, s) end
+	add("Etapa aberta: " .. A.etapa .. "   Série: " .. (A.serie == "em" and "EM" or "6º ano"))
+	add("")
+	add("BANDEIRAS (certas / erradas)")
+	local chaves = {}
+	for k in pairs(A.num.bandeiras) do table.insert(chaves, k) end
+	table.sort(chaves, function(a, b) return E[a][2] < E[b][2] end)
+	if #chaves == 0 then add("  nenhuma ainda") end
+	for _, k in ipairs(chaves) do
+		local v = A.num.bandeiras[k]
+		add(("  %s (%s): %d / %d"):format(E[k][2], E[k][1] == "n" and "natural" or "cultural", v[1], v[2]))
+	end
+	add("")
+	add("O QUE PREDOMINA (naturais / culturais)")
+	local algum = false
+	for _, lugar in ipairs({"mirante", "vila"}) do
+		local v = A.num.votos[lugar]
+		if v then
+			algum = true
+			add(("  %s: %d / %d   (resposta: %s)"):format(lugar, v.n, v.c,
+				lugar == "mirante" and "naturais" or "culturais"))
+		end
+	end
+	if not algum then add("  nenhuma pergunta feita") end
+	add("")
+	add("CHEIA")
+	local c = A.num.cheia
+	if not c then
+		add("  ainda não houve cheia")
+	else
+		for _, par in ipairs({{"na água", c.molhados}, {"no seco", c.secos}}) do
+			local partes, s = {}, 0
+			for k, v in pairs(par[2]) do s = s + v; table.insert(partes, k .. ": " .. v) end
+			table.sort(partes)
+			add(("  %s: %d %s"):format(par[1], s, #partes > 0 and ("(" .. table.concat(partes, ", ") .. ")") or ""))
+		end
+	end
+	add("")
+	add("Nenhum nome de aluno é guardado.")
+	return table.concat(L, "\n")
+end
+
+local function mostrar_painel(nome)
+	local fs = "formspec_version[6]size[13,11]" ..
+		"style_type[textarea;font=mono]" ..
+		"textarea[0.5,0.5;12,9.2;;Painel da turma;" .. core.formspec_escape(A.painel_texto()) .. "]" ..
+		"button_exit[4.5,9.9;4,0.9;ok;Fechar]"
+	core.show_formspec(nome, "vale_paisagem:painel", fs)
+end
+
+----------------------------------------------------------------------
+-- Etapas
+----------------------------------------------------------------------
+function A.abrir_etapa(n)
+	A.etapa = n
+	A.pergunta = nil
+	if n == 0 then
+		for _, p in ipairs(core.get_connected_players()) do
+			hud_apagar(p)
+			p:get_inventory():set_list("main", {})
+		end
+		A.frase = ""
+		return true, "Etapas encerradas: passeio livre."
+	elseif n == 1 then
+		levar_todos("mirante")
+		dar_ferramentas(1)
+		frase_todos(tx("e1"))
+		return true, "Etapa 1 aberta: todos no mirante, com 8 bandeiras de cada cor."
+	elseif n == 5 then
+		levar_todos("ponte")
+		dar_ferramentas(5)
+		frase_todos(tx("e5"))
+		return true, "Etapa 5 aberta: todos na ponte. Use /cheia grande."
+	end
+	A.etapa = 0
+	return false, "Na fatia 1 só existem as etapas 1 e 5 (e 0 para encerrar)."
+end
+
+function A.restaurar()
+	if A.nivel_cheia > 0 then A.cheia_ocupada = false; A.baixar(true) end
+	-- água da cheia que tenha ficado de uma sessão anterior (servidor reiniciado
+	-- com a água alta): vira ar
+	preparar_colunas()
+	local pos = {x = 0, y = 0, z = 0}
+	for _, c in ipairs(colunas_cheia) do
+		for k = 1, 4 do
+			pos.x, pos.y, pos.z = c[1], c[4] + k, c[2]
+			local no = core.get_node_or_nil(pos)
+			if not no then core.load_area(pos); no = core.get_node(pos) end
+			if no.name == "vale_paisagem:cheia" then core.set_node(pos, {name = "air"}) end
+		end
+	end
+	local n = 0
+	for h, orig in pairs(A.trocados) do
+		local q = core.get_position_from_hash(h)
+		ler(q)
+		core.set_node(q, orig)
+		n = n + 1
+	end
+	A.trocados, A.mastros = {}, {}
+	zerar_numeros()
+	A.abrir_etapa(0)
+	return true, ("Vale restaurado (%d blocos devolvidos)."):format(n)
+end
+
+-- Se o servidor desligar no meio de uma etapa, bandeiras e água de cheia não
+-- ficam gravadas no mapa: tudo volta ao que era antes.
+core.register_on_shutdown(function()
+	local n = 0
+	for h, orig in pairs(A.trocados) do
+		local q = core.get_position_from_hash(h)
+		ler(q)
+		core.set_node(q, orig)
+		n = n + 1
+	end
+	A.trocados = {}
+	if n > 0 then log(("desligando: %d blocos devolvidos"):format(n)) end
+end)
+
+----------------------------------------------------------------------
+-- Comandos do professor
+----------------------------------------------------------------------
+local function cmd(nome, def)
+	def.privs = def.privs or {professor = true}
+	core.register_chatcommand(nome, def)
+end
+
+cmd("etapa", {
+	params = "<0|1|5>",
+	description = "Abre um trecho da aula para todos (0 encerra)",
+	func = function(_, param)
+		local n = tonumber(param)
+		if not n then return false, "Use /etapa 1, /etapa 5 ou /etapa 0." end
+		return A.abrir_etapa(n)
+	end,
+})
+
+cmd("ir", {
+	params = "<mirante|ponte|vila>",
+	description = "Leva todos a um lugar do vale",
+	func = function(_, param)
+		if not levar_todos(param) then return false, "Lugares: mirante, ponte, vila." end
+		if A.etapa == 1 then
+			frase_todos(param == "vila" and tx("e1_vila") or tx("e1"))
+		end
+		return true, "Todos em: " .. param
+	end,
+})
+
+cmd("reunir", {
+	description = "Leva todos até o professor",
+	func = function(nome)
+		local prof = core.get_player_by_name(nome)
+		if not prof then return false end
+		local base = prof:get_pos()
+		local i = 0
+		for _, p in ipairs(core.get_connected_players()) do
+			if p:get_player_name() ~= nome then
+				i = i + 1
+				local a = i * 0.9
+				p:set_pos({x = base.x + math.cos(a) * 2.5, y = base.y + 0.5, z = base.z + math.sin(a) * 2.5})
+			end
+		end
+		return true, i .. " jogadores trazidos."
+	end,
+})
+
+cmd("perguntar", {
+	description = "Abre para todos a pergunta \"o que predomina\" do lugar onde o professor está",
+	func = function(nome)
+		local lugar = lugar_da_pergunta(nome)
+		A.perguntar(lugar)
+		return true, "Pergunta aberta (" .. lugar .. ")."
+	end,
+})
+
+cmd("cheia", {
+	params = "grande",
+	description = "O rio sobe 4 m depois de um aviso de 20 s",
+	func = function(_, param)
+		if param ~= "grande" then return false, "Na fatia 1 existe só a /cheia grande." end
+		return A.cheia()
+	end,
+})
+
+cmd("baixar", {
+	description = "A água da cheia baixa",
+	func = function() return A.baixar(false) end,
+})
+
+cmd("serie", {
+	params = "<6|em>",
+	description = "Troca os textos da tela (6º ano ou EM)",
+	func = function(_, param)
+		param = (param or ""):lower()
+		if param ~= "6" and param ~= "em" then return false, "Use /serie 6 ou /serie em." end
+		A.serie = param
+		if A.etapa == 1 then frase_todos(A.lugar == "vila" and tx("e1_vila") or tx("e1")) end
+		if A.etapa == 5 and not A.cheia_ocupada then frase_todos(tx("e5")) end
+		return true, "Textos de " .. (param == "em" and "EM" or "6º ano") .. "."
+	end,
+})
+
+cmd("painel", {
+	description = "Mostra os números da turma",
+	func = function(nome)
+		mostrar_painel(nome)
+		return true, A.painel_texto():gsub("\n+", " | ")
+	end,
+})
+
+cmd("restaurar", {
+	description = "Tira as bandeiras, baixa a cheia e zera os números",
+	func = function() return A.restaurar() end,
+})
+
+-- Só para testes e capturas: finca uma bandeira como se o professor tivesse
+-- mirado no ponto x,y,z.
+cmd("teste_bandeira", {
+	params = "<x,y,z> <verde|laranja>",
+	description = "Teste: bandeira num ponto dado",
+	func = function(nome, param)
+		local xs, cor = param:match("^(%S+)%s+(%S+)$")
+		local x, y, z = (xs or ""):match("^([%-%d]+),([%-%d%?]+),([%-%d]+)$")
+		if not x or not LA[cor] then return false, "Use /teste_bandeira x,y,z verde (y = ? acha o topo)" end
+		local pos = {x = tonumber(x), y = tonumber(y) or 0, z = tonumber(z)}
+		core.load_area({x = pos.x, y = -40, z = pos.z}, {x = pos.x, y = 130, z = pos.z})
+		if y == "?" then
+			-- o primeiro bloco de cima para baixo: copa, telhado, água ou chão
+			for yy = 130, -40, -1 do
+				local n = core.get_node({x = pos.x, y = yy, z = pos.z}).name
+				if n ~= "air" and n ~= "ignore" then pos.y = yy break end
+			end
+		end
+		local player = core.get_player_by_name(nome)
+		local ok, chave, certa = A.bandeira(player, cor, pos, core.get_node(pos).name)
+		return true, ("%s -> %s, %s"):format(core.pos_to_string(pos), tostring(chave),
+			ok and (certa and "certa" or "errada") or "não fincou")
+	end,
+})
+
+-- Teste: vota como se fosse o jogador que deu o comando
+cmd("teste_voto", {
+	params = "<n|c>",
+	description = "Teste: responde a pergunta aberta",
+	func = function(nome, param)
+		if not A.pergunta then return false, "Nenhuma pergunta aberta." end
+		A.pergunta.respondeu[nome] = nil
+		core.close_formspec(nome, "vale_paisagem:pergunta")
+		A.votar(core.get_player_by_name(nome), param == "c" and "c" or "n")
+		return true, "Voto registrado: " .. param
+	end,
+})
+
+----------------------------------------------------------------------
+-- Entrada no meio da aula
+----------------------------------------------------------------------
+core.register_on_joinplayer(function(player)
+	if A.etapa > 0 then
+		core.after(1, function()
+			if not player:is_player() then return end
+			hud_criar(player)
+			player:hud_change(huds[player:get_player_name()].frase, "text", A.frase)
+			if A.etapa == 1 then
+				local inv = player:get_inventory()
+				inv:set_list("main", {})
+				inv:add_item("main", "vale_paisagem:bandeira_verde " .. BANDEIRAS_POR_COR)
+				inv:add_item("main", "vale_paisagem:bandeira_laranja " .. BANDEIRAS_POR_COR)
+			end
+		end)
+	end
+end)
+
+core.register_on_leaveplayer(function(player)
+	local nome = player:get_player_name()
+	huds[nome] = nil
+	retorno_vez[nome] = nil
+end)
