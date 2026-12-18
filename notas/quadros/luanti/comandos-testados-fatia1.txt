@@ -1,6 +1,9 @@
-# Comandos testados na fatia 1 (capturas vale-10 a vale-19, 18/12/2026)
-# Gerado por luanti/ferramentas/capturar.ps1 com vistas-fatia1.txt; cada linha: [vista] comando -> resultado
-# /etapa 3 e /cheia pequena falham de propósito: não existem na fatia 1.
+# Comandos testados na fatia 1 (capturas vale-10 a vale-19)
+# Gerado por luanti/ferramentas/capturar.ps1; cada linha: [vista] comando -> resultado
+# vale-10 a vale-16: rodada de 18/12/2026 à tarde, depois dos ajustes (três respostas, placas só com o nome,
+# bandeiras tiradas ao abrir outro trecho, frase da cheia por lugar). A vale-16 saiu com moldura e foi refeita
+# numa segunda rodada (15 e 16), com os mesmos comandos; nela, uma cheia de teste com o jogador na vila deu
+# "Na água: 0. No seco: 1 (vila 1)" e a frase da vila.
 [vale-10-trecho1-bandeiras] /etapa 1 -> ok: Etapa 1 aberta: todos no mirante, com 8 bandeiras de cada cor.
 [vale-10-trecho1-bandeiras] /teste_bandeira 1,?,40 verde -> ok: (1,11,40) -> rio, certa
 [vale-10-trecho1-bandeiras] /teste_bandeira -89,?,97 verde -> ok: (-89,47,97) -> pinheiral, errada
@@ -15,17 +18,22 @@
 [vale-10-trecho1-bandeiras] /teste_bandeira -20,?,30 verde -> ok: (-20,23,30) -> mata_ciliar, certa
 [vale-10-trecho1-bandeiras] /teste_bandeira 60,?,60 verde -> ok: (60,15,60) -> lavoura, errada
 [vale-12-trecho1-pergunta] /perguntar -> ok: Pergunta aberta (mirante).
-[vale-13-trecho1-vila] /teste_voto c -> ok: Voto registrado: c
+[vale-13-trecho1-vila] /teste_voto m -> ok: Voto registrado: m
 [vale-13-trecho1-vila] /ir vila -> ok: Todos em: vila
 [vale-13-trecho1-vila] /perguntar -> ok: Pergunta aberta (vila).
 [vale-13-trecho1-vila] /teste_voto c -> ok: Voto registrado: c
 [vale-14-trecho1-em] /ir mirante -> ok: Todos em: mirante
 [vale-14-trecho1-em] /serie em -> ok: Textos de EM.
 [vale-14-trecho1-em] /teste_bandeira -85,?,101 verde -> ok: (-85,44,101) -> pinheiral, errada
+[vale-14-trecho1-em] /perguntar -> ok: Pergunta aberta (mirante).
+[vale-14-trecho1-em] /teste_voto n -> ok: Voto registrado: n
 [vale-15-trecho5-ponte] /serie 6 -> ok: Textos de 6º ano.
 [vale-15-trecho5-ponte] /etapa 5 -> ok: Etapa 5 aberta: todos na ponte. Use /cheia grande.
 [vale-15-trecho5-ponte] /reunir -> ok: 0 jogadores trazidos.
 [vale-16-trecho5-cheia] /cheia grande -> ok: Cheia grande: aviso de 20 s, depois a água sobe 4 m.
+
+# vale-17 a vale-19: rodada da manhã de 18/12/2026, antes dos ajustes (painel ainda com duas respostas).
+# /etapa 3 e /cheia pequena falham de propósito: não existem na fatia 1.
 [vale-17-painel] /painel -> ok: Etapa aberta: 5   Série: 6º ano | BANDEIRAS (certas / erradas) |   Canal da lavoura (cultural): 1 / 0 |   Casa (cultural): 1 / 0 |   Clareira (cultural): 0 / 1 |   Lavoura (cultural): 0 / 1 |   Lavoura na beira do rio (cultural): 0 / 1 |   Mata (natural): 1 / 0 |   Mata ciliar (natural): 1 / 0 |   Pasto dos animais (cultural): 0 / 1 |   Pinheiral (cultural): 1 / 2 |   Ponte (cultural): 1 / 0 |   Rio (natural): 1 / 0 | O QUE PREDOMINA (naturais / culturais) |   mirante: 0 / 1   (resposta: naturais) |   vila: 0 / 1   (resposta: culturais) | CHEIA |   na água: 0  |   no seco: 1 (encosta: 1) | Nenhum nome de aluno é guardado.
 [vale-18-trecho5-baixou] /baixar -> ok: A água está baixando.
 [vale-19-restaurado] /restaurar -> ok: Vale restaurado (156 blocos devolvidos).

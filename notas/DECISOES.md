@@ -117,3 +117,14 @@ Formato: data · decisão · por quê.
   só rio abaixo da margem sem mata e da clareira, voltando a ficar clara quando o professor encerra a chuva. O
   painel mostra só números da turma, sem nome de aluno e sem registro, nem durante a aula: os alunos são menores e
   a aula é transmitida. O "antes e depois" fica para o 6.2, como `/epoca 1`, para não perder a surpresa.
+- 18/12/2026 · **Ajustes da fatia 1 do Luanti** depois da primeira revisão. A pergunta "o que predomina" passa a
+  ter três respostas (predominam elementos naturais; predominam elementos culturais, humanos; natureza e trabalho
+  humano misturados quase por igual): na vila a certa é "culturais" e no mirante é a mistura, como na conclusão do
+  caderno ("de perto, descubro que quase tudo nela mistura natureza e trabalho humano"). Placas só com o nome do
+  lugar, e a pergunta vai para a frase da tela. Abrir outro trecho tira as bandeiras do anterior. Na cheia, frase
+  própria para quem ficou seco na encosta (está no alto do terreno) e na vila (a vila foi feita no alto, longe das
+  cheias). Os textos e o resumo do pacote do caderno ficam em `notas/caderno/`, nunca em `docs/`; a entrega
+  continua em `luanti/LEIA-ME.md`. · Escolhas com 3 ou 4 opções e distrator forte, regra do pacote do caderno.
+- 18/12/2026 · **Etapa B do Luanti sem a data de 24/01/2027** (servidor no VPS e mod de personagens). As aulas no RS
+  começam em fevereiro: ela vem depois das atividades L1 a L5 e fica pronta e testada uma semana antes da primeira
+  aula de fevereiro. Nada no VPS sem o ok do professor.

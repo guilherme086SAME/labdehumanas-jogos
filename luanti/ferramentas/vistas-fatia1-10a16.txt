@@ -1,0 +1,7 @@
+vale-10-trecho1-bandeiras 102,40,12 -30,16,40 0.37 hud espera=60 cmd=/etapa 1|/teste_bandeira 1,?,40 verde|/teste_bandeira -89,?,97 verde|/teste_bandeira -77,?,105 laranja|/teste_bandeira 38,?,40 laranja|/teste_bandeira 10,?,45 verde|/teste_bandeira -110,?,40 verde|/teste_bandeira -59,?,27 laranja|/teste_bandeira -105,?,-10 verde|/teste_bandeira 1,?,16 laranja|/teste_bandeira -80,?,-20 verde|/teste_bandeira -20,?,30 verde|/teste_bandeira 60,?,60 verde
+vale-11-bandeiras-de-perto -30,62,60 -85,30,100 0.37 hud espera=20
+vale-12-trecho1-pergunta 102,40,12 -30,16,40 0.37 hud espera=8 cmd=/perguntar
+vale-13-trecho1-vila -50,20.5,22 -50,19,60 0.37 hud espera=6 cmd=/teste_voto m|/ir vila|/perguntar|/teste_voto c
+vale-14-trecho1-em 102,40,12 -30,16,40 0.37 hud espera=10 cmd=/ir mirante|/serie em|/teste_bandeira -85,?,101 verde|/perguntar|/teste_voto n
+vale-15-trecho5-ponte 2,36,-4 1,13,18 0.37 hud espera=12 cmd=/serie 6|/etapa 5|/reunir
+vale-16-trecho5-cheia 60,50,-40 -20,12,30 0.37 hud espera=42 cmd=/cheia grande

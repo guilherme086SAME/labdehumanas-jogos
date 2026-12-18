@@ -491,37 +491,39 @@ local function construir_pasto_mirante()
 end
 
 ----------------------------------------------------------------------
--- Placas com perguntas
+-- Placas com o nome do lugar
 ----------------------------------------------------------------------
--- (texto da placa, texto ao apontar, x, z, direção onde fica o leitor)
+-- A placa mostra só o nome (decisão de 18/12/2026). A pergunta de cada lugar
+-- fica guardada em "pergunta" para a frase de tela do trecho que usar o lugar.
+-- (nome do lugar, pergunta, x, z, direção onde fica o leitor)
 V.PLACAS = {}
-local function placa_def(nome, texto, ajuda, x, z, lx, lz)
-	table.insert(V.PLACAS, {nome = nome, texto = texto, ajuda = ajuda, x = x, z = z, lx = lx, lz = lz})
+local function placa_def(nome, texto, pergunta, x, z, lx, lz)
+	table.insert(V.PLACAS, {nome = nome, texto = texto, pergunta = pergunta, x = x, z = z, lx = lx, lz = lz})
 	reservar(x - 2, z - 2, x + 2, z + 2)
 end
 
 local function definir_placas()
 	local M = V.MIRANTE
-	placa_def("mirante", "MIRANTE\nO que é natural e o que é humano?",
-		"Daqui se vê o vale inteiro. O que a natureza fez e o que as pessoas fizeram?",
+	placa_def("mirante", "MIRANTE",
+		"O que é natural e o que é humano?",
 		M.x - 2, M.z - 2, 1, 0)
 	local zc = -8
 	local xc = floor(V.centro(zc) + V.meia_largura(zc) + V.APP + 1)
-	placa_def("mata_ciliar", "MATA CILIAR\nPor que deixar mata na beira do rio?",
-		"A lavoura termina aqui, a 30 m da margem. Para que serve a mata entre a plantação e o rio?",
+	placa_def("mata_ciliar", "MATA CILIAR",
+		"Por que deixar mata na beira do rio?",
 		xc, zc, 1, 0)
-	placa_def("lavoura", "LAVOURA\nPor que a lavoura fica no plano?",
-		"Compare o plano com a encosta. Onde é mais fácil plantar, molhar a terra e colher?",
+	placa_def("lavoura", "LAVOURA",
+		"Por que a lavoura fica no plano?",
 		40, 13, 0, 1)
 	local xp = math.ceil(V.centro(16) + V.meia_largura(16)) + 4
-	placa_def("ponte", "PONTE\nPara onde corre a água? Por quê?",
-		"Olhe o rio dos dois lados da ponte. Para que lado ele desce?",
+	placa_def("ponte", "PONTE",
+		"Para onde corre a água? Por quê?",
 		xp, V.ESTRADA_Z[1] - 2, 0, 1)
-	placa_def("criacao", "CRIAÇÃO\nPor que cercar os animais?",
-		"Vaca, ovelha, porco e galinha foram domesticados. O que eles comem e bebem aqui? O que as pessoas tiram deles?",
+	placa_def("criacao", "CRIAÇÃO",
+		"Por que cercar os animais?",
 		-54, -35, 1, 0)
-	placa_def("vila", "VILA\nPor que perto do rio, mas no alto?",
-		"A vila está num terraço, acima da várzea. O que acontece com a várzea numa cheia?",
+	placa_def("vila", "VILA",
+		"Por que perto do rio, mas no alto?",
 		-40, 19, 0, -1)
 	-- encosta oeste, ao sul da vila
 	local ze = -2
@@ -530,14 +532,14 @@ local function definir_placas()
 		local _, zona, _, s = V.perfil(x, ze)
 		if zona == "encosta" and s >= 5 then xe = x break end
 	end
-	placa_def("encosta", "ENCOSTA\nO que segura o solo aqui?",
-		"A mata desta encosta foi cortada. Compare com a mata ao lado: o que segura o solo numa chuva forte?",
+	placa_def("encosta", "ENCOSTA",
+		"O que segura o solo aqui?",
 		xe or -95, ze, 1, 0)
 	-- cabeceira, ao sul
 	local zn = -96
 	local xn = floor(V.centro(zn) + V.meia_largura(zn) + 3)
-	placa_def("cabeceira", "RIO ACIMA\nDe onde vem a água deste rio?",
-		"Daqui para o sul o vale sobe. Siga a água: ela corre do alto para o ponto mais baixo.",
+	placa_def("cabeceira", "RIO ACIMA",
+		"De onde vem a água deste rio?",
 		xn, zn, 1, 0)
 end
 
@@ -568,7 +570,7 @@ local function colocar_placas()
 		core.set_node(pos, {name = "mcl_signs:standing_sign_oak", param2 = p2})
 		local meta = core.get_meta(pos)
 		meta:set_string("utext", core.serialize(mcl_signs.string_to_ustring(p.texto)))
-		meta:set_string("infotext", p.ajuda)
+		meta:set_string("infotext", p.texto)
 		mcl_signs.update_sign(pos)
 		p.y = y
 		log(("placa %s em %d,%d,%d"):format(p.nome, p.x, y, p.z))

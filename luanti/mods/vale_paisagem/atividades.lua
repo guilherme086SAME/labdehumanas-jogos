@@ -1,5 +1,5 @@
 -- Atividades da aula ao vivo (fatia 1): comandos do professor, trecho 1 (bandeiras
--- e "o que predomina") e trecho 5 (cheia). Página de design:
+-- e "o que predomina", com três respostas) e trecho 5 (cheia). Página de design:
 -- notas/design/luanti-vale-atividades.md
 --
 -- Nada aqui guarda nome de aluno (decisão do professor, 18/12/2026): o painel só
@@ -42,7 +42,7 @@ end
 ----------------------------------------------------------------------
 local T = {
 	["6"] = {
-		e1 = "Finque a bandeira verde no que a natureza fez\ne a laranja no que as pessoas fizeram.",
+		e1 = "O que a natureza fez e o que as pessoas fizeram?\nVerde: a natureza fez. Laranja: as pessoas fizeram.",
 		e1_vila = "Olhe em volta.\nO que predomina aqui?",
 		e5 = "Fique na ponte.\nO rio vai subir: preste atenção ao aviso.",
 		aviso = "O rio vai subir em %d s.\nVá para onde a água não chega!",
@@ -51,21 +51,28 @@ local T = {
 		baixou = "O rio não mudou de lugar. A cheia ocupa a várzea,\ne quem constrói ali sofre com ela.",
 		molhado = "A água chegou até você. Aqui é a várzea:\no rio ocupa essa área nas cheias.",
 		molhado_plano = "A água chegou até você. Este plano é baixo:\nnas cheias grandes, o rio chega aqui.",
-		seco = "Você ficou no seco. A vila foi feita no alto,\nlonge da água das cheias.",
+		seco = "Você ficou no seco: a água da cheia\nnão chegou até este ponto.",
+		seco_encosta = "Você ficou no seco porque está no alto do terreno.\nA água da cheia não sobe a encosta.",
+		seco_vila = "Você ficou no seco. A vila foi feita no alto,\nlonge da água das cheias.",
 		certo = "Certo. ",
 		vago = "Esse ponto não é claro. Mire num rio, numa mata,\nnuma casa, numa lavoura...",
 		sem_bandeira = "Suas bandeiras desta cor acabaram.",
 		pergunta = "Daqui, o que predomina na paisagem?",
-		op_n = "Elementos naturais",
-		op_c = "Elementos culturais",
-		voto_mirante_certo = "Certo. Daqui, quase tudo é mata, rio e encosta:\npaisagem natural.",
-		voto_mirante_errado = "Olhe de novo: a vila e a lavoura são pequenas perto da mata.\nPredominam elementos naturais: paisagem natural.",
-		voto_vila_certo = "Certo. Aqui predominam casas, rua e horta:\npaisagem cultural ou humanizada.",
-		voto_vila_errado = "Olhe em volta: casas, rua, cercas e horta foram feitas\npelas pessoas. Paisagem cultural ou humanizada.",
+		op_n = "Predominam elementos naturais",
+		op_c = "Predominam elementos culturais (humanos)",
+		op_m = "Natureza e trabalho humano misturados quase por igual",
+		toque = "Toque numa das três respostas.",
+		-- mirante: a certa é a mistura (conclusão do caderno, 6.1)
+		voto_mirante_m = "Certo. Daqui se vê mata, rio e encosta, mas também lavoura,\npinheiral, estrada e vila. Natureza e trabalho humano se misturam.",
+		voto_mirante_n = "Olhe de novo: a lavoura, o pinheiral, a estrada e a vila\nforam feitos pelas pessoas. Natureza e trabalho humano se misturam.",
+		voto_mirante_c = "Olhe de novo: a mata, o rio e as encostas ocupam muito da vista.\nNatureza e trabalho humano se misturam.",
+		voto_vila_c = "Certo. Aqui predominam casas, rua, cercas e horta:\npaisagem cultural ou humanizada.",
+		voto_vila_n = "Olhe em volta: casas, rua, cercas e horta foram feitas\npelas pessoas. Predominam elementos culturais.",
+		voto_vila_m = "Daqui quase não se vê a mata nem o rio. Quase tudo em volta\nfoi feito pelas pessoas: predominam elementos culturais.",
 		fecho_vila = "As duas são paisagens. Mudou o que predomina,\nporque mudou o lugar de onde você olha.",
 	},
 	em = {
-		e1 = "Marque com a bandeira verde os elementos naturais\ne com a laranja os culturais (humanizados).",
+		e1 = "O que é elemento natural e o que é cultural?\nVerde: natural. Laranja: cultural (humanizado).",
 		e1_vila = "Observe a paisagem da rua.\nQue elementos predominam?",
 		e5 = "Fique na ponte.\nO rio vai subir: atenção ao aviso.",
 		aviso = "Cheia em %d s.\nProcure um lugar fora do leito maior do rio!",
@@ -74,17 +81,23 @@ local T = {
 		baixou = "A cheia ocupa o leito maior. A ocupação da várzea expõe a população\nàs cheias: processos naturais e decisões sociais se combinam.",
 		molhado = "A água chegou até você: várzea, planície de inundação.\nÉ o leito maior do rio.",
 		molhado_plano = "A água chegou até você: este plano baixo também\nfaz parte do leito maior nas cheias grandes.",
-		seco = "Você ficou fora do leito maior. A vila foi feita no terraço:\na natureza condiciona, a sociedade escolhe.",
+		seco = "Você ficou fora do leito maior:\neste ponto fica acima do nível da cheia.",
+		seco_encosta = "Você ficou fora do leito maior porque está no alto do terreno:\na encosta fica acima do nível que a cheia alcança.",
+		seco_vila = "Você ficou fora do leito maior. A vila foi feita no terraço:\na natureza condiciona, a sociedade escolhe.",
 		certo = "Certo. ",
 		vago = "Ponto ambíguo. Escolha um elemento mais claro\n(rio, mata, casa, lavoura...).",
 		sem_bandeira = "Suas bandeiras desta cor acabaram.",
 		pergunta = "Deste ponto de observação, que elementos predominam?",
-		op_n = "Elementos naturais",
-		op_c = "Elementos culturais",
-		voto_mirante_certo = "Certo. Predominam elementos naturais:\npaisagem natural.",
-		voto_mirante_errado = "A vila e a lavoura ocupam pouco desta vista.\nPredominam elementos naturais: paisagem natural.",
-		voto_vila_certo = "Certo. Predominam elementos culturais:\npaisagem cultural ou humanizada.",
-		voto_vila_errado = "Casas, rua, cercas e horta são elementos culturais.\nAqui a paisagem é cultural ou humanizada.",
+		op_n = "Predominam elementos naturais",
+		op_c = "Predominam elementos culturais (humanizados)",
+		op_m = "Naturais e culturais em proporção parecida",
+		toque = "Toque numa das três respostas.",
+		voto_mirante_m = "Certo. Relevo, rio e mata nativa dividem a vista com lavoura,\nsilvicultura, estrada e vila: natural e cultural se misturam.",
+		voto_mirante_n = "Lavoura, silvicultura, estrada e vila também ocupam a vista.\nNatural e cultural aparecem misturados.",
+		voto_mirante_c = "Relevo, rio e mata nativa ocupam boa parte da vista.\nNatural e cultural aparecem misturados.",
+		voto_vila_c = "Certo. Predominam elementos culturais:\npaisagem cultural ou humanizada.",
+		voto_vila_n = "Casas, rua, cercas e horta são elementos culturais.\nAqui a paisagem é cultural ou humanizada.",
+		voto_vila_m = "Os elementos naturais quase não aparecem deste ponto.\nPredominam os culturais: paisagem cultural ou humanizada.",
 		fecho_vila = "A paisagem é o que se percebe a partir de um ponto de observação:\nmudou o ponto, mudou o que predomina.",
 	},
 }
@@ -429,6 +442,30 @@ local function guardar_e_por(pos, nome)
 	core.set_node(pos, {name = nome})
 end
 
+-- Tira as bandeiras de outros trechos (ao abrir um trecho novo) e devolve os
+-- blocos que estavam no lugar delas.
+local function tirar_bandeiras(menos_trecho)
+	local ficam, n = {}, 0
+	for _, m in ipairs(A.mastros) do
+		if m.trecho == menos_trecho then
+			table.insert(ficam, m)
+		else
+			for _, q in ipairs(m.blocos) do
+				local h = core.hash_node_position(q)
+				local orig = A.trocados[h]
+				if orig then
+					ler(q)
+					core.set_node(q, orig)
+					A.trocados[h] = nil
+				end
+			end
+			n = n + 1
+		end
+	end
+	A.mastros = ficam
+	return n
+end
+
 function A.e_bandeira(pos)
 	for _, m in ipairs(A.mastros) do
 		if abs(pos.x - m.base.x) <= 1 and abs(pos.z - m.base.z) <= 1 and pos.y >= m.base.y and pos.y <= m.base.y + 6 then
@@ -463,10 +500,13 @@ local function fincar(pos, cor)
 			if livre(base) then break end
 		end
 	end
-	local m = {base = vector.copy(base), pano = {}}
+	local m = {base = vector.copy(base), pano = {}, blocos = {}, trecho = A.etapa}
 	for dy = 0, 2 do
 		local q = vector.offset(base, 0, dy, 0)
-		if livre(q) then guardar_e_por(q, "mcl_fences:oak_fence") end
+		if livre(q) then
+			guardar_e_por(q, "mcl_fences:oak_fence")
+			table.insert(m.blocos, q)
+		end
 	end
 	-- o pano (3 × 3 m) se abre de norte a sul: quem olha do mirante, a leste,
 	-- vê a bandeira de frente
@@ -476,6 +516,7 @@ local function fincar(pos, cor)
 			if livre(q) then
 				guardar_e_por(q, LA[cor])
 				table.insert(m.pano, q)
+				table.insert(m.blocos, q)
 			end
 		end
 	end
@@ -551,6 +592,8 @@ end
 -- Pergunta "o que predomina" (mirante e vila)
 ----------------------------------------------------------------------
 A.pergunta = nil  -- {lugar = "mirante"|"vila", respondeu = {}}
+-- n = naturais, c = culturais, m = misturados quase por igual
+A.RESPOSTA = {mirante = "m", vila = "c"}
 
 local function lugar_da_pergunta(nome)
 	local p = core.get_player_by_name(nome)
@@ -565,19 +608,21 @@ end
 
 local function formspec_pergunta()
 	return table.concat({
-		"formspec_version[6]size[11,5.4]",
+		"formspec_version[6]size[12,7.6]",
 		"style_type[label;font_size=*1.4;font=bold]",
 		"label[0.5,0.8;", core.formspec_escape(tx("pergunta")), "]",
-		"style[n;bgcolor=#2E8B57;font_size=*1.3]style[c;bgcolor=#E07B00;font_size=*1.3]",
-		"button_exit[0.5,1.8;4.8,2.2;n;", core.formspec_escape(tx("op_n")), "]",
-		"button_exit[5.7,1.8;4.8,2.2;c;", core.formspec_escape(tx("op_c")), "]",
-		"label[0.5,4.7;", core.formspec_escape("Toque numa das duas respostas."), "]",
+		"style_type[button_exit;font_size=*1.25;textcolor=#FFFFFF]",
+		"style[n;bgcolor=#2E8B57]style[c;bgcolor=#C46A00]style[m;bgcolor=#4F6D8F]",
+		"button_exit[0.5,1.6;11,1.5;n;", core.formspec_escape(tx("op_n")), "]",
+		"button_exit[0.5,3.3;11,1.5;c;", core.formspec_escape(tx("op_c")), "]",
+		"button_exit[0.5,5.0;11,1.5;m;", core.formspec_escape(tx("op_m")), "]",
+		"label[0.5,7.0;", core.formspec_escape(tx("toque")), "]",
 	})
 end
 
 function A.perguntar(lugar)
 	A.pergunta = {lugar = lugar, respondeu = {}}
-	A.num.votos[lugar] = A.num.votos[lugar] or {n = 0, c = 0}
+	A.num.votos[lugar] = A.num.votos[lugar] or {n = 0, c = 0, m = 0}
 	for _, p in ipairs(core.get_connected_players()) do
 		core.show_formspec(p:get_player_name(), "vale_paisagem:pergunta", formspec_pergunta())
 	end
@@ -591,16 +636,16 @@ function A.votar(player, opcao)
 	q.respondeu[nome] = true
 	local v = A.num.votos[q.lugar]
 	v[opcao] = v[opcao] + 1
-	local certa = (q.lugar == "mirante") == (opcao == "n")
-	local chave = "voto_" .. q.lugar .. (certa and "_certo" or "_errado")
-	local txt = tx(chave)
+	local txt = tx("voto_" .. q.lugar .. "_" .. opcao)
 	if q.lugar == "vila" then txt = txt .. "\n" .. tx("fecho_vila") end
 	retorno(player, txt, 12)
 end
 
 core.register_on_player_receive_fields(function(player, formname, fields)
 	if formname ~= "vale_paisagem:pergunta" then return end
-	if fields.n then A.votar(player, "n") elseif fields.c then A.votar(player, "c") end
+	for _, o in ipairs({"n", "c", "m"}) do
+		if fields[o] then A.votar(player, o) break end
+	end
 	return true
 end)
 
@@ -698,6 +743,10 @@ local function avaliar_cheia()
 		t[lugar] = (t[lugar] or 0) + 1
 		if molhado then
 			retorno(p, (lugar == "plano leste") and tx("molhado_plano") or tx("molhado"), 15)
+		elseif lugar == "encosta" then
+			retorno(p, tx("seco_encosta"), 15)
+		elseif lugar == "vila" or lugar == "terraço oeste" then
+			retorno(p, tx("seco_vila"), 15)
 		else
 			retorno(p, tx("seco"), 15)
 		end
@@ -786,14 +835,14 @@ function A.painel_texto()
 		add(("  %s (%s): %d / %d"):format(E[k][2], E[k][1] == "n" and "natural" or "cultural", v[1], v[2]))
 	end
 	add("")
-	add("O QUE PREDOMINA (naturais / culturais)")
+	add("O QUE PREDOMINA (naturais / culturais / misturados)")
 	local algum = false
 	for _, lugar in ipairs({"mirante", "vila"}) do
 		local v = A.num.votos[lugar]
 		if v then
 			algum = true
-			add(("  %s: %d / %d   (resposta: %s)"):format(lugar, v.n, v.c,
-				lugar == "mirante" and "naturais" or "culturais"))
+			add(("  %s: %d / %d / %d   (resposta: %s)"):format(lugar, v.n, v.c, v.m,
+				({n = "naturais", c = "culturais", m = "misturados"})[A.RESPOSTA[lugar]]))
 		end
 	end
 	if not algum then add("  nenhuma pergunta feita") end
@@ -827,6 +876,12 @@ end
 -- Etapas
 ----------------------------------------------------------------------
 function A.abrir_etapa(n)
+	-- abrir outro trecho limpa as bandeiras do anterior; /etapa 0 deixa o vale
+	-- como está, para a turma ainda conversar sobre ele
+	if n == 1 or n == 5 then
+		local tiradas = tirar_bandeiras(n)
+		if tiradas > 0 then log(("etapa %d: %d bandeiras do trecho anterior tiradas"):format(n, tiradas)) end
+	end
 	A.etapa = n
 	A.pergunta = nil
 	if n == 0 then
@@ -1016,13 +1071,14 @@ cmd("teste_bandeira", {
 
 -- Teste: vota como se fosse o jogador que deu o comando
 cmd("teste_voto", {
-	params = "<n|c>",
+	params = "<n|c|m>",
 	description = "Teste: responde a pergunta aberta",
 	func = function(nome, param)
 		if not A.pergunta then return false, "Nenhuma pergunta aberta." end
 		A.pergunta.respondeu[nome] = nil
 		core.close_formspec(nome, "vale_paisagem:pergunta")
-		A.votar(core.get_player_by_name(nome), param == "c" and "c" or "n")
+		if param ~= "n" and param ~= "c" and param ~= "m" then return false, "Use n, c ou m." end
+		A.votar(core.get_player_by_name(nome), param)
 		return true, "Voto registrado: " .. param
 	end,
 })

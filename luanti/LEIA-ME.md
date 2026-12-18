@@ -2,7 +2,8 @@
 
 Mundo do Luanti para a aula de paisagem natural e paisagem humanizada (encontros 6.1 e 6.3). Todo o mapa sai
 do código do mod `mods/vale_paisagem`: ninguém precisa construir nem andar pelo mundo para montá-lo. As
-atividades da aula ao vivo estão descritas na página de design `notas/design/luanti-vale-atividades.md`.
+atividades da aula ao vivo estão descritas na página de design `notas/design/luanti-vale-atividades.md`, e os
+textos do caderno (6.1 e 6.3) e o resumo do pacote da sessão do caderno ficam em `notas/caderno/`.
 
 O vale corre de sul a norte. No Luanti o norte é +Z, como mostram o minimapa e a bússola do jogo (a regra
 "Norte = −Z" do lab vale para o Godot); 1 bloco = 1 metro. O rio desce do sul para o norte pelo fundo do vale.
@@ -14,16 +15,22 @@ duas faixas de 30 m, o vale ficou mais largo que os 128 blocos pedidos: a parte 
 
 ## O que há no mapa
 
-| Lugar | Placa |
-|---|---|
-| Mirante (onde todos nascem), na encosta leste | MIRANTE: O que é natural e o que é humano? |
-| Beira do rio, margem leste | MATA CILIAR: Por que deixar mata na beira do rio? |
-| Lavouras da margem leste | LAVOURA: Por que a lavoura fica no plano? |
-| Ponte da estrada | PONTE: Para onde corre a água? Por quê? |
-| Corredor dos cercados, ao sul da vila | CRIAÇÃO: Por que cercar os animais? |
-| Entrada da vila | VILA: Por que perto do rio, mas no alto? |
-| Encosta oeste | ENCOSTA: O que segura o solo aqui? |
-| Rio acima, ao sul | RIO ACIMA: De onde vem a água deste rio? |
+As placas mostram só o nome do lugar (decisão de 18/12/2026). A pergunta de cada lugar aparece na frase do alto
+da tela, quando um trecho da aula usa aquele lugar; até lá ela fica guardada no código (`decoracao.lua`).
+
+| Lugar | Placa | Pergunta guardada para a frase da tela |
+|---|---|---|
+| Mirante (onde todos nascem), na encosta leste | MIRANTE | O que é natural e o que é humano? |
+| Beira do rio, margem leste | MATA CILIAR | Por que deixar mata na beira do rio? |
+| Lavouras da margem leste | LAVOURA | Por que a lavoura fica no plano? |
+| Ponte da estrada | PONTE | Para onde corre a água? Por quê? |
+| Corredor dos cercados, ao sul da vila | CRIAÇÃO | Por que cercar os animais? |
+| Entrada da vila | VILA | Por que perto do rio, mas no alto? |
+| Encosta oeste | ENCOSTA | O que segura o solo aqui? |
+| Rio acima, ao sul | RIO ACIMA | De onde vem a água deste rio? |
+
+Num mundo criado antes dessa mudança, as placas antigas continuam com a pergunta: gere o mundo de novo com
+`preparar-mundo.ps1 -Recriar`.
 
 Ao sul da vila ficam quatro cercados de criação (porcos, galinhas, vacas e ovelhas), com bebedouro e feno.
 Há ainda o pasto com vacas e ovelhas ao lado do mirante, a estrada com a ponte de madeira e a rua da vila com
@@ -48,33 +55,48 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 
 | Comando | O que faz |
 |---|---|
-| `/etapa 1` | Abre o trecho 1: todos vão ao mirante e recebem 8 bandeiras verdes e 8 laranja. |
-| `/etapa 5` | Abre o trecho 5: todos vão à ponte. |
-| `/etapa 0` | Encerra o trecho aberto (some a frase da tela e as bandeiras do inventário). |
+| `/etapa 1` | Abre o trecho 1: todos vão ao mirante e recebem 8 bandeiras verdes e 8 laranja. Tira as bandeiras de outro trecho. |
+| `/etapa 5` | Abre o trecho 5: todos vão à ponte. Tira as bandeiras do trecho 1. |
+| `/etapa 0` | Encerra o trecho aberto (some a frase da tela e as bandeiras do inventário). As bandeiras fincadas ficam no vale. |
 | `/ir mirante`, `/ir ponte`, `/ir vila` | Leva todos a esse lugar. |
 | `/reunir` | Leva todos até onde o professor está. |
-| `/perguntar` | Abre para todos a pergunta "o que predomina aqui?". Vale para o mirante ou, com o professor na vila, para a vila. |
+| `/perguntar` | Abre para todos a pergunta "o que predomina aqui?", com três respostas. Vale para o mirante ou, com o professor na vila, para a vila. |
 | `/cheia grande` | Aviso de 20 s na tela; depois o rio sobe 1 m a cada 3 s até 4 m e cada aluno vê se ficou na água ou no seco. |
 | `/baixar` | A água da cheia baixa, 1 m a cada 2 s. |
 | `/serie 6`, `/serie em` | Troca os textos da tela entre 6º ano e EM. |
-| `/painel` | Mostra os números da turma: bandeiras certas e erradas por elemento, votos da pergunta e quantos ficaram na água na cheia. |
+| `/painel` | Mostra os números da turma: bandeiras certas e erradas por elemento, votos em cada uma das três respostas e quantos ficaram na água na cheia. |
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
 
 `/teste_bandeira` e `/teste_voto` existem só para o script de captura conferir as atividades sem alunos.
 
 ### Trecho 1: bandeiras e "o que predomina"
 
-Com `/etapa 1`, a frase no alto da tela pede a bandeira verde no que a natureza fez e a laranja no que as
-pessoas fizeram. O aluno mira um ponto do vale (até 400 m) e clica: a bandeira de 3 × 3 m é fincada ali. Se
+Com `/etapa 1`, a frase no alto da tela pergunta "O que a natureza fez e o que as pessoas fizeram?" e diz que a
+bandeira verde vai no que a natureza fez e a laranja no que as pessoas fizeram. O aluno mira um ponto do vale (até 400 m) e clica: a bandeira de 3 × 3 m é fincada ali. Se
 estiver certa, aparece a explicação em amarelo. Se estiver errada, a explicação aparece, a bandeira troca de
 cor na frente de todos depois de 1,5 s e o chat avisa a turma sem dizer quem fincou. Depois, `/perguntar` no
-mirante e de novo na vila: a resposta muda porque o lugar de onde se olha mudou.
+mirante e de novo na vila. A janela tem três respostas: predominam elementos naturais; predominam elementos
+culturais (humanos); natureza e trabalho humano misturados quase por igual. No mirante a certa é a mistura,
+como na conclusão do caderno ("de perto, descubro que quase tudo nela mistura natureza e trabalho humano"). Na
+vila a certa é "culturais". Cada resposta errada tem a sua frase: quem marca "naturais" no mirante lê que a
+lavoura, o pinheiral, a estrada e a vila foram feitos pelas pessoas; quem marca "culturais" lê que a mata, o rio
+e as encostas ocupam muito da vista.
+
+Quando o professor abre outro trecho, as bandeiras do trecho 1 saem do vale e os blocos voltam ao que eram. O
+`/etapa 0` não tira as bandeiras, para a turma ainda poder conversar sobre elas.
 
 ### Trecho 5: a cheia
 
 Com `/etapa 5` todos vão à ponte. `/cheia grande` dá o aviso e a água cobre a várzea e o plano leste (a lavoura
-alaga); a vila, no patamar 5 m acima do rio, fica seca. Quem estiver na água ou no seco recebe a frase do seu
-caso, e o chat mostra só a contagem. `/baixar` devolve tudo ao que era.
+alaga); a vila, no patamar 5 m acima do rio, fica seca. Cada aluno recebe a frase do lugar onde está:
+
+- na várzea: a água chegou, e a várzea é a área que o rio ocupa nas cheias;
+- no plano leste: a água chegou, porque o plano é baixo;
+- na encosta: ficou no seco porque está no alto do terreno;
+- na vila ou no terraço oeste: ficou no seco porque a vila foi feita no alto, longe das cheias;
+- em outro ponto seco: a água não chegou até ali.
+
+O chat mostra só a contagem. `/baixar` devolve tudo ao que era.
 
 ### Nenhum nome guardado
 
@@ -101,6 +123,7 @@ vila, as lavouras e a mata (uns 20 segundos).
 .\luanti\ferramentas\capturar.ps1                                  # vistas.txt, salva em notas\quadros\luanti
 .\luanti\ferramentas\capturar.ps1 -Recriar                         # gera o mundo do zero antes
 .\luanti\ferramentas\capturar.ps1 -Vistas .\luanti\ferramentas\vistas-fatia1.txt   # atividades da fatia 1
+.\luanti\ferramentas\capturar.ps1 -Recriar -Vistas .\luanti\ferramentas\vistas-fatia1-10a16.txt   # só 10 a 16
 ```
 
 O script abre o jogo, põe a câmera em cada ponto do arquivo de vistas e copia a janela do Luanti, sem
@@ -113,6 +136,8 @@ quiser, estas opções:
 
 Cada comando e a resposta dele vão para `comandos_testados.txt`, na pasta do mundo. A lista da fatia 1 está em
 `notas/quadros/luanti/comandos-testados-fatia1.txt` e as fotos em `notas/quadros/luanti/vale-6` a `vale-19`.
+As capturas 10 a 16 foram refeitas depois dos ajustes de 18/12/2026; a 17 (painel) ainda mostra a pergunta com
+duas respostas.
 No fim, o mod desliga o servidor normalmente, para devolver o que as atividades mudaram no mapa.
 
 `ferramentas/mapa.py` desenha a planta vista de cima a partir de `mapa_topo.txt`, que o mod grava quando a

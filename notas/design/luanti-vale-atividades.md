@@ -1,8 +1,9 @@
 # Vale da aula de paisagens no Luanti · página de design das atividades
 
 Situação (18/12/2026): **aprovada pelo professor, com as decisões da seção 7**. A fatia 1 (comandos do professor,
-trechos 1 e 5 e as três mudanças no mapa) está pronta e espera a revisão do professor: capturas `vale-6` a
-`vale-19` e lista de comandos testados em `notas/quadros/luanti/`, instruções em `luanti/LEIA-ME.md`.
+trechos 1 e 5 e as três mudanças no mapa) está pronta, com os seis ajustes pedidos depois da primeira revisão
+(seção 7, "Ajustes"). Espera a aprovação das capturas `vale-10` a `vale-16`, refeitas, antes do trecho 2. Lista de
+comandos testados em `notas/quadros/luanti/`, instruções em `luanti/LEIA-ME.md`.
 
 ## Em cinco frases
 
@@ -35,8 +36,9 @@ nela só as ferramentas da etapa, e o inventário fica fechado para alunos.
 ## 1. O encontro que as atividades complementam
 
 - Encontro: **6.1 Elementos da paisagem** (tópico id 9) com **6.3 O espaço geográfico** (id 2), no 6º ano. No EM, o
-  E2. Fonte: textos do caderno enviados pelo professor em 18/12/2026 (`id09.md` e `id02.md`). Os termos que valem
-  são os desses textos; a página do lab3d serve só de apoio.
+  E2. Fonte: textos do caderno enviados pelo professor em 18/12/2026, guardados em `notas/caderno/` (`id09` e
+  `id02`, com o resumo do pacote da sessão do caderno). Os termos que valem são os desses textos; a página do
+  lab3d serve só de apoio.
 - O que a aula ensina (texto do caderno):
   - 6.1, paisagem: "Paisagem é tudo aquilo que percebemos de um lugar a partir do ponto onde estamos.
     Percebemos a paisagem principalmente pela visão, mas também pelos outros sentidos."
@@ -83,12 +85,12 @@ nela só as ferramentas da etapa, e o inventário fica fechado para alunos.
 | Conceito da aula | O que o aluno faz | O que acontece no mundo | Erro típico que o jogo provoca | Como o jogo mostra o erro | Habilidade / questão |
 |---|---|---|---|---|---|
 | Elementos naturais e culturais | No mirante, recebe duas bandeiras: verde ("a natureza fez") e laranja ("as pessoas fizeram"). Bate num ponto do vale para fincar a bandeira | A bandeira fica ali, visível para a turma e na transmissão. Uma frase diz o que é: "Rio: elemento natural" | 1: fincar a verde na lavoura, no pasto dos cercados ou no pinheiral | A bandeira errada troca de cor na frente de todos, e a frase explica: "Pinheiral: parece mata, mas foi plantado em fileiras." O vale vai se enchendo de verde e laranja lado a lado | EF06GE01; 6.1, exercício 1 e Detetive de erros |
-| Paisagem natural × paisagem cultural ou humanizada (pelo que predomina) | Ainda no mirante, responde na janela: "Daqui, predominam elementos naturais ou culturais?" O professor dá `/ir vila`, e a mesma pergunta aparece na rua da vila | A janela mostra as duas opções. O painel do professor mostra quanto cada opção recebeu | 2: achar que a vila não é paisagem, ou que paisagem natural é a sem nenhuma construção | No mirante, a resposta é "naturais": quase tudo é mata, e a vila aparece pequena. Na rua da vila, "culturais". Frase: "As duas são paisagens. Mudou o que predomina, porque mudou o lugar de onde você olha." | EF06GE01; 6.1, pergunta rápida 1 |
+| Paisagem natural × paisagem cultural ou humanizada (pelo que predomina) | Ainda no mirante, responde na janela: "Daqui, o que predomina na paisagem?" O professor dá `/ir vila`, e a mesma pergunta aparece na rua da vila | A janela mostra três opções: predominam elementos naturais; predominam elementos culturais (humanos); natureza e trabalho humano misturados quase por igual. O painel do professor mostra quanto cada opção recebeu | 2: achar que a vila não é paisagem, ou que paisagem natural é a sem nenhuma construção; e, no mirante, ver só a mata e esquecer a lavoura, o pinheiral, a estrada e a vila | No mirante, a resposta é a mistura, como na conclusão do caderno: "de perto, descubro que quase tudo nela mistura natureza e trabalho humano". Na rua da vila, "culturais". Cada opção errada tem a sua frase. Fecho na vila: "As duas são paisagens. Mudou o que predomina, porque mudou o lugar de onde você olha." | EF06GE01; 6.1, pergunta rápida 1 |
 | Os planos dependem do ponto de vista | No mirante e depois na ponte, bate na capela | A janela diz "daqui, a capela está no segundo plano" e, da ponte, "daqui, a capela está no plano de fundo". Distância medida a partir do aluno | 7: o plano é do objeto | A mesma capela muda de plano quando o aluno muda de lugar; a janela mostra as duas respostas lado a lado | 6.1, pergunta rápida 3 e exercício 2 |
 | A água corre para o lado mais baixo | Na ponte, joga uma folha no rio | A folha desce o rio para o norte, levada pelo mod ao longo do leito (a água do rio é parada, então quem move a folha é o mod). A bússola do jogo mostra a direção | 6: dizer "para o sul" | Antes de jogar, a janela pergunta "Para onde a folha vai?" (Norte / Sul). Quem marcou sul vê a folha ir para o norte e lê: "O rio desce para o lado mais baixo. Aqui, o norte é mais baixo." | 6.3, "o relevo influencia" |
 | A lavoura fica no plano | Recebe 3 sacos de milho e planta onde quiser: várzea, plano ou encosta | O milho brota na hora. O `/chuva` do professor traz uma cheia de 2 m, que cobre só a várzea: o milho da várzea fica debaixo d'água, o da clareira desce com a terra, o do plano fica | 3: plantar na beira do rio | O milho da várzea some sob a água, com a frase "A várzea alaga nas cheias." O painel conta quantos sacos a turma perdeu em cada lugar | 6.3, "o relevo e o clima influenciam onde e como se vive" |
 | A mata segura o solo na encosta e na margem | Recebe mudas nativas e planta na clareira da encosta ou na margem sem mata ciliar | Na `/chuva`, a terra da clareira e do barranco sem mata desliza até o rio; onde há muda, fica. Rio abaixo desses dois pontos, a água fica barrenta até o professor encerrar a chuva | 5: plantar milho na clareira, que "estava vazia" | A terra cai na frente de todos e a água barrenta desce até a ponte. A margem com mata, ao lado, continua firme e com água clara | 6.3; EM: APP e Código Florestal |
-| Quem ocupa a várzea sofre com as cheias | O professor dá `/cheia grande` com aviso de 20 s: "O rio vai subir. Vá para onde a água não chega" | A água sobe 4 m e cobre a várzea (1 m acima do rio) e o plano leste (3 m). O terraço oeste, onde está a vila, fica 5 m acima do rio e não alaga | 4: ficar na várzea ou no plano leste, planos e mais perto da ponte que a vila | Quem ficou na água lê: "A água chegou até você. Aqui é a várzea: o rio ocupa essa área nas cheias." Depois que a água baixa, a frase do alto diz: "O rio não mudou de lugar. A cheia ocupa a várzea, e quem constrói ali sofre com ela." | 6.3, pergunta rápida 2; EM, ocupação da várzea |
+| Quem ocupa a várzea sofre com as cheias | O professor dá `/cheia grande` com aviso de 20 s: "O rio vai subir. Vá para onde a água não chega" | A água sobe 4 m e cobre a várzea (1 m acima do rio) e o plano leste (3 m). O terraço oeste, onde está a vila, fica 5 m acima do rio e não alaga | 4: ficar na várzea ou no plano leste, planos e mais perto da ponte que a vila | Quem ficou na água lê: "A água chegou até você. Aqui é a várzea: o rio ocupa essa área nas cheias." Quem ficou na encosta lê que está seco porque está no alto do terreno; quem ficou na vila, que a vila foi feita no alto, longe das cheias. Depois que a água baixa, a frase do alto diz: "O rio não mudou de lugar. A cheia ocupa a várzea, e quem constrói ali sofre com ela." | 6.3, pergunta rápida 2; EM, ocupação da várzea |
 
 Testes de validação:
 
@@ -132,7 +134,8 @@ trecho.
 
 Comandos do professor (só quem tem o privilégio `professor`):
 
-- `/etapa N`: abre o trecho N para todos; `/etapa 0` encerra e devolve o vale ao passeio livre.
+- `/etapa N`: abre o trecho N para todos e tira as bandeiras de outro trecho; `/etapa 0` encerra e devolve o vale
+  ao passeio livre, com as bandeiras ainda fincadas.
 - `/ir mirante|ponte|vila`: leva todos a esse lugar.
 - `/reunir`: leva todos até o professor.
 - `/cheia grande` e `/baixar`: a água sobe e desce.
@@ -159,6 +162,8 @@ Alunos sem o privilégio não constroem nem quebram blocos; só usam as ferramen
   de textura `^[colorize`), aprovada pelo professor com três condições: a cor muda só rio abaixo da margem sem
   mata e da clareira; volta a ficar clara quando o professor encerra a chuva; a terra caindo no rio continua
   aparecendo, porque é ela que explica a cor.
+- Placas: só o nome do lugar (MIRANTE, PONTE, VILA...). A pergunta de cada lugar vai para a frase do alto da
+  tela no trecho que usa aquele lugar.
 - Bandeiras: estandartes do próprio Mineclonia (`mcl_banners`) ou blocos de lã verde e laranja num mastro de
   cerca, o que aparecer melhor de longe nas capturas.
 - Sons (trechos seguintes): os do lab3d (BigSoundBank, CC0), convertidos para OGG.
@@ -172,8 +177,12 @@ Mesmos trechos e mesmas ações. Muda o texto, escolhido pelo professor com `/se
 |---|---|---|
 | Bandeiras | "A natureza fez" / "As pessoas fizeram" | "Elemento natural" / "Elemento cultural (humanizado)" |
 | Pinheiral | "Parece mata, mas foi plantado em fileiras." | "Silvicultura: árvores plantadas em fileiras. É elemento cultural." |
-| O que predomina | "Daqui, a natureza fez quase tudo: paisagem natural." | "Predominam elementos naturais: paisagem natural. Na vila, paisagem cultural ou humanizada." |
-| Cheia | "Aqui é a várzea: o rio ocupa essa área nas cheias." | "A cheia ocupa o leito maior. A ocupação da várzea expõe a população às cheias: processos naturais e decisões sociais se combinam." |
+| Opções de "o que predomina" | "Predominam elementos naturais" / "Predominam elementos culturais (humanos)" / "Natureza e trabalho humano misturados quase por igual" | "Predominam elementos naturais" / "Predominam elementos culturais (humanizados)" / "Naturais e culturais em proporção parecida" |
+| Mirante, resposta certa | "Daqui se vê mata, rio e encosta, mas também lavoura, pinheiral, estrada e vila. Natureza e trabalho humano se misturam." | "Relevo, rio e mata nativa dividem a vista com lavoura, silvicultura, estrada e vila: natural e cultural se misturam." |
+| Vila, resposta certa | "Aqui predominam casas, rua, cercas e horta: paisagem cultural ou humanizada." | "Predominam elementos culturais: paisagem cultural ou humanizada." |
+| Cheia, na água | "Aqui é a várzea: o rio ocupa essa área nas cheias." | "A cheia ocupa o leito maior. A ocupação da várzea expõe a população às cheias: processos naturais e decisões sociais se combinam." |
+| Cheia, seco na encosta | "Você ficou no seco porque está no alto do terreno. A água da cheia não sobe a encosta." | "Você ficou fora do leito maior porque está no alto do terreno: a encosta fica acima do nível que a cheia alcança." |
+| Cheia, seco na vila | "Você ficou no seco. A vila foi feita no alto, longe da água das cheias." | "Você ficou fora do leito maior. A vila foi feita no terraço: a natureza condiciona, a sociedade escolhe." |
 | Depois da cheia | "O rio não mudou de lugar. Quem constrói na beira do rio sofre com as cheias." | "A natureza condiciona possibilidades, mas as respostas dependem da história: a vila foi feita no terraço." |
 
 ## 6. Uso na aula, aparelhos e peso
@@ -203,5 +212,19 @@ Mesmos trechos e mesmas ações. Muda o texto, escolhido pelo professor com `/se
 5. **Painel:** só números da turma, nenhum nome, nem durante a aula.
 6. **Antes e depois:** fica para o 6.2, como `/epoca 1` da linha do tempo do vale.
 
-Pendentes: outros biomas e animais nativos (fora desta página) e a etapa B (servidor no VPS e mod de personagem),
-que só começa com o ok do professor.
+### Ajustes depois da primeira revisão da fatia 1 (18/12/2026)
+
+1. Nada em `docs/`: os textos e o resumo do pacote do caderno ficam em `notas/caderno/`, e a entrega continua em
+   `luanti/LEIA-ME.md`.
+2. "O que predomina" tem três opções: predominam elementos naturais; predominam elementos culturais (humanos);
+   natureza e trabalho humano misturados quase por igual. Na vila a certa é "culturais"; no mirante, a mistura,
+   que é a conclusão do caderno para o P-6.1-L1. Cada opção errada tem a sua frase de retorno.
+3. As placas mostram só o nome do lugar; a pergunta vai para a frase da atividade na tela.
+4. Abrir outro trecho tira as bandeiras do trecho anterior.
+5. Na cheia, quem ficou seco na encosta lê que está no alto do terreno, e quem ficou na vila lê que a vila foi feita
+   no alto, longe das cheias.
+6. A etapa B (servidor no VPS e mod de personagens) não tem mais a data de 24/01/2027. Ela vem depois das
+   atividades do Luanti (L1 a L5) e fica pronta e testada uma semana antes da primeira aula de fevereiro.
+
+Pendentes: outros biomas e animais nativos (fora desta página) e a etapa B, que só começa com o ok do professor e
+segue o prazo do item 6.
