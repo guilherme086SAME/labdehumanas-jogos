@@ -64,7 +64,7 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/cheia grande` | Aviso de 20 s na tela; depois o rio sobe 1 m a cada 3 s até 4 m e cada aluno vê se ficou na água ou no seco. |
 | `/baixar` | A água da cheia baixa, 1 m a cada 2 s. |
 | `/serie 6`, `/serie em` | Troca os textos da tela entre 6º ano e EM. |
-| `/painel` | Mostra os números da turma: bandeiras certas e erradas por elemento, votos em cada uma das três respostas e quantos ficaram na água na cheia e, no roteiro do mirante, as batidas de cada parada. |
+| `/painel` | Mostra os números da turma: bandeiras certas e erradas por elemento, votos em cada uma das três respostas e quantos ficaram na água na cheia e, no roteiro do mirante, os cliques de cada parada. |
 | `/parada 1`, `/parada 2`, `/parada 3` | Roteiro do mirante (P-6.1-L1): todos vão ao mirante, recebem a luneta e leem o pedido da parada (primeiro plano, segundo plano, plano de fundo). Tira as bandeiras de outro trecho. |
 | `/parada fim` | Mostra a conclusão do caderno para o roteiro. |
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
@@ -103,7 +103,7 @@ Quando o professor abre outro trecho, as bandeiras do trecho 1 saem do vale e os
 
 `/parada 1` leva todos ao mirante e dá a luneta. A frase da tela pede uma coisa por parada: o que está mais perto,
 o que está a uma distância intermediária e, na parada 3, o que está mais longe, olhando antes de perto com a
-luneta. O aluno bate com a luneta (botão esquerdo) num ponto do vale, e a linha amarela diz o nome, a distância
+luneta. O aluno mira a luneta num ponto do vale e clica (botão esquerdo), e a linha amarela diz o nome, a distância
 e o plano: "Rio: 107 m de você. Fica no segundo plano." Embaixo vem a frase de natural ou cultural, a mesma das
 bandeiras. O botão direito aproxima e afasta a vista. Neste vale, o primeiro plano vai até 60 m do mirante e o
 segundo até 180 m; perto dessas divisas (10 m para cada lado), vale qualquer dos dois. `/parada fim` mostra a

@@ -72,9 +72,9 @@ local T = {
 		voto_vila_m = "Daqui quase não se vê a mata nem o rio. Quase tudo em volta\nfoi feito pelas pessoas: predominam elementos culturais.",
 		fecho_vila = "As duas são paisagens. Mudou o que predomina,\nporque mudou o lugar de onde você olha.",
 		-- roteiro do mirante (P-6.1-L1)
-		p1 = "Parada 1 de 3 · Primeiro plano\nBata com a luneta no que está mais perto de você.",
-		p2 = "Parada 2 de 3 · Segundo plano\nBata no que está a uma distância intermediária.",
-		p3 = "Parada 3 de 3 · Plano de fundo\nOlhe de perto com a luneta e bata no que está mais longe.",
+		p1 = "Parada 1 de 3 · Primeiro plano\nMire com a luneta no que está mais perto de você e clique.",
+		p2 = "Parada 2 de 3 · Segundo plano\nMire no que está a uma distância intermediária e clique.",
+		p3 = "Parada 3 de 3 · Plano de fundo\nOlhe de perto com a luneta, mire no que está mais longe e clique.",
 		-- conclusão do P-6.1-L1, nas palavras do caderno
 		pfim = "Do mirante, a paisagem se divide em primeiro plano,\n"
 			.. "segundo plano e plano de fundo; de perto, descubro que\n"
@@ -672,7 +672,7 @@ function A.zoom_trocar(player)
 	end
 end
 
--- O aluno (ou o teste) bate com a luneta no ponto pos
+-- O aluno (ou o teste) mira a luneta no ponto pos e clica
 function A.luneta(player, pos, nome_no)
 	if A.etapa ~= A.ROTEIRO then
 		retorno(player, tx("sem_roteiro"))
@@ -714,7 +714,7 @@ function A.luneta(player, pos, nome_no)
 end
 
 core.register_craftitem("vale_paisagem:luneta", {
-	description = "Luneta: bata num ponto do vale; o botão direito aproxima a vista",
+	description = "Luneta: mire num ponto do vale e clique; o botão direito aproxima a vista",
 	inventory_image = "mcl_spyglass.png",
 	wield_image = "mcl_spyglass.png",
 	stack_max = 1,
@@ -1269,7 +1269,7 @@ cmd("teste_bandeira", {
 	end,
 })
 
--- Só para testes e capturas: bate com a luneta no ponto x,y,z (y = ? acha o
+-- Só para testes e capturas: clica com a luneta no ponto x,y,z (y = ? acha o
 -- topo), a partir de onde o jogador do comando está.
 cmd("teste_luneta", {
 	params = "<x,y,z>",

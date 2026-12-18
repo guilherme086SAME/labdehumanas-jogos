@@ -86,10 +86,10 @@ nela só as ferramentas da etapa, e o inventário fica fechado para alunos.
 
 | Conceito da aula | O que o aluno faz | O que acontece no mundo | Erro típico que o jogo provoca | Como o jogo mostra o erro | Habilidade / questão |
 |---|---|---|---|---|---|
-| Elementos naturais e culturais | No mirante, recebe duas bandeiras: verde ("a natureza fez") e laranja ("as pessoas fizeram"). Bate num ponto do vale para fincar a bandeira | A bandeira fica ali, visível para a turma e na transmissão. Uma frase diz o que é: "Rio: elemento natural" | 1: fincar a verde na lavoura, no pasto dos cercados ou no pinheiral | A bandeira errada troca de cor na frente de todos, e a frase explica: "Pinheiral: parece mata, mas foi plantado em fileiras." O vale vai se enchendo de verde e laranja lado a lado | EF06GE01; 6.1, exercício 1 e Detetive de erros |
+| Elementos naturais e culturais | No mirante, recebe duas bandeiras: verde ("a natureza fez") e laranja ("as pessoas fizeram"). Mira um ponto do vale e clica para fincar a bandeira | A bandeira fica ali, visível para a turma e na transmissão. Uma frase diz o que é: "Rio: elemento natural" | 1: fincar a verde na lavoura, no pasto dos cercados ou no pinheiral | A bandeira errada troca de cor na frente de todos, e a frase explica: "Pinheiral: parece mata, mas foi plantado em fileiras." O vale vai se enchendo de verde e laranja lado a lado | EF06GE01; 6.1, exercício 1 e Detetive de erros |
 | Paisagem natural × paisagem cultural ou humanizada (pelo que predomina) | Ainda no mirante, responde na janela: "Daqui, o que predomina na paisagem?" O professor dá `/ir vila`, e a mesma pergunta aparece na rua da vila | A janela mostra três opções: predominam elementos naturais; predominam elementos culturais (humanos); natureza e trabalho humano misturados quase por igual. O painel do professor mostra quanto cada opção recebeu | 2: achar que a vila não é paisagem, ou que paisagem natural é a sem nenhuma construção; e, no mirante, ver só a mata e esquecer a lavoura, o pinheiral, a estrada e a vila | No mirante, a resposta é a mistura, como na conclusão do caderno: "de perto, descubro que quase tudo nela mistura natureza e trabalho humano". Na rua da vila, "culturais". Cada opção errada tem a sua frase. Fecho na vila: "As duas são paisagens. Mudou o que predomina, porque mudou o lugar de onde você olha." | EF06GE01; 6.1, pergunta rápida 1 |
-| Os planos dependem do ponto de vista | No mirante e depois na ponte, bate na capela | A janela diz "daqui, a capela está no segundo plano" e, da ponte, "daqui, a capela está no plano de fundo". Distância medida a partir do aluno | 7: o plano é do objeto | A mesma capela muda de plano quando o aluno muda de lugar; a janela mostra as duas respostas lado a lado | 6.1, pergunta rápida 3 e exercício 2 |
-| Primeiro plano, segundo plano e plano de fundo (P-6.1-L1) | No mirante, em três paradas, bate com a luneta no que está perto, no meio e longe; na parada 3, aproxima a vista com a luneta antes de bater | A frase diz o nome do lugar, a distância em metros e o plano: "Rio: 107 m de você. Fica no segundo plano." No fim, a conclusão do caderno | 7: o plano é do objeto; e, na parada 3, chamar o pinheiral do fundo de mata | Quem bate fora do plano da parada lê a distância e o plano certo, e o pedido de novo ("Nesta parada, procure algo no segundo plano"). De perto, a luneta mostra as fileiras do pinheiral, e a frase de natural e cultural aparece junto | EF06GE01; 6.1, cena "Os planos" e passo a passo de descrever uma paisagem |
+| Os planos dependem do ponto de vista | No mirante e depois na ponte, mira a capela e clica | A janela diz "daqui, a capela está no segundo plano" e, da ponte, "daqui, a capela está no plano de fundo". Distância medida a partir do aluno | 7: o plano é do objeto | A mesma capela muda de plano quando o aluno muda de lugar; a janela mostra as duas respostas lado a lado | 6.1, pergunta rápida 3 e exercício 2 |
+| Primeiro plano, segundo plano e plano de fundo (P-6.1-L1) | No mirante, em três paradas, mira a luneta no que está perto, no meio e longe; na parada 3, aproxima a vista com a luneta antes de clicar | A frase diz o nome do lugar, a distância em metros e o plano: "Rio: 107 m de você. Fica no segundo plano." No fim, a conclusão do caderno | 7: o plano é do objeto; e, na parada 3, chamar o pinheiral do fundo de mata | Quem clica fora do plano da parada lê a distância e o plano certo, e o pedido de novo ("Nesta parada, procure algo no segundo plano"). De perto, a luneta mostra as fileiras do pinheiral, e a frase de natural e cultural aparece junto | EF06GE01; 6.1, cena "Os planos" e passo a passo de descrever uma paisagem |
 | A água corre para o lado mais baixo | Na ponte, joga uma folha no rio | A folha desce o rio para o norte, levada pelo mod ao longo do leito (a água do rio é parada, então quem move a folha é o mod). A bússola do jogo mostra a direção | 6: dizer "para o sul" | Antes de jogar, a janela pergunta "Para onde a folha vai?" (Norte / Sul). Quem marcou sul vê a folha ir para o norte e lê: "O rio desce para o lado mais baixo. Aqui, o norte é mais baixo." | 6.3, "o relevo influencia" |
 | A lavoura fica no plano | Recebe 3 sacos de milho e planta onde quiser: várzea, plano ou encosta | O milho brota na hora. O `/chuva` do professor traz uma cheia de 2 m, que cobre só a várzea: o milho da várzea fica debaixo d'água, o da clareira desce com a terra, o do plano fica | 3: plantar na beira do rio | O milho da várzea some sob a água, com a frase "A várzea alaga nas cheias." O painel conta quantos sacos a turma perdeu em cada lugar | 6.3, "o relevo e o clima influenciam onde e como se vive" |
 | A mata segura o solo na encosta e na margem | Recebe mudas nativas e planta na clareira da encosta ou na margem sem mata ciliar | Na `/chuva`, a terra da clareira e do barranco sem mata desliza até o rio; onde há muda, fica. Rio abaixo desses dois pontos, a água fica barrenta até o professor encerrar a chuva | 5: plantar milho na clareira, que "estava vazia" | A terra cai na frente de todos e a água barrenta desce até a ponte. A margem com mata, ao lado, continua firme e com água clara | 6.3; EM: APP e Código Florestal |
@@ -129,7 +129,7 @@ ferramenta nova por trecho.
 | 3. Onde plantar | Plano leste, várzea, clareira | Milho (3 sacos) | `/chuva` | 6 a 8 min |
 | 4. A mata que segura o solo | Clareira e margem sem mata | Mudas nativas | `/chuva` de novo | 5 a 7 min |
 | 5. Onde morar | Ponte | Correr para o seco | `/cheia grande` | 4 a 5 min |
-| Extra. Os planos | Mirante e ponte | Bater na capela dos dois lugares | nenhum | 3 min |
+| Extra. Os planos | Mirante e ponte | Clicar na capela dos dois lugares | nenhum | 3 min |
 | Roteiro do mirante (P-6.1-L1) | Mirante | Luneta: um elemento por plano | `/parada 1`, `2`, `3`, `fim` | 6 a 8 min |
 
 **Fatia 1** (aprovada em 18/12/2026): o sistema de etapas, os comandos do professor, o trecho 1, o trecho 5 e as
@@ -197,7 +197,7 @@ Mesmos trechos e mesmas ações. Muda o texto, escolhido pelo professor com `/se
   usa iPhone assiste e responde em voz alta; por isso cada resultado aparece no mundo, grande, e não só na tela de
   quem agiu.
 - Android: as janelas de resposta (formspecs do Luanti) funcionam por toque, com botões de pelo menos 48 px. A
-  bandeira se finca com o mesmo gesto de bater num bloco. A conferir num aparelho real antes da aula.
+  bandeira se finca com o mesmo toque que quebra um bloco. A conferir num aparelho real antes da aula.
 - Duração: 3 a 8 minutos por trecho; o professor usa um ou dois trechos por aula.
 - Peso: o mod tem poucos kB de Lua. Os sons dos trechos seguintes somam cerca de 1 MB.
 - **Sem registro de nomes** (decisão de 18/12/2026): os alunos são menores de idade e a aula é transmitida. O mod
@@ -235,7 +235,7 @@ Mesmos trechos e mesmas ações. Muda o texto, escolhido pelo professor com `/se
 ### Roteiro do mirante (P-6.1-L1, 18/12/2026)
 
 Três paradas no mirante, na ordem da cena "Os planos" do caderno. Cada parada pede um elemento, e a luneta mede a
-distância do olho do aluno até o ponto em que ele bateu:
+distância do olho do aluno até o ponto em que ele clicou:
 
 1. Primeiro plano, "o que está mais perto de você": até 60 m (pasto, cerca, mata do mirante).
 2. Segundo plano, "a uma distância intermediária": de 60 a 180 m (rio e ponte, capela e vila). A lavoura leste
@@ -245,11 +245,11 @@ distância do olho do aluno até o ponto em que ele bateu:
 
 Os limites de 60 e 180 m são deste vale, medidos do mirante (registro de 18/12/2026 no `notas/DECISOES.md`); o
 caderno define os planos só por perto, meio e longe. Perto de uma divisa (10 m para cada lado), vale qualquer dos
-dois planos, para não cobrar do aluno uma diferença que o olho não vê. A batida também diz se o elemento é natural
+dois planos, para não cobrar do aluno uma diferença que o olho não vê. O clique também diz se o elemento é natural
 ou cultural, como no trecho 1. Fora do plano, a frase dá a distância, o plano certo e repete o pedido. O `fim`
 mostra a conclusão do caderno: "Do mirante, a paisagem se divide em primeiro plano, segundo plano e plano de fundo;
 de perto, descubro que quase tudo nela mistura natureza e trabalho humano." O painel conta, por parada, quantas
-batidas caíram no plano pedido e quantas em elemento natural ou cultural, sem nome.
+cliques caíram no plano pedido e quantas em elemento natural ou cultural, sem nome.
 
 Pendentes: outros biomas e animais nativos (fora desta página) e a etapa B, que só começa com o ok do professor e
 segue o prazo do item 6.

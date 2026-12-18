@@ -144,8 +144,8 @@ Formato: data · decisão · por quê.
      mirante, o cliente precisa de alcance de visão de 300 m ou mais, senão a turma vê o plano de fundo pela
      transmissão do professor. Falta conferir o padrão do Android num aparelho real.
 - 18/12/2026 · **Roteiro do mirante (P-6.1-L1)**. `/parada 1`, `2`, `3` e `fim` levam a turma ao mirante e dão
-  a luneta, que mede a distância do que o aluno bate e diz em que plano fica. Limites deste vale: primeiro plano
+  a luneta, que mede a distância do ponto em que o aluno clica e diz em que plano fica. Limites deste vale: primeiro plano
   até 60 m, segundo plano até 180 m, plano de fundo além disso, com 10 m de folga nas divisas (perto de uma divisa,
   vale qualquer dos dois planos). Na parada 3 a luneta aproxima a vista (botão direito): o pinheiral do fundo,
   visto de perto, mostra as fileiras plantadas, e a conclusão do caderno fecha o roteiro. O painel conta, por
-  parada, quantos acertaram o plano e quantos bateram em natural ou cultural.
+  parada, quantos acertaram o plano e quantos clicaram em natural ou cultural.
