@@ -128,3 +128,24 @@ Formato: data · decisão · por quê.
 - 18/12/2026 · **Etapa B do Luanti sem a data de 24/01/2027** (servidor no VPS e mod de personagens). As aulas no RS
   começam em fevereiro: ela vem depois das atividades L1 a L5 e fica pronta e testada uma semana antes da primeira
   aula de fevereiro. Nada no VPS sem o ok do professor.
+- 18/12/2026 · **Os quatro testes do pacote do caderno, no Luanti 5.18.1 com Mineclonia** (comandos em
+  `luanti/mods/vale_paisagem/testes.lua`, fotos `notas/quadros/luanti/teste-*.png`).
+  1. Sol ao norte ao meio-dia: `body_orbit_tilt` **positivo**. Com +30, às 12h o Sol aparece olhando para o
+     norte e não aparece olhando para o sul; com −30 é o contrário. O valor continua valendo depois que o clima
+     do Mineclonia redesenha o céu (conferido 30 s depois) e aparece também com sombras, luz volumétrica e bloom
+     desligados, como num computador fraco. Proposta para o L6: 30°, perto da latitude do RS (cerca de 30° S).
+  2. Minimapa: o Mineclonia não bloqueia. O modo superfície liga pelo mod (`set_minimap_modes` e
+     `hud_set_flags`) sem item de mapa no inventário. O mapa redondo gira com o olhar; o quadrado fica fixo.
+  3. Da ponte à capela: 65 blocos em linha reta e 107 a pé (52 pela estrada, 47 pela rua, 8 até a porta). O
+     "Cem metros a pé" (L8) pode usar esse caminho como está.
+  4. Névoa vista do mirante: com 500 m de alcance tudo aparece. Com 200 m, que é o padrão do Luanti no
+     computador, a encosta oeste (plano de fundo, 258 m) some e a vila (150 m) fica apagada; com 100 m só a
+     lavoura perto aparece. O servidor só consegue diminuir o alcance do aluno, nunca aumentar: para o roteiro do
+     mirante, o cliente precisa de alcance de visão de 300 m ou mais, senão a turma vê o plano de fundo pela
+     transmissão do professor. Falta conferir o padrão do Android num aparelho real.
+- 18/12/2026 · **Roteiro do mirante (P-6.1-L1)**. `/parada 1`, `2`, `3` e `fim` levam a turma ao mirante e dão
+  a luneta, que mede a distância do que o aluno bate e diz em que plano fica. Limites deste vale: primeiro plano
+  até 60 m, segundo plano até 180 m, plano de fundo além disso, com 10 m de folga nas divisas (perto de uma divisa,
+  vale qualquer dos dois planos). Na parada 3 a luneta aproxima a vista (botão direito): o pinheiral do fundo,
+  visto de perto, mostra as fileiras plantadas, e a conclusão do caderno fecha o roteiro. O painel conta, por
+  parada, quantos acertaram o plano e quantos bateram em natural ou cultural.

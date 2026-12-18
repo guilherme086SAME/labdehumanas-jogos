@@ -1,0 +1,86 @@
+Comandos testados em 18/12/2026: testes do pacote do caderno e roteiro do mirante (P-6.1-L1).
+Luanti 5.18.1, Mineclonia 0.124.1, mundo vale-paisagens. Cada linha: [captura] comando -> resposta do servidor.
+Fotos em notas/quadros/luanti/ (teste-*.png e vale-17, vale-20 a vale-24).
+
+== Testes (testes.lua) ==
+[teste-1-sol-norte-mais30] /teste_ceu 30 -> ok: body_orbit_tilt = 30
+[teste-2-sol-sul-mais30] /teste_ceu ? -> ok: body_orbit_tilt = 30
+[teste-3-sol-norte-menos30] /teste_ceu -30 -> ok: body_orbit_tilt = -30
+[teste-4-sol-sul-menos30] /teste_ceu ? -> ok: body_orbit_tilt = -30
+[teste-5-minimapa] /teste_minimapa -> ok: minimap=true radar=false; item de mapa no inventário: não
+[teste-6-nevoa-500] /teste_nevoa 500 -> ok: fog_distance = 500
+[teste-7-nevoa-200] /teste_nevoa 200 -> ok: fog_distance = 200
+[teste-8-nevoa-100] /teste_nevoa 100 -> ok: fog_distance = 100
+[teste-9-medidas] /teste_medir -> ok: centro da ponte: x=1.4 z=16
+    porta da capela: (-43,17,63)
+    em linha reta: 65 m
+    a pé: estrada 52 m + rua 47 m + até a porta 8 m = 107 m
+    encosta oeste: ponto mais alto em x=-156, y=68 (mirante y=36)
+    mirante -> pasto ao lado do mirante: 9 m
+    mirante -> lavoura leste: 58 m
+    mirante -> rio na ponte: 101 m
+    mirante -> capela: 152 m
+    mirante -> vila (rua): 154 m
+    mirante -> clareira: 208 m
+    mirante -> pinheiral: 208 m
+    mirante -> ponto mais alto da encosta oeste: 258 m
+[teste-10-sol-norte-sem-sombras] /teste_ceu 30 -> ok: body_orbit_tilt = 30
+
+== Roteiro do mirante e painel (vistas-roteiro.txt) ==
+[prep-bandeiras] /etapa 1 -> ok: Etapa 1 aberta: todos no mirante, com 8 bandeiras de cada cor.
+[prep-bandeiras] /teste_bandeira 1,?,40 verde -> ok: (1,11,40) -> rio, certa
+[prep-bandeiras] /teste_bandeira -89,?,97 verde -> ok: (-89,47,97) -> pinheiral, errada
+[prep-bandeiras] /teste_bandeira -77,?,105 laranja -> ok: (-77,41,105) -> pinheiral, certa
+[prep-bandeiras] /teste_bandeira 38,?,40 laranja -> ok: (38,14,40) -> canal, certa
+[prep-bandeiras] /teste_bandeira 10,?,45 verde -> ok: (10,13,45) -> lavoura_margem, errada
+[prep-bandeiras] /teste_bandeira -110,?,40 verde -> ok: (-110,53,40) -> mata, certa
+[prep-bandeiras] /teste_bandeira -59,?,27 laranja -> ok: (-59,24,27) -> casa, certa
+[prep-bandeiras] /teste_bandeira -105,?,-10 verde -> ok: (-105,48,-10) -> clareira, errada
+[prep-bandeiras] /teste_bandeira 1,?,16 laranja -> ok: (1,13,16) -> ponte, certa
+[prep-bandeiras] /teste_bandeira -80,?,-20 verde -> ok: (-80,18,-20) -> pasto, errada
+[prep-bandeiras] /teste_bandeira -20,?,30 verde -> ok: (-20,23,30) -> mata_ciliar, certa
+[prep-bandeiras] /teste_bandeira 60,?,60 verde -> ok: (60,15,60) -> lavoura, errada
+[prep-votos] /perguntar -> ok: Pergunta aberta (mirante).
+[prep-votos] /teste_voto m -> ok: Voto registrado: m
+[prep-votos] /ir vila -> ok: Todos em: vila
+[prep-votos] /perguntar -> ok: Pergunta aberta (vila).
+[prep-votos] /teste_voto c -> ok: Voto registrado: c
+[vale-20-roteiro-parada1] /parada 1 -> ok: Parada 1 de 3 (primeiro plano): todos no mirante, com a luneta.
+[vale-20-roteiro-parada1] /teste_luneta 100,?,40 -> ok: (100,41,40) -> mata, 30 m, no plano
+[vale-20-roteiro-parada1] /teste_luneta 93,?,14 -> ok: (93,29,14) -> pasto, 12 m, no plano
+[vale-21-roteiro-parada2] /parada 2 -> ok: Parada 2 de 3 (segundo plano): todos no mirante, com a luneta.
+[vale-21-roteiro-parada2] /teste_luneta 1,?,40 -> ok: (1,11,40) -> rio, 107 m, no plano
+[vale-21-roteiro-parada2] /teste_luneta 1,?,16 -> ok: (1,13,16) -> ponte, 103 m, no plano
+[vale-22-roteiro-parada2-fora] /teste_luneta -105,?,-10 -> ok: (-105,48,-10) -> clareira, 208 m, fora do plano
+[vale-23-roteiro-parada3-luneta] /parada 3 -> ok: Parada 3 de 3 (plano de fundo): todos no mirante, com a luneta.
+[vale-23-roteiro-parada3-luneta] /teste_luneta -110,?,40 -> ok: (-110,53,40) -> mata, 213 m, no plano
+[vale-23-roteiro-parada3-luneta] /teste_zoom -> ok: zoom trocado
+[vale-23-roteiro-parada3-luneta] /teste_luneta -85,?,104 -> ok: (-85,46,104) -> pinheiral, 208 m, no plano
+[vale-24-roteiro-conclusao] /parada fim -> ok: Roteiro encerrado: a conclusão do caderno está na tela de todos.
+[prep-cheia] /etapa 5 -> ok: Etapa 5 aberta: todos na ponte. Use /cheia grande.
+[prep-cheia] /cheia grande -> ok: Cheia grande: aviso de 20 s, depois a água sobe 4 m.
+[prep-baixar] /baixar -> ok: A água está baixando.
+[vale-17-painel] /painel -> ok: Etapa aberta: 5   Série: 6º ano
+    BANDEIRAS (certas / erradas)
+      Canal da lavoura (cultural): 1 / 0
+      Casa (cultural): 1 / 0
+      Clareira (cultural): 0 / 1
+      Lavoura (cultural): 0 / 1
+      Lavoura na beira do rio (cultural): 0 / 1
+      Mata (natural): 1 / 0
+      Mata ciliar (natural): 1 / 0
+      Pasto dos animais (cultural): 0 / 1
+      Pinheiral (cultural): 1 / 1
+      Ponte (cultural): 1 / 0
+      Rio (natural): 1 / 0
+    O QUE PREDOMINA (naturais / culturais / misturados)
+      mirante: 0 / 0 / 1   (resposta: misturados)
+      vila: 0 / 1 / 0   (resposta: culturais)
+    ROTEIRO DO MIRANTE (no plano / fora; no plano: naturais / culturais)
+      parada 1, primeiro plano: 2 / 0; 1 / 1
+      parada 2, segundo plano: 2 / 1; 1 / 1
+      parada 3, plano de fundo: 2 / 0; 1 / 1
+    CHEIA
+      na água: 0 
+      no seco: 1 (encosta: 1)
+    Nenhum nome de aluno é guardado.

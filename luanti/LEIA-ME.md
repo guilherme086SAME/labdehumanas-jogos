@@ -48,7 +48,7 @@ Três lugares foram feitos para a atividade das bandeiras (aprovados pelo profes
 Quem joga sozinho no próprio PC recebe do mod as permissões de voar (K), correr (J), atravessar blocos (H) e
 se teletransportar (`/teleport x y z`). Num servidor isso não acontece.
 
-## Comandos do professor (fatia 1)
+## Comandos do professor
 
 Os comandos pedem o privilégio `professor`. Quem joga sozinho e o administrador do servidor já o têm; num
 servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebra nem põe blocos no vale.
@@ -64,16 +64,30 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/cheia grande` | Aviso de 20 s na tela; depois o rio sobe 1 m a cada 3 s até 4 m e cada aluno vê se ficou na água ou no seco. |
 | `/baixar` | A água da cheia baixa, 1 m a cada 2 s. |
 | `/serie 6`, `/serie em` | Troca os textos da tela entre 6º ano e EM. |
-| `/painel` | Mostra os números da turma: bandeiras certas e erradas por elemento, votos em cada uma das três respostas e quantos ficaram na água na cheia. |
+| `/painel` | Mostra os números da turma: bandeiras certas e erradas por elemento, votos em cada uma das três respostas e quantos ficaram na água na cheia e, no roteiro do mirante, as batidas de cada parada. |
+| `/parada 1`, `/parada 2`, `/parada 3` | Roteiro do mirante (P-6.1-L1): todos vão ao mirante, recebem a luneta e leem o pedido da parada (primeiro plano, segundo plano, plano de fundo). Tira as bandeiras de outro trecho. |
+| `/parada fim` | Mostra a conclusão do caderno para o roteiro. |
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
 
-`/teste_bandeira` e `/teste_voto` existem só para o script de captura conferir as atividades sem alunos.
+`/teste_bandeira`, `/teste_voto`, `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
+para o script de captura conferir as atividades sem alunos. Os testes do pacote do caderno estão em `testes.lua`:
+
+| Comando | O que faz |
+|---|---|
+| `/teste_ceu 30`, `/teste_ceu ?` | Inclina a órbita do Sol e da Lua (`body_orbit_tilt`) ou mostra a inclinação atual. Positivo põe o Sol ao norte ao meio-dia. |
+| `/teste_minimapa` | Liga o minimapa em modo superfície e diz se há item de mapa no inventário. |
+| `/teste_nevoa 200` | Limita a névoa de distância a esse número de metros, para ver o vale como um aparelho com alcance menor. |
+| `/teste_medir` | Mede a distância da ponte à capela (em linha reta e a pé) e do mirante a cada lugar do vale. |
+
+Os resultados dos quatro testes (18/12/2026) estão no `notas/DECISOES.md`: Sol ao norte com inclinação positiva;
+minimapa sem item de mapa; 65 m em linha reta e 107 m a pé da ponte à capela; e alcance de visão de 300 m ou mais
+para o plano de fundo aparecer do mirante.
 
 ### Trecho 1: bandeiras e "o que predomina"
 
 Com `/etapa 1`, a frase no alto da tela pergunta "O que a natureza fez e o que as pessoas fizeram?" e diz que a
-bandeira verde vai no que a natureza fez e a laranja no que as pessoas fizeram. O aluno mira um ponto do vale (até 400 m) e clica: a bandeira de 3 × 3 m é fincada ali. Se
-estiver certa, aparece a explicação em amarelo. Se estiver errada, a explicação aparece, a bandeira troca de
+bandeira verde vai no que a natureza fez e a laranja no que as pessoas fizeram. O aluno mira um ponto do vale
+(até 400 m) e clica: a bandeira de 3 × 3 m é fincada ali. Se estiver certa, aparece a explicação em amarelo. Se estiver errada, a explicação aparece, a bandeira troca de
 cor na frente de todos depois de 1,5 s e o chat avisa a turma sem dizer quem fincou. Depois, `/perguntar` no
 mirante e de novo na vila. A janela tem três respostas: predominam elementos naturais; predominam elementos
 culturais (humanos); natureza e trabalho humano misturados quase por igual. No mirante a certa é a mistura,
@@ -84,6 +98,16 @@ e as encostas ocupam muito da vista.
 
 Quando o professor abre outro trecho, as bandeiras do trecho 1 saem do vale e os blocos voltam ao que eram. O
 `/etapa 0` não tira as bandeiras, para a turma ainda poder conversar sobre elas.
+
+### Roteiro do mirante (P-6.1-L1)
+
+`/parada 1` leva todos ao mirante e dá a luneta. A frase da tela pede uma coisa por parada: o que está mais perto,
+o que está a uma distância intermediária e, na parada 3, o que está mais longe, olhando antes de perto com a
+luneta. O aluno bate com a luneta (botão esquerdo) num ponto do vale, e a linha amarela diz o nome, a distância
+e o plano: "Rio: 107 m de você. Fica no segundo plano." Embaixo vem a frase de natural ou cultural, a mesma das
+bandeiras. O botão direito aproxima e afasta a vista. Neste vale, o primeiro plano vai até 60 m do mirante e o
+segundo até 180 m; perto dessas divisas (10 m para cada lado), vale qualquer dos dois. `/parada fim` mostra a
+conclusão do caderno.
 
 ### Trecho 5: a cheia
 
@@ -124,6 +148,8 @@ vila, as lavouras e a mata (uns 20 segundos).
 .\luanti\ferramentas\capturar.ps1 -Recriar                         # gera o mundo do zero antes
 .\luanti\ferramentas\capturar.ps1 -Vistas .\luanti\ferramentas\vistas-fatia1.txt   # atividades da fatia 1
 .\luanti\ferramentas\capturar.ps1 -Recriar -Vistas .\luanti\ferramentas\vistas-fatia1-10a16.txt   # só 10 a 16
+.\luanti\ferramentas\capturar.ps1 -Recriar -Vistas .\luanti\ferramentas\vistas-roteiro.txt   # roteiro e painel (17, 20 a 24)
+.\luanti\ferramentas\capturar.ps1 -Ajustes 'enable_dynamic_shadows = false'   # troca uma linha da config de captura
 ```
 
 O script abre o jogo, põe a câmera em cada ponto do arquivo de vistas e copia a janela do Luanti, sem
@@ -131,13 +157,17 @@ fotografar o resto da tela. Cada linha é uma foto: nome, posição da câmera, 
 quiser, estas opções:
 
 - `hud`: a foto mostra a frase da tela, a linha amarela de retorno, a barra de itens e o chat;
+- `mapa`: com `hud`, mostra também o minimapa;
 - `espera=N`: segundos entre os comandos e a foto;
 - `cmd=/etapa 1|/cheia grande`: comandos rodados antes da foto, separados por `|`.
 
 Cada comando e a resposta dele vão para `comandos_testados.txt`, na pasta do mundo. A lista da fatia 1 está em
-`notas/quadros/luanti/comandos-testados-fatia1.txt` e as fotos em `notas/quadros/luanti/vale-6` a `vale-19`.
-As capturas 10 a 16 foram refeitas depois dos ajustes de 18/12/2026; a 17 (painel) ainda mostra a pergunta com
-duas respostas.
+`notas/quadros/luanti/comandos-testados-fatia1.txt` (a do roteiro e dos testes, em
+`comandos-testados-roteiro.txt`) e as fotos em `notas/quadros/luanti/vale-6` a `vale-24` e `teste-*`. As capturas
+10 a 16 foram refeitas depois dos ajustes de 18/12/2026, e a 17 (painel) foi refeita com as três respostas e o
+roteiro. Logo depois da cheia grande, o Luanti ainda está redesenhando uns 50 mil blocos e a foto pode sair com
+uma moldura da imagem anterior; por isso o `vistas-roteiro.txt` faz o roteiro antes da cheia e espera 75 s para
+o painel.
 No fim, o mod desliga o servidor normalmente, para devolver o que as atividades mudaram no mapa.
 
 `ferramentas/mapa.py` desenha a planta vista de cima a partir de `mapa_topo.txt`, que o mod grava quando a
@@ -160,7 +190,9 @@ Erros que só aparecem com o jogo rodando ficam em `%LOCALAPPDATA%\Programs\Luan
 - `mods/vale_paisagem/terreno.lua`: relevo, rio e solo.
 - `mods/vale_paisagem/decoracao.lua`: vila, lavouras, estrada, ponte, pasto, mirante, pinheiral, clareira,
   margem sem mata, placas e vegetação.
-- `mods/vale_paisagem/atividades.lua`: comandos do professor, bandeiras, pergunta, cheia e painel.
+- `mods/vale_paisagem/atividades.lua`: comandos do professor, bandeiras, pergunta, roteiro do mirante (luneta),
+  cheia e painel.
+- `mods/vale_paisagem/testes.lua`: comandos dos quatro testes do pacote do caderno.
 - `mods/vale_paisagem/captura.lua`: modo de captura, só liga quando o script pede.
 - `ferramentas/`: scripts de preparo e captura, configurações de teste e arquivos de vistas.
 - `.luacheckrc`: configuração do luacheck.

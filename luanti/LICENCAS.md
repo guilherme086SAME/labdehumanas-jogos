@@ -27,6 +27,7 @@ Partes do Mineclonia que o mod usa diretamente:
 | `mcl_wool` | o pano das bandeiras e o ícone delas na barra de itens (lã verde-limão e laranja) | equipe do Mineclonia / MineClone 2 |
 | `mcl_signs` | as 7 placas com perguntas | PilzAdam, Wuzzy, Michieal, cora, EmoryNB, kno10 |
 | `mcl_farming`, `mcl_flowers`, `mcl_fences`, `mcl_lanterns`, `mclx_core` | lavouras, flores, cercas, lanternas e água de rio | equipe do Mineclonia / MineClone 2 |
+| `mcl_spyglass` | a imagem da luneta do roteiro do mirante (a luneta do vale é um item do mod com essa imagem) | equipe do Mineclonia / MineClone 2 |
 | `mobs_mc` | vacas e ovelhas do pasto | equipe do Mineclonia / MineClone 2 |
 
 ## Mods do ContentDB

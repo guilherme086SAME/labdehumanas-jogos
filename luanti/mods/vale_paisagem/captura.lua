@@ -2,6 +2,7 @@
 -- Cada linha: nome  x,y,z(câmera)  x,y,z(alvo)  hora(0 a 1)  [opções]
 -- Opções, separadas por espaço depois da hora:
 --   hud            mantém o HUD das atividades e a barra de itens na foto
+--   mapa           mantém o minimapa ligado na foto
 --   espera=N       segundos de espera antes da foto (padrão 25; a primeira, 70)
 --   cmd=/a x|/b y  comandos rodados pelo jogador da captura antes da espera
 -- Cada comando e a resposta dele vão para comandos_testados.txt, na pasta do mundo.
@@ -30,6 +31,7 @@ for linha in f:lines() do
 		}
 		resto = resto or ""
 		v.hud = resto:find("%f[%w]hud%f[%W]") ~= nil
+		v.mapa = resto:find("%f[%w]mapa%f[%W]") ~= nil
 		v.espera = tonumber(resto:match("espera=(%d+)"))
 		local c = resto:match("cmd=(.*)$")
 		if c then
@@ -84,7 +86,7 @@ local function limpar_tela(player, v)
 	if v and v.hud then
 		-- foto da atividade: fica o HUD do vale, a barra de itens e o chat
 		player:hud_set_flags({hotbar = true, healthbar = false, crosshair = true, wielditem = true,
-			breathbar = false, minimap = false, minimap_radar = false, basic_debug = false, chat = true})
+			breathbar = false, minimap = v.mapa, minimap_radar = false, basic_debug = false, chat = true})
 		player:set_clouds({height = 160, density = 0.35, thickness = 10, speed = {x = -1.5, z = 0.5}})
 		return
 	end

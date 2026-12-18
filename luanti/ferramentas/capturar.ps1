@@ -3,6 +3,7 @@
 #   .\capturar.ps1                 usa vistas.txt e salva em notas\quadros\luanti
 #   .\capturar.ps1 -Recriar        gera o mundo do zero antes
 #   .\capturar.ps1 -Vistas outro.txt -Saida C:\pasta
+#   .\capturar.ps1 -Ajustes 'enable_dynamic_shadows = false'   troca linhas do cliente
 #
 # A foto é a cópia da própria janela do jogo (PrintWindow): não depende de foco e
 # não fotografa o resto da tela.
@@ -11,7 +12,9 @@ param(
     [string]$Vistas = (Join-Path $PSScriptRoot 'vistas.txt'),
     [string]$Saida = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'notas\quadros\luanti'),
     [string]$Luanti = "$env:LOCALAPPDATA\Programs\Luanti",
-    [int]$LimiteSegundos = 900
+    [int]$LimiteSegundos = 900,
+    # linhas trocadas na configuração do cliente, como 'enable_dynamic_shadows = false'
+    [string[]]$Ajustes = @()
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
@@ -70,8 +73,12 @@ $mundo = Join-Path $Luanti 'worlds\vale-paisagens'
 New-Item -ItemType Directory -Force $Saida | Out-Null
 
 $conf = Join-Path $env:TEMP 'vale-captura.conf'
-Get-Content (Join-Path $PSScriptRoot 'captura-cliente.conf') |
-    Set-Content -Encoding ascii $conf
+$linhas = Get-Content (Join-Path $PSScriptRoot 'captura-cliente.conf')
+foreach ($aj in $Ajustes) {
+    $chave = ($aj -split '=')[0].Trim()
+    $linhas = @($linhas | Where-Object { ($_ -split '=')[0].Trim() -ne $chave }) + $aj
+}
+$linhas | Set-Content -Encoding ascii $conf
 Copy-Item $Vistas (Join-Path $mundo 'captura_pedido.txt')
 foreach ($f in 'captura_pronta.txt','captura_feita.txt','captura_fim.txt') {
     Remove-Item (Join-Path $mundo $f) -ErrorAction SilentlyContinue

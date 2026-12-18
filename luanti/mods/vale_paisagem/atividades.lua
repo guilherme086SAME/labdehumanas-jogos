@@ -1,5 +1,6 @@
--- Atividades da aula ao vivo (fatia 1): comandos do professor, trecho 1 (bandeiras
--- e "o que predomina", com três respostas) e trecho 5 (cheia). Página de design:
+-- Atividades da aula ao vivo: comandos do professor, trecho 1 (bandeiras e "o que
+-- predomina", com três respostas), trecho 5 (cheia) e o roteiro do mirante em três
+-- paradas (P-6.1-L1: primeiro plano, segundo plano e plano de fundo). Página de design:
 -- notas/design/luanti-vale-atividades.md
 --
 -- Nada aqui guarda nome de aluno (decisão do professor, 18/12/2026): o painel só
@@ -70,6 +71,18 @@ local T = {
 		voto_vila_n = "Olhe em volta: casas, rua, cercas e horta foram feitas\npelas pessoas. Predominam elementos culturais.",
 		voto_vila_m = "Daqui quase não se vê a mata nem o rio. Quase tudo em volta\nfoi feito pelas pessoas: predominam elementos culturais.",
 		fecho_vila = "As duas são paisagens. Mudou o que predomina,\nporque mudou o lugar de onde você olha.",
+		-- roteiro do mirante (P-6.1-L1)
+		p1 = "Parada 1 de 3 · Primeiro plano\nBata com a luneta no que está mais perto de você.",
+		p2 = "Parada 2 de 3 · Segundo plano\nBata no que está a uma distância intermediária.",
+		p3 = "Parada 3 de 3 · Plano de fundo\nOlhe de perto com a luneta e bata no que está mais longe.",
+		-- conclusão do P-6.1-L1, nas palavras do caderno
+		pfim = "Do mirante, a paisagem se divide em primeiro plano,\n"
+			.. "segundo plano e plano de fundo; de perto, descubro que\n"
+			.. "quase tudo nela mistura natureza e trabalho humano.",
+		no_plano = "%s: %d m de você. Fica %s.\n%s",
+		fora_plano = "%s: %d m de você. Fica %s.\nNesta parada, procure algo %s.",
+		luneta_on = "Luneta: agora você vê de perto.\nClique de novo com o botão direito para voltar.",
+		sem_roteiro = "A luneta só vale no roteiro do mirante.",
 	},
 	em = {
 		e1 = "O que é elemento natural e o que é cultural?\nVerde: natural. Laranja: cultural (humanizado).",
@@ -99,6 +112,12 @@ local T = {
 		voto_vila_n = "Casas, rua, cercas e horta são elementos culturais.\nAqui a paisagem é cultural ou humanizada.",
 		voto_vila_m = "Os elementos naturais quase não aparecem deste ponto.\nPredominam os culturais: paisagem cultural ou humanizada.",
 		fecho_vila = "A paisagem é o que se percebe a partir de um ponto de observação:\nmudou o ponto, mudou o que predomina.",
+		p1 = "Parada 1 de 3 · Primeiro plano\nMarque um elemento próximo do ponto de observação.",
+		p2 = "Parada 2 de 3 · Segundo plano\nMarque um elemento a distância intermediária.",
+		p3 = "Parada 3 de 3 · Plano de fundo\nAproxime a vista com a luneta e marque um elemento distante.",
+		no_plano = "%s: %d m do ponto de observação. Fica %s.\n%s",
+		fora_plano = "%s: %d m do ponto de observação. Fica %s.\nNesta parada, marque um elemento %s.",
+		luneta_on = "Luneta: vista aproximada.\nClique de novo com o botão direito para voltar.",
 	},
 }
 local function tx(chave)
@@ -111,13 +130,22 @@ end
 local huds = {}
 A.frase = ""
 
+local function linhas(txt)
+	local _, n = txt:gsub("\n", "")
+	return n + 1
+end
+
+-- 5% da altura da tela por linha; o retorno começa logo abaixo da caixa
+local function altura_frase() return 5 * math.max(2, linhas(A.frase)) end
+local function topo_retorno() return 0.2 + altura_frase() / 200 + 0.015 end
+
 local function hud_criar(player)
 	local nome = player:get_player_name()
 	if huds[nome] then return huds[nome] end
 	local h = {}
 	h.fundo = player:hud_add({
 		type = "image", position = {x = 0.5, y = 0.2}, alignment = {x = 0, y = 0},
-		scale = {x = -62, y = -10}, text = "[fill:1x1:0,0:#000000A8", z_index = 10,
+		scale = {x = -62, y = -altura_frase()}, text = "[fill:1x1:0,0:#000000A8", z_index = 10,
 	})
 	h.frase = player:hud_add({
 		type = "text", position = {x = 0.5, y = 0.2}, alignment = {x = 0, y = 0},
@@ -142,6 +170,7 @@ local function frase_todos(txt)
 	for _, p in ipairs(core.get_connected_players()) do
 		local h = hud_criar(p)
 		p:hud_change(h.frase, "text", txt)
+		p:hud_change(h.fundo, "scale", {x = -62, y = -altura_frase()})
 	end
 end
 
@@ -165,11 +194,11 @@ local function retorno(player, txt, segundos)
 	local _, quebras = txt:gsub("\n", "")
 	-- caixa presa pelo topo, logo abaixo da frase: cresce para baixo com as linhas
 	h.fundo2 = player:hud_add({
-		type = "image", position = {x = 0.5, y = 0.265}, alignment = {x = 0, y = 1},
+		type = "image", position = {x = 0.5, y = topo_retorno()}, alignment = {x = 0, y = 1},
 		scale = {x = -62, y = -(3 + 3.6 * (quebras + 1))}, text = "[fill:1x1:0,0:#000000A8", z_index = 10,
 	})
 	h.retorno = player:hud_add({
-		type = "text", position = {x = 0.5, y = 0.265}, alignment = {x = 0, y = 1}, offset = {x = 0, y = 12},
+		type = "text", position = {x = 0.5, y = topo_retorno()}, alignment = {x = 0, y = 1}, offset = {x = 0, y = 12},
 		text = txt, number = 0xFFE36E, size = {x = 1.5, y = 1.5}, style = 1, z_index = 11,
 	})
 	if A.sem_prazo then return end
@@ -233,6 +262,9 @@ end
 -- Ferramentas
 ----------------------------------------------------------------------
 local BANDEIRAS_POR_COR = 8
+-- O roteiro do mirante não é um dos trechos numerados da página de design:
+-- internamente, é a etapa 10.
+A.ROTEIRO = 10
 
 local function dar_ferramentas(etapa)
 	for _, p in ipairs(core.get_connected_players()) do
@@ -241,6 +273,8 @@ local function dar_ferramentas(etapa)
 		if etapa == 1 then
 			inv:add_item("main", "vale_paisagem:bandeira_verde " .. BANDEIRAS_POR_COR)
 			inv:add_item("main", "vale_paisagem:bandeira_laranja " .. BANDEIRAS_POR_COR)
+		elseif etapa == A.ROTEIRO then
+			inv:add_item("main", "vale_paisagem:luneta")
 		end
 	end
 end
@@ -253,6 +287,9 @@ local function zerar_numeros()
 		bandeiras = {},  -- [elemento] = {certas, erradas}
 		votos = {},      -- [lugar] = {n = 0, c = 0}
 		cheia = nil,     -- {secos = {[lugar] = n}, molhados = {[lugar] = n}}
+		-- [parada] = {dentro, fora, n, c}: marcas no plano pedido, fora dele e,
+		-- das que ficaram no plano, quantas em elemento natural e em cultural
+		planos = {},
 	}
 end
 zerar_numeros()
@@ -465,6 +502,7 @@ local function tirar_bandeiras(menos_trecho)
 	A.mastros = ficam
 	return n
 end
+A.tirar_bandeiras = tirar_bandeiras
 
 function A.e_bandeira(pos)
 	for _, m in ipairs(A.mastros) do
@@ -586,6 +624,145 @@ for cor, def in pairs({
 		end,
 		on_drop = function(itemstack) return itemstack end,
 	})
+end
+
+----------------------------------------------------------------------
+-- Roteiro do mirante (P-6.1-L1): os planos pela distância de quem observa
+----------------------------------------------------------------------
+-- Limites usados neste vale, medidos do mirante (/teste_medir, 18/12/2026):
+-- pasto a 9 m e lavoura a 35-90 m; rio e ponte a ~100 m, vila e capela a ~150 m;
+-- clareira e pinheiral a ~210 m, alto da encosta oeste a 258 m. Perto de um
+-- limite (10 m para cada lado) valem os dois planos.
+A.PLANOS = {60, 180}
+local FOLGA = 10
+local NOME_PLANO = {"no primeiro plano", "no segundo plano", "no plano de fundo"}
+A.NOME_PLANO = NOME_PLANO
+A.parada = nil
+
+-- Devolve os planos aceitos para a distância d (um ou dois) e a frase
+local function planos_de(d)
+	local l1, l2 = A.PLANOS[1], A.PLANOS[2]
+	if abs(d - l1) <= FOLGA then return {1, 2}, "entre o primeiro e o segundo plano" end
+	if abs(d - l2) <= FOLGA then return {2, 3}, "entre o segundo plano e o plano de fundo" end
+	if d < l1 then return {1}, NOME_PLANO[1] end
+	if d < l2 then return {2}, NOME_PLANO[2] end
+	return {3}, NOME_PLANO[3]
+end
+A.planos_de = planos_de
+
+local zoom = {}
+function A.zoom_desligar(player)
+	local nome = player:get_player_name()
+	if zoom[nome] then
+		player:set_fov(0, false, 0.25)
+		zoom[nome] = nil
+	end
+end
+function A.zoom_esquecer(nome) zoom[nome] = nil end
+
+function A.zoom_trocar(player)
+	local nome = player:get_player_name()
+	if zoom[nome] then
+		A.zoom_desligar(player)
+		retorno(player, "")
+	else
+		player:set_fov(18, false, 0.25)
+		zoom[nome] = true
+		retorno(player, tx("luneta_on"))
+	end
+end
+
+-- O aluno (ou o teste) bate com a luneta no ponto pos
+function A.luneta(player, pos, nome_no)
+	if A.etapa ~= A.ROTEIRO then
+		retorno(player, tx("sem_roteiro"))
+		return false
+	end
+	local chave = pos and A.classificar(pos, nome_no)
+	local e = chave and E[chave]
+	if not e then
+		retorno(player, tx("vago"))
+		return false
+	end
+	local olho = vector.offset(player:get_pos(), 0, player:get_properties().eye_height or 1.5, 0)
+	local d = floor(vector.distance(olho, pos) + 0.5)
+	local aceitos, onde = planos_de(d)
+	local explic = (A.serie == "em") and e[4] or e[3]
+	local alvo = tonumber(A.parada)
+	if not alvo then
+		-- depois da última parada a luneta ainda mostra o plano, sem contar
+		retorno(player, tx("no_plano"):format(e[2], d, onde, explic), 9)
+		return true, chave, d
+	end
+	local num = A.num.planos[alvo] or {0, 0, 0, 0}
+	A.num.planos[alvo] = num
+	local no_plano = false
+	for _, k in ipairs(aceitos) do
+		if k == alvo then no_plano = true end
+	end
+	if no_plano then
+		num[1] = num[1] + 1
+		if e[1] == "n" then num[3] = num[3] + 1 else num[4] = num[4] + 1 end
+		retorno(player, tx("no_plano"):format(e[2], d, onde, explic), 9)
+	else
+		num[2] = num[2] + 1
+		retorno(player, tx("fora_plano"):format(e[2], d, onde, NOME_PLANO[alvo]), 9)
+	end
+	log(("luneta na parada %d em %s: %s a %d m (%s)"):format(alvo, core.pos_to_string(pos), chave, d,
+		no_plano and "no plano" or "fora"))
+	return true, chave, d, no_plano
+end
+
+core.register_craftitem("vale_paisagem:luneta", {
+	description = "Luneta: bata num ponto do vale; o botão direito aproxima a vista",
+	inventory_image = "mcl_spyglass.png",
+	wield_image = "mcl_spyglass.png",
+	stack_max = 1,
+	groups = {not_in_creative_inventory = 1},
+	on_use = function(itemstack, user)
+		if not user or not user:is_player() then return end
+		local pos, nome_no = A.mirar(user)
+		A.luneta(user, pos, nome_no)
+		return itemstack
+	end,
+	on_place = function(itemstack, user)
+		if user and user:is_player() then A.zoom_trocar(user) end
+		return itemstack
+	end,
+	on_secondary_use = function(itemstack, user)
+		if user and user:is_player() then A.zoom_trocar(user) end
+		return itemstack
+	end,
+	on_drop = function(itemstack) return itemstack end,
+})
+
+-- Para onde a turma olha em cada parada: sempre para oeste, cada vez mais longe
+local INCLINACAO = {0.6, 0.25, 0.05}
+
+function A.abrir_parada(qual)
+	local n = tonumber(qual)
+	if not (n == 1 or n == 2 or n == 3 or qual == "fim") then
+		return false, "Use /parada 1, /parada 2, /parada 3 ou /parada fim."
+	end
+	if A.etapa ~= A.ROTEIRO then
+		local tiradas = A.tirar_bandeiras(A.ROTEIRO)
+		if tiradas > 0 then log(("roteiro: %d bandeiras do trecho anterior tiradas"):format(tiradas)) end
+		A.etapa = A.ROTEIRO
+		A.pergunta = nil
+		dar_ferramentas(A.ROTEIRO)
+	end
+	A.parada = n or "fim"
+	for _, p in ipairs(core.get_connected_players()) do A.zoom_desligar(p) end
+	if n then
+		levar_todos("mirante")
+		for _, p in ipairs(core.get_connected_players()) do p:set_look_vertical(INCLINACAO[n]) end
+		frase_todos(tx("p" .. n))
+		for _, p in ipairs(core.get_connected_players()) do retorno(p, "") end
+		return true, ("Parada %d de 3 (%s): todos no mirante, com a luneta."):format(n, NOME_PLANO[n]:sub(4))
+	end
+	frase_todos(tx("pfim"))
+	for _, p in ipairs(core.get_connected_players()) do retorno(p, "") end
+	return true, "Roteiro encerrado: a conclusão do caderno está na tela de todos."
 end
 
 ----------------------------------------------------------------------
@@ -823,7 +1000,8 @@ end
 function A.painel_texto()
 	local L = {}
 	local function add(s) table.insert(L, s) end
-	add("Etapa aberta: " .. A.etapa .. "   Série: " .. (A.serie == "em" and "EM" or "6º ano"))
+	local aberta = (A.etapa == A.ROTEIRO) and ("roteiro do mirante, parada " .. tostring(A.parada)) or A.etapa
+	add("Etapa aberta: " .. aberta .. "   Série: " .. (A.serie == "em" and "EM" or "6º ano"))
 	add("")
 	add("BANDEIRAS (certas / erradas)")
 	local chaves = {}
@@ -847,6 +1025,17 @@ function A.painel_texto()
 	end
 	if not algum then add("  nenhuma pergunta feita") end
 	add("")
+	add("ROTEIRO DO MIRANTE (no plano / fora; no plano: naturais / culturais)")
+	local algum_plano = false
+	for k = 1, 3 do
+		local v = A.num.planos[k]
+		if v then
+			algum_plano = true
+			add(("  parada %d, %s: %d / %d; %d / %d"):format(k, A.NOME_PLANO[k]:sub(4), v[1], v[2], v[3], v[4]))
+		end
+	end
+	if not algum_plano then add("  nenhuma parada feita") end
+	add("")
 	add("CHEIA")
 	local c = A.num.cheia
 	if not c then
@@ -865,10 +1054,10 @@ function A.painel_texto()
 end
 
 local function mostrar_painel(nome)
-	local fs = "formspec_version[6]size[13,11]" ..
+	local fs = "formspec_version[6]size[16,13.5]" ..
 		"style_type[textarea;font=mono]" ..
-		"textarea[0.5,0.5;12,9.2;;Painel da turma;" .. core.formspec_escape(A.painel_texto()) .. "]" ..
-		"button_exit[4.5,9.9;4,0.9;ok;Fechar]"
+		"textarea[0.5,0.5;15,11.4;;Painel da turma;" .. core.formspec_escape(A.painel_texto()) .. "]" ..
+		"button_exit[6,12.2;4,0.9;ok;Fechar]"
 	core.show_formspec(nome, "vale_paisagem:painel", fs)
 end
 
@@ -884,6 +1073,8 @@ function A.abrir_etapa(n)
 	end
 	A.etapa = n
 	A.pergunta = nil
+	A.parada = nil
+	for _, p in ipairs(core.get_connected_players()) do A.zoom_desligar(p) end
 	if n == 0 then
 		for _, p in ipairs(core.get_connected_players()) do
 			hud_apagar(p)
@@ -965,6 +1156,14 @@ cmd("etapa", {
 	end,
 })
 
+cmd("parada", {
+	params = "<1|2|3|fim>",
+	description = "Roteiro do mirante: abre a parada (primeiro plano, segundo plano, plano de fundo) ou a conclusão",
+	func = function(_, param)
+		return A.abrir_parada((param or ""):lower())
+	end,
+})
+
 cmd("ir", {
 	params = "<mirante|ponte|vila>",
 	description = "Leva todos a um lugar do vale",
@@ -1027,6 +1226,7 @@ cmd("serie", {
 		A.serie = param
 		if A.etapa == 1 then frase_todos(A.lugar == "vila" and tx("e1_vila") or tx("e1")) end
 		if A.etapa == 5 and not A.cheia_ocupada then frase_todos(tx("e5")) end
+		if A.etapa == A.ROTEIRO then frase_todos(tx(tonumber(A.parada) and ("p" .. A.parada) or "pfim")) end
 		return true, "Textos de " .. (param == "em" and "EM" or "6º ano") .. "."
 	end,
 })
@@ -1069,6 +1269,37 @@ cmd("teste_bandeira", {
 	end,
 })
 
+-- Só para testes e capturas: bate com a luneta no ponto x,y,z (y = ? acha o
+-- topo), a partir de onde o jogador do comando está.
+cmd("teste_luneta", {
+	params = "<x,y,z>",
+	description = "Teste: luneta num ponto dado",
+	func = function(nome, param)
+		local x, y, z = (param or ""):match("^([%-%d]+),([%-%d%?]+),([%-%d]+)$")
+		if not x then return false, "Use /teste_luneta x,y,z (y = ? acha o topo)" end
+		local pos = {x = tonumber(x), y = tonumber(y) or 0, z = tonumber(z)}
+		core.load_area({x = pos.x, y = -40, z = pos.z}, {x = pos.x, y = 130, z = pos.z})
+		if y == "?" then
+			for yy = 130, -40, -1 do
+				local n = core.get_node({x = pos.x, y = yy, z = pos.z}).name
+				if n ~= "air" and n ~= "ignore" then pos.y = yy break end
+			end
+		end
+		local player = core.get_player_by_name(nome)
+		local ok, chave, d, no_plano = A.luneta(player, pos, core.get_node(pos).name)
+		return true, ("%s -> %s, %s m, %s"):format(core.pos_to_string(pos), tostring(chave), tostring(d),
+			ok and (no_plano == nil and "sem contar" or (no_plano and "no plano" or "fora do plano")) or "não valeu")
+	end,
+})
+
+cmd("teste_zoom", {
+	description = "Teste: liga ou desliga o zoom da luneta",
+	func = function(nome)
+		A.zoom_trocar(core.get_player_by_name(nome))
+		return true, "zoom trocado"
+	end,
+})
+
 -- Teste: vota como se fosse o jogador que deu o comando
 cmd("teste_voto", {
 	params = "<n|c|m>",
@@ -1092,11 +1323,14 @@ core.register_on_joinplayer(function(player)
 			if not player:is_player() then return end
 			hud_criar(player)
 			player:hud_change(huds[player:get_player_name()].frase, "text", A.frase)
+			local inv = player:get_inventory()
 			if A.etapa == 1 then
-				local inv = player:get_inventory()
 				inv:set_list("main", {})
 				inv:add_item("main", "vale_paisagem:bandeira_verde " .. BANDEIRAS_POR_COR)
 				inv:add_item("main", "vale_paisagem:bandeira_laranja " .. BANDEIRAS_POR_COR)
+			elseif A.etapa == A.ROTEIRO then
+				inv:set_list("main", {})
+				inv:add_item("main", "vale_paisagem:luneta")
 			end
 		end)
 	end
@@ -1106,4 +1340,5 @@ core.register_on_leaveplayer(function(player)
 	local nome = player:get_player_name()
 	huds[nome] = nil
 	retorno_vez[nome] = nil
+	A.zoom_esquecer(nome)
 end)
