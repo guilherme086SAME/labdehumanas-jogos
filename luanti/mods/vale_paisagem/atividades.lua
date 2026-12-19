@@ -1322,7 +1322,7 @@ end
 local function mostrar_painel(nome)
 	local fs = "formspec_version[6]size[16,13.5]" ..
 		"style_type[textarea;font=mono]" ..
-		"textarea[0.5,0.5;15,11.4;;Painel da turma;" .. core.formspec_escape(A.painel_texto()) .. "]" ..
+		"textarea[0.5,0.5;15,11.4;;Painel da aula;" .. core.formspec_escape(A.painel_texto()) .. "]" ..
 		"button_exit[6,12.2;4,0.9;ok;Fechar]"
 	core.show_formspec(nome, "vale_paisagem:painel", fs)
 end
