@@ -98,7 +98,7 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/epoca fim` | Abre a pergunta final sobre o tempo do rio e o da cidade; quem responde vê a conclusão do caderno. |
 | `/voo sim`, `/voo nao` | Libera ou proíbe o voo dos alunos (tecla K voa, J corre). Começa liberado. Desligue antes da cheia, para ninguém escapar da água voando. `/voo` sozinho diz como está. |
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
-| `/aula` | Menu do professor: um botão para cada passo de cada atividade e os botões da turma. Os botões rodam os mesmos comandos desta tabela. |
+| `/aula` | Menu do professor: um cartão por atividade com os passos em fila (verde = aberto, amarelo = próximo), os botões da turma e a atividade aberta. Cada botão roda um comando desta tabela e explica o que faz ao passar o mouse. |
 | `/ajuda` | (qualquer jogador) Abre de novo a janela "Como jogar" da atividade aberta. |
 
 `/teste_bandeira <nº ou NOME do marco|fora> <cor>`, `/teste_marcos`, `/teste_voto`, `/teste_tempo v|c|i`,

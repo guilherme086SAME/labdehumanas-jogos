@@ -414,80 +414,158 @@ A.guias[5] = {
 ----------------------------------------------------------------------
 -- Menu do professor: /aula
 ----------------------------------------------------------------------
--- {botão, rótulo, comando, parâmetro}. Os botões chamam os mesmos comandos do chat.
+-- Cada atividade é um cartão: ícone, aula, título, o que o aluno faz e os passos em
+-- ordem. O passo aberto agora fica verde e o próximo, amarelo. Cada botão tem uma
+-- dica ao passar o mouse. Os botões chamam os mesmos comandos do chat.
+-- passo: {botão, rótulo, comando, parâmetro, dica}
 local MENU = {
-	{"6.1 · Natural ou cultural (bandeiras nas torres)", {
-		{"n1", "Abrir", "etapa", "1"},
-		{"n2", "Pergunta no mirante", "perguntar", ""},
-		{"n3", "Levar à vila", "ir", "vila"},
-		{"n4", "Pergunta na vila", "perguntar", ""},
+	{aula = "6.1", titulo = "Natural ou cultural", icone = "mcl_banners:banner_item_lime", icone2 = "vale_paisagem:bandeira_verde", cor = "#4FA36B",
+		faz = "O aluno anda até as 11 torres e finca bandeira verde ou laranja.", passos = {
+		{"n1", "Abrir", "etapa", "1", "Leva todos ao mirante e entrega as bandeiras."},
+		{"n2", "Pergunta: mirante", "perguntar", "", "Abre para todos: o que predomina aqui? (no mirante)"},
+		{"n3", "Levar à vila", "ir", "vila", "Leva todos, com você, para a rua da vila."},
+		{"n4", "Pergunta: vila", "perguntar", "", "Abre de novo a pergunta, agora valendo para a vila."},
 	}},
-	{"6.1 · Os planos, do mirante", {
-		{"p1", "Parada 1", "parada", "1"},
-		{"p2", "Parada 2", "parada", "2"},
-		{"p3", "Parada 3", "parada", "3"},
-		{"p4", "Conclusão", "parada", "fim"},
+	{aula = "6.1", titulo = "Os planos, do mirante", icone = "vale_paisagem:luneta", cor = "#4FA36B",
+		faz = "No mirante, o aluno acha com a luneta o que está perto, a meia distância e longe.", passos = {
+		{"p1", "Parada 1", "parada", "1", "Primeiro plano: o que está perto do mirante."},
+		{"p2", "Parada 2", "parada", "2", "Segundo plano: o fundo do vale (rio, ponte, vila)."},
+		{"p3", "Parada 3", "parada", "3", "Plano de fundo: a encosta do outro lado."},
+		{"p4", "Conclusão", "parada", "fim", "Mostra a frase de conclusão do caderno."},
 	}},
-	{"6.2 · Linha do tempo do vale", {
-		{"t1", "1890", "epoca", "1"},
-		{"t2", "1925", "epoca", "2"},
-		{"t3", "1975", "epoca", "3"},
-		{"t4", "Hoje", "epoca", "4"},
-		{"t5", "Pergunta final", "epoca", "fim"},
+	{aula = "6.2", titulo = "Linha do tempo do vale", icone = "mcl_clock:clock", cor = "#D9A441",
+		faz = "O mesmo vale em quatro épocas: o aluno acha com a luneta o que apareceu em cada uma.", passos = {
+		{"t1", "1890", "epoca", "1", "Mata fechada e uma trilha."},
+		{"t2", "1925", "epoca", "2", "Estrada de terra, ponte de madeira, capela e as primeiras casas."},
+		{"t3", "1975", "epoca", "3", "Vila, lavouras, pinheiral, estrada asfaltada e o deslizamento."},
+		{"t4", "Hoje", "epoca", "4", "Cidade: o aluno acha duas coisas de 1925 que continuam lá."},
+		{"t5", "Pergunta final", "epoca", "fim", "O que levou mais tempo: o vale ou a cidade?"},
 	}},
-	{"6.3 · A cheia do rio (desligue o voo antes)", {
-		{"c1", "Abrir", "etapa", "5"},
-		{"c2", "Cheia", "cheia", "grande"},
-		{"c3", "Baixar a água", "baixar", ""},
+	{aula = "6.3", titulo = "A cheia do rio", icone = "mcl_buckets:bucket_river_water", cor = "#4A8FD0",
+		faz = "Na ponte, o aluno corre para onde acha que a água não chega. Desligue o voo antes.", passos = {
+		{"c1", "Abrir", "etapa", "5", "Leva todos à ponte."},
+		{"c2", "Cheia", "cheia", "grande", "Aviso de 20 s; depois o rio sobe 4 m."},
+		{"c3", "Baixar a água", "baixar", "", "A água volta ao nível normal."},
 	}},
 }
 local GERAL = {
-	{"g1", "Painel", "painel", ""},
-	{"g2", "Reunir todos", "reunir", ""},
-	{"g3", "Encerrar", "etapa", "0"},
-	{"g4", "Restaurar o vale", "restaurar", ""},
+	{"g1", "Painel", "painel", "", "Números da turma, sem nome de aluno."},
+	{"g2", "Reunir todos", "reunir", "", "Leva todos até onde você está."},
+	{"g3", "Encerrar", "etapa", "0", "Fecha a atividade aberta. As bandeiras fincadas ficam."},
+	{"g4", "Restaurar o vale", "restaurar", "", "Tira as bandeiras, baixa a água e zera os números."},
 }
 
-local function formspec_aula()
-	local L = {
-		"formspec_version[6]size[18,11.4]",
-		"bgcolor[#00000080;true]",
-		"box[0,0;18,11.4;#1B2838FF]",
-		"style_type[label;font_size=*1.15;font=bold;textcolor=#FFE36E]",
-		"style_type[button,button_exit;font_size=*1.05;textcolor=#FFFFFF;bgcolor=#3B5A7A]",
-		"label[0.5,0.6;Atividades do vale]",
-	}
-	local y = 1.3
-	for _, at in ipairs(MENU) do
-		table.insert(L, ("label[0.5,%.2f;%s]"):format(y, core.formspec_escape(at[1])))
-		y = y + 0.45
-		for k, b in ipairs(at[2]) do
-			table.insert(L, ("button_exit[%.2f,%.2f;3.3,0.9;%s;%s]"):format(0.5 + (k - 1) * 3.45, y, b[1],
-				core.formspec_escape(b[2])))
-		end
-		y = y + 1.35
+-- Botão do passo aberto agora, deduzido do estado da aula
+A.menu_ultimo = nil
+local function passo_aberto()
+	if A.etapa == 1 then
+		if A.pergunta then return (A.pergunta.lugar == "vila") and "n4" or "n2" end
+		if A.menu_ultimo == "n3" then return "n3" end
+		return "n1"
+	elseif A.etapa == A.ROTEIRO then
+		return (tonumber(A.parada) and ("p" .. A.parada)) or "p4"
+	elseif A.etapa == A.EPOCA then
+		return (tonumber(A.epoca) and ("t" .. A.epoca)) or "t5"
+	elseif A.etapa == 5 then
+		if A.cheia_fase >= 3 and (A.nivel_cheia or 0) == 0 then return "c3" end
+		if A.cheia_fase >= 1 then return "c2" end
+		return "c1"
 	end
-	table.insert(L, ("label[0.5,%.2f;Turma]"):format(y))
-	y = y + 0.45
-	local voo = A.voo and "Voo: liberado" or "Voo: proibido"
-	local serie = (A.serie == "em") and "Textos: EM" or "Textos: 6º ano"
-	for k, b in ipairs(GERAL) do
-		table.insert(L, ("button_exit[%.2f,%.2f;3.3,0.9;%s;%s]"):format(0.5 + (k - 1) * 3.45, y, b[1],
-			core.formspec_escape(b[2])))
-	end
-	y = y + 1.05
-	table.insert(L, ("button[0.5,%.2f;3.3,0.9;voo;%s]"):format(y, core.formspec_escape(voo)))
-	table.insert(L, ("button[3.95,%.2f;3.3,0.9;serie;%s]"):format(y, core.formspec_escape(serie)))
-	table.insert(L, ("label[7.6,%.2f;Aberta agora: %s]"):format(y + 0.45, core.formspec_escape(A.descrever_aberta())))
-	return table.concat(L)
 end
 
 function A.descrever_aberta()
 	if A.etapa == 1 then return "natural ou cultural" end
 	if A.etapa == 5 then return "a cheia" end
-	if A.etapa == A.ROTEIRO then return "os planos, parada " .. tostring(A.parada) end
-	if A.etapa == A.EPOCA then return "linha do tempo, época " .. tostring(A.epoca) end
+	if A.etapa == A.ROTEIRO then
+		return tonumber(A.parada) and ("os planos, parada " .. A.parada) or "os planos, conclusão"
+	end
+	if A.etapa == A.EPOCA then
+		local ano = ({"1890", "1925", "1975", "hoje"})[tonumber(A.epoca) or 0]
+		return ano and ("linha do tempo, " .. ano) or "linha do tempo, pergunta final"
+	end
 	return "nenhuma"
+end
+
+local function formspec_aula()
+	local W, H = 20.4, 11.6
+	local agora = passo_aberto()
+	local L = {
+		("formspec_version[6]size[%.1f,%.1f]"):format(W, H),
+		"bgcolor[#00000080;true]",
+		("box[0,0;%.1f,%.1f;#16212EFF]"):format(W, H),
+		"style_type[label;font_size=*1.0;textcolor=#DDE6EE]",
+		"style_type[button,button_exit;font_size=*1.0;textcolor=#FFFFFF;bgcolor=#2E4560]",
+		"style_type[label;font_size=*1.35;font=bold;textcolor=#FFE36E]",
+		"label[0.5,0.55;Atividades do vale]",
+		"style_type[label;font_size=*0.95;font=normal;textcolor=#C9D4DE]",
+		"label[5.2,0.55;Os passos vão da esquerda para a direita. Verde: aberto agora. Amarelo: próximo.]",
+	}
+	-- cartões das atividades
+	local y = 1.05
+	local x0, largura = 0.4, 15.0
+	for _, at in ipairs(MENU) do
+		local altura = 2.35
+		table.insert(L, ("box[%.2f,%.2f;%.2f,%.2f;#22344A]"):format(x0, y, largura, altura))
+		table.insert(L, ("box[%.2f,%.2f;0.12,%.2f;%s]"):format(x0, y, altura, at.cor))
+		local icone = core.registered_items[at.icone] and at.icone or at.icone2 or "vale_paisagem:luneta"
+		table.insert(L, ("item_image[%.2f,%.2f;1.1,1.1;%s]"):format(x0 + 0.35, y + 0.3, icone))
+		table.insert(L, ("style_type[label;font_size=*1.15;font=bold;textcolor=%s]"):format(at.cor))
+		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.35,
+			core.formspec_escape(at.aula .. "  ·  " .. at.titulo)))
+		table.insert(L, "style_type[label;font_size=*0.95;font=normal;textcolor=#C9D4DE]")
+		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.85, core.formspec_escape(at.faz)))
+		-- passos com setas
+		-- os botões ocupam a largura do cartão
+		local seta = 0.42
+		local bx = x0 + 1.7
+		local bw = (largura - 1.7 - 0.3 - (#at.passos - 1) * seta) / #at.passos
+		local proximo
+		for k, b in ipairs(at.passos) do
+			if b[1] == agora then proximo = at.passos[k + 1] and at.passos[k + 1][1] end
+		end
+		for k, b in ipairs(at.passos) do
+			local cor = (b[1] == agora) and "#2E8B57" or "#2E4560"
+			local texto = (b[1] == proximo) and "#FFE36E" or "#FFFFFF"
+			table.insert(L, ("style[%s;bgcolor=%s;textcolor=%s]"):format(b[1], cor, texto))
+			table.insert(L, ("button_exit[%.2f,%.2f;%.2f,0.85;%s;%s]"):format(bx, y + 1.25, bw, b[1],
+				core.formspec_escape(k .. "  " .. b[2])))
+			table.insert(L, ("tooltip[%s;%s]"):format(b[1], core.formspec_escape(b[5])))
+			bx = bx + bw
+			if k < #at.passos then
+				table.insert(L, "style_type[label;font_size=*1.2;font=bold;textcolor=#8FA3B5]")
+				table.insert(L, ("label[%.2f,%.2f;>]"):format(bx + 0.11, y + 1.67))
+				bx = bx + seta
+			end
+		end
+		y = y + altura + 0.2
+	end
+	-- coluna da turma
+	local cx, cw = x0 + largura + 0.35, W - (x0 + largura + 0.35) - 0.4
+	table.insert(L, ("box[%.2f,1.05;%.2f,%.2f;#22344A]"):format(cx, cw, H - 1.45))
+	table.insert(L, "style_type[label;font_size=*1.15;font=bold;textcolor=#FFE36E]")
+	table.insert(L, ("label[%.2f,1.45;Turma]"):format(cx + 0.3))
+	local by = 1.9
+	local function botao(id, rotulo, cor, sai, dica)
+		table.insert(L, ("style[%s;bgcolor=%s]"):format(id, cor))
+		table.insert(L, ("%s[%.2f,%.2f;%.2f,0.85;%s;%s]"):format(sai and "button_exit" or "button", cx + 0.3, by,
+			cw - 0.6, id, core.formspec_escape(rotulo)))
+		table.insert(L, ("tooltip[%s;%s]"):format(id, core.formspec_escape(dica)))
+		by = by + 1.0
+	end
+	botao("g1", GERAL[1][2], "#2E4560", true, GERAL[1][5])
+	botao("g2", GERAL[2][2], "#2E4560", true, GERAL[2][5])
+	botao("voo", A.voo and "Voo: liberado" or "Voo: proibido", A.voo and "#2E8B57" or "#8B2E2E", false,
+		"Clique para " .. (A.voo and "proibir" or "liberar") .. " o voo dos alunos (tecla K).")
+	botao("serie", (A.serie == "em") and "Textos: EM" or "Textos: 6º ano", "#5A4A7A", false,
+		"Clique para trocar os textos entre 6º ano e Ensino Médio.")
+	by = by + 0.4
+	botao("g3", GERAL[3][2], "#8B2E2E", true, GERAL[3][5])
+	botao("g4", GERAL[4][2], "#8B2E2E", true, GERAL[4][5])
+	table.insert(L, "style_type[label;font_size=*0.95;font=normal;textcolor=#C9D4DE]")
+	table.insert(L, ("label[%.2f,%.2f;Aberta agora:]"):format(cx + 0.3, by + 0.3))
+	table.insert(L, "style_type[label;font_size=*1.0;font=bold;textcolor=#FFFFFF]")
+	table.insert(L, ("label[%.2f,%.2f;%s]"):format(cx + 0.3, by + 0.75, core.formspec_escape(A.descrever_aberta())))
+	return table.concat(L)
 end
 
 local function rodar(nome, comando, param)
@@ -513,8 +591,12 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 		return true
 	end
 	for _, at in ipairs(MENU) do
-		for _, b in ipairs(at[2]) do
-			if fields[b[1]] then rodar(nome, b[3], b[4]) return true end
+		for _, b in ipairs(at.passos) do
+			if fields[b[1]] then
+				A.menu_ultimo = b[1]
+				rodar(nome, b[3], b[4])
+				return true
+			end
 		end
 	end
 	for _, b in ipairs(GERAL) do
