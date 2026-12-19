@@ -247,3 +247,6 @@ Formato: data · decisão · por quê.
   aprovação da página e das seis decisões como recomendadas. Terreno ao norte da vila na cópia x = 7000, com 10
   lotes de 12 × 11 m (e não 8: no EM chegam a nove usos ao mesmo tempo). Mercado só num lote vizinho da praça.
   Esperando a aprovação das capturas `vale-110` a `vale-121`.
+- 19/12/2026 · **L4 aprovada** ("Pode ir adiante"). **L6 "Ache o norte no vale": página de design proposta**
+  (`notas/design/luanti-ache-o-norte.md`), com quatro decisões na seção 7. L7 e L8 sem página por enquanto: o texto
+  do caderno da 6.8 ainda está por fazer e o da 6.9 vai ser reescrito, e a atividade precisa conversar com ele.
