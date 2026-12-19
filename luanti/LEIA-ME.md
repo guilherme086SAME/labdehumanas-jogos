@@ -105,6 +105,9 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/agente moradores`, `/agente estado`, `/agente empresa`, `/agente movimento` | Passa a vez a esse agente; cada um recebe as suas duas ferramentas. |
 | `/agente promotor`, `/agente especulador` | Os dois agentes da versão do EM (com `/serie 6`, o comando avisa e não abre). |
 | `/agente fim` | Abre a pergunta final; quem responde vê a conclusão do caderno. |
+| `/norte 1` | Ache o norte no vale (P-6.6-L6): leva todos à rosa dos ventos, no gramado entre a clareira e a vila, com o relógio às 7h30. |
+| `/norte 2`, `/norte 3`, `/norte 4` | Nordeste e meia-volta; fim da tarde (17 h); palpite do meio-dia (o relógio vai a 12 h quando todos apostam). |
+| `/norte fim` | Abre a pergunta final; quem responde vê a conclusão do caderno. |
 | `/alagamento` | Investigue o alagamento (P-E6-L5, só EM): chuva forte na cópia da cidade de hoje, todos no centro antigo, e o rio enche 2 m entre os muros. |
 | `/alagamento 1` a `/alagamento 4` | Abre a parada. Na 1 a água passa para 3 m; na 2, para 4 m, e aparecem os postes de marca azul. |
 | `/alagamento levar` | Leva todos ao lugar da parada aberta (o botão "Levar todos" do `/aula`), se faltar tempo para ir a pé. |
@@ -311,6 +314,30 @@ mundo com o mod novo (cerca de 25 s); antes disso `/agente` avisa e não abre. P
 `/teste_bairro casa 1`, `rua`, `escola 6`, `mercado 5`, `estac praca`, `apoio 1`, `faixa`, `compra 1`, `cerca 9`
 (usa a ferramenta como se o aluno clicasse no lote) e `/teste_bairro_resposta a`.
 
+### Ache o norte no vale (P-6.6-L6)
+
+No vale da aula, sem cópia. A rosa dos ventos fica no gramado entre o marco da CLAREIRA, no pé da encosta oeste,
+e as primeiras casas da vila (centro em x = −80, z = 1). Enquanto a atividade está aberta, o mod para o relógio
+na hora de cada passo, inclina a órbita do Sol em 30° (perto da latitude do RS: ao meio-dia o Sol fica do lado
+norte, a uns 60° de altura), tira as nuvens, o minimapa e a bússola, e dá ao aluno a rosa dos ventos da barra.
+Com ela, o aluno vira o corpo e clica; o jogo diz para onde ele olha, com 22,5° de folga para cada lado.
+
+| Passo | Hora | O aluno faz | Erros que a linha amarela explica |
+|---|---|---|---|
+| `/norte 1` | 7h30 | braço direito para o Sol, olha para a frente e clica: Norte | olhando para o Sol; Sol à esquerda (olhou para o Sul); Sol às costas |
+| `/norte 2` | 7h30 | vira-se para o Nordeste (a vila fica para lá) e dá meia-volta (Sudoeste) | trocar por Noroeste; não virar para trás |
+| `/norte 3` | 17 h | Sol se pondo à esquerda: Norte de novo | Sol à direita (olhou para o Sul); olhando para o Sol |
+| `/norte 4` | 17h45 → 12 h | aposta onde vai estar o Sol ao meio-dia; quando todos apostam, o relógio vai a 12 h | Sul ou a pino: a frase compara com o Sol, que aparece ao norte |
+
+No primeiro acerto aparece no chão a rosa de lã: cardeais em branco, colaterais em cinza, centro preto e placas
+N, NE, L, SE, S, SO, O e NO. Quando alguém acerta o Nordeste, aquele braço fica amarelo. A pergunta final é "Uma
+pessoa vê o Sol nascer à sua esquerda. Para onde ela olha?" (Sul). O painel conta os acertos de cada passo, os
+erros por tipo, os palpites do meio-dia e os votos.
+
+`/restaurar` tira a rosa e devolve o capim, o relógio, a inclinação do Sol, as nuvens e o minimapa; abrir outra
+atividade também devolve o relógio, o céu e o minimapa. Para testar sem virar o corpo: `/teste_norte 0` (olha
+para o Norte e clica; 90 é o Leste, 45 o Nordeste), `/teste_norte cima` e `/teste_norte_resposta a`.
+
 ### Investigue o alagamento (P-E6-L5, só EM)
 
 A cidade de hoje ganhou uma cópia só para esta atividade, em x = 6000, para a água não mexer na época "hoje" da
@@ -463,6 +490,8 @@ para fora dela.
   forte, a pergunta final e os testes `/teste_vila*`.
 - `mods/vale_paisagem/bairro.lua`: a cópia do terreno vira bairro, os lotes, as ferramentas dos seis agentes,
   as construções, o preço do m², a pergunta final, a parte do painel, `/agente` e `/teste_bairro`.
+- `mods/vale_paisagem/norte.lua`: Ache o norte no vale: a rosa dos ventos (item e blocos), o relógio, o céu
+  inclinado, os quatro passos, a pergunta final, a parte do painel, `/norte` e `/teste_norte`.
 - `mods/vale_paisagem/alagamento.lua`: a cópia da cidade com o bairro da várzea, a água, a chuva, as quatro
   paradas, a pergunta da distribuição, a parte do painel, `/alagamento` e `/teste_alaga`.
 - `mods/vale_paisagem/guia.lua`: a lista à direita, o livro de dicas e a janela "Como jogar" de todas as

@@ -254,3 +254,7 @@ Formato: data · decisão · por quê.
   sem bússola e sem minimapa). **L7 e L8: páginas provisórias** (`luanti-subir-sobre-o-vale.md`,
   `luanti-cem-metros-a-pe.md`), escritas antes do texto da 6.8 e da 6.9 a pedido do professor. O fundamento teórico
   ficou em `notas/caderno/fundamento-L7-L8.md`, para o professor levar à sessão do caderno.
+- 19/12/2026 · **L6 "Ache o norte no vale" construída** (`luanti/mods/vale_paisagem/norte.lua`). A rosa ficou
+  no gramado entre o marco CLAREIRA e a vila, não no alto (o marco fica no pé da encosta, junto dos cercados);
+  manhã às 7h30 e céu sem nuvens para o Sol aparecer. O `/restaurar` passou a devolver a grama sem recalcular a cor
+  (antes ficava uma mancha azulada). Capturas `vale-130` a `vale-141` esperando aprovação.

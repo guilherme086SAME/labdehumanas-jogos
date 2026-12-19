@@ -1,6 +1,8 @@
 # Ache o norte no vale (P-6.6-L6) · página de design
 
-Situação (19/12/2026): **aprovada com as quatro decisões como recomendadas; em construção.**
+Situação (19/12/2026): **construída, esperando a aprovação das capturas** (`notas/quadros/luanti/vale-130` a
+`vale-141`). A página e as quatro decisões foram aprovadas como recomendadas; o que mudou na construção está na
+seção 8.
 
 ## Em cinco frases
 
@@ -135,3 +137,17 @@ meio-dia o Sol fica do lado norte o ano inteiro".
 3. **A rosa de blocos no chão**, com as letras L e O, como nos mapas brasileiros? Recomendo que sim.
 4. **Sem bússola e sem minimapa** enquanto a atividade estiver aberta? Recomendo que sim; os dois voltam no
    `/restaurar` e ao abrir outra atividade.
+
+## 8. O que mudou na construção
+
+- **O lugar (decisão 1):** a clareira não fica no alto. O marco CLAREIRA está no pé da encosta oeste, colado aos
+  cercados das ovelhas, e a rosa no chão ali ficaria dentro de um cercado. A rosa foi para o gramado livre entre o
+  marco e as primeiras casas da vila (x = −80, z = 1). Dali o Sol nasce sobre a encosta leste, a vila fica a
+  nordeste e, de tarde, o Sol se põe atrás da encosta oeste.
+- **A manhã é às 7h30**, não às 7 h: às 7 h o Sol ainda estava atrás das árvores da encosta leste.
+- **Céu sem nuvens** durante a atividade (as nuvens do Mineclonia tapavam o Sol); elas voltam no `/restaurar`.
+- **No passo 2**, depois do Nordeste, a frase do alto passa a pedir a meia-volta.
+- **O `/restaurar` devolve a grama com a cor certa.** Ao devolver a grama, o Mineclonia recalculava a cor pelo
+  bioma e deixava uma mancha azulada onde estava a rosa; a correção vale para todas as atividades.
+- **A janela `/aula`** ficou um pouco mais baixa por cartão, para caber o sétimo sem cortar os textos.
+

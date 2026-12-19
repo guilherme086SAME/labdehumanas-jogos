@@ -648,6 +648,17 @@ local function guardar_e_por(pos, nome)
 end
 A.guardar_e_por, A.ler = guardar_e_por, ler
 
+-- Devolve um bloco guardado. A grama vai sem o construtor do Mineclonia, que
+-- recalcularia a cor (param2) pelo bioma e deixaria uma mancha azulada no chão.
+local function devolver_bloco(q, orig)
+	if orig.name:find("dirt_with_grass", 1, true) then
+		core.swap_node(q, orig)
+	else
+		core.set_node(q, orig)
+	end
+end
+A.devolver_bloco = devolver_bloco
+
 -- Tira as bandeiras de outros trechos (ao abrir um trecho novo) e devolve os
 -- blocos que estavam no lugar delas.
 local function tirar_bandeiras(menos_trecho)
@@ -1302,7 +1313,8 @@ function A.painel_texto()
 		or (A.etapa == A.EPOCA) and ("linha do tempo, época " .. tostring(A.epoca))
 		or (A.etapa == A.VILA) and ("onde fundar a vila, " .. tostring(A.vila and A.vila.passo))
 		or (A.etapa == A.ALAGA) and ("investigue o alagamento, parada " .. tostring(A.alaga and A.alaga.parada))
-		or (A.etapa == A.BAIRRO) and ("o terreno vira bairro, " .. tostring(A.bairro and A.bairro.passo)) or A.etapa
+		or (A.etapa == A.BAIRRO) and ("o terreno vira bairro, " .. tostring(A.bairro and A.bairro.passo))
+		or (A.etapa == A.NORTE) and ("ache o norte, passo " .. tostring(A.norte and A.norte.passo)) or A.etapa
 	add("Etapa aberta: " .. aberta .. "   Série: " .. (A.serie == "em" and "EM" or "6º ano"))
 	add("")
 	add("BANDEIRAS (certas / erradas)")
@@ -1361,6 +1373,11 @@ function A.painel_texto()
 	if A.painel_bairro then
 		for _, l in ipairs(A.painel_bairro()) do add(l) end
 		add("")
+	end
+	if A.painel_norte then
+		local Ln = A.painel_norte()
+		for _, l in ipairs(Ln) do add(l) end
+		if #Ln > 0 then add("") end
 	end
 	if A.painel_alaga then
 		for _, l in ipairs(A.painel_alaga()) do add(l) end
@@ -1456,7 +1473,7 @@ function A.restaurar()
 	for h, orig in pairs(A.trocados) do
 		local q = core.get_position_from_hash(h)
 		ler(q)
-		core.set_node(q, orig)
+		devolver_bloco(q, orig)
 		n = n + 1
 	end
 	A.trocados, A.mastros, A.fincou = {}, {}, {}
@@ -1472,7 +1489,7 @@ core.register_on_shutdown(function()
 	for h, orig in pairs(A.trocados) do
 		local q = core.get_position_from_hash(h)
 		ler(q)
-		core.set_node(q, orig)
+		devolver_bloco(q, orig)
 		n = n + 1
 	end
 	A.trocados = {}

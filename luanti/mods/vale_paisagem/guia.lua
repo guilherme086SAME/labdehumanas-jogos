@@ -416,6 +416,15 @@ local MENU = {
 		{"b6", "Proprietário", "agente", "especulador", "Só EM. Cerca um lote à venda, que valoriza sem obra."},
 		{"b7", "Pergunta", "agente", "fim", "O que o bairro mostra? Depois, a conclusão do caderno."},
 	}},
+	{etapa = A.NORTE, aula = "6.6", titulo = "Ache o norte no vale", icone = "vale_paisagem:rosa_dos_ventos",
+		cor = "#5BA3C9", faz = "Ao lado da vila, sem bússola nem mapa, o aluno acha o Norte pelo Sol e os outros pontos.",
+		passos = {
+		{"o1", "Manhã", "norte", "1", "7 h. Braço direito para o Sol: o Norte fica à frente. No acerto, a rosa aparece no chão."},
+		{"o2", "Nordeste", "norte", "2", "O aluno se vira para o Nordeste (a vila) e dá meia-volta: a rosa não gira."},
+		{"o3", "Tarde", "norte", "3", "17 h. Sol se pondo à esquerda: o Norte continua à frente."},
+		{"o4", "Meio-dia", "norte", "4", "O aluno aposta onde vai estar o Sol; o relógio vai a 12 h e o Sol aparece ao norte."},
+		{"o5", "Pergunta", "norte", "fim", "O Sol nasce à esquerda: para onde a pessoa olha? Depois, a conclusão."},
+	}},
 	{etapa = A.ALAGA, aula = "E6", serie = "em", titulo = "Investigue o alagamento", icone = "mcl_buckets:bucket_water",
 		icone2 = "vale_paisagem:luneta", cor = "#C76B98",
 		faz = "Só EM. Quatro princípios do raciocínio geográfico, um por parada.",
@@ -454,6 +463,9 @@ local function passo_aberto()
 	elseif A.etapa == A.BAIRRO then
 		return ({moradores = "b1", estado = "b2", empresa = "b3", movimento = "b4", promotor = "b5",
 			especulador = "b6", fim = "b7"})[A.bairro.passo or ""] or "b0"
+	elseif A.etapa == A.NORTE then
+		local p = A.norte.passo
+		return (p == "fim") and "o5" or ("o" .. tostring(p or 1))
 	elseif A.etapa == A.ALAGA then
 		local S = A.alaga
 		if S.baixou then return "a6" end
@@ -476,6 +488,10 @@ function A.descrever_aberta()
 	if A.etapa == A.BAIRRO then
 		return "o terreno vira bairro, " .. (A.bairro.passo or "terreno vazio")
 	end
+	if A.etapa == A.NORTE then
+		local p = A.norte.passo
+		return "ache o norte, " .. (({"manhã", "nordeste", "tarde", "meio-dia"})[tonumber(p) or 0] or "pergunta")
+	end
 	if A.etapa == A.ALAGA then
 		local p = A.alaga.parada
 		return "alagamento, " .. ((p == 0) and "chuva" or (p == "fim") and "frase final" or ("parada " .. tostring(p)))
@@ -492,7 +508,7 @@ end
 
 -- um cartão com mais de 6 passos divide os botões em duas fileiras
 local function fileiras(at) return (#at.passos > 6) and 2 or 1 end
-local function altura_cartao(at) return 1.66 + (fileiras(at) - 1) * 0.8 end
+local function altura_cartao(at) return 1.42 + (fileiras(at) - 1) * 0.72 end
 
 local function formspec_aula()
 	local W, H = 20.4, 1.05 + 0.25
@@ -520,10 +536,10 @@ local function formspec_aula()
 		local icone = core.registered_items[at.icone] and at.icone or at.icone2 or "vale_paisagem:luneta"
 		table.insert(L, ("item_image[%.2f,%.2f;0.9,0.9;%s]"):format(x0 + 0.42, y + 0.2, icone))
 		table.insert(L, ("style_type[label;font_size=*1.15;font=bold;textcolor=%s]"):format(at.cor))
-		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.27,
+		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.24,
 			core.formspec_escape(at.aula .. "  ·  " .. at.titulo)))
 		table.insert(L, "style_type[label;font_size=*0.95;font=normal;textcolor=#C9D4DE]")
-		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.62, core.formspec_escape(at.faz)))
+		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.56, core.formspec_escape(at.faz)))
 		-- passos com setas
 		-- os botões ocupam a largura do cartão
 		if at.extra then
@@ -536,7 +552,7 @@ local function formspec_aula()
 		local seta = 0.42
 		local por_fileira = math.ceil(#at.passos / fileiras(at))
 		local bx = x0 + 1.7
-		local by0 = y + 0.86
+		local by0 = y + 0.76
 		local bw = (largura - 1.7 - 0.3 - (por_fileira - 1) * seta) / por_fileira
 		local proximo
 		for k, b in ipairs(at.passos) do
@@ -546,15 +562,15 @@ local function formspec_aula()
 			local cor = (b[1] == agora) and "#2E8B57" or "#2E4560"
 			local texto = (b[1] == proximo) and "#FFE36E" or "#FFFFFF"
 			table.insert(L, ("style[%s;bgcolor=%s;textcolor=%s]"):format(b[1], cor, texto))
-			table.insert(L, ("button_exit[%.2f,%.2f;%.2f,0.7;%s;%s]"):format(bx, by0, bw, b[1],
+			table.insert(L, ("button_exit[%.2f,%.2f;%.2f,0.6;%s;%s]"):format(bx, by0, bw, b[1],
 				core.formspec_escape(k .. "  " .. b[2])))
 			table.insert(L, ("tooltip[%s;%s]"):format(b[1], core.formspec_escape(b[5])))
 			bx = bx + bw
 			if k < #at.passos and k % por_fileira == 0 then
-				bx, by0 = x0 + 1.7, by0 + 0.8
+				bx, by0 = x0 + 1.7, by0 + 0.72
 			elseif k < #at.passos then
 				table.insert(L, "style_type[label;font_size=*1.2;font=bold;textcolor=#8FA3B5]")
-				table.insert(L, ("label[%.2f,%.2f;>]"):format(bx + 0.11, by0 + 0.35))
+				table.insert(L, ("label[%.2f,%.2f;>]"):format(bx + 0.11, by0 + 0.3))
 				bx = bx + seta
 			end
 		end

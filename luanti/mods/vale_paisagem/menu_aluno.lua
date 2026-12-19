@@ -70,6 +70,13 @@ local TEXTO = {
 			"Muita gente muda o lugar, mas cada um com um poder diferente. "
 				.. "A produção do espaço é também produção de desigualdades."},
 	},
+	[A.NORTE] = {
+		["6"] = {"Ao lado da vila, sem bússola e sem mapa, ache o Norte pelo Sol, de manhã e de tarde, e os outros "
+			.. "pontos da rosa dos ventos.",
+			"Quem abre o braço direito para onde o Sol nasce fica com o Norte à frente, o Sul atrás e o Oeste à esquerda."},
+		em = {"Oriente-se pelo Sol ao lado da vila: Norte geográfico, pontos colaterais e o Sol ao meio-dia nesta latitude.",
+			"Quem abre o braço direito para onde o Sol nasce fica com o Norte à frente, o Sul atrás e o Oeste à esquerda."},
+	},
 	[A.ALAGA] = {
 		em = {"Na cidade alagada, use quatro princípios do raciocínio geográfico: localização, distribuição, "
 			.. "extensão e conexão. Em cada parada, responda fazendo algo no lugar.",
