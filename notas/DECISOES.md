@@ -208,3 +208,6 @@ Formato: data · decisão · por quê.
   fundar a vila, então o título diz isso. Mudou no jogo (cartão do `/aula`, menu do aluno, "Como jogar", lista,
   avisos) e nas notas. O arquivo da página de design manteve o nome `luanti-onde-fica-a-vila.md`, para não quebrar
   os links, e o texto do pacote do caderno não muda (decisão de 19/12/2026).
+- 19/12/2026 · **Uma cor por aula nos cartões** (`/aula` e menu do aluno): 6.1 azul, 6.2 amarelo, 6.3 laranja. O
+  verde fica reservado para o que está aberto ou feito. Antes, cada atividade tinha a sua cor, a 6.1 era verde e as
+  duas atividades da 6.3 tinham cores diferentes, sem regra que o aluno pudesse aprender.

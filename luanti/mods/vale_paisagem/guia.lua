@@ -420,14 +420,14 @@ A.guias[5] = {
 -- passo: {botão, rótulo, comando, parâmetro, dica}
 local MENU = {
 	{etapa = 1, aula = "6.1", titulo = "Natural ou cultural",
-		icone = "mcl_banners:banner_item_lime", icone2 = "vale_paisagem:bandeira_verde", cor = "#4FA36B",
+		icone = "mcl_banners:banner_item_lime", icone2 = "vale_paisagem:bandeira_verde", cor = "#4A8FD0",
 		faz = "O aluno anda até as 11 torres e finca bandeira verde ou laranja.", passos = {
 		{"n1", "Abrir", "etapa", "1", "Leva todos ao mirante e entrega as bandeiras."},
 		{"n2", "Pergunta: mirante", "perguntar", "", "Abre para todos: o que predomina aqui? (no mirante)"},
 		{"n3", "Levar à vila", "ir", "vila", "Leva todos, com você, para a rua da vila."},
 		{"n4", "Pergunta: vila", "perguntar", "", "Abre de novo a pergunta, agora valendo para a vila."},
 	}},
-	{etapa = A.ROTEIRO, aula = "6.1", titulo = "Os planos, do mirante", icone = "vale_paisagem:luneta", cor = "#4FA36B",
+	{etapa = A.ROTEIRO, aula = "6.1", titulo = "Os planos, do mirante", icone = "vale_paisagem:luneta", cor = "#4A8FD0",
 		faz = "No mirante, o aluno acha com a luneta o que está perto, a meia distância e longe.", passos = {
 		{"p1", "Parada 1", "parada", "1", "Primeiro plano: o que está perto do mirante."},
 		{"p2", "Parada 2", "parada", "2", "Segundo plano: o fundo do vale (rio, ponte, vila)."},
@@ -442,7 +442,7 @@ local MENU = {
 		{"t4", "Hoje", "epoca", "4", "Cidade: o aluno acha duas coisas de 1925 que continuam lá."},
 		{"t5", "Pergunta final", "epoca", "fim", "O que levou mais tempo: o vale ou a cidade?"},
 	}},
-	{etapa = A.VILA, aula = "6.3", titulo = "Onde fundar a vila?", icone = "mcl_farming:wheat_item", cor = "#B5803A",
+	{etapa = A.VILA, aula = "6.3", titulo = "Onde fundar a vila?", icone = "mcl_farming:wheat_item", cor = "#E07B39",
 		faz = "No vale de antes da vila, cada aluno constrói casa, estrada e roça; depois vem a chuva forte.", passos = {
 		{"v1", "Casa", "vila_nova", "", "Leva todos ao vale de antes da vila e entrega a casa. Versão curta: Casa, Chuva e Pergunta."},
 		{"v2", "Estrada", "vila_nova", "estrada", "Cada aluno abre um trecho: pela beira do rio ou pela meia encosta."},
@@ -451,7 +451,7 @@ local MENU = {
 		{"v5", "Baixar", "parar", "", "A água baixa e clareia; o estrago fica."},
 		{"v6", "Pergunta", "vila_nova", "fim", "Por que a vila de verdade foi feita no terraço? Depois, a conclusão."},
 	}},
-	{etapa = 5, aula = "6.3", titulo = "A cheia do rio", icone = "mcl_buckets:bucket_river_water", cor = "#4A8FD0",
+	{etapa = 5, aula = "6.3", titulo = "A cheia do rio", icone = "mcl_buckets:bucket_river_water", cor = "#E07B39",
 		faz = "Na ponte, o aluno corre para onde acha que a água não chega. Desligue o voo antes.", passos = {
 		{"c1", "Abrir", "etapa", "5", "Leva todos à ponte."},
 		{"c2", "Cheia", "cheia", "grande", "Aviso de 20 s; depois o rio sobe 4 m."},

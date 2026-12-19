@@ -87,6 +87,9 @@ como um aluno a veria.
 
 - Mesmo desenho do `/aula`: fundo azul-escuro, cartões com a faixa de cor e o ícone de cada atividade (os ícones são
   itens do Mineclonia e do mod, já usados no `/aula`).
+- Cores: uma por aula, iguais no `/aula` e no menu do aluno: 6.1 azul, 6.2 amarelo, 6.3 laranja (decisão de
+  19/12/2026). O verde fica só para o que está aberto ou feito; antes, a 6.1 era verde e se confundia com isso, e as
+  duas atividades da 6.3 tinham cores diferentes.
 - O item da barra usa o mapa vazio do Mineclonia (`mcl_maps_map_empty.png`), só como desenho: não liga o mapa do
   jogo nem o minimapa.
 - Texto branco sobre o fundo fixo, amarelo para o título e verde para o que foi feito, como no `/aula`.
