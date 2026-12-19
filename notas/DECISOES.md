@@ -239,4 +239,7 @@ Formato: data · decisão · por quê.
 - 19/12/2026 · **A segunda parada dos planos ficou na clareira, não na ponte.** A proposta aprovada dizia ponte,
   mas no teste a mata ciliar fecha a vista no fundo do vale (ponte e rua da vila): só se veem árvores a poucos
   metros. A clareira, na encosta oeste, é o outro ponto alto: dali o mirante fica no plano de fundo, a 190 m, e a
-  mata da encosta oeste, que do mirante estava a 213 m, fica a 63 m. Falta o professor confirmar a troca.
+  mata da encosta oeste, que do mirante estava a 213 m, fica a 63 m. O professor aprovou a troca e a revisão
+  ("Sim, pode ir adiante").
+- 19/12/2026 · **L4 "O terreno vira bairro": página de design proposta** (`notas/design/luanti-o-terreno-vira-bairro.md`),
+  com seis decisões na seção 7. Nada programado antes da aprovação.
