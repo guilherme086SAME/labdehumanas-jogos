@@ -96,13 +96,19 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/parada fim` | Mostra a conclusão do caderno para o roteiro. |
 | `/epoca 1`, `/epoca 2`, `/epoca 3`, `/epoca 4` | Linha do tempo (P-6.2-L2): leva todos ao mirante do vale em 1890, 1925, 1975 ou hoje, com a luneta. |
 | `/epoca fim` | Abre a pergunta final sobre o tempo do rio e o da cidade; quem responde vê a conclusão do caderno. |
+| `/vila_nova` | Onde fica a vila? (P-6.3-L3): leva todos ao mirante do vale de antes da vila e entrega a casa. |
+| `/vila_nova estrada`, `/vila_nova roca` | Entrega o trecho de estrada ou a roça (versão completa). |
+| `/chuva_forte` | Chove forte no vale de antes da vila: o rio sobe 3 m, a encosta desliza e a água fica barrenta (cerca de 25 s). |
+| `/parar` | A água da chuva forte baixa e clareia; as casas, a estrada, as roças e o deslizamento ficam. |
+| `/vila_nova fim` | Abre a pergunta final: por que a vila de verdade foi feita no terraço? Quem responde vê a conclusão. |
 | `/voo sim`, `/voo nao` | Libera ou proíbe o voo dos alunos (tecla K voa, J corre). Começa liberado. Desligue antes da cheia, para ninguém escapar da água voando. `/voo` sozinho diz como está. |
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
 | `/aula` | Menu do professor: um cartão por atividade com os passos em fila (verde = aberto, amarelo = próximo), os botões da turma e a atividade aberta. Cada botão roda um comando desta tabela e explica o que faz ao passar o mouse. |
 | `/ajuda` | (qualquer jogador) Abre de novo a janela "Como jogar" da atividade aberta. |
 
 `/teste_bandeira <nº ou NOME do marco|fora> <cor>`, `/teste_marcos`, `/teste_voto`, `/teste_tempo v|c|i`,
-`/teste_lista` (confere se cada item da lista de cada época existe na cópia do vale), `/teste_planos` (o que a
+`/teste_vila` (vagas de cada terreno e medida das duas estradas), `/teste_vila_peca <tipo> <terreno>`,
+`/teste_vila_povoar <tipo> <terreno> <n>`, `/teste_vila_resposta <a-d>`, `/teste_lista` (confere se cada item da lista de cada época existe na cópia do vale), `/teste_planos` (o que a
 luneta reconhece em cada plano, visto do mirante), `/teste_dicas`, `/teste_como sim|nao`, `/teste_fechar`, `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
 para o script de captura conferir as atividades sem alunos. Os testes do pacote do caderno estão em `testes.lua`:
 
@@ -186,6 +192,54 @@ num mundo criado antes delas, o mod monta só as épocas na próxima abertura.
 Ao montar as épocas, o Mineclonia mostra no chat de quem joga sozinho o erro "Maximum number of queued redstone
 events": são os avisos de redstone das dezenas de milhares de blocos trocados de uma vez. Ele só apaga eventos
 pendentes (o vale não tem redstone) e aparece uma vez, na criação do mundo.
+
+### Onde fica a vila? (P-6.3-L3)
+
+O vale de antes da vila é mais uma cópia, em x = 5000, igual ao vale de 1890: mata fechada, a trilha de terra
+que desce do mirante, o rio e o relevo do vale da aula, sem vila, estrada nem ponte. Nela há quatro terrenos abertos na mata, cada um com uma torre e o nome
+na tela:
+
+| Terreno | Onde | Serve para | Vagas |
+|---|---|---|---|
+| VÁRZEA | faixa baixa da margem oeste, junto da água | casa | 28 |
+| ENCOSTA | clareira no morro oeste | casa ou roça | 29 |
+| TERRAÇO | o patamar onde fica a vila no vale da aula | casa | 30 |
+| PLANO | plano leste, longe da água | roça | 42 |
+
+Cada aluno faz uma peça por passo, sem votação. A casa é um cômodo de 3 x 3 m de tábuas com telhado; a roça é um
+canteiro de 3 x 3 m de trigo. Clicar fora de um terreno, ou com a peça errada para ele, dá uma linha amarela que
+diz aonde ir.
+
+Duas estradas saem juntas do terraço e vão para o norte, marcadas por estacas amarelas a cada 6 m: BEIRA DO RIO,
+rente à várzea, e MEIA ENCOSTA, pela curva de nível do morro. Cada clique abre 8 m do caminho escolhido. Medidas
+no mapa (`/teste_vila`, 19/12/2026):
+
+| Estrada | Comprimento | Sobe | Desce |
+|---|---|---|---|
+| Beira do rio | 171 m | 0 m | 9 m |
+| Meia encosta | 178 m (7 m a mais, 4 %) | 37 m | 23 m |
+
+A meia encosta quase não é mais longa; o custo dela é o sobe e desce, e o texto do aluno diz isso.
+
+`/chuva_forte` escurece o céu e põe chuva. O rio sobe 1 m, 2 m e 3 m; a encosta sem mata desliza de cima para
+baixo e deixa a cicatriz de pedra e terra; a enxurrada leva a terra das roças da encosta e a água fica barrenta
+do pé do morro para o norte, rio abaixo. A cheia de 3 m é ilustrativa. Depois cada aluno lê, na linha amarela e na
+lista, o que aconteceu com cada peça dele:
+
+- casa na várzea: alagou; na encosta: desceu com o deslizamento; no terraço: ficou seca;
+- roça no plano: ficou de pé; na encosta: a enxurrada levou a terra;
+- estrada da beira do rio: debaixo d'água; da meia encosta: seca, mas 7 m mais longa e com 37 m de subida.
+
+`/parar` tira só a água. A pergunta final tem quatro respostas; a certa é a do terraço (plano, firme e acima das
+cheias). As outras três explicam o erro: o rio não obriga ninguém, a terra da várzea é boa, espaço havia. O
+painel conta as peças por terreno, o que aconteceu com elas e os votos.
+
+**Versão curta:** só a casa. `/vila_nova` → `/chuva_forte` → `/parar` → `/vila_nova fim`.
+**Versão completa:** `/vila_nova` → `/vila_nova estrada` → `/vila_nova roca` → `/chuva_forte` → `/parar` →
+`/vila_nova fim`.
+
+Para recomeçar depois da chuva, `/restaurar` desfaz as peças, o deslizamento e a água. A cópia é montada uma vez,
+na primeira abertura do mundo com o mod novo (cerca de 45 s).
 
 ### Trecho 5: a cheia
 
@@ -289,6 +343,8 @@ para fora dela.
   cheia e painel.
 - `mods/vale_paisagem/linha_do_tempo.lua`: `/epoca`, a luneta nas épocas, a lista e as dicas de cada época, a
   pergunta final e a parte do painel.
+- `mods/vale_paisagem/vila_nova.lua`: o vale de antes da vila, os terrenos, as estradas, as peças, a chuva
+  forte, a pergunta final e os testes `/teste_vila*`.
 - `mods/vale_paisagem/guia.lua`: a lista à direita, o livro de dicas e a janela "Como jogar" de todas as
   atividades, o menu `/aula` e os testes `/teste_planos`, `/teste_dicas`, `/teste_como` e `/teste_fechar`.
 - `mods/vale_paisagem/testes.lua`: comandos dos quatro testes do pacote do caderno.

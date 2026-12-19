@@ -1,7 +1,7 @@
 # Onde fica a vila? (P-6.3-L3) · página de design
 
-Situação (19/12/2026): **aprovada pelo professor, com as decisões da seção 7**. Construção em duas fatias: a
-versão curta (só a casa) e depois a completa (estrada e roça). Sem data-alvo; vem antes da P-E6-L5.
+Situação (19/12/2026): **aprovada pelo professor, com as decisões da seção 7; versões curta e completa
+construídas, esperando a aprovação das capturas** (seção 8). Sem data-alvo; vem antes da P-E6-L5.
 
 ## Em cinco frases
 
@@ -74,15 +74,15 @@ Testes de validação:
 1. **Dá para vencer sem entender?** Não há "vencer": cada um vê o resultado da própria escolha. O painel separa o
    que foi construído antes e o que sobrou depois da chuva, e na pergunta final o acaso acerta 1 em 4.
 2. **O erro é tentador?** A várzea é o terreno mais perto da trilha e da água, plano e com a terra escura. A
-   encosta tem a melhor vista. O caminho do fundo é o mais curto. O terraço não chama atenção: os três terrenos têm o
-   mesmo tamanho e o mesmo chão aberto.
+   encosta tem a melhor vista. O caminho do fundo é o mais curto. O terraço não chama atenção: os três terrenos têm
+   quase o mesmo número de vagas (28 a 30) e o mesmo chão aberto.
 3. **Vocabulário:** várzea, encosta, terraço, cheia, deslizamento, mata ciliar; no EM, leito maior, condiciona e
    determina, objeto técnico.
 4. **O fim devolve para a aula?** A frase de conclusão é a do caderno, e a pergunta final repete o distrator das
    perguntas rápidas.
 5. **Geografia correta?** A várzea é o leito maior, que o rio ocupa nas cheias. Chuva forte em encosta desmatada
    causa deslizamento, e o solo exposto de lavoura em declive é levado pela enxurrada e turva o rio. A altura da
-   cheia (2 m) é ilustrativa e vem marcada assim no painel. O terreno é o mesmo do vale da aula: várzea 1 m acima
+   cheia (3 m) é ilustrativa e vem marcada assim no painel. O terreno é o mesmo do vale da aula: várzea 1 m acima
    do rio, plano leste 3 m, terraço 5 m.
 6. **6º ano em 30 segundos?** Uma peça por vez, frase de uma linha, janela "Como jogar", lista e dicas como nas
    outras atividades.
@@ -94,7 +94,7 @@ Testes de validação:
 | 1. Abrir | `/vila_nova` | Leva todos à cópia do vale de antes da vila (x = 5000), entrega a casa | 1 min |
 | 2. Estrada | `/vila_nova estrada` | Entrega o trecho de estrada | 2 min |
 | 3. Roça | `/vila_nova roca` | Entrega a roça | 2 min |
-| 4. Chuva | `/chuva_forte` | Céu fecha, chuva e som; a água sobe 2 m em três etapas; deslizamento; água barrenta | 2 a 3 min |
+| 4. Chuva | `/chuva_forte` | Céu fecha, chuva e som; a água sobe 3 m em três etapas; deslizamento; água barrenta | 2 a 3 min |
 | 5. Pergunta | `/vila_nova fim` | Abre a pergunta final; depois quem quiser vai à vila de verdade com `/ir vila` | 2 min |
 | | `/parar` | A chuva para e a água baixa e clareia; as casas atingidas continuam como ficaram | |
 
@@ -109,11 +109,11 @@ Dicas do livro (nenhuma dá a resposta):
 ## 4. Ambientação e arte
 
 - Uma quinta cópia do vale, em x = 5000: o relevo é o mesmo, coberto de mata como em 1890, com a trilha e sem
-  capela, ponte ou casas. Os três terrenos são abertos com o mesmo tamanho (30 × 20 m), cada um com uma torre de
+  capela, ponte ou casas. Os terrenos são abertos com quase o mesmo número de vagas, cada um com uma torre de
   marco que só tem o nome do lugar.
 - Casa: uma casinha de 3 × 3 m montada com blocos do Mineclonia (tábuas, telhado de degraus), no padrão das
   outras construções do vale. Estrada: blocos de caminho de terra. Roça: trigo do Mineclonia.
-- Chuva: partículas e céu do próprio Mineclonia; som de chuva do lab3d (BigSoundBank, CC0). Água barrenta: a do
+- Chuva: partículas, céu e som da chuva do próprio Mineclonia. Água barrenta: a do
   Mineclonia tingida pelo motor, com as três condições aprovadas em 18/12/2026.
 - Deslizamento: a terra do terreno da encosta e das roças de lá desce em blocos que caem até o rio.
 
@@ -144,3 +144,19 @@ Mesmas peças e mesma chuva. Muda o texto:
 2. **Peças:** uma por aluno (casa, estrada e roça), sem votação.
 3. **Pergunta final:** as quatro opções desta página.
 4. **Vídeos de consequência do 6.3:** não serão gravados.
+
+## 8. Como ficou na construção (19/12/2026)
+
+- Terrenos: VÁRZEA (28 vagas), ENCOSTA (29), TERRAÇO (30) e um quarto, PLANO (42), só para a roça, no plano
+  leste. Os tamanhos não são iguais porque a encosta e a várzea são faixas estreitas; igualei o número de vagas.
+  Cada vaga é um quadrado de 3 × 3 m numa grade de 4 m.
+- A cheia ficou com 3 m, em vez dos 2 m da proposta, e continua marcada como ilustrativa no painel.
+- Estradas medidas no mapa (`/teste_vila`): saem juntas do terraço e vão 170 m para o norte. Beira do rio:
+  171 m, sobe 0 m e desce 9 m. Meia encosta: 178 m, 7 m a mais (4 %), sobe 37 m e desce 23 m; o ponto mais alto
+  fica 15 m acima do começo. Como a diferença de comprimento é pequena, a frase do aluno põe o peso na subida: "Mas
+  é 7 m mais longa e sobe e desce o morro: 37 m de subida no caminho."
+- Deslizamento: a clareira da encosta desce em três faixas, de cima para o pé, e deixa a cicatriz de pedra e
+  terra. A água barrenta vai do pé da encosta para o norte, que é rio abaixo neste vale.
+- Som: o da chuva do Mineclonia. O som do lab3d não entrou.
+- Capturas: `notas/quadros/luanti/vale-50` a `vale-67`.
+

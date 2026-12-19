@@ -5,6 +5,6 @@ unused_args = false
 globals = {"vale_paisagem", "core"}
 read_globals = {
 	"vector", "VoxelArea", "PcgRandom", "PerlinNoise", "ItemStack", "dump",
-	"mcl_signs", "playerphysics", "mcl_mapgen_core",
+	"mcl_signs", "playerphysics", "mcl_mapgen_core", "mcl_weather",
 	table = {fields = {"copy", "merge"}},
 }

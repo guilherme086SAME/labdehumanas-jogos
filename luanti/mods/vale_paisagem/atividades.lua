@@ -624,6 +624,7 @@ local function guardar_e_por(pos, nome)
 	end
 	core.set_node(pos, {name = nome})
 end
+A.guardar_e_por, A.ler = guardar_e_por, ler
 
 -- Tira as bandeiras de outros trechos (ao abrir um trecho novo) e devolve os
 -- blocos que estavam no lugar delas.
@@ -1237,7 +1238,8 @@ function A.painel_texto()
 	local L = {}
 	local function add(s) table.insert(L, s) end
 	local aberta = (A.etapa == A.ROTEIRO) and ("roteiro do mirante, parada " .. tostring(A.parada))
-		or (A.etapa == A.EPOCA) and ("linha do tempo, época " .. tostring(A.epoca)) or A.etapa
+		or (A.etapa == A.EPOCA) and ("linha do tempo, época " .. tostring(A.epoca))
+		or (A.etapa == A.VILA) and ("onde fica a vila, " .. tostring(A.vila and A.vila.passo)) or A.etapa
 	add("Etapa aberta: " .. aberta .. "   Série: " .. (A.serie == "em" and "EM" or "6º ano"))
 	add("")
 	add("BANDEIRAS (certas / erradas)")
@@ -1286,6 +1288,10 @@ function A.painel_texto()
 	add("")
 	if A.painel_epocas then
 		for _, l in ipairs(A.painel_epocas()) do add(l) end
+		add("")
+	end
+	if A.painel_vila then
+		for _, l in ipairs(A.painel_vila()) do add(l) end
 		add("")
 	end
 	add("CHEIA")

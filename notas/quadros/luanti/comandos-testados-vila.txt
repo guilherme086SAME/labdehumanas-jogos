@@ -1,0 +1,25 @@
+[vale-52-vila-como] /teste_como sim -> ok: Janela Como jogar ligada.
+[vale-52-vila-como] /vila_nova -> ok: Onde fica a vila? Passo: a casa. Todos no mirante do vale de antes da vila.
+[vale-54-vila-casas] /teste_fechar -> ok: Janelas fechadas.
+[vale-54-vila-casas] /teste_vila_povoar casa varzea 9 -> ok: 9 peças postas (casa, varzea)
+[vale-54-vila-casas] /teste_vila_povoar casa encosta 6 -> ok: 6 peças postas (casa, encosta)
+[vale-54-vila-casas] /teste_vila_povoar casa terraco 8 -> ok: 8 peças postas (casa, terraco)
+[vale-54-vila-casas] /teste_vila_peca casa encosta -> ok: peça posta
+[vale-64-vila-estrada] /vila_nova estrada -> ok: Onde fica a vila? Passo: o trecho de estrada.
+[vale-64-vila-estrada] /teste_dicas -> ok: Dicas abertas.
+[vale-65-vila-estradas] /teste_dicas -> ok: Dicas fechadas.
+[vale-65-vila-estradas] /teste_vila_povoar estrada rio 10 -> ok: 10 peças postas (estrada, rio)
+[vale-65-vila-estradas] /teste_vila_povoar estrada encosta 8 -> ok: 8 peças postas (estrada, encosta)
+[vale-65-vila-estradas] /teste_vila_peca estrada encosta -> ok: peça posta
+[vale-66-vila-rocas] /vila_nova roca -> ok: Onde fica a vila? Passo: a roça.
+[vale-66-vila-rocas] /teste_vila_povoar roca plano 10 -> ok: 10 peças postas (roca, plano)
+[vale-66-vila-rocas] /teste_vila_povoar roca encosta 8 -> ok: 8 peças postas (roca, encosta)
+[vale-66-vila-rocas] /teste_vila_peca roca encosta -> ok: peça posta
+[vale-66-vila-rocas] /teste_vila -> ok: VÁRZEA: 28 vagas (19 livres), torre em 4975,29,-46 | ENCOSTA: 29 vagas (13 livres), torre em 4911,26,-10 | TERRAÇO: 30 vagas (22 livres), torre em 4947,18,50 | PLANO: 42 vagas (32 livres), torre em 5045,16,12 | estrada rio: 171 m, sobe 0 m e desce 9 m, ponto mais alto 0 m acima do início, 20 trechos de 8 m | estrada encosta: 178 m, sobe 37 m e desce 23 m, ponto mais alto 15 m acima do início, 20 trechos de 8 m | meia encosta tem 7 m a mais (4 %)
+[vale-55-vila-chuva] /chuva_forte -> ok: Chuva forte: o rio sobe 3 m em três etapas, depois o deslizamento e a água barrenta.
+[vale-59-vila-baixou] /parar -> ok: A água baixou (26552 blocos).
+[vale-60-vila-pergunta] /vila_nova fim -> ok: Pergunta final aberta; quem responde vê a conclusão do caderno.
+[vale-61-vila-conclusao] /teste_vila_resposta a -> ok: Resposta registrada: a
+[vale-62-vila-painel] /painel -> ok: Etapa aberta: onde fica a vila, fim   Série: 6º ano | BANDEIRAS (certas / erradas) |   nenhuma ainda |   alunos que já fincaram: 0; passaram pelos 11 marcos: 0 | O QUE PREDOMINA (naturais / culturais / misturados) |   nenhuma pergunta feita | ROTEIRO DO MIRANTE (no plano / fora; no plano: naturais / culturais) |   nenhuma parada feita | LINHA DO TEMPO (achou algo desta época / outro) |   nenhuma época aberta | ONDE FICA A VILA? |   casas: várzea 9, encosta 7, terraço 8 |   estrada: beira do rio 10 trechos, meia encosta 9 trechos |   roças: plano 10, encosta 9 |   depois da chuva: casas alagadas 9, no deslizamento 7, secas 8; roças levadas 9 |   cheia de 3 m (altura ilustrativa) |   pergunta final (terraço / rio obrigou / terra ruim / sem espaço): 1 / 0 / 0 / 0   (resposta: terraço) |   estradas medidas no mapa: beira do rio 171 m, meia encosta 178 m (+7 m), subida 37 m | CHEIA |   ainda não houve cheia | Nenhum nome de aluno é guardado.
+[vale-63-menu-aula] /teste_fechar -> ok: Janelas fechadas.
+[vale-63-menu-aula] /aula -> ok: 

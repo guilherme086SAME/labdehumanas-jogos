@@ -45,7 +45,7 @@ local extras = EXTRAS_AULA
 function V.zona_extra(x, z, ativos)
 	if not ativos then
 		local k = V.copia(x)
-		ativos = (k >= 1 and k <= 4 and extras == EXTRAS_AULA) and V.EXTRAS_EPOCA[k] or extras
+		ativos = (k >= 1 and V.EXTRAS_EPOCA[k] and extras == EXTRAS_AULA) and V.EXTRAS_EPOCA[k] or extras
 	end
 	x = V.lx(x)
 	local _, zona, _, s, _, d = V.perfil(x, z)
@@ -1220,15 +1220,17 @@ local function montar()
 	animais()
 end
 
--- Monta a época e (1 a 4) na cópia do vale em x = e * 1000
+-- Monta a época e (1 a 4) na cópia do vale em x = e * 1000. Outra cópia (como a 5,
+-- do vale de antes da vila) passa a época que vai montar em "ep".
 V.versao_epocas = 1
-function V.construir_epoca(e)
+function V.construir_epoca(e, ep)
 	local t0 = os.clock()
 	local salvo = V.reservas
-	EP, OX, AULA, extras = e, e * V.COPIA, false, V.EXTRAS_EPOCA[e]
+	ep = ep or e
+	EP, OX, AULA, extras = ep, e * V.COPIA, false, V.EXTRAS_EPOCA[e] or V.EXTRAS_EPOCA[ep]
 	V.reservas = {}
 	reservar(V.PASTO.x1, V.PASTO.z1, V.PASTO.x2, V.PASTO.z2)
-	if e >= 2 then reservar(V.VILA.x1 - 1, V.VILA.z1 - 1, V.VILA.x2 + 1, V.VILA.z2 + 1) end
+	if ep >= 2 then reservar(V.VILA.x1 - 1, V.VILA.z1 - 1, V.VILA.x2 + 1, V.VILA.z2 + 1) end
 	local ok, erro = pcall(montar)
 	EP, OX, AULA, extras = 3, 0, true, EXTRAS_AULA
 	V.reservas = salvo

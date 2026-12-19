@@ -441,6 +441,15 @@ local MENU = {
 		{"t4", "Hoje", "epoca", "4", "Cidade: o aluno acha duas coisas de 1925 que continuam lá."},
 		{"t5", "Pergunta final", "epoca", "fim", "O que levou mais tempo: o vale ou a cidade?"},
 	}},
+	{aula = "6.3", titulo = "Onde fica a vila?", icone = "mcl_farming:wheat_item", cor = "#B5803A",
+		faz = "No vale de antes da vila, cada aluno constrói casa, estrada e roça; depois vem a chuva forte.", passos = {
+		{"v1", "Casa", "vila_nova", "", "Leva todos ao vale de antes da vila e entrega a casa. Versão curta: Casa, Chuva e Pergunta."},
+		{"v2", "Estrada", "vila_nova", "estrada", "Cada aluno abre um trecho: pela beira do rio ou pela meia encosta."},
+		{"v3", "Roça", "vila_nova", "roca", "Cada aluno planta uma roça: no plano ou na encosta."},
+		{"v4", "Chuva", "chuva_forte", "", "O rio sobe 3 m, a encosta desliza e a água fica barrenta (cerca de 25 s)."},
+		{"v5", "Baixar", "parar", "", "A água baixa e clareia; o estrago fica."},
+		{"v6", "Pergunta", "vila_nova", "fim", "Por que a vila de verdade foi feita no terraço? Depois, a conclusão."},
+	}},
 	{aula = "6.3", titulo = "A cheia do rio", icone = "mcl_buckets:bucket_river_water", cor = "#4A8FD0",
 		faz = "Na ponte, o aluno corre para onde acha que a água não chega. Desligue o voo antes.", passos = {
 		{"c1", "Abrir", "etapa", "5", "Leva todos à ponte."},
@@ -466,6 +475,8 @@ local function passo_aberto()
 		return (tonumber(A.parada) and ("p" .. A.parada)) or "p4"
 	elseif A.etapa == A.EPOCA then
 		return (tonumber(A.epoca) and ("t" .. A.epoca)) or "t5"
+	elseif A.etapa == A.VILA then
+		return ({casa = "v1", estrada = "v2", roca = "v3", chuva = "v4", baixou = "v5", fim = "v6"})[A.vila.passo]
 	elseif A.etapa == 5 then
 		if A.cheia_fase >= 3 and (A.nivel_cheia or 0) == 0 then return "c3" end
 		if A.cheia_fase >= 1 then return "c2" end
@@ -476,6 +487,10 @@ end
 function A.descrever_aberta()
 	if A.etapa == 1 then return "natural ou cultural" end
 	if A.etapa == 5 then return "a cheia" end
+	if A.etapa == A.VILA then
+		return "onde fica a vila, " .. (({casa = "casa", estrada = "estrada", roca = "roça", chuva = "chuva forte",
+			baixou = "depois da chuva", fim = "pergunta"})[A.vila.passo] or "")
+	end
 	if A.etapa == A.ROTEIRO then
 		return tonumber(A.parada) and ("os planos, parada " .. A.parada) or "os planos, conclusão"
 	end
@@ -487,7 +502,7 @@ function A.descrever_aberta()
 end
 
 local function formspec_aula()
-	local W, H = 20.4, 11.6
+	local W, H = 20.4, 12.3
 	local agora = passo_aberto()
 	local L = {
 		("formspec_version[6]size[%.1f,%.1f]"):format(W, H),
@@ -504,16 +519,16 @@ local function formspec_aula()
 	local y = 1.05
 	local x0, largura = 0.4, 15.0
 	for _, at in ipairs(MENU) do
-		local altura = 2.35
+		local altura = 2.0
 		table.insert(L, ("box[%.2f,%.2f;%.2f,%.2f;#22344A]"):format(x0, y, largura, altura))
 		table.insert(L, ("box[%.2f,%.2f;0.12,%.2f;%s]"):format(x0, y, altura, at.cor))
 		local icone = core.registered_items[at.icone] and at.icone or at.icone2 or "vale_paisagem:luneta"
-		table.insert(L, ("item_image[%.2f,%.2f;1.1,1.1;%s]"):format(x0 + 0.35, y + 0.3, icone))
+		table.insert(L, ("item_image[%.2f,%.2f;1.0,1.0;%s]"):format(x0 + 0.38, y + 0.25, icone))
 		table.insert(L, ("style_type[label;font_size=*1.15;font=bold;textcolor=%s]"):format(at.cor))
-		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.35,
+		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.3,
 			core.formspec_escape(at.aula .. "  ·  " .. at.titulo)))
 		table.insert(L, "style_type[label;font_size=*0.95;font=normal;textcolor=#C9D4DE]")
-		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.85, core.formspec_escape(at.faz)))
+		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.72, core.formspec_escape(at.faz)))
 		-- passos com setas
 		-- os botões ocupam a largura do cartão
 		local seta = 0.42
@@ -527,17 +542,17 @@ local function formspec_aula()
 			local cor = (b[1] == agora) and "#2E8B57" or "#2E4560"
 			local texto = (b[1] == proximo) and "#FFE36E" or "#FFFFFF"
 			table.insert(L, ("style[%s;bgcolor=%s;textcolor=%s]"):format(b[1], cor, texto))
-			table.insert(L, ("button_exit[%.2f,%.2f;%.2f,0.85;%s;%s]"):format(bx, y + 1.25, bw, b[1],
+			table.insert(L, ("button_exit[%.2f,%.2f;%.2f,0.8;%s;%s]"):format(bx, y + 1.05, bw, b[1],
 				core.formspec_escape(k .. "  " .. b[2])))
 			table.insert(L, ("tooltip[%s;%s]"):format(b[1], core.formspec_escape(b[5])))
 			bx = bx + bw
 			if k < #at.passos then
 				table.insert(L, "style_type[label;font_size=*1.2;font=bold;textcolor=#8FA3B5]")
-				table.insert(L, ("label[%.2f,%.2f;>]"):format(bx + 0.11, y + 1.67))
+				table.insert(L, ("label[%.2f,%.2f;>]"):format(bx + 0.11, y + 1.45))
 				bx = bx + seta
 			end
 		end
-		y = y + altura + 0.2
+		y = y + altura + 0.18
 	end
 	-- coluna da turma
 	local cx, cw = x0 + largura + 0.35, W - (x0 + largura + 0.35) - 0.4

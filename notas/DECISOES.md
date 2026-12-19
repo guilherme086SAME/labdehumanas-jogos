@@ -185,3 +185,8 @@ Formato: data · decisão · por quê.
   consequência. L5: paradas a pé com o botão "Levar todos"; a foto da enchente de 2024 só entra com licença clara
   de reuso (domínio público ou Creative Commons) e crédito, senão a parada fica sem foto e a falta vai no LEIA-ME.
   Ordem: L3 curta (só a casa), L3 completa, capturas para aprovação, e só então a L5.
+- 19/12/2026 · **L3 construída (curta e completa), esperando aprovação das capturas.** Comandos `/vila_nova`,
+  `/vila_nova estrada`, `/vila_nova roca`, `/chuva_forte`, `/parar` e `/vila_nova fim`; cartão "Onde fica a vila?"
+  no `/aula`. Estrada medida no mapa: beira do rio 171 m, meia encosta 178 m (7 m a mais) com 37 m de subida; a
+  frase do aluno fala da subida. Cheia de 3 m em vez de 2 m. Quarto terreno, PLANO, só para a roça. Som da chuva do
+  próprio Mineclonia. A L5 só começa depois da aprovação.

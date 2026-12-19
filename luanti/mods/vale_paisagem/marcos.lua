@@ -286,6 +286,8 @@ local function construir_marco(m)
 	end
 	m.y = gy + 1
 end
+V.construir_marco = construir_marco
+function V.placa_em(pos, lx, lz, texto) placa(pos.x, pos.y, pos.z, lx, lz, texto) end
 
 -- placas antigas que dão nome a um lugar que agora tem marco (deixá-las criaria
 -- dois nomes para o mesmo lugar, como ENCOSTA ao lado da CLAREIRA)
