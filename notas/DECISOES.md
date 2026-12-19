@@ -172,3 +172,9 @@ Formato: data · decisão · por quê.
 - 19/12/2026 · **Acesso dos alunos fora da aula pelo servidor no VPS** (etapa B, ainda sem data de montagem). O
   aluno entra pelo endereço do servidor e revisa sozinho as atividades (modo revisão). Os passos vão virar um
   tutorial escrito com prints e um vídeo para famílias e alunos: roteiro em `notas/design/luanti-acesso-alunos.md`.
+- 19/12/2026 · **Menu `/aula` em cartões.** Um cartão por atividade, passos em fila (verde = aberto, amarelo =
+  próximo), explicação em cada botão e a atividade aberta na coluna da turma.
+- 19/12/2026 · **Páginas de design da L3 e da L5 propostas, sem código.** `notas/design/luanti-onde-fica-a-vila.md`
+  (P-6.3-L3: casa, estrada e roça construídas a pé em cópia do vale de antes da vila, depois `/chuva_forte`) e
+  `notas/design/luanti-investigue-o-alagamento.md` (P-E6-L5: sete paradas na cidade de hoje alagando, sem o nome
+  dos princípios na tela). Esperam a aprovação do professor e as decisões da seção final de cada uma.
