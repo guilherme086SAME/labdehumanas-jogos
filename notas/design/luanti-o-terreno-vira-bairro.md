@@ -1,6 +1,8 @@
 # O terreno vira bairro (P-6.5-L4) · página de design
 
-Situação (19/12/2026): **proposta, esperando a aprovação do professor.** Nada programado. Vem depois da L5.
+Situação (19/12/2026): **construída, esperando a aprovação das capturas** (`notas/quadros/luanti/vale-110` a
+`vale-121`). A página e as seis decisões foram aprovadas como recomendadas. O que mudou na construção está na
+seção 8.
 
 ## Em cinco frases
 
@@ -160,3 +162,17 @@ e as máquinas fizeram em semanas o que antes levava anos"); não ganha mecânic
    como a Cena 3 do EM, e conversa com a L3 e a L5.
 6. **O lugar:** terreno ao lado da vila, numa cópia própria em x = 7000. Confiro o ponto exato no mapa e mostro
    numa captura antes de construir as peças.
+
+## 8. O que mudou na construção
+
+- **Lugar (decisão 6):** o terreno fica ao norte da vila, onde no vale da aula há pasto e mata, entre x = −70 e
+  −32 e z = 72 e 134. É a continuação plana do terraço; o mod aplaina o chão e suaviza 8 m de borda até o relevo.
+- **10 lotes de 12 × 11 m**, cinco de cada lado da trilha (a página previa 8 de 10 × 15 m). Cada obra ocupa um lote
+  (escola e mercado também), porque na versão do EM chegam a nove usos ao mesmo tempo: 3 casas, praça, escola,
+  mercado, posto, estacionamento num lote e o lote à venda.
+- **O mercado vai num lote vizinho da praça** (do lado ou em frente, do outro lado da trilha). Num lote longe, não
+  abre, e a linha amarela diz que o mercado quer ficar onde as pessoas passam. Assim a praça fica ao lado do
+  mercado e o estacionamento nela é a escolha tentadora.
+- **O posto** aparece no primeiro lote livre depois que a faixa chega à escola.
+- **As famílias que saem (EM)** vão para duas casas na encosta oeste, uns 15 m acima do bairro, cada uma num
+  trecho de terra sem mata (captura `vale-120`).

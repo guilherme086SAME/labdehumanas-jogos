@@ -126,7 +126,9 @@ end
 
 local fila, estado, espera = 1, "esperando", 0
 core.register_globalstep(function(dtime)
-	if not V.pronto or not V.epocas_prontas or not V.marcos_prontos or estado == "fim" then return end
+	if not V.pronto or not V.epocas_prontas or not V.marcos_prontos or not V.bairro_pronto or estado == "fim" then
+		return
+	end
 	local player = core.get_connected_players()[1]
 	if not player then return end
 	espera = espera + dtime

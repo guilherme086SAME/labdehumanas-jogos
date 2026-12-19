@@ -29,6 +29,7 @@ Uma página para conduzir a aula. Os detalhes de cada atividade estão no `LEIA-
 | 6.1 | **Os planos da paisagem** | `/parada 1` (mirante) → `/parada 2` (clareira) → `/parada fim` | No mirante, clica com a luneta numa coisa perto, numa no meio e numa longe, cada uma bem mais longe que a anterior. Depois faz o mesmo na clareira, do outro lado do vale, e vê que o mirante ficou no plano de fundo | 6 a 8 min |
 | 6.2 | **Linha do tempo do vale** | `/epoca 1` (1890) → `/epoca 2` (1925) → `/epoca 3` (1975) → `/epoca 4` (hoje) → `/epoca fim` | Em cada época, acha com a luneta o que apareceu naquele tempo (3 grupos) e o que não mudou (o rio, as encostas); hoje, duas coisas de 1925 que continuam lá. A lista e o livro de dicas ficam na tela | 10 a 15 min |
 | 6.3 | **Onde fundar a vila?** | 6º ano (curta): `/vila_nova` → `/chuva_forte` → `/parar` → `/vila_nova fim`. EM (completa): `/vila_nova` → `/vila_nova estrada` → `/vila_nova roca` → `/chuva_forte` → `/parar` → `/vila_nova fim` | No vale de antes da vila, escolhe onde construir a casa (várzea, encosta ou terraço) e, no EM, um trecho de estrada e uma roça. Vê a chuva forte e lê o que aconteceu com cada peça. Responde por que a vila foi feita no terraço | 8 min (curta) a 15 min |
+| 6.5 | **O terreno vira bairro** | 6º ano: `/agente` → `/agente moradores` → `/agente estado` → `/agente empresa` → `/agente movimento` → `/agente fim`. EM: `/serie em` e a mesma fila com `/agente promotor` e `/agente especulador` antes do `fim` | Num terreno vazio ao lado da vila, faz o papel de cada agente: casas e praça, rua e escola, mercado e estacionamento, o posto conquistado pelo movimento; no EM, edifícios no lugar de casas e um lote cercado à espera de valorizar. Vê o m² subir e responde quem muda o lugar e com que poder | 10 a 12 min (6º) a 15 min |
 | EM 6 | **Investigue o alagamento** (só EM) | `/serie em` → `/alagamento` → `/alagamento 1` … `/alagamento 4` → `/alagamento fim` → `/parar`. Se faltar tempo, "Levar todos" no `/aula` (`/alagamento levar`) | Na cidade de hoje alagada, usa os quatro princípios do caderno, um por parada: localização (clica num prédio alagado), distribuição (voa sobre as marcas azuis e responde), extensão (finca uma estaca na borda da água) e conexão (clica no asfalto e na encosta sem mata) | 10 a 12 min |
 
 ## Comandos que valem em qualquer atividade
@@ -47,5 +48,4 @@ Abrir uma atividade fecha a anterior. Não precisa encerrar antes.
 
 ## Ainda não construídas
 
-Trechos 2 a 4 do 6.1/6.3 (para onde corre o rio, onde plantar, a mata que segura o solo) e os pedidos do caderno
-P-6.5-L4 (O terreno vira bairro).
+Trechos 2 a 4 do 6.1/6.3 (para onde corre o rio, onde plantar, a mata que segura o solo).

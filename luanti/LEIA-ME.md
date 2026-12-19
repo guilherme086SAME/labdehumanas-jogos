@@ -101,6 +101,10 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/chuva_forte` | Chove forte no vale de antes da vila: o rio sobe 3 m, a encosta desliza e a água fica barrenta (cerca de 25 s). |
 | `/parar` | A água da chuva forte baixa e clareia; as casas, a estrada, as roças e o deslizamento ficam. Com o alagamento aberto, baixa a água da cidade e para a chuva; as estacas ficam. |
 | `/vila_nova fim` | Abre a pergunta final: por que a vila de verdade foi feita no terraço? Quem responde vê a conclusão. |
+| `/agente` | O terreno vira bairro (P-6.5-L4): leva todos ao terreno vazio ao norte da vila, numa cópia do vale. |
+| `/agente moradores`, `/agente estado`, `/agente empresa`, `/agente movimento` | Passa a vez a esse agente; cada um recebe as suas duas ferramentas. |
+| `/agente promotor`, `/agente especulador` | Os dois agentes da versão do EM (com `/serie 6`, o comando avisa e não abre). |
+| `/agente fim` | Abre a pergunta final; quem responde vê a conclusão do caderno. |
 | `/alagamento` | Investigue o alagamento (P-E6-L5, só EM): chuva forte na cópia da cidade de hoje, todos no centro antigo, e o rio enche 2 m entre os muros. |
 | `/alagamento 1` a `/alagamento 4` | Abre a parada. Na 1 a água passa para 3 m; na 2, para 4 m, e aparecem os postes de marca azul. |
 | `/alagamento levar` | Leva todos ao lugar da parada aberta (o botão "Levar todos" do `/aula`), se faltar tempo para ir a pé. |
@@ -266,6 +270,47 @@ ano; com `/serie 6`, `/vila_nova estrada` e `/vila_nova roca` não entregam a pe
 Para recomeçar depois da chuva, `/restaurar` desfaz as peças, o deslizamento e a água. A cópia é montada uma vez,
 na primeira abertura do mundo com o mod novo (cerca de 45 s).
 
+### O terreno vira bairro (P-6.5-L4)
+
+Mais uma cópia do vale da aula, em x = 7000. Ao norte da vila, onde no vale da aula há mata e pasto, o terreno
+foi aplainado: 38 x 62 m com uma trilha de terra no meio e 10 lotes de 12 x 11 m, cinco de cada lado, com estacas
+nos cantos e uma placa LOTE 1 a LOTE 10. Os lotes 1 a 5 ficam a oeste da trilha, de sul para norte; os 6 a 10, a
+leste. `/agente` leva todos à entrada do terreno, olhando para o norte. O aluno faz o papel de um agente por vez,
+na ordem do caderno, e cada agente tem duas ferramentas (teclas 1 e 2) e o livro de dicas:
+
+| Agente | O que faz | O que a linha amarela mostra |
+|---|---|---|
+| Moradores | 3 casas e uma praça, cada uma num clique num lote livre | o terreno muda devagar, lote por lote |
+| Estado | asfalta a rua inteira (um clique na trilha) e faz a escola | 62 m de rua de uma vez; o m² sobe |
+| Empresa | abre o mercado num lote vizinho da praça e põe o estacionamento na praça ou num lote livre | estacionamento na praça: quem jogava bola perdeu um espaço público |
+| Movimento | junta o apoio das 3 casas (clique na porta) e leva a faixa à escola | o posto aparece no primeiro lote livre sem o movimento levantar parede |
+| Promotor (EM) | compra 2 casas e põe edifícios de 4 andares no lugar | quem pagava aluguel sai e vai para a encosta sem mata |
+| Proprietário (EM) | cerca um lote livre e põe à venda, sem construir | o lote valorizou com as obras dos outros |
+
+A tentação de cada passo dá errado de forma visível: o mercado longe da praça não abre (o mercado quer ficar onde
+as pessoas passam); a faixa sem as 3 assinaturas não funciona (sozinho, ninguém ouve); o estacionamento na praça
+funciona, mas a praça some e a pergunta final cobra isso. Cada compra do promotor derruba uma casa, levanta o
+edifício e abre na encosta oeste, acima do bairro, uma casa nova num trecho de terra sem mata.
+
+O preço do m² começa em R$ 80 e sobe a cada obra (casa e praça R$ 5, rua R$ 40, escola R$ 20, mercado R$ 15, posto
+R$ 10, edifício R$ 25). Os valores são ilustrativos e a tela diz isso; servem para o aluno ver quem valoriza a terra
+e quem ganha com ela. À direita, a lista mostra a tarefa do agente da vez e, embaixo, lotes e toques de cada
+agente, o m² e, no EM, as famílias antigas que continuam no bairro.
+
+`/agente fim` abre a pergunta "O que a produção deste bairro mostra?". No 6º ano a certa é "Muita gente muda o
+lugar, mas cada um com um poder diferente"; as outras três (o governo decide, as mudanças são boas para todos, só
+quem constrói muda o lugar) explicam o erro com o que o aluno fez, e a resposta sobre "bom para todos" muda conforme
+o estacionamento tenha ido para a praça ou para um lote. O EM tem quatro respostas próprias, com valorização e
+expulsão. O painel conta lotes e toques por agente, onde ficou o estacionamento, o m², as famílias e os votos.
+
+**Versão do 6º ano:** `/agente` → `moradores` → `estado` → `empresa` → `movimento` → `fim` (10 a 12 min).
+**Versão do EM:** `/serie em` e a mesma sequência com `promotor` e `especulador` antes do `fim` (cerca de 15 min).
+
+`/restaurar` devolve o terreno vazio, com os lotes e as placas. A cópia é montada uma vez, na primeira abertura do
+mundo com o mod novo (cerca de 25 s); antes disso `/agente` avisa e não abre. Para testar sem clicar:
+`/teste_bairro casa 1`, `rua`, `escola 6`, `mercado 5`, `estac praca`, `apoio 1`, `faixa`, `compra 1`, `cerca 9`
+(usa a ferramenta como se o aluno clicasse no lote) e `/teste_bairro_resposta a`.
+
 ### Investigue o alagamento (P-E6-L5, só EM)
 
 A cidade de hoje ganhou uma cópia só para esta atividade, em x = 6000, para a água não mexer na época "hoje" da
@@ -416,6 +461,8 @@ para fora dela.
   pergunta final e a parte do painel.
 - `mods/vale_paisagem/vila_nova.lua`: o vale de antes da vila, os terrenos, as estradas, as peças, a chuva
   forte, a pergunta final e os testes `/teste_vila*`.
+- `mods/vale_paisagem/bairro.lua`: a cópia do terreno vira bairro, os lotes, as ferramentas dos seis agentes,
+  as construções, o preço do m², a pergunta final, a parte do painel, `/agente` e `/teste_bairro`.
 - `mods/vale_paisagem/alagamento.lua`: a cópia da cidade com o bairro da várzea, a água, a chuva, as quatro
   paradas, a pergunta da distribuição, a parte do painel, `/alagamento` e `/teste_alaga`.
 - `mods/vale_paisagem/guia.lua`: a lista à direita, o livro de dicas e a janela "Como jogar" de todas as

@@ -63,6 +63,13 @@ local TEXTO = {
 		em = {"Antes da cheia, escolha um ponto fora do leito maior do rio.",
 			"A cheia ocupa o leito maior; a vila, no terraço, fica fora dele: a natureza condiciona, a sociedade escolhe."},
 	},
+	[A.BAIRRO] = {
+		["6"] = {"No terreno ao lado da vila, faça o papel de cada agente: moradores, Estado, empresa e movimento social.",
+			"Muita gente muda o lugar, mas cada um com um poder diferente."},
+		em = {"Atue como cada agente produtor do espaço e acompanhe o preço do m² e quem permanece no bairro.",
+			"Muita gente muda o lugar, mas cada um com um poder diferente. "
+				.. "A produção do espaço é também produção de desigualdades."},
+	},
 	[A.ALAGA] = {
 		em = {"Na cidade alagada, use quatro princípios do raciocínio geográfico: localização, distribuição, "
 			.. "extensão e conexão. Em cada parada, responda fazendo algo no lugar.",

@@ -243,3 +243,7 @@ Formato: data · decisão · por quê.
   ("Sim, pode ir adiante").
 - 19/12/2026 · **L4 "O terreno vira bairro": página de design proposta** (`notas/design/luanti-o-terreno-vira-bairro.md`),
   com seis decisões na seção 7. Nada programado antes da aprovação.
+- 19/12/2026 · **L4 "O terreno vira bairro" construída** (`luanti/mods/vale_paisagem/bairro.lua`), depois da
+  aprovação da página e das seis decisões como recomendadas. Terreno ao norte da vila na cópia x = 7000, com 10
+  lotes de 12 × 11 m (e não 8: no EM chegam a nove usos ao mesmo tempo). Mercado só num lote vizinho da praça.
+  Esperando a aprovação das capturas `vale-110` a `vale-121`.

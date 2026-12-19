@@ -405,6 +405,17 @@ local MENU = {
 		{"v5", "Baixar", "parar", "", "A água baixa e clareia; o estrago fica."},
 		{"v6", "Pergunta", "vila_nova", "fim", "Por que a vila de verdade foi feita no terraço? Depois, a conclusão."},
 	}},
+	{etapa = A.BAIRRO, aula = "6.5", titulo = "O terreno vira bairro", icone = "mcl_core:brick_block", cor = "#3FA39B",
+		faz = "No terreno ao lado da vila, o aluno faz o papel de cada agente e constrói o que ele faz.", passos = {
+		{"b0", "Terreno", "agente", "", "Leva todos ao terreno vazio, ao lado da vila."},
+		{"b1", "Moradores", "agente", "moradores", "3 casas e a praça, um lote por toque."},
+		{"b2", "Estado", "agente", "estado", "A rua inteira e a escola, com 2 toques. O preço do m² sobe."},
+		{"b3", "Empresa", "agente", "empresa", "Mercado ao lado da praça; o estacionamento vai na praça ou num lote livre."},
+		{"b4", "Movimento", "agente", "movimento", "Junta o apoio das 3 casas e leva a faixa à escola: o posto aparece."},
+		{"b5", "Promotor", "agente", "promotor", "Só EM. Compra 2 casas e ergue prédios; as famílias vão para a encosta."},
+		{"b6", "Proprietário", "agente", "especulador", "Só EM. Cerca um lote à venda, que valoriza sem obra."},
+		{"b7", "Pergunta", "agente", "fim", "O que o bairro mostra? Depois, a conclusão do caderno."},
+	}},
 	{etapa = A.ALAGA, aula = "E6", serie = "em", titulo = "Investigue o alagamento", icone = "mcl_buckets:bucket_water",
 		icone2 = "vale_paisagem:luneta", cor = "#C76B98",
 		faz = "Só EM. Quatro princípios do raciocínio geográfico, um por parada.",
@@ -440,6 +451,9 @@ local function passo_aberto()
 		return (tonumber(A.epoca) and ("t" .. A.epoca)) or "t5"
 	elseif A.etapa == A.VILA then
 		return ({casa = "v1", estrada = "v2", roca = "v3", chuva = "v4", baixou = "v5", fim = "v6"})[A.vila.passo]
+	elseif A.etapa == A.BAIRRO then
+		return ({moradores = "b1", estado = "b2", empresa = "b3", movimento = "b4", promotor = "b5",
+			especulador = "b6", fim = "b7"})[A.bairro.passo or ""] or "b0"
 	elseif A.etapa == A.ALAGA then
 		local S = A.alaga
 		if S.baixou then return "a6" end
@@ -458,6 +472,9 @@ function A.descrever_aberta()
 	if A.etapa == A.VILA then
 		return "onde fundar a vila, " .. (({casa = "casa", estrada = "estrada", roca = "roça", chuva = "chuva forte",
 			baixou = "depois da chuva", fim = "pergunta"})[A.vila.passo] or "")
+	end
+	if A.etapa == A.BAIRRO then
+		return "o terreno vira bairro, " .. (A.bairro.passo or "terreno vazio")
 	end
 	if A.etapa == A.ALAGA then
 		local p = A.alaga.parada
