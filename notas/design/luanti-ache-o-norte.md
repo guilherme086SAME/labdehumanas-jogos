@@ -1,6 +1,6 @@
 # Ache o norte no vale (P-6.6-L6) · página de design
 
-Situação (19/12/2026): **proposta, esperando a aprovação do professor.** Nada programado.
+Situação (19/12/2026): **aprovada com as quatro decisões como recomendadas; em construção.**
 
 ## Em cinco frases
 

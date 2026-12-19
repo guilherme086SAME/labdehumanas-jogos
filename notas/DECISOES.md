@@ -250,3 +250,7 @@ Formato: data · decisão · por quê.
 - 19/12/2026 · **L4 aprovada** ("Pode ir adiante"). **L6 "Ache o norte no vale": página de design proposta**
   (`notas/design/luanti-ache-o-norte.md`), com quatro decisões na seção 7. L7 e L8 sem página por enquanto: o texto
   do caderno da 6.8 ainda está por fazer e o da 6.9 vai ser reescrito, e a atividade precisa conversar com ele.
+- 19/12/2026 · **L6 aprovada** com as quatro decisões (clareira, meio-dia também no 6º, rosa de blocos com L e O,
+  sem bússola e sem minimapa). **L7 e L8: páginas provisórias** (`luanti-subir-sobre-o-vale.md`,
+  `luanti-cem-metros-a-pe.md`), escritas antes do texto da 6.8 e da 6.9 a pedido do professor. O fundamento teórico
+  ficou em `notas/caderno/fundamento-L7-L8.md`, para o professor levar à sessão do caderno.
