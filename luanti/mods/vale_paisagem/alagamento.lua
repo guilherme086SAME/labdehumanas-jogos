@@ -3,11 +3,12 @@
 --
 -- Uma sexta cópia do vale (x = 6000) repete a cidade de hoje (época 4) com um bairro
 -- novo de prédios baixos na várzea, entre o rio canalizado e o plano leste. Com
--- /alagamento começa a chuva e o rio enche entre os muros; /alagamento 1 a 7 abre
--- cada parada. A água sobe em duas etapas: na parada 1 ela entra nos prédios da
--- várzea; na parada 2 cobre as ruas do plano leste. O centro antigo, no terraço,
--- fica seco. O nome dos princípios do raciocínio geográfico não aparece no jogo:
--- cada parada faz uma pergunta e pede uma ação. /parar baixa a água.
+-- /alagamento começa a chuva e o rio enche entre os muros; /alagamento 1 a 4 abre
+-- cada parada. Cada parada é um princípio do raciocínio geográfico, com o nome e a
+-- definição do caderno (E6, Cena 3 e laboratório Sete lentes): localização,
+-- distribuição, extensão e conexão. A água sobe em duas etapas: na parada 1 ela
+-- entra nos prédios da várzea; na parada 2 cobre as ruas do plano leste. /parar
+-- baixa a água.
 --
 -- A cópia própria deixa a época de hoje do 6.2 (x = 4000) intacta. Tudo o que muda
 -- no mapa passa por A.guardar_e_por: o /restaurar e o desligamento do servidor
@@ -35,7 +36,6 @@ local ASFALTO = "mcl_colorblocks:concrete_black"
 local TELHADO = "mcl_colorblocks:concrete_grey"
 local VIDRO = "mcl_core:glass"
 local TIJOLO = "mcl_core:brick_block"
-local MANCHA = "mcl_colorblocks:hardened_clay_brown"
 local AGUA = "vale_paisagem:agua_barrenta"
 
 local function W(x, y, z) return {x = x + OX, y = y, z = z} end
@@ -165,15 +165,13 @@ end)
 ----------------------------------------------------------------------
 local S = {}
 local function zerar()
-	S.parada = nil     -- 0 (chuva começou), 1 a 7, "fim"
+	S.parada = nil     -- 0 (chuva começou), 1 a 4, "fim"
 	S.nivel = 0        -- quantas etapas da água já subiram (0 a 3)
 	S.baixou = false
 	S.agua = {}        -- hashes dos blocos de água desta atividade
 	S.feito = {}       -- [nome] = {[parada] = true ou dados}
 	S.estacas = {}     -- distâncias até o rio, em metros (sem nome)
 	S.num = {}         -- [parada] = {certo = n, errado = n, op = {}}
-	S.marca = false
-	S.ordem = {}       -- [nome] = quantos já clicou na parada 7
 	S.achou4 = {}      -- [nome] = {asfalto = true, encosta = true}
 end
 zerar()
@@ -195,23 +193,24 @@ end
 ----------------------------------------------------------------------
 local TX = {
 	inicio = "Chuva forte sobre a cidade.\nO rio está enchendo entre os muros.",
-	p1 = "Parada 1: onde a água entrou primeiro?\nAche um prédio com água dentro e clique nele.",
-	p2 = "Parada 2: os lugares alagados estão\njuntos ou espalhados? Voe sobre a cidade e responda.",
-	p3 = "Parada 3: até onde a água chegou?\nAnde até a borda da água e finque uma estaca.",
-	p4 = "Parada 4: de onde vem tanta água?\nClique no que manda mais água para o rio.",
-	p5 = "Parada 5: onde mais isso aconteceu do mesmo jeito?\nAche a marca da água na parede.",
-	p6 = "Parada 6: por que o centro antigo ficou seco?\nResponda com o livro da barra.",
-	p7 = "Parada 7: como a cidade está organizada?\nClique em ordem: centro antigo, bairros novos, rio.",
+	p1 = "Localização: onde?\nAche um prédio com água dentro e clique nele.",
+	p2 = "Distribuição: como se espalha?\nVoe sobre a cidade, olhe as marcas azuis e responda.",
+	p3 = "Extensão: até onde chega?\nAnde até a borda da água e finque uma estaca.",
+	p4 = "Conexão: com o que se relaciona?\nClique no que mandou tanta água para o rio.",
 	fim = "Assim, a Geografia nos ajuda a explicar os acontecimentos,\ne não apenas a descrevê-los.",
-	baixou = "A água baixou. A marca e as estacas ficam.",
+	baixou = "A água baixou. As estacas ficam.",
 }
 
-local LUGAR_MINUSC = {
-	"prédios da várzea", "alto de um prédio", "borda da água", "terraço oeste", "marca da água", "centro antigo", "mirante",
+-- o princípio de cada parada, com a definição do caderno (E6, Cena 3)
+local PRINCIPIO = {
+	"Localização: a posição do fenômeno.",
+	"Distribuição: como o fenômeno aparece no espaço.",
+	"Extensão: o alcance espacial do fenômeno.",
+	"Conexão: relações entre fenômenos e entre lugares.",
 }
-local LUGAR_NOME = {
-	"PRÉDIOS DA VÁRZEA", "ALTO DE UM PRÉDIO", "BORDA DA ÁGUA", "TERRAÇO OESTE", "MARCA DA ÁGUA", "CENTRO ANTIGO", "MIRANTE",
-}
+
+local LUGAR_MINUSC = {"prédios da várzea", "alto de um prédio", "borda da água", "terraço oeste"}
+local LUGAR_NOME = {"PRÉDIOS DA VÁRZEA", "ALTO DE UM PRÉDIO", "BORDA DA ÁGUA", "TERRAÇO OESTE"}
 
 ----------------------------------------------------------------------
 -- Lugares de cada parada (x local)
@@ -235,9 +234,11 @@ local function topo_do_lote(L)
 	return cx, 40, cz
 end
 
--- {x, y (ou nil = chão), z, olhar} de cada parada
+-- {x, y (ou nil = chão), z, olhar} de cada parada; 0 é o centro antigo, onde a chuva começa
 local function lugar(n)
-	if n == 1 then
+	if n == 0 then
+		return {x = V.RUA_X[1] + 1, y = V.VILA.y + 1, z = 24, olhar = -math.pi / 2}
+	elseif n == 1 then
 		local b = predio_da_marca()
 		return {x = b[3] + 4, z = b[2] - 3, olhar = math.pi / 2}
 	elseif n == 2 then
@@ -248,13 +249,6 @@ local function lugar(n)
 	elseif n == 4 then
 		local z = -10
 		return {x = floor(V.centro(z) - V.meia_largura(z) - 16), z = z, olhar = math.pi / 2}
-	elseif n == 5 then
-		local b = predio_da_marca()
-		return {x = b[3] + 4, z = floor((b[2] + b[4]) / 2), olhar = math.pi / 2}
-	elseif n == 6 then
-		return {x = V.RUA_X[1] + 1, y = V.VILA.y + 1, z = 24, olhar = -math.pi / 2}
-	elseif n == 7 then
-		return {x = V.MIRANTE.x, y = (V.MIRANTE.y or 0), z = V.MIRANTE.z, olhar = math.pi / 2}
 	end
 end
 
@@ -275,7 +269,7 @@ local function levar_todos(n)
 		local dz = (floor((i - 1) / 3) % 3 - 1) * 1.4
 		p:set_pos({x = L.x + OX + dx, y = y0 + 0.5, z = L.z + dz})
 		p:set_look_horizontal(L.olhar)
-		p:set_look_vertical((n == 7) and 0.3 or 0.1)
+		p:set_look_vertical(0.1)
 	end
 	return true
 end
@@ -288,7 +282,7 @@ local ITEM = {
 	responder = "vale_paisagem:alaga_responder",
 	estaca = "vale_paisagem:alaga_estaca",
 }
-local FERRAMENTA = {"luneta", "responder", "estaca", "luneta", "luneta", "responder", "luneta"}
+local FERRAMENTA = {"luneta", "responder", "estaca", "luneta"}
 
 local function dar_itens(player)
 	local inv = player:get_inventory()
@@ -309,7 +303,7 @@ local function nomes_mostrar(player)
 	nomes_apagar(player)
 	local n = tonumber(S.parada)
 	local L = n and lugar(n)
-	if A.etapa ~= A.ALAGA or not L then return end
+	if A.etapa ~= A.ALAGA or not L or not LUGAR_NOME[n] then return end
 	local y = (L.y or chao(L.x, L.z)) + 6
 	nomes_hud[player:get_player_name()] = {player:hud_add({
 		type = "waypoint", name = LUGAR_NOME[n], text = " m", precision = 1, number = 0xFFE680,
@@ -452,164 +446,37 @@ local function postes()
 	log(("alagamento: %d postes com marca azul"):format(n))
 end
 
--- Marca da água na parede do prédio da várzea mais perto da ponte nova (parada 5)
-local foto
-local function pos_foto()
-	local b = predio_da_marca()
-	local base = b[5] or (perfil(b[3], b[2]) + 1)
-	return {x = b[3] + 0.53 + OX, y = base + 5.2, z = (b[2] + b[4]) / 2 + 0.5}
-end
-
-local function marcar_parede()
-	if S.marca then return end
-	S.marca = true
-	local b = predio_da_marca()
-	local base = b[5]
-	local Wn = V.nivel(b[2])
-	local topo = Wn + NIVEIS[#NIVEIS]
-	for y = base + 1, topo do
-		for x = b[1], b[3] do
-			for z = b[2], b[4] do
-				local borda = x == b[1] or x == b[3] or z == b[2] or z == b[4]
-				local pos = W(x, y, z)
-				local n = A.ler(pos).name
-				if borda and n ~= "air" and n ~= AGUA then
-					A.guardar_e_por(pos, MANCHA)
-				end
-			end
-		end
-	end
-end
-
-core.register_entity("vale_paisagem:foto_2024", {
-	initial_properties = {
-		visual = "upright_sprite",
-		visual_size = {x = 3.6, y = 2.4},
-		textures = {"vale_paisagem_mercado_2024.jpg", "vale_paisagem_mercado_2024.jpg"},
-		physical = false,
-		collide_with_objects = false,
-		pointable = false,
-		static_save = false,
-		nametag = "Mercado Público de Porto Alegre, maio de 2024: a marca da enchente na parede.\n"
-			.. "Foto: Ricardo André Frantz, CC BY 4.0 (Wikimedia Commons)",
-		nametag_color = "#FFFFFF",
-		nametag_bgcolor = "#000000B0",
-	},
-})
-
-local function mostrar_foto()
-	if foto and foto:get_pos() then return end
-	local p = pos_foto()
-	if not core.get_node_or_nil(vector.round(p)) then return end
-	foto = core.add_entity(p, "vale_paisagem:foto_2024")
-	-- a foto fica encostada na parede leste do prédio, virada para o plano leste
-	if foto then foto:set_rotation({x = 0, y = -math.pi / 2, z = 0}) end
-end
-
-local function tirar_foto()
-	if foto and foto:get_pos() then foto:remove() end
-	foto = nil
-end
-
 ----------------------------------------------------------------------
--- Respostas na janela (paradas 2, 5 e 6)
+-- Resposta na janela (parada 2)
 ----------------------------------------------------------------------
 local PERG = {
 	[2] = {
-		pergunta = "Os lugares alagados estão juntos ou espalhados?",
+		pergunta = "Distribuição: como os lugares alagados aparecem na cidade?",
 		ops = {
 			{"a", "Juntos, numa faixa ao longo do rio", true,
-				"Certo. As marcas azuis seguem o rio: a água se espalha pela várzea e pelo plano baixo, "
-				.. "numa faixa contínua dos dois lados."},
+				"Certo. Essa é a distribuição: as marcas azuis formam uma faixa contínua dos dois lados do rio."},
 			{"b", "Espalhados pela cidade toda", false,
-				"Voe de novo e olhe as marcas azuis: elas não aparecem no terraço nem na encosta. "
-				.. "Ficam todas perto do rio."},
-			{"c", "Só no centro antigo", false,
-				"O centro antigo, no terraço, ficou seco. As marcas azuis estão do outro lado, perto do rio."},
-			{"d", "Numa área muito grande", false,
-				"Isso diz o tamanho. A pergunta é como a água se espalha, não quanto ela cobre: "
-				.. "juntos ou espalhados?"},
-		},
-	},
-	[5] = {
-		pergunta = "O que este lugar tem de parecido com Porto Alegre em 2024?",
-		ops = {
-			{"a", "A mesma marca: o rio encheu e entrou nos prédios da várzea ocupada", true,
-				"Certo. Lugares diferentes, a mesma marca: rio cheio, várzea ocupada."},
-			{"b", "Choveu no mesmo dia nos dois lugares", false,
-				"Não é o mesmo dia nem a mesma chuva. O que se repete é o jeito: rio cheio, várzea ocupada."},
-			{"c", "Nos dois lugares a culpa é do asfalto", false,
-				"Isso é falar da causa, e a causa se investiga em cada lugar. "
-				.. "A pergunta é o que se parece: a marca da água na parede da várzea ocupada."},
-		},
-	},
-	[6] = {
-		pergunta = "Por que o centro antigo ficou seco?",
-		ops = {
-			{"a", "Fica num degrau mais alto do terreno, o terraço", true, "alto"},
-			{"b", "Fica mais longe do rio", false, "longe"},
-			{"c", "Os prédios antigos são mais fortes", false,
-				"Os prédios do plano leste também ficaram de pé; o que alagou foram as ruas. "
-				.. "Compare a altura do chão: terraço e plano leste."},
-			{"d", "O muro do rio segurou a água do lado oeste", false,
-				"O muro tem 1 m e a água passou por cima dos dois lados. Compare a altura do chão: terraço e plano leste."},
+				"Voe de novo e olhe as marcas azuis: não há nenhuma no centro antigo nem na encosta. "
+				.. "Elas ficam juntas, perto do rio."},
+			{"c", "Numa área muito grande", false,
+				"Isso é a extensão: até onde a água chega. A distribuição pergunta outra coisa: "
+				.. "como ela se espalha, juntos ou espalhados?"},
 		},
 	},
 }
 
--- medidas da parada 6, feitas no mapa na hora (z = 24, na rua do centro antigo)
-local function medidas6()
-	local z = 24
-	local Wn = V.nivel(z)
-	local x_leste = borda_leste(z) - 1
-	return {
-		centro = do_rio(V.RUA_X[1], z),
-		plano = do_rio(x_leste, z),
-		degrau = V.VILA.y - (Wn + 3),
-	}
-end
-
-local function texto_op(p, op)
-	if p == 6 then
-		local M = medidas6()
-		if op[4] == "alto" then
-			return ("Certo. O chão do centro antigo fica %d m acima do plano leste, que alagou. "
-				.. "A cheia chega até onde o terreno é baixo."):format(M.degrau)
-		elseif op[4] == "longe" then
-			return ("Meça: o centro antigo fica a %d m do rio. A rua mais distante do plano leste "
-				.. "fica a %d m do rio e alagou. Não é a distância: é a altura do chão."):format(M.centro, M.plano)
-		end
-	end
-	return op[4]
-end
-
 local function formspec_perg(p)
 	local P = PERG[p]
-	-- na parada 5 a foto de 2024 fica na própria janela, acima das respostas
-	local com_foto = p == 5
-	local H = com_foto and 11.6 or 10
-	local y0, passo, alt = 1.5, 1.95, 1.6
 	local L = {
-		("formspec_version[6]size[16,%.1f]"):format(H),
+		"formspec_version[6]size[16,8]",
 		"bgcolor[#00000080;true]",
-		("box[0,0;16,%.1f;#1B2838FF]"):format(H),
+		"box[0,0;16,8;#1B2838FF]",
 		"style_type[label;font_size=*1.3;font=bold;textcolor=#FFE36E]",
 		"label[0.5,0.8;", core.formspec_escape(P.pergunta), "]",
+		"style_type[button_exit;font_size=*1.1;textcolor=#FFFFFF;bgcolor=#2E4560]",
 	}
-	if com_foto then
-		table.insert(L, "image[0.5,1.4;6,4;vale_paisagem_mercado_2024.jpg]")
-		table.insert(L, "style_type[textarea;font_size=*1.05;textcolor=#FFFFFF]")
-		table.insert(L, "textarea[6.9,1.4;8.6,2.6;;;" .. core.formspec_escape(
-			"Mercado Público de Porto Alegre, maio de 2024. Olhe a parede: o barro manchou "
-			.. "a parte de baixo até a altura onde a água chegou.") .. "]")
-		table.insert(L, "style_type[textarea;font_size=*0.85;textcolor=#B8C4D0]")
-		table.insert(L, "textarea[6.9,4.3;8.6,1.1;;;" .. core.formspec_escape(
-			"Foto: Ricardo André Frantz, CC BY 4.0 (Wikimedia Commons)") .. "]")
-		y0, passo, alt = 5.9, 1.85, 1.5
-	end
-	table.insert(L, "style_type[button_exit;font_size=*1.1;textcolor=#FFFFFF;bgcolor=#2E4560]")
 	for i, op in ipairs(P.ops) do
-		table.insert(L, ("button_exit[0.5,%.2f;15,%.1f;%s;%s]"):format(y0 + (i - 1) * passo, alt, op[1],
+		table.insert(L, ("button_exit[0.5,%.2f;15,1.6;%s;%s]"):format(1.5 + (i - 1) * 1.95, op[1],
 			core.formspec_escape(op[2])))
 	end
 	return table.concat(L)
@@ -636,7 +503,7 @@ function A.alaga_responder(player, p, letra)
 	else
 		nu.errado = nu.errado + 1
 	end
-	A.retorno(player, texto_op(p, op), 14)
+	A.retorno(player, op[4], 14)
 	A.guia_atualizar(player)
 	return true, op[3]
 end
@@ -653,7 +520,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 end)
 
 ----------------------------------------------------------------------
--- O que o aluno clicou (paradas 1, 4, 5 e 7)
+-- O que o aluno clicou (paradas 1 e 4)
 ----------------------------------------------------------------------
 local function e_agua(n)
 	return n == AGUA or n == "vale_paisagem:cheia" or n:find("water") ~= nil
@@ -674,10 +541,10 @@ local function no_lote(lx, z)
 end
 
 local function e_predio(n)
-	return n == VIDRO or n == TIJOLO or n == TELHADO or n == CONCRETO or n == CALCADA or n == MANCHA
+	return n == VIDRO or n == TIJOLO or n == TELHADO or n == CONCRETO or n == CALCADA
 end
 
--- parada 4: o que manda mais água para o rio
+-- parada 4 (conexão): o que mandou tanta água para o rio
 local function tipo4(pos, n, lx, z)
 	if e_agua(n) then return "rio" end
 	local _, zona, _, _, t = perfil(lx, z)
@@ -693,14 +560,16 @@ local function tipo4(pos, n, lx, z)
 end
 
 local RESP4 = {
-	rio = "O rio leva a água, mas não é de onde ela vem. Ela veio da chuva que caiu "
-		.. "no asfalto e na encosta sem mata, e correu mais rápido para cá.",
-	muro = "O muro só guia a água entre as margens; com a cheia, ela passa por cima. "
+	rio = "O rio está aqui, mas estar perto do rio é só uma associação. Para explicar, ligue a enchente "
+		.. "ao que mandou a água para ele: onde a chuva caiu e correu depressa?",
+	muro = "O muro só guia a água entre as margens; na cheia ela passa por cima. "
 		.. "Procure onde a chuva cai e corre direto para o rio.",
-	asfalto = "Certo. No asfalto e na calçada a chuva não entra no chão: tudo escorre pelas ruas até o rio, e depressa.",
-	telhado = "Certo. Telhado e parede não deixam a chuva entrar no chão: a água escorre para a rua e dali para o rio.",
-	encosta = "Certo. Na encosta sem mata a chuva desce depressa, levando terra. O rio recebe mais água, e mais cedo.",
-	mata = "Na mata a chuva cai nas folhas e entra no chão devagar. Pouca água corre daqui direto para o rio.",
+	asfalto = "Certo: conexão com a ocupação humana. No asfalto a chuva não entra no chão "
+		.. "e escorre pelas ruas até o rio.",
+	telhado = "Certo: conexão com a ocupação humana. Telhado e parede não deixam a chuva entrar no chão; "
+		.. "ela escorre até o rio.",
+	encosta = "Certo: conexão com o relevo. Na encosta sem mata a chuva desce depressa e chega ao rio mais cedo.",
+	mata = "Na mata a chuva entra no chão devagar. Pouca água corre daqui direto para o rio.",
 	encosta_mata = "Esta parte da encosta tem mata: a chuva entra no chão devagar. Procure a encosta sem árvores.",
 }
 
@@ -727,21 +596,10 @@ local function gotas(pos, tipo, z)
 	core.add_particlespawner(def)
 end
 
-local function ordem7(n, lx, z)
-	if e_agua(n) then return "rio" end
-	local _, zona, _, _, t = perfil(lx, z)
-	if n == CONCRETO and t < 2 then return "rio" end
-	if lx < -30 and (zona == "vila" or zona == "plano" or e_predio(n) or n == ASFALTO) then return "centro" end
-	if lx > -30 and (e_predio(n) or n == ASFALTO or n == "mcl_wool:blue" or n:find("fence")) then return "bairros" end
-	return nil
-end
-local ORDEM7 = {"centro", "bairros", "rio"}
-local NOME7 = {centro = "o centro antigo", bairros = "os bairros novos", rio = "o rio"}
-
 -- O aluno clica com a luneta (ou o teste), no ponto pos do mundo
 function A.luneta_alaga(player, pos, n)
 	local p = tonumber(S.parada)
-	if not (p == 1 or p == 4 or p == 5 or p == 7) then
+	if not (p == 1 or p == 4) then
 		A.retorno(player, "Agora a luneta não conta. Leia a frase do alto da tela.")
 		return false
 	end
@@ -758,16 +616,15 @@ function A.luneta_alaga(player, pos, n)
 		if b then
 			local d = vector.distance(player:get_pos(), pos)
 			if d > 14 then
-				A.retorno(player, "Este prédio fica na várzea. Chegue perto dele para ver a água lá dentro.")
+				A.retorno(player, "Este prédio fica na beira do rio. Chegue perto dele para ver a água lá dentro.")
 				return false
 			end
 			if not m[1] then nu.certo = nu.certo + 1 end
 			m[1] = true
 			local zp = (V.AVENIDA_Z[1] + V.AVENIDA_Z[2]) / 2
-			A.retorno(player, ("Achou. Coordenada: x = %d, z = %d (só números).\n"
-				.. "Pelos vizinhos: na várzea, com o chão %d m acima do nível normal do rio, "
-				.. "a %d m do rio e a %d m da ponte nova, do lado leste."):format(pos.x, pos.z,
-				b[5] - V.nivel(z), do_rio(lx, z), floor(abs((b[2] + b[4]) / 2 - zp) + 0.5)), 16)
+			A.retorno(player, ("Isso é a localização. Pela coordenada: x = %d, z = %d. Pelos vizinhos: "
+				.. "na beira do rio, a %d m dele e a %d m da ponte nova, do lado leste."):format(pos.x, pos.z,
+				do_rio(lx, z), floor(abs((b[2] + b[4]) / 2 - zp) + 0.5)), 16)
 			A.guia_atualizar(player)
 			return true, "certo"
 		end
@@ -801,43 +658,8 @@ function A.luneta_alaga(player, pos, n)
 			m[4] = true
 			nu.certo = nu.certo + 1
 		end
-		A.retorno(player, RESP4[tipo] .. (tudo and "\nVocê achou as duas: o chão que não segura a chuva." or ""), 14)
-		A.guia_atualizar(player)
-		return true, tipo
-	elseif p == 5 then
-		if n == MANCHA then
-			abrir_perg(player, 5)
-			return true, "marca"
-		end
-		A.retorno(player, "Procure na parede do prédio da várzea a faixa escura: até ali chegou a água.")
-		return true, "fora"
-	elseif p == 7 then
-		local nome = player:get_player_name()
-		local tipo = ordem7(n, lx, z)
-		if not tipo then
-			A.retorno(player, "Mire nos prédios do centro antigo, nos bairros novos ou no rio.")
-			return false
-		end
-		local k = S.ordem[nome] or 0
-		if k >= 3 then
-			A.retorno(player, "Você já percorreu a cidade inteira.")
-			return true, "feito"
-		end
-		if tipo ~= ORDEM7[k + 1] then
-			nu.errado = nu.errado + 1
-			A.retorno(player, ("Isso é %s. Siga a ordem do mais antigo ao mais novo: agora é %s."):format(
-				NOME7[tipo], NOME7[ORDEM7[k + 1]]), 9)
-			return true, "fora_de_ordem"
-		end
-		S.ordem[nome] = k + 1
-		if k + 1 == 3 then
-			m[7] = true
-			nu.certo = nu.certo + 1
-			A.retorno(player, "O centro antigo ocupou o alto; os bairros novos cresceram para a várzea, "
-				.. "onde a cheia chega.", 16)
-		else
-			A.retorno(player, ("Certo: %s. Agora %s."):format(NOME7[tipo], NOME7[ORDEM7[k + 2]]), 8)
-		end
+		A.retorno(player, RESP4[tipo] .. (tudo and " Você ligou a enchente à chuva, à cidade e ao relevo: "
+			.. "isso é a conexão." or ""), 14)
 		A.guia_atualizar(player)
 		return true, tipo
 	end
@@ -897,8 +719,8 @@ function A.alaga_estaca(player, pos)
 	local m = meu(player)
 	if not m[3] then nu.certo = nu.certo + 1 end
 	m[3] = {d, lado}
-	A.retorno(player, ("Estaca na borda da água: a %d m do rio, do lado %s.\n"
-		.. "Compare: do outro lado do rio, até onde a água chegou?"):format(d, lado), 14)
+	A.retorno(player, ("Essa é a extensão: a água chegou a %d m do rio, do lado %s. "
+		.. "Do outro lado do rio, até onde ela chegou?"):format(d, lado), 14)
 	A.guia_atualizar(player)
 	return true, "borda", d
 end
@@ -915,7 +737,7 @@ core.register_craftitem(ITEM.responder, {
 	on_use = function(itemstack, user)
 		if user and user:is_player() then
 			local p = tonumber(S.parada)
-			if PERG[p] and p ~= 5 then abrir_perg(user, p) else A.retorno(user, "Não há pergunta para responder agora.") end
+			if PERG[p] then abrir_perg(user, p) else A.retorno(user, "Não há pergunta para responder agora.") end
 		end
 		return itemstack
 	end,
@@ -945,10 +767,11 @@ core.register_craftitem(ITEM.estaca, {
 -- Abrir as paradas
 ----------------------------------------------------------------------
 local function avisar_todos()
+	local def = PRINCIPIO[tonumber(S.parada) or 0] or ""
 	for _, p in ipairs(core.get_connected_players()) do
 		dar_itens(p)
 		nomes_mostrar(p)
-		A.retorno(p, "")
+		A.retorno(p, def, 30)
 		A.zoom_desligar(p)
 	end
 	A.guia_todos()
@@ -961,13 +784,13 @@ function A.abrir_alaga(qual)
 	end
 	if qual == "levar" then
 		local n = tonumber(S.parada)
-		if A.etapa ~= A.ALAGA or not n then return false, "Abra uma parada antes (/alagamento 1 a 7)." end
+		if A.etapa ~= A.ALAGA or not n then return false, "Abra uma parada antes (/alagamento 1 a 4)." end
 		levar_todos(n)
 		return true, ("Todos levados para a parada %d."):format(n)
 	end
 	local n = tonumber(qual)
-	if not (qual == "" or qual == "fim" or (n and n >= 1 and n <= 7 and n == floor(n))) then
-		return false, "Use /alagamento, /alagamento 1 a 7, /alagamento levar ou /alagamento fim."
+	if not (qual == "" or qual == "fim" or (n and n >= 1 and n <= 4 and n == floor(n))) then
+		return false, "Use /alagamento, /alagamento 1 a 4, /alagamento levar ou /alagamento fim."
 	end
 	if enchendo then return false, "Espere a água terminar de subir (alguns segundos)." end
 	local nova = A.etapa ~= A.ALAGA
@@ -982,7 +805,7 @@ function A.abrir_alaga(qual)
 		if not nova and S.parada then return false, "A chuva já começou. Siga com /alagamento 1." end
 		S.parada = 0
 		tempo("rain")
-		levar_todos(6)
+		levar_todos(0)
 		A.frase_todos(TX.inicio)
 		avisar_todos()
 		subir(1)
@@ -1001,13 +824,7 @@ function A.abrir_alaga(qual)
 	S.parada = n
 	A.frase_todos(TX["p" .. n])
 	avisar_todos()
-	if n == 5 then
-		marcar_parede()
-		mostrar_foto()
-	else
-		tirar_foto()
-	end
-	-- a água acompanha as paradas 1 e 2; da 3 em diante ela já está alta
+	-- a água acompanha as paradas 1 e 2; na 3 e na 4 ela já está alta
 	local alvo = (n == 1) and 2 or 3
 	if not S.baixou and S.nivel < alvo then
 		local function etapa_seguinte(k)
@@ -1023,7 +840,7 @@ function A.abrir_alaga(qual)
 		end
 		etapa_seguinte(1)
 	end
-	return true, ("Parada %d de 7. A pé; use /alagamento levar (Levar todos) se faltar tempo."):format(n)
+	return true, ("Parada %d de 4. A pé; use /alagamento levar (Levar todos) se faltar tempo."):format(n)
 end
 
 function A.parar_alaga()
@@ -1042,27 +859,19 @@ function A.parar_chuva()
 	return parar_vila()
 end
 
--- Quem sai da atividade leva a chuva e a foto junto
+-- Quem sai da atividade leva a chuva junto
 local etapa_antes = 0
-local conta = 0
 core.register_globalstep(function(dtime)
 	if etapa_antes == A.ALAGA and A.etapa ~= A.ALAGA then
 		tempo("none")
-		tirar_foto()
 		for _, p in ipairs(core.get_connected_players()) do nomes_apagar(p) end
 	end
 	etapa_antes = A.etapa
-	conta = conta + dtime
-	if conta < 2 then return end
-	conta = 0
-	-- a foto some quando ninguém está perto (não é gravada): volta quando alguém chega
-	if A.etapa == A.ALAGA and S.parada == 5 then mostrar_foto() end
 end)
 
 local restaurar_antes = A.restaurar
 function A.restaurar()
 	S.agua = {}
-	tirar_foto()
 	local ok, msg = restaurar_antes()
 	zerar()
 	tempo("none")
@@ -1077,13 +886,10 @@ local function feito(t) return core.colorize(VERDE, "[x] " .. t) end
 local function falta(t) return "[  ] " .. t end
 
 local CURTO = {
-	"Onde a água entrou primeiro?", "Juntos ou espalhados?", "Até onde a água chegou?", "De onde vem tanta água?",
-	"Onde mais isso aconteceu?", "Por que o centro antigo ficou seco?", "Como a cidade está organizada?",
+	"Localização: onde?", "Distribuição: como se espalha?", "Extensão: até onde chega?",
+	"Conexão: com o que se relaciona?",
 }
-local TAREFA = {
-	"Prédio com água achado", "Resposta certa", "Estaca na borda da água", "As duas fontes de água achadas",
-	"Resposta certa", "Resposta certa", "Centro, bairros e rio, em ordem",
-}
+local TAREFA = {"Prédio com água achado", "Resposta certa", "Estaca na borda da água", "As duas ligações achadas"}
 
 A.guias = A.guias or {}
 A.guias[A.ALAGA] = {
@@ -1095,61 +901,49 @@ A.guias[A.ALAGA] = {
 			table.insert(L, "A chuva começou.")
 			table.insert(L, "Espere a parada 1.")
 		elseif n then
-			table.insert(L, ("Parada %d de 7"):format(n))
+			table.insert(L, ("Parada %d de 4"):format(n))
 			table.insert(L, CURTO[n])
 			table.insert(L, "Lugar: " .. LUGAR_MINUSC[n])
 			local t = TAREFA[n]
 			if n == 3 and type(m[3]) == "table" then t = ("Estaca a %d m do rio (%s)"):format(m[3][1], m[3][2]) end
 			if n == 4 and not m[4] then
 				local a = S.achou4[player:get_player_name()] or {}
-				table.insert(L, a.asfalto and feito("Uma fonte achada") or falta("Uma fonte"))
-				table.insert(L, a.encosta and feito("Outra fonte achada") or falta("Outra fonte"))
-			elseif n == 7 and not m[7] then
-				local k = S.ordem[player:get_player_name()] or 0
-				for i, o in ipairs(ORDEM7) do
-					local r = NOME7[o]:gsub("^o[s]? ", "")
-					table.insert(L, (i <= k) and feito(r) or falta(r))
-				end
+				table.insert(L, a.asfalto and feito("Uma ligação achada") or falta("Uma ligação"))
+				table.insert(L, a.encosta and feito("Outra ligação achada") or falta("Outra ligação"))
 			else
 				table.insert(L, m[n] and feito(t) or falta(t))
 			end
 		elseif S.parada == "fim" then
 			local c = 0
-			for k = 1, 7 do if m[k] then c = c + 1 end end
-			table.insert(L, ("Paradas resolvidas: %d de 7"):format(c))
+			for k = 1, 4 do if m[k] then c = c + 1 end end
+			table.insert(L, ("Paradas resolvidas: %d de 4"):format(c))
 		end
 		return table.concat(L, "\n")
 	end,
 	dicas = function()
 		local n = tonumber(S.parada)
 		local D = {
-			{"O nome amarelo na tela mostra onde ficam os prédios da várzea.",
-				"Entre num prédio com água até os joelhos e clique na parede dele.",
-				"Depois compare: a coordenada diz onde é? E \"perto da ponte, na várzea\", diz?"},
+			{"O nome amarelo na tela mostra onde ficam os prédios na beira do rio.",
+				"Entre num prédio com água dentro e clique na parede dele.",
+				"Depois compare: a coordenada diz onde é? E \"perto da ponte, na beira do rio\", diz?"},
 			{"Voe com a tecla K e suba bem alto.", "Os postes com lã azul marcam as ruas alagadas.",
-				"Olhe a forma: as marcas fazem uma mancha só ou pontos soltos pela cidade?"},
+				"Olhe a forma: as marcas fazem uma faixa só ou pontos soltos pela cidade?"},
 			{"Ande para longe do rio até seus pés saírem da água.",
 				"Clique no chão seco, bem na beira da água.",
 				"Depois cruze o rio: do outro lado a água chega tão longe?"},
 			{"Olhe para trás, para a encosta, e para a frente, para o rio e a cidade.",
-				"São duas coisas: uma está na cidade, a outra na encosta.",
+				"São duas ligações: uma está na cidade, a outra na encosta.",
 				"Onde a chuva não consegue entrar no chão?"},
-			{"A foto ao lado é de Porto Alegre, em maio de 2024.",
-				"Na parede do prédio, procure a faixa escura até onde a água chegou e clique nela."},
-			{"Você está no centro antigo, no terraço. Olhe para o rio e para o plano leste.",
-				"O que é diferente entre o chão daqui e o do plano leste?"},
-			{"Do mirante, use o botão direito para aproximar a vista.",
-				"O centro antigo fica no alto, do outro lado do rio.",
-				"Os bairros novos são os prédios de baixo, perto da água."},
 		}
 		return D[n or 0] or {"Espere o professor abrir a próxima parada."}
 	end,
 	como = {
 		["6"] = {
 			titulo = "Investigue o alagamento",
-			fazer = "Uma chuva forte alaga a cidade. Em sete paradas, o professor faz uma pergunta de geógrafo. "
-				.. "Você vai até o lugar e responde fazendo algo: clicando, fincando uma estaca ou escolhendo uma resposta.",
-			exemplo = "Na parada 1, entre num prédio da várzea com água dentro e clique nele com a luneta.",
+			fazer = "Uma chuva forte alaga a cidade. Em quatro paradas você usa quatro princípios do raciocínio "
+				.. "geográfico: localização, distribuição, extensão e conexão. Em cada uma, vá até o lugar e responda "
+				.. "fazendo algo: clicando, fincando uma estaca ou escolhendo uma resposta.",
+			exemplo = "Na parada 1, localização, entre num prédio com água dentro e clique nele com a luneta.",
 			teclas = "Ande com W, A, S, D e voe com a tecla K até o nome amarelo na tela. A ferramenta da parada fica "
 				.. "na tecla 1; clique com o botão esquerdo (no celular, toque). O botão direito da luneta aproxima a vista.",
 			fim = "A lista à direita mostra a parada e o que falta. Ao acertar, a caixa fica verde.",
@@ -1167,7 +961,7 @@ function A.painel_alaga()
 		table.insert(L, "  ainda não aberta")
 		return L
 	end
-	for p = 1, 7 do
+	for p = 1, 4 do
 		local nu = S.num[p]
 		if nu then
 			local ops = {}
@@ -1182,9 +976,6 @@ function A.painel_alaga()
 		for _, e in ipairs(S.estacas) do table.insert(d, e[1] .. " m (" .. e[2] .. ")") end
 		table.insert(L, "  estacas na borda: " .. table.concat(d, ", "))
 	end
-	local M = medidas6()
-	table.insert(L, ("  medidas no mapa (z = 24): centro antigo a %d m do rio, %d m acima do plano leste; "
-		.. "rua mais distante que alagou a %d m"):format(M.centro, M.degrau, M.plano))
 	table.insert(L, ("  água: +%d m acima do nível normal (altura ilustrativa)"):format(NIVEIS[S.nivel] or 0))
 	return L
 end
@@ -1193,8 +984,8 @@ end
 -- Comandos
 ----------------------------------------------------------------------
 core.register_chatcommand("alagamento", {
-	params = "[1-7|levar|fim]",
-	description = "Investigue o alagamento (EM): sem parâmetro começa a chuva; 1 a 7 abre as paradas",
+	params = "[1-4|levar|fim]",
+	description = "Investigue o alagamento (EM): sem parâmetro começa a chuva; 1 a 4 abre as paradas",
 	privs = {professor = true},
 	func = function(_, param) return A.abrir_alaga(param) end,
 })
@@ -1218,13 +1009,6 @@ local function alvo_de_teste(alvo)
 		return W(x, chao(x, z) - 1, z)
 	elseif alvo == "mata" then
 		return W(-100, chao(-100, 60) - 1, 60)
-	elseif alvo == "marca" then
-		return W(b[3], b[5] + 1, b[2] + 1)
-	elseif alvo == "centro" then
-		return W(V.RUA_X[1] - 4, V.VILA.y + 2, 40)
-	elseif alvo == "bairros" then
-		local L = V.LOTES[2]
-		return W(L[1], (perfil(L[1], L[2])) + 3, L[2])
 	end
 end
 
@@ -1250,17 +1034,18 @@ core.register_chatcommand("teste_alaga", {
 		end
 		local acao, arg = (param or ""):match("^(%S+)%s*(%S*)$")
 		if acao == "ir" then
-			local L = lugar(tonumber(arg) or 0)
-			if not L then return false, "Use /teste_alaga ir 1 a 7" end
+			local n0 = tonumber(arg) or 0
+			local L = lugar(n0)
+			if not L or n0 == 0 then return false, "Use /teste_alaga ir 1 a 4" end
 			player:set_pos({x = L.x + OX, y = (L.y or chao(L.x, L.z)) + 0.5, z = L.z})
 			player:set_look_horizontal(L.olhar)
 			return true, ("No lugar da parada %s: %d,%d"):format(arg, L.x + OX, L.z)
 		elseif acao == "clicar" then
 			local pos = alvo_de_teste(arg)
 			if not pos then
-				return false, "Alvos: predio_varzea, predio_plano, agua, asfalto, encosta, mata, marca, centro, bairros"
+				return false, "Alvos: predio_varzea, predio_plano, agua, rio, asfalto, encosta, mata"
 			end
-			if arg == "predio_varzea" or arg == "marca" then
+			if arg == "predio_varzea" then
 				player:set_pos({x = pos.x + 3, y = pos.y, z = pos.z})
 			end
 			local _, r = A.luneta_alaga(player, pos, A.ler(pos).name)
@@ -1277,12 +1062,9 @@ core.register_chatcommand("teste_alaga", {
 			return true, ("estaca (%s) em %s: %s%s"):format(arg, core.pos_to_string(pos), tostring(r),
 				d and (", " .. d .. " m do rio") or "")
 		elseif acao == "medir" then
-			local M = medidas6()
 			local b = predio_da_marca()
-			return true, ("centro antigo a %d m do rio, %d m acima do plano leste; rua mais distante alagada a %d m; "
-				.. "borda leste em z=0: x=%d (%d m do rio); %d prédios na várzea; marca no prédio z=%d..%d, chão %d")
-				:format(M.centro, M.degrau, M.plano, borda_leste(0) + OX, do_rio(borda_leste(0), 0), #VARZEA,
-				b[2], b[4], b[5] or -1)
+			return true, ("borda leste em z=0: x=%d (%d m do rio); %d prédios na várzea; prédio da parada 1 z=%d..%d")
+				:format(borda_leste(0) + OX, do_rio(borda_leste(0), 0), #VARZEA, b[2], b[4])
 		end
 		return false, "Use /teste_alaga ir|clicar|responder|estaca|medir"
 	end,
@@ -1296,7 +1078,7 @@ core.register_on_joinplayer(function(player)
 	core.after(1.2, function()
 		if not player:is_player() then return end
 		dar_itens(player)
-		local L = lugar(tonumber(S.parada) or 6) or lugar(6)
+		local L = lugar(tonumber(S.parada) or 0) or lugar(0)
 		player:set_pos({x = L.x + OX, y = (L.y or chao(L.x, L.z)) + 0.5, z = L.z})
 		A.frase_de(player, A.frase)
 		nomes_mostrar(player)
@@ -1308,5 +1090,4 @@ core.register_on_leaveplayer(function(player)
 	local nome = player:get_player_name()
 	nomes_hud[nome] = nil
 	chuva_ids[nome] = nil
-	S.ordem[nome] = nil
 end)

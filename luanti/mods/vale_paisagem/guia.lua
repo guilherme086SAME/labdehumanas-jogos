@@ -459,19 +459,16 @@ local MENU = {
 	}},
 	{etapa = A.ALAGA, aula = "E6", serie = "em", titulo = "Investigue o alagamento", icone = "mcl_buckets:bucket_water",
 		icone2 = "vale_paisagem:luneta", cor = "#C76B98",
-		faz = "Só EM. A cidade alaga; em sete paradas o aluno responde agindo no lugar.",
+		faz = "Só EM. Quatro princípios do raciocínio geográfico, um por parada.",
 		extra = {"a_levar", "Levar todos", "alagamento", "levar", "Leva todos ao lugar da parada aberta, se faltar tempo."},
 		passos = {
 		{"a0", "Chuva", "alagamento", "", "Leva todos ao centro antigo; chove e o rio enche entre os muros."},
-		{"a1", "Parada 1", "alagamento", "1", "Onde a água entrou primeiro? A água entra nos prédios da várzea."},
-		{"a2", "Parada 2", "alagamento", "2", "Juntos ou espalhados? A água cobre as ruas do plano leste; postes azuis."},
-		{"a3", "Parada 3", "alagamento", "3", "Até onde a água chegou? Estaca na borda da água."},
-		{"a4", "Parada 4", "alagamento", "4", "De onde vem tanta água? Asfalto e encosta sem mata."},
-		{"a5", "Parada 5", "alagamento", "5", "Onde mais isso aconteceu? Marca na parede e a foto de Porto Alegre, 2024."},
-		{"a6", "Parada 6", "alagamento", "6", "Por que o centro antigo ficou seco? Resposta com medidas do mapa."},
-		{"a7", "Parada 7", "alagamento", "7", "Como a cidade está organizada? Do mirante: centro, bairros, rio."},
-		{"a8", "Frase final", "alagamento", "fim", "A Geografia explica, e não só descreve."},
-		{"a9", "Baixar", "parar", "", "A água baixa; a marca e as estacas ficam."},
+		{"a1", "Localização", "alagamento", "1", "Parada 1. Onde? A água entra nos prédios da beira do rio; o aluno clica num deles."},
+		{"a2", "Distribuição", "alagamento", "2", "Parada 2. Como se espalha? A água cobre o plano leste; postes azuis."},
+		{"a3", "Extensão", "alagamento", "3", "Parada 3. Até onde chega? Estaca na borda da água."},
+		{"a4", "Conexão", "alagamento", "4", "Parada 4. Com o que se relaciona? Asfalto e encosta sem mata."},
+		{"a5", "Frase final", "alagamento", "fim", "A Geografia explica, e não só descreve."},
+		{"a6", "Baixar", "parar", "", "A água baixa; as estacas ficam."},
 	}},
 }
 A.MENU = MENU
@@ -497,8 +494,8 @@ local function passo_aberto()
 		return ({casa = "v1", estrada = "v2", roca = "v3", chuva = "v4", baixou = "v5", fim = "v6"})[A.vila.passo]
 	elseif A.etapa == A.ALAGA then
 		local S = A.alaga
-		if S.baixou then return "a9" end
-		if S.parada == "fim" then return "a8" end
+		if S.baixou then return "a6" end
+		if S.parada == "fim" then return "a5" end
 		return "a" .. tostring(S.parada or 0)
 	elseif A.etapa == 5 then
 		if A.cheia_fase >= 3 and (A.nivel_cheia or 0) == 0 then return "c3" end

@@ -103,3 +103,22 @@ Quatro coisas mudaram em relação ao desenho acima, todas por um motivo encontr
 Medidas feitas no mapa: a borda da água fica a 71 a 72 m do rio no plano leste; o centro antigo fica a 48 m do rio
 e 2 m acima do plano leste; a rua mais distante que alagou fica a 70 m do rio. A resposta "mais longe do rio" da
 parada 6 mostra essas medidas. Capturas: `notas/quadros/luanti/vale-80` a `vale-94`.
+
+## 7. Versão de quatro paradas (aprovada em 19/12/2026)
+
+O professor achou a versão de sete paradas pouco intuitiva: ela pedia teoria que a aula não dá (várzea ocupada,
+impermeabilização, terraço) e escondia os princípios que a parte expositiva do E6 ensina. A atividade foi refeita
+com os quatro verbos do exemplo de enchente do próprio caderno ("localizar as áreas atingidas, observar sua
+distribuição, identificar a extensão do problema e investigar suas conexões"). Cada parada mostra o nome do princípio
+e a pergunta do laboratório Sete lentes na frase do alto, e a definição da Cena 3 na linha amarela de baixo.
+
+| Parada | Princípio | O aluno faz | Erro típico que aparece |
+|---|---|---|---|
+| 1 | Localização: onde? | Clica num prédio alagado; recebe a coordenada e a posição pelos vizinhos | 4: localização é só a coordenada |
+| 2 | Distribuição: como se espalha? | Voa sobre as marcas azuis e escolhe entre "juntos, numa faixa ao longo do rio", "espalhados" e "numa área muito grande" | 1: confundir distribuição com extensão |
+| 3 | Extensão: até onde chega? | Finca uma estaca na borda da água e lê a distância até o rio | 1, do outro lado |
+| 4 | Conexão: com o que se relaciona? | Clica no asfalto (ocupação humana) e na encosta sem mata (relevo); clicar no rio dá o aviso de que estar perto é associação | 3: tomar a associação pela causa |
+
+Saíram a analogia (a marca na parede e a foto de Porto Alegre, que deixou o mod), a diferenciação (o centro antigo
+seco) e a ordem (o mirante). A cópia da cidade e o bairro da várzea continuam. Tempo previsto: 10 a 12 minutos.
+Capturas `vale-80` a `vale-89`.

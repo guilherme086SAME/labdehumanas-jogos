@@ -1,37 +1,26 @@
-﻿[vale-81-alaga-como] /teste_como sim -> ok: Janela Como jogar ligada.
+﻿[vale-80-alaga-chuva] /teste_como nao -> ok: Janela Como jogar desligada.
+[vale-80-alaga-chuva] /serie em -> ok: Textos de EM.
+[vale-81-alaga-como] /teste_como sim -> ok: Janela Como jogar ligada.
 [vale-81-alaga-como] /alagamento -> ok: Chuva forte na cidade de hoje; o rio enche entre os muros. Todos no centro antigo.
-[vale-81-alaga-como] /teste_alaga medir -> ok: centro antigo a 48 m do rio, 2 m acima do plano leste; rua mais distante alagada a 70 m; borda leste em z=0: x=6074 (71 m do rio); 10 prédios na várzea; marca no prédio z=34..39, chão 13
+[vale-81-alaga-como] /teste_alaga medir -> ok: borda leste em z=0: x=6074 (71 m do rio); 10 prédios na várzea; prédio da parada 1 z=34..39
 [vale-82-alaga-p1] /teste_fechar -> ok: Janelas fechadas.
 [vale-82-alaga-p1] /teste_como nao -> ok: Janela Como jogar desligada.
-[vale-82-alaga-p1] /alagamento 1 -> ok: Parada 1 de 7. A pé; use /alagamento levar (Levar todos) se faltar tempo.
+[vale-82-alaga-p1] /alagamento 1 -> ok: Parada 1 de 4. A pé; use /alagamento levar (Levar todos) se faltar tempo.
 [vale-83-alaga-p1-clique] /teste_alaga clicar predio_plano -> ok: clique em predio_plano (mcl_core:glass): errado
 [vale-83-alaga-p1-clique] /teste_alaga clicar predio_varzea -> ok: clique em predio_varzea (mcl_core:glass): certo
-[vale-84-alaga-p2] /alagamento 2 -> ok: Parada 2 de 7. A pé; use /alagamento levar (Levar todos) se faltar tempo.
-[vale-85-alaga-p2-resposta] /teste_alaga responder d -> ok: parada 2, resposta d: errada
+[vale-84-alaga-p2] /alagamento 2 -> ok: Parada 2 de 4. A pé; use /alagamento levar (Levar todos) se faltar tempo.
+[vale-85-alaga-p2-resposta] /teste_alaga responder c -> ok: parada 2, resposta c: errada
 [vale-85-alaga-p2-resposta] /teste_alaga responder a -> ok: parada 2, resposta a: certa
-[vale-86-alaga-p3] /alagamento 3 -> ok: Parada 3 de 7. A pé; use /alagamento levar (Levar todos) se faltar tempo.
+[vale-86-alaga-p3] /alagamento 3 -> ok: Parada 3 de 4. A pé; use /alagamento levar (Levar todos) se faltar tempo.
 [vale-86-alaga-p3] /teste_alaga estaca agua -> ok: estaca (agua) em (6070,16,-3): agua
 [vale-86-alaga-p3] /teste_alaga estaca seco -> ok: estaca (seco) em (6081,27,-3): seco
 [vale-86-alaga-p3] /teste_alaga estaca borda -> ok: estaca (borda) em (6073,16,-3): borda, 72 m do rio
-[vale-87-alaga-p4] /alagamento 4 -> ok: Parada 4 de 7. A pé; use /alagamento levar (Levar todos) se faltar tempo.
+[vale-87-alaga-p4] /alagamento 4 -> ok: Parada 4 de 4. A pé; use /alagamento levar (Levar todos) se faltar tempo.
 [vale-87-alaga-p4] /teste_alaga clicar rio -> ok: clique em rio (mclx_core:river_water_source): rio
 [vale-87-alaga-p4] /teste_alaga clicar asfalto -> ok: clique em asfalto (mcl_colorblocks:concrete_black): asfalto
 [vale-87-alaga-p4] /teste_alaga clicar encosta -> ok: clique em encosta (mcl_core:stone): encosta
-[vale-88-alaga-p5] /alagamento 5 -> ok: Parada 5 de 7. A pé; use /alagamento levar (Levar todos) se faltar tempo.
-[vale-88-alaga-p5] /teste_alaga clicar marca -> ok: clique em marca (mcl_colorblocks:hardened_clay_brown): marca
-[vale-89-alaga-p5-foto] /teste_fechar -> ok: Janelas fechadas.
-[vale-89-alaga-p5-foto] /teste_alaga responder c -> ok: parada 5, resposta c: errada
-[vale-89-alaga-p5-foto] /teste_alaga responder a -> ok: parada 5, resposta a: certa
-[vale-90-alaga-p6] /alagamento 6 -> ok: Parada 6 de 7. A pé; use /alagamento levar (Levar todos) se faltar tempo.
-[vale-90-alaga-p6] /teste_alaga responder b -> ok: parada 6, resposta b: errada
-[vale-91-alaga-p7] /alagamento 7 -> ok: Parada 7 de 7. A pé; use /alagamento levar (Levar todos) se faltar tempo.
-[vale-91-alaga-p7] /teste_alaga clicar bairros -> ok: clique em bairros (mcl_core:brick_block): fora_de_ordem
-[vale-91-alaga-p7] /teste_alaga clicar centro -> ok: clique em centro (mcl_colorblocks:concrete_white): centro
-[vale-91-alaga-p7] /teste_alaga clicar bairros -> ok: clique em bairros (mcl_core:brick_block): bairros
-[vale-91-alaga-p7] /teste_alaga clicar rio -> ok: clique em rio (mclx_core:river_water_source): rio
-[vale-92-alaga-aula] /aula -> ok: 
-[vale-93-alaga-painel] /teste_fechar -> ok: Janelas fechadas.
-[vale-93-alaga-painel] /alagamento fim -> ok: Frase final do caderno na tela de todos.
-[vale-93-alaga-painel] /painel -> ok: (painel completo)
-[vale-94-alaga-baixou] /teste_fechar -> ok: Janelas fechadas.
-[vale-94-alaga-baixou] /parar -> ok: A água baixou (50123 blocos).
+[vale-88-alaga-aula] /aula -> ok: 
+[vale-89-alaga-painel] /teste_fechar -> ok: Janelas fechadas.
+[vale-89-alaga-painel] /alagamento fim -> ok: Frase final do caderno na tela de todos.
+[vale-89-alaga-painel] /parar -> ok: A água baixou (50141 blocos).
+[vale-89-alaga-painel] /painel -> ok: (painel completo)

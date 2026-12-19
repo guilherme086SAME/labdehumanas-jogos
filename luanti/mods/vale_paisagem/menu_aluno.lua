@@ -65,7 +65,7 @@ local TEXTO = {
 			"A cheia ocupa o leito maior; a vila, no terraço, fica fora dele: a natureza condiciona, a sociedade escolhe."},
 	},
 	[A.ALAGA] = {
-		em = {"Na cidade alagada, vá a cada uma das sete paradas e responda à pergunta fazendo algo no lugar.",
+		em = {"Na cidade alagada, use quatro princípios do raciocínio geográfico: localização, distribuição, extensão e conexão. Em cada parada, responda fazendo algo no lugar.",
 			"Assim, a Geografia nos ajuda a explicar os acontecimentos, e não apenas a descrevê-los."},
 	},
 }

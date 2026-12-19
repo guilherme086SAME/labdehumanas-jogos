@@ -225,3 +225,6 @@ Formato: data · decisão · por quê.
   etapas. A L5 com sete paradas pedia teoria que a aula não dá e fica em revisão.
 - 19/12/2026 · **Texto justificado nas janelas do Luanti** ("Como jogar" e cartões do menu do aluno). O Luanti não
   hifeniza; a quebra de linha é do próprio jogo.
+- 19/12/2026 · **L5 refeita em quatro paradas, aprovada pelo professor.** Localização, distribuição, extensão e
+  conexão, com o nome do princípio, a pergunta do Sete lentes e a definição da Cena 3 na tela. Saíram a analogia (e
+  a foto de 2024), a diferenciação e a ordem. Seção 7 da página de design; capturas `vale-80` a `vale-89`.
