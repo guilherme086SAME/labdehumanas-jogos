@@ -125,9 +125,8 @@ Formato: data · decisão · por quê.
   própria para quem ficou seco na encosta (está no alto do terreno) e na vila (a vila foi feita no alto, longe das
   cheias). Os textos e o resumo do pacote do caderno ficam em `notas/caderno/`, nunca em `docs/`; a entrega
   continua em `luanti/LEIA-ME.md`. · Escolhas com 3 ou 4 opções e distrator forte, regra do pacote do caderno.
-- 18/12/2026 · **Etapa B do Luanti sem a data de 24/01/2027** (servidor no VPS e mod de personagens). As aulas no RS
-  começam em fevereiro: ela vem depois das atividades L1 a L5 e fica pronta e testada uma semana antes da primeira
-  aula de fevereiro. Nada no VPS sem o ok do professor.
+- 18/12/2026 · **Etapa B do Luanti sem data** (servidor no VPS e mod de personagens). Ela vem depois das
+  atividades L1 a L5. Nada no VPS sem o ok do professor. (Texto revisto em 19/12/2026, quando as datas-alvo saíram.)
 - 18/12/2026 · **Os quatro testes do pacote do caderno, no Luanti 5.18.1 com Mineclonia** (comandos em
   `luanti/mods/vale_paisagem/testes.lua`, fotos `notas/quadros/luanti/teste-*.png`).
   1. Sol ao norte ao meio-dia: `body_orbit_tilt` **positivo**. Com +30, às 12h o Sol aparece olhando para o
@@ -178,3 +177,11 @@ Formato: data · decisão · por quê.
   (P-6.3-L3: casa, estrada e roça construídas a pé em cópia do vale de antes da vila, depois `/chuva_forte`) e
   `notas/design/luanti-investigue-o-alagamento.md` (P-E6-L5: sete paradas na cidade de hoje alagando, sem o nome
   dos princípios na tela). Esperam a aprovação do professor e as decisões da seção final de cada uma.
+- 19/12/2026 · **Luanti sem datas-alvo.** O trabalho segue só a ordem das atividades: L3 e L5, depois L4, depois os
+  complementos L6 a L8. A etapa B também fica sem data. As datas do calendário do pacote do caderno não valem
+  mais (anotado em `notas/caderno/LEIA-ME.md`; o texto do pacote não muda).
+- 19/12/2026 · **Decisões da L3 e da L5.** L3: cópia nova do vale de antes da vila; uma peça por aluno (casa,
+  estrada e roça), sem votação; as quatro opções da pergunta final como propostas; sem os sete vídeos de
+  consequência. L5: paradas a pé com o botão "Levar todos"; a foto da enchente de 2024 só entra com licença clara
+  de reuso (domínio público ou Creative Commons) e crédito, senão a parada fica sem foto e a falta vai no LEIA-ME.
+  Ordem: L3 curta (só a casa), L3 completa, capturas para aprovação, e só então a L5.

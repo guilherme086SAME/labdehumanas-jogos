@@ -1,7 +1,7 @@
 # Investigue o alagamento (P-E6-L5) · página de design
 
-Situação (19/12/2026): **proposta, espera a aprovação do professor**. Nada foi programado. Prazo do calendário:
-24/01/2027. Só EM.
+Situação (19/12/2026): **aprovada pelo professor, com as decisões da seção 5**. Começa depois que as capturas da
+P-6.3-L3 forem aprovadas. Sem data-alvo. Só EM.
 
 ## Em cinco frases
 
@@ -75,11 +75,11 @@ professor tem o botão "Levar todos" no `/aula` quando o tempo apertar. São 15 
 - Quadro na capela: a foto real do Mercado Público (CC BY 4.0), com o crédito escrito embaixo. É a única imagem de
   fora do Mineclonia; foto real com crédito é permitida pela regra do lab.
 
-## 5. Decisões para o professor
+## 5. Decisões do professor (19/12/2026)
 
-1. **Paradas a pé** (proposta), com o botão "Levar todos" para quando faltar tempo, ou o professor leva a turma a
-   cada parada, como no roteiro do mirante?
-2. **Foto do Mercado Público dentro do jogo** na parada 5, ou a analogia fica com a cheia do vale da aula (a mesma
-   várzea, em outra época)?
+1. **Paradas a pé**, com o botão "Levar todos" no `/aula` para quando faltar tempo.
+2. **Foto da marca da enchente de 2024:** só entra com licença clara de reuso (domínio público ou Creative
+   Commons) e crédito, conferidos na página de origem da foto. Sem isso, a parada 5 fica sem foto (a analogia usa
+   a marca da água na parede da capela) e a falta vai anotada no `luanti/LEIA-ME.md`.
 3. A chuva muda a cópia da cidade, que também é a época de hoje do 6.2. O `/parar` e o `/restaurar` a deixam como
-   antes. Se a turma do 6.2 for usar a época de hoje no mesmo dia, ela precisa estar restaurada.
+   antes; se o 6.2 for usar a época de hoje no mesmo dia, ela precisa estar restaurada.

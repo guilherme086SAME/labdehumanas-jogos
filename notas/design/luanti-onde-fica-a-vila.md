@@ -1,7 +1,7 @@
 # Onde fica a vila? (P-6.3-L3) · página de design
 
-Situação (19/12/2026): **proposta, espera a aprovação do professor**. Nada foi programado. Prazo do calendário:
-24/01/2027, junto com a P-E6-L5.
+Situação (19/12/2026): **aprovada pelo professor, com as decisões da seção 7**. Construção em duas fatias: a
+versão curta (só a casa) e depois a completa (estrada e roça). Sem data-alvo; vem antes da P-E6-L5.
 
 ## Em cinco frases
 
@@ -138,12 +138,9 @@ Mesmas peças e mesma chuva. Muda o texto:
 - No servidor de revisão (etapa B), a chuva muda a cópia para todos. Ela fica de fora do modo revisão até se
   decidir a solução da cheia (anotada em `luanti-acesso-alunos.md`).
 
-## 7. Decisões para o professor
+## 7. Decisões do professor (19/12/2026)
 
-1. **Lugar:** uma cópia nova do vale de antes da vila (proposta) ou a cópia de 1890 da linha do tempo? Na de 1890
-   a chuva estragaria a época, então a proposta é a cópia nova.
-2. **Estrada e roça:** uma peça para cada aluno (proposta, todo mundo age) ou votação com as duas opções
-   construídas pelo professor?
-3. **Pergunta final:** as quatro opções acima servem? O caderno decide o conteúdo e pode trocá-las.
-4. **Vídeos de consequência do 6.3:** o alinhamento de 18/12 tirou capturas e vídeos do caderno, mas a seção 2.1
-   do pacote ainda lista os sete vídeos. A proposta é não gravá-los.
+1. **Lugar:** cópia nova do vale de antes da vila, em x = 5000. A cópia de 1890 da linha do tempo não é usada.
+2. **Peças:** uma por aluno (casa, estrada e roça), sem votação.
+3. **Pergunta final:** as quatro opções desta página.
+4. **Vídeos de consequência do 6.3:** não serão gravados.

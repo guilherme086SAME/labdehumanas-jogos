@@ -229,8 +229,8 @@ Mesmos trechos e mesmas ações. Muda o texto, escolhido pelo professor com `/se
 4. Abrir outro trecho tira as bandeiras do trecho anterior.
 5. Na cheia, quem ficou seco na encosta lê que está no alto do terreno, e quem ficou na vila lê que a vila foi feita
    no alto, longe das cheias.
-6. A etapa B (servidor no VPS e mod de personagens) não tem mais a data de 24/01/2027. Ela vem depois das
-   atividades do Luanti (L1 a L5) e fica pronta e testada uma semana antes da primeira aula de fevereiro.
+6. A etapa B (servidor no VPS e mod de personagens) não tem data. Desde 19/12/2026 nenhuma atividade tem
+   data-alvo: o trabalho segue a ordem L3 e L5, L4, complementos L6 a L8.
 
 ### Marcos do trecho 1 (18/12/2026)
 
@@ -263,4 +263,4 @@ de perto, descubro que quase tudo nela mistura natureza e trabalho humano." O pa
 cliques caíram no plano pedido e quantas em elemento natural ou cultural, sem nome.
 
 Pendentes: outros biomas e animais nativos (fora desta página) e a etapa B, que só começa com o ok do professor e
-segue o prazo do item 6.
+segue o item 6.
