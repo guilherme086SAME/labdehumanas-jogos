@@ -1,7 +1,8 @@
 # Licenças e créditos do vale no Luanti
 
 O mundo roda no Luanti com o jogo Mineclonia. O mod `vale_paisagem` (pasta `mods/`) foi escrito para o lab e
-não traz arte própria: toda textura, árvore e construção que aparece no mapa vem do Mineclonia.
+não traz arte própria: toda textura, árvore e construção que aparece no mapa vem do Mineclonia. A única imagem de
+fora é uma foto real, na parada 5 da atividade Investigue o alagamento (seção abaixo).
 
 ## Motor
 
@@ -29,6 +30,15 @@ Partes do Mineclonia que o mod usa diretamente:
 | `mcl_farming`, `mcl_flowers`, `mcl_fences`, `mcl_lanterns`, `mclx_core` | lavouras, flores, cercas, lanternas e água de rio | equipe do Mineclonia / MineClone 2 |
 | `mcl_spyglass` | a imagem da luneta do roteiro do mirante (a luneta do vale é um item do mod com essa imagem) | equipe do Mineclonia / MineClone 2 |
 | `mobs_mc` | vacas e ovelhas do pasto | equipe do Mineclonia / MineClone 2 |
+
+## Foto real
+
+- `mods/vale_paisagem/textures/vale_paisagem_mercado_2024.jpg`: "Marca da enchente de 2024 nas paredes do
+  Mercado Público de Porto Alegre", foto de **Ricardo André Frantz**, maio de 2024, sob **CC BY 4.0**
+  (https://creativecommons.org/licenses/by/4.0/). Fonte: Wikimedia Commons,
+  https://commons.wikimedia.org/wiki/File:Enchente_Porto_Alegre_2024_07.jpg (licença conferida na página do
+  arquivo em 19/12/2026). Alteração: usada a versão reduzida de 1280 × 854 px que o próprio Commons gera; a
+  imagem não foi editada. No jogo, o crédito aparece escrito junto da foto.
 
 ## Mods do ContentDB
 

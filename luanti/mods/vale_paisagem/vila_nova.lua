@@ -1170,7 +1170,7 @@ A.guias[A.VILA] = {
 -- Painel
 ----------------------------------------------------------------------
 function A.painel_vila()
-	local L = {"ONDE FICA A VILA?"}
+	local L = {"ONDE FUNDAR A VILA?"}
 	local c = {casa = {}, roca = {}, estrada = {}}
 	for _, p in ipairs(S.pecas) do c[p[1]][p[2]] = (c[p[1]][p[2]] or 0) + 1 end
 	if #S.pecas == 0 and not S.votos then

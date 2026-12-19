@@ -5,7 +5,7 @@ P-6.3-L3 forem aprovadas. Sem data-alvo. Só EM.
 
 ## Em cinco frases
 
-A turma vai à cidade de hoje, na cópia da linha do tempo, e o professor dá `/chuva_forte`. A água sobe em etapas:
+O aluno vai à cidade de hoje, na cópia da linha do tempo, e o professor dá `/chuva_forte`. A água sobe em etapas:
 primeiro os prédios da várzea, depois as ruas do plano leste, e o centro antigo no terraço fica seco. Em sete
 paradas, cada uma com uma pergunta de geógrafo em palavras simples, o aluno vai até o lugar e responde agindo:
 clica no primeiro prédio alagado, finca uma estaca na borda da água, sobe ao mirante para ver a cidade inteira. O
@@ -42,7 +42,7 @@ O nome do princípio não aparece no jogo. Fica nesta tabela só para o professo
 |---|---|---|---|---|---|
 | 1. "Onde a água entrou primeiro?" | Na primeira etapa da cheia, vai até o primeiro prédio com água e clica nele | Frase com a posição pelo que está em volta: "Na várzea, 1 m acima do rio, a 40 m da ponte nova" | 4: dar só a coordenada | A frase mostra a coordenada e, embaixo, a mesma posição contada pelos vizinhos | Localização |
 | 2. "Os lugares alagados estão juntos ou espalhados?" | Voa sobre a cidade na segunda etapa e responde: juntos ao longo do rio, espalhados pela cidade, ou só no centro | As ruas alagadas ficam marcadas com lã azul no alto dos postes | 1: responder pelo tamanho da área | A frase separa: "A pergunta é como a água se espalha, não quanto ela cobre" | Distribuição |
-| 3. "Até onde a água chegou?" | Anda até a borda da água e finca uma estaca | A estaca mostra quantos metros fica do rio, e o painel junta as estacas da turma numa linha | 1: fincar no primeiro prédio alagado | Estaca longe da borda: "A água vai além daqui. Siga até onde ela para" | Extensão |
+| 3. "Até onde a água chegou?" | Anda até a borda da água e finca uma estaca | A estaca mostra quantos metros fica do rio, e o painel junta as estacas fincadas numa linha | 1: fincar no primeiro prédio alagado | Estaca longe da borda: "A água vai além daqui. Siga até onde ela para" | Extensão |
 | 4. "De onde vem tanta água?" | Sobe o rio e clica no que manda mais água para ele: encosta sem mata, ruas de asfalto, rio canalizado entre muros, mata da encosta | Cada clique mostra a água correndo dali (partículas) ou entrando no chão | 3: clicar só no rio | "O rio leva a água, mas ela veio da chuva que caiu no asfalto e na encosta sem mata, e correu mais rápido" | Conexão |
 | 5. "Onde mais isso aconteceu do mesmo jeito?" | Na parede da capela, acha a marca da água desta cheia e olha o quadro ao lado: a marca da enchente de 2024 no Mercado Público de Porto Alegre | A marca aparece na parede quando a água baixa | 2: falar das causas, e não da semelhança | "Lugares diferentes, a mesma marca: rio cheio, várzea ocupada" | Analogia |
 | 6. "Por que o centro antigo ficou seco?" | Vai ao terraço e responde entre quatro opções | O centro antigo segue seco ao lado das ruas alagadas | 3: "porque é longe do rio" | A certa fala da altura: o terraço fica 2 m acima do plano leste, que alagou. A frase de "longe do rio" mostra a distância de um prédio do plano que alagou, medida no mapa na construção | Diferenciação |
@@ -63,7 +63,7 @@ Testes de validação:
 
 ## 3. Passos do professor
 
-`/alagamento` leva a turma à cidade de hoje e começa a chuva; `/alagamento 1` a `7` abre cada parada; `/alagamento
+`/alagamento` leva o aluno à cidade de hoje e começa a chuva; `/alagamento 1` a `7` abre cada parada; `/alagamento
 fim` mostra a frase final; `/parar` baixa a água. As paradas 1 a 3 acompanham a água subindo, e as outras
 funcionam com a água já alta. Cada parada mostra na lista onde fica e a distância. O aluno vai a pé ou voando, e o
 professor tem o botão "Levar todos" no `/aula` quando o tempo apertar. São 15 a 20 minutos no total.
@@ -83,3 +83,23 @@ professor tem o botão "Levar todos" no `/aula` quando o tempo apertar. São 15 
    a marca da água na parede da capela) e a falta vai anotada no `luanti/LEIA-ME.md`.
 3. A chuva muda a cópia da cidade, que também é a época de hoje do 6.2. O `/parar` e o `/restaurar` a deixam como
    antes; se o 6.2 for usar a época de hoje no mesmo dia, ela precisa estar restaurada.
+
+## 6. Como ficou na construção (19/12/2026)
+
+Quatro coisas mudaram em relação ao desenho acima, todas por um motivo encontrado no mapa:
+
+1. **Cópia própria da cidade, em x = 6000.** A cidade de hoje não tinha prédio na várzea: os lotes ficam no plano
+   leste e no terraço, e a pergunta "onde a água entrou primeiro?" ficaria sem resposta. A atividade ganhou uma cópia
+   da cidade de hoje com um bairro novo na várzea (10 prédios baixos, de frente para o rio). Com isso a época de hoje
+   do 6.2 não é mais tocada, e a decisão 3 deixa de valer.
+2. **A marca da água vai para o prédio da várzea mais perto da ponte nova, não para a capela.** A capela fica no
+   terraço e não alaga. A faixa de barro vai da base do prédio até a altura da água.
+3. **A foto de 2024 entrou.** "Enchente Porto Alegre 2024 07", de Ricardo André Frantz, CC BY 4.0, conferida na
+   página do Wikimedia Commons em 19/12/2026 (crédito em `luanti/LICENCAS.md`). Ela aparece na janela da pergunta
+   da parada 5, com o crédito embaixo do texto, e na parede do prédio durante essa parada.
+4. **A chuva é do próprio mod.** A chuva do Mineclonia caía como neve nessa parte do mapa e cobria o asfalto de
+   neve; o mod põe gotas de chuva em volta de cada aluno enquanto a atividade está aberta.
+
+Medidas feitas no mapa: a borda da água fica a 71 a 72 m do rio no plano leste; o centro antigo fica a 48 m do rio
+e 2 m acima do plano leste; a rua mais distante que alagou fica a 70 m do rio. A resposta "mais longe do rio" da
+parada 6 mostra essas medidas. Capturas: `notas/quadros/luanti/vale-80` a `vale-94`.

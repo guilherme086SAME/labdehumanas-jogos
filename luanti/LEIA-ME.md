@@ -91,7 +91,7 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/cheia grande` | Aviso de 20 s na tela; depois o rio sobe 1 m a cada 3 s até 4 m e cada aluno vê se ficou na água ou no seco. |
 | `/baixar` | A água da cheia baixa, 1 m a cada 2 s. |
 | `/serie 6`, `/serie em` | Troca os textos da tela entre 6º ano e EM. |
-| `/painel` | Mostra os números da turma: bandeiras certas e erradas por elemento, votos em cada uma das três respostas e quantos ficaram na água na cheia e, no roteiro do mirante, os cliques de cada parada. |
+| `/painel` | Mostra os números da aula: bandeiras certas e erradas por elemento, votos em cada uma das três respostas e quantos ficaram na água na cheia e, no roteiro do mirante, os cliques de cada parada. |
 | `/parada 1`, `/parada 2`, `/parada 3` | Roteiro do mirante (P-6.1-L1): todos vão ao mirante, recebem a luneta e leem o pedido da parada (primeiro plano, segundo plano, plano de fundo). Tira as bandeiras de outro trecho. |
 | `/parada fim` | Mostra a conclusão do caderno para o roteiro. |
 | `/epoca 1`, `/epoca 2`, `/epoca 3`, `/epoca 4` | Linha do tempo (P-6.2-L2): leva todos ao mirante do vale em 1890, 1925, 1975 ou hoje, com a luneta. |
@@ -99,17 +99,22 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/vila_nova` | Onde fundar a vila? (P-6.3-L3): leva todos ao mirante do vale de antes da vila e entrega a casa. |
 | `/vila_nova estrada`, `/vila_nova roca` | Entrega o trecho de estrada ou a roça (versão completa). |
 | `/chuva_forte` | Chove forte no vale de antes da vila: o rio sobe 3 m, a encosta desliza e a água fica barrenta (cerca de 25 s). |
-| `/parar` | A água da chuva forte baixa e clareia; as casas, a estrada, as roças e o deslizamento ficam. |
+| `/parar` | A água da chuva forte baixa e clareia; as casas, a estrada, as roças e o deslizamento ficam. Com o alagamento aberto, baixa a água da cidade e para a chuva; a marca na parede e as estacas ficam. |
 | `/vila_nova fim` | Abre a pergunta final: por que a vila de verdade foi feita no terraço? Quem responde vê a conclusão. |
+| `/alagamento` | Investigue o alagamento (P-E6-L5, só EM): chuva forte na cópia da cidade de hoje, todos no centro antigo, e o rio enche 2 m entre os muros. |
+| `/alagamento 1` a `/alagamento 7` | Abre a parada. Na 1 a água passa para 3 m; na 2, para 4 m, e aparecem os postes de marca azul. |
+| `/alagamento levar` | Leva todos ao lugar da parada aberta (o botão "Levar todos" do `/aula`), se faltar tempo para ir a pé. |
+| `/alagamento fim` | Mostra a frase final do caderno. |
 | `/voo sim`, `/voo nao` | Libera ou proíbe o voo dos alunos (tecla K voa, J corre). Começa liberado. Desligue antes da cheia, para ninguém escapar da água voando. `/voo` sozinho diz como está. |
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
-| `/aula` | Menu do professor: um cartão por atividade com os passos em fila (verde = aberto, amarelo = próximo), os botões da turma e a atividade aberta. Cada botão roda um comando desta tabela e explica o que faz ao passar o mouse. |
+| `/aula` | Menu do professor: um cartão por atividade com os passos em fila (verde = aberto, amarelo = próximo), os botões da aula e a atividade aberta. Cada botão roda um comando desta tabela e explica o que faz ao passar o mouse. |
 | `/ajuda` | (qualquer jogador) Abre de novo a janela "Como jogar" da atividade aberta. |
 | `/zerar_atividades` | Apaga a lista das atividades já feitas neste mundo; o menu do aluno volta ao começo. Use ao começar com outro aluno no mesmo mundo. `/restaurar` não apaga essa lista. |
 
 `/teste_bandeira <nº ou NOME do marco|fora> <cor>`, `/teste_marcos`, `/teste_voto`, `/teste_tempo v|c|i`,
 `/teste_vila` (vagas de cada terreno e medida das duas estradas), `/teste_vila_peca <tipo> <terreno>`,
-`/teste_vila_povoar <tipo> <terreno> <n>`, `/teste_vila_resposta <a-d>`, `/teste_lista` (confere se cada item da lista de cada época existe na cópia do vale), `/teste_planos` (o que a
+`/teste_vila_povoar <tipo> <terreno> <n>`, `/teste_vila_resposta <a-d>`,
+`/teste_alaga ir <n>|clicar <alvo>|responder <letra>|estaca <borda|agua|seco>|medir`, `/teste_lista` (confere se cada item da lista de cada época existe na cópia do vale), `/teste_planos` (o que a
 luneta reconhece em cada plano, visto do mirante), `/teste_dicas`, `/teste_como sim|nao`, `/teste_fechar`, `/teste_atividades [feitas 1,10,20]` (abre o menu do aluno ou troca a lista das já feitas), `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
 para o script de captura conferir as atividades sem alunos. Os testes do pacote do caderno estão em `testes.lua`:
 
@@ -242,6 +247,33 @@ painel conta as peças por terreno, o que aconteceu com elas e os votos.
 Para recomeçar depois da chuva, `/restaurar` desfaz as peças, o deslizamento e a água. A cópia é montada uma vez,
 na primeira abertura do mundo com o mod novo (cerca de 45 s).
 
+### Investigue o alagamento (P-E6-L5, só EM)
+
+A cidade de hoje ganhou uma cópia só para esta atividade, em x = 6000, para a água não mexer na época "hoje" da
+linha do tempo. A cópia tem o que a cidade de hoje já tinha (centro antigo no terraço oeste, lotes do plano leste,
+muros de concreto na beira do rio) e um bairro novo na várzea: 10 prédios baixos de 8 m, de frente para o rio. É
+montada uma vez, na primeira abertura do mundo com o mod novo (cerca de 18 s). Nessa hora o Mineclonia escreve uma
+linha vermelha sobre "redstone events" no chat; ela é a mesma da criação do mundo e não muda nada no mapa.
+
+`/alagamento` começa a chuva (gotas próprias do mod: a chuva do Mineclonia vira neve nessa parte do mapa) e põe
+todos no centro antigo. A água sobe 2 m, 3 m e 4 m acima do nível normal do rio, acompanhando as paradas 1 e 2; a
+altura é ilustrativa. Cada parada tem um lugar com o nome amarelo e a distância na tela, e uma ferramenta na
+tecla 1:
+
+| Parada | Lugar | Pergunta | O aluno faz |
+|---|---|---|---|
+| 1 | prédios da várzea | Onde a água entrou primeiro? | Clica com a luneta num prédio com água dentro; recebe a coordenada e a posição pelos vizinhos (várzea, altura do chão, distância do rio e da ponte nova) |
+| 2 | alto de um prédio | Os lugares alagados estão juntos ou espalhados? | Voa sobre os 31 postes de marca azul e responde no livro. Certa: juntos, numa faixa ao longo do rio. A armadilha é "numa área muito grande", que fala do tamanho |
+| 3 | borda da água | Até onde a água chegou? | Finca uma estaca no limite da água (até 7 m de onde está). A estaca da borda fica com lã amarela e mede a distância do rio: 71 a 72 m no plano leste |
+| 4 | terraço oeste | De onde vem tanta água? | Clica no que manda mais água para o rio; precisa achar o asfalto e a encosta sem mata. Rio, muro, telhado e mata dão a explicação de cada um |
+| 5 | marca da água | Onde mais isso aconteceu do mesmo jeito? | Clica na faixa de barro na parede do prédio da várzea mais perto da ponte nova. A pergunta mostra a foto do Mercado Público de Porto Alegre em maio de 2024, com o crédito; a mesma foto fica na parede durante a parada |
+| 6 | centro antigo | Por que o centro antigo ficou seco? | Responde no livro. Certa: fica num degrau mais alto. "Mais longe do rio" recebe as medidas do mapa: o centro fica a 48 m do rio e a rua mais distante que alagou, a 70 m |
+| 7 | mirante | Como a cidade está organizada? | Clica em ordem no centro antigo, nos bairros novos e no rio |
+
+`/parar` baixa a água e para a chuva; a marca e as estacas ficam. O painel conta, por parada, quantos resolveram, as
+tentativas erradas e as escolhas, as distâncias das estacas e as medidas da parada 6. `/restaurar` devolve a cópia
+ao que era. Página de design: `notas/design/luanti-investigue-o-alagamento.md`.
+
 ### Trecho 5: a cheia
 
 Com `/etapa 5` todos vão à ponte. `/cheia grande` dá o aviso e a água cobre a várzea e o plano leste (a lavoura
@@ -321,7 +353,9 @@ o painel. A lista da linha do tempo com as dicas e o `/voo` estão em `comandos-
 `vale-35` a `vale-39`, feitas na janela de 1360 × 745 do professor). O menu `/aula`, a janela "Como jogar" e as
 listas e dicas das outras atividades estão em `comandos-testados-guia.txt` (fotos `vale-42` a `vale-47`). O menu
 do aluno está em `comandos-testados-aluno.txt` (fotos `vale-70` a `vale-74` em 1360 × 745 e `vale-75` e `vale-76`
-em 960 × 450, um celular deitado; vistas em `vistas-aluno.txt` e `vistas-aluno-celular.txt`).
+em 960 × 450, um celular deitado; vistas em `vistas-aluno.txt` e `vistas-aluno-celular.txt`). O alagamento está em
+`comandos-testados-alagamento.txt` (fotos `vale-80` a `vale-94`, vistas em `vistas-alagamento.txt`; as 88, 89, 92
+e 94 foram refeitas depois de pôr a foto na pergunta da parada 5).
 No fim, o mod desliga o servidor normalmente, para devolver o que as atividades mudaram no mapa.
 
 Com o jogo aberto no mundo `vale-paisagens`, o script não consegue abrir o mesmo mundo (o mapa fica travado).
@@ -362,6 +396,9 @@ para fora dela.
   pergunta final e a parte do painel.
 - `mods/vale_paisagem/vila_nova.lua`: o vale de antes da vila, os terrenos, as estradas, as peças, a chuva
   forte, a pergunta final e os testes `/teste_vila*`.
+- `mods/vale_paisagem/alagamento.lua`: a cópia da cidade com o bairro da várzea, a água, a chuva, as sete
+  paradas, as perguntas, a foto de 2024, a parte do painel, `/alagamento` e `/teste_alaga`.
+- `mods/vale_paisagem/textures/vale_paisagem_mercado_2024.jpg`: a foto real da parada 5 (crédito em `LICENCAS.md`).
 - `mods/vale_paisagem/guia.lua`: a lista à direita, o livro de dicas e a janela "Como jogar" de todas as
   atividades, o menu `/aula` e os testes `/teste_planos`, `/teste_dicas`, `/teste_como` e `/teste_fechar`.
 - `mods/vale_paisagem/menu_aluno.lua`: o mapa "Minhas atividades" na barra do aluno, a janela com os cartões,

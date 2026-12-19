@@ -9,7 +9,7 @@ Uma página para conduzir a aula. Os detalhes de cada atividade estão no `LEIA-
 3. Escolha os textos: `/serie 6` (6º ano) ou `/serie em` (Ensino Médio).
 4. Digite `/aula`. Abre o menu com um cartão por atividade e os passos em fila, da esquerda para a direita. O passo
    aberto fica verde e o seguinte tem o nome em amarelo. Passe o mouse num botão para ler o que ele faz. À direita
-   ficam os botões da turma (painel, reunir, voo, série, encerrar e restaurar) e o nome da atividade aberta. Não é
+   ficam os botões da aula (painel, reunir, voo, série, encerrar e restaurar) e o nome da atividade aberta. Não é
    preciso decorar os comandos.
 
 ## O que o aluno vê em toda atividade
@@ -30,12 +30,13 @@ Uma página para conduzir a aula. Os detalhes de cada atividade estão no `LEIA-
 | 6.2 | **Linha do tempo do vale** | `/epoca 1` (1890) → `/epoca 2` (1925) → `/epoca 3` (1975) → `/epoca 4` (hoje) → `/epoca fim` | Em cada época, acha com a luneta o que apareceu naquele tempo; hoje, duas coisas de 1925 que continuam lá. A lista e o livro de dicas ficam na tela | 10 a 15 min |
 | 6.3 | **Onde fundar a vila?** | Curta: `/vila_nova` → `/chuva_forte` → `/parar` → `/vila_nova fim`. Completa: `/vila_nova` → `/vila_nova estrada` → `/vila_nova roca` → `/chuva_forte` → `/parar` → `/vila_nova fim` | No vale de antes da vila, escolhe onde construir a casa (várzea, encosta ou terraço) e, na completa, um trecho de estrada e uma roça. Vê a chuva forte e lê o que aconteceu com cada peça. Responde por que a vila foi feita no terraço | 8 min (curta) a 15 min |
 | 6.3 | **A cheia do rio** | `/voo nao` → `/etapa 5` → `/cheia grande` → (conversa) → `/baixar` → `/voo sim` | Começa na ponte; quando aparece o aviso, tem 20 s para ir aonde acha que a água não chega. O rio sobe 4 m e cada um lê se ficou na água ou no seco, e por quê | 4 a 5 min |
+| EM 6 | **Investigue o alagamento** (só EM) | `/serie em` → `/alagamento` → `/alagamento 1` … `/alagamento 7` → `/alagamento fim` → `/parar`. Se faltar tempo, "Levar todos" no `/aula` (`/alagamento levar`) | Na cidade de hoje alagada, vai a cada uma das sete paradas e responde fazendo algo no lugar: clica com a luneta, finca uma estaca na borda da água ou escolhe a resposta no livro. Na parada 5 compara a marca da água com a foto de Porto Alegre em 2024 | 15 a 20 min |
 
 ## Comandos que valem em qualquer atividade
 
 | Comando | O que faz |
 |---|---|
-| `/painel` | Números da turma (acertos, votos, quem ficou seco), sem nome de aluno |
+| `/painel` | Números da aula (acertos, votos, quem ficou seco), sem nome de aluno |
 | `/ir mirante`, `/ir ponte`, `/ir vila` | Leva todos a esse lugar |
 | `/reunir` | Leva todos até você |
 | `/mirante` | Leva só você ao mirante |
@@ -48,4 +49,4 @@ Abrir uma atividade fecha a anterior. Não precisa encerrar antes.
 ## Ainda não construídas
 
 Trechos 2 a 4 do 6.1/6.3 (para onde corre o rio, onde plantar, a mata que segura o solo) e os pedidos do caderno
-P-6.5-L4 (O terreno vira bairro) e P-E6-L5 (Investigue o alagamento).
+P-6.5-L4 (O terreno vira bairro).

@@ -457,6 +457,22 @@ local MENU = {
 		{"c2", "Cheia", "cheia", "grande", "Aviso de 20 s; depois o rio sobe 4 m."},
 		{"c3", "Baixar a água", "baixar", "", "A água volta ao nível normal."},
 	}},
+	{etapa = A.ALAGA, aula = "E6", serie = "em", titulo = "Investigue o alagamento", icone = "mcl_buckets:bucket_water",
+		icone2 = "vale_paisagem:luneta", cor = "#C76B98",
+		faz = "Só EM. A cidade alaga; em sete paradas o aluno responde agindo no lugar.",
+		extra = {"a_levar", "Levar todos", "alagamento", "levar", "Leva todos ao lugar da parada aberta, se faltar tempo."},
+		passos = {
+		{"a0", "Chuva", "alagamento", "", "Leva todos ao centro antigo; chove e o rio enche entre os muros."},
+		{"a1", "Parada 1", "alagamento", "1", "Onde a água entrou primeiro? A água entra nos prédios da várzea."},
+		{"a2", "Parada 2", "alagamento", "2", "Juntos ou espalhados? A água cobre as ruas do plano leste; postes azuis."},
+		{"a3", "Parada 3", "alagamento", "3", "Até onde a água chegou? Estaca na borda da água."},
+		{"a4", "Parada 4", "alagamento", "4", "De onde vem tanta água? Asfalto e encosta sem mata."},
+		{"a5", "Parada 5", "alagamento", "5", "Onde mais isso aconteceu? Marca na parede e a foto de Porto Alegre, 2024."},
+		{"a6", "Parada 6", "alagamento", "6", "Por que o centro antigo ficou seco? Resposta com medidas do mapa."},
+		{"a7", "Parada 7", "alagamento", "7", "Como a cidade está organizada? Do mirante: centro, bairros, rio."},
+		{"a8", "Frase final", "alagamento", "fim", "A Geografia explica, e não só descreve."},
+		{"a9", "Baixar", "parar", "", "A água baixa; a marca e as estacas ficam."},
+	}},
 }
 A.MENU = MENU
 local GERAL = {
@@ -479,6 +495,11 @@ local function passo_aberto()
 		return (tonumber(A.epoca) and ("t" .. A.epoca)) or "t5"
 	elseif A.etapa == A.VILA then
 		return ({casa = "v1", estrada = "v2", roca = "v3", chuva = "v4", baixou = "v5", fim = "v6"})[A.vila.passo]
+	elseif A.etapa == A.ALAGA then
+		local S = A.alaga
+		if S.baixou then return "a9" end
+		if S.parada == "fim" then return "a8" end
+		return "a" .. tostring(S.parada or 0)
 	elseif A.etapa == 5 then
 		if A.cheia_fase >= 3 and (A.nivel_cheia or 0) == 0 then return "c3" end
 		if A.cheia_fase >= 1 then return "c2" end
@@ -493,6 +514,10 @@ function A.descrever_aberta()
 		return "onde fundar a vila, " .. (({casa = "casa", estrada = "estrada", roca = "roça", chuva = "chuva forte",
 			baixou = "depois da chuva", fim = "pergunta"})[A.vila.passo] or "")
 	end
+	if A.etapa == A.ALAGA then
+		local p = A.alaga.parada
+		return "alagamento, " .. ((p == 0) and "chuva" or (p == "fim") and "frase final" or ("parada " .. tostring(p)))
+	end
 	if A.etapa == A.ROTEIRO then
 		return tonumber(A.parada) and ("os planos, parada " .. A.parada) or "os planos, conclusão"
 	end
@@ -503,8 +528,14 @@ function A.descrever_aberta()
 	return "nenhuma"
 end
 
+-- um cartão com mais de 6 passos divide os botões em duas fileiras
+local function fileiras(at) return (#at.passos > 6) and 2 or 1 end
+local function altura_cartao(at) return 1.66 + (fileiras(at) - 1) * 0.8 end
+
 local function formspec_aula()
-	local W, H = 20.4, 12.3
+	local W, H = 20.4, 1.05 + 0.25
+	for _, at in ipairs(MENU) do H = H + altura_cartao(at) + 0.12 end
+	H = math.max(12.3, H)
 	local agora = passo_aberto()
 	local L = {
 		("formspec_version[6]size[%.1f,%.1f]"):format(W, H),
@@ -521,21 +552,30 @@ local function formspec_aula()
 	local y = 1.05
 	local x0, largura = 0.4, 15.0
 	for _, at in ipairs(MENU) do
-		local altura = 2.0
+		local altura = altura_cartao(at)
 		table.insert(L, ("box[%.2f,%.2f;%.2f,%.2f;#22344A]"):format(x0, y, largura, altura))
 		table.insert(L, ("box[%.2f,%.2f;0.12,%.2f;%s]"):format(x0, y, altura, at.cor))
 		local icone = core.registered_items[at.icone] and at.icone or at.icone2 or "vale_paisagem:luneta"
-		table.insert(L, ("item_image[%.2f,%.2f;1.0,1.0;%s]"):format(x0 + 0.38, y + 0.25, icone))
+		table.insert(L, ("item_image[%.2f,%.2f;0.9,0.9;%s]"):format(x0 + 0.42, y + 0.2, icone))
 		table.insert(L, ("style_type[label;font_size=*1.15;font=bold;textcolor=%s]"):format(at.cor))
-		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.3,
+		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.27,
 			core.formspec_escape(at.aula .. "  ·  " .. at.titulo)))
 		table.insert(L, "style_type[label;font_size=*0.95;font=normal;textcolor=#C9D4DE]")
-		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.72, core.formspec_escape(at.faz)))
+		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.62, core.formspec_escape(at.faz)))
 		-- passos com setas
 		-- os botões ocupam a largura do cartão
+		if at.extra then
+			local e = at.extra
+			table.insert(L, ("style[%s;bgcolor=#5A4A7A;textcolor=#FFFFFF]"):format(e[1]))
+			table.insert(L, ("button_exit[%.2f,%.2f;2.9,0.55;%s;%s]"):format(x0 + largura - 3.2, y + 0.08, e[1],
+				core.formspec_escape(e[2])))
+			table.insert(L, ("tooltip[%s;%s]"):format(e[1], core.formspec_escape(e[5])))
+		end
 		local seta = 0.42
+		local por_fileira = math.ceil(#at.passos / fileiras(at))
 		local bx = x0 + 1.7
-		local bw = (largura - 1.7 - 0.3 - (#at.passos - 1) * seta) / #at.passos
+		local by0 = y + 0.86
+		local bw = (largura - 1.7 - 0.3 - (por_fileira - 1) * seta) / por_fileira
 		local proximo
 		for k, b in ipairs(at.passos) do
 			if b[1] == agora then proximo = at.passos[k + 1] and at.passos[k + 1][1] end
@@ -544,23 +584,25 @@ local function formspec_aula()
 			local cor = (b[1] == agora) and "#2E8B57" or "#2E4560"
 			local texto = (b[1] == proximo) and "#FFE36E" or "#FFFFFF"
 			table.insert(L, ("style[%s;bgcolor=%s;textcolor=%s]"):format(b[1], cor, texto))
-			table.insert(L, ("button_exit[%.2f,%.2f;%.2f,0.8;%s;%s]"):format(bx, y + 1.05, bw, b[1],
+			table.insert(L, ("button_exit[%.2f,%.2f;%.2f,0.7;%s;%s]"):format(bx, by0, bw, b[1],
 				core.formspec_escape(k .. "  " .. b[2])))
 			table.insert(L, ("tooltip[%s;%s]"):format(b[1], core.formspec_escape(b[5])))
 			bx = bx + bw
-			if k < #at.passos then
+			if k < #at.passos and k % por_fileira == 0 then
+				bx, by0 = x0 + 1.7, by0 + 0.8
+			elseif k < #at.passos then
 				table.insert(L, "style_type[label;font_size=*1.2;font=bold;textcolor=#8FA3B5]")
-				table.insert(L, ("label[%.2f,%.2f;>]"):format(bx + 0.11, y + 1.45))
+				table.insert(L, ("label[%.2f,%.2f;>]"):format(bx + 0.11, by0 + 0.35))
 				bx = bx + seta
 			end
 		end
-		y = y + altura + 0.18
+		y = y + altura + 0.12
 	end
 	-- coluna da turma
 	local cx, cw = x0 + largura + 0.35, W - (x0 + largura + 0.35) - 0.4
 	table.insert(L, ("box[%.2f,1.05;%.2f,%.2f;#22344A]"):format(cx, cw, H - 1.45))
 	table.insert(L, "style_type[label;font_size=*1.15;font=bold;textcolor=#FFE36E]")
-	table.insert(L, ("label[%.2f,1.45;Turma]"):format(cx + 0.3))
+	table.insert(L, ("label[%.2f,1.45;Aula]"):format(cx + 0.3))
 	local by = 1.9
 	local function botao(id, rotulo, cor, sai, dica)
 		table.insert(L, ("style[%s;bgcolor=%s]"):format(id, cor))
@@ -608,6 +650,10 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 		return true
 	end
 	for _, at in ipairs(MENU) do
+		if at.extra and fields[at.extra[1]] then
+			rodar(nome, at.extra[3], at.extra[4])
+			return true
+		end
 		for _, b in ipairs(at.passos) do
 			if fields[b[1]] then
 				A.menu_ultimo = b[1]
@@ -665,7 +711,7 @@ core.register_chatcommand("teste_fechar", {
 	privs = {professor = true},
 	func = function(nome)
 		for _, f in ipairs({"vale_paisagem:como", "vale_paisagem:aula", "vale_paisagem:pergunta", "vale_paisagem:minhas",
-				"vale_paisagem:tempo", "vale_paisagem:painel"}) do
+				"vale_paisagem:tempo", "vale_paisagem:painel", "vale_paisagem:alaga_perg"}) do
 			core.close_formspec(nome, f)
 		end
 		return true, "Janelas fechadas."

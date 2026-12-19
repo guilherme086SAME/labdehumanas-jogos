@@ -64,6 +64,10 @@ local TEXTO = {
 		em = {"Antes da cheia, escolha um ponto fora do leito maior do rio.",
 			"A cheia ocupa o leito maior; a vila, no terraço, fica fora dele: a natureza condiciona, a sociedade escolhe."},
 	},
+	[A.ALAGA] = {
+		em = {"Na cidade alagada, vá a cada uma das sete paradas e responda à pergunta fazendo algo no lugar.",
+			"Assim, a Geografia nos ajuda a explicar os acontecimentos, e não apenas a descrevê-los."},
+	},
 }
 
 local function texto(etapa)
@@ -186,12 +190,13 @@ local function cartoes(player)
 	local C = {}
 	local proxima_posta = false
 	for _, at in ipairs(A.MENU) do
-		local aberta = A.etapa == at.etapa
-		if aberta then
+		-- atividade só do EM não aparece para o 6º ano, a não ser que esteja aberta
+		local outra_serie = at.serie and at.serie ~= A.serie and A.etapa ~= at.etapa and not feitas[at.etapa]
+		if not outra_serie and A.etapa == at.etapa then
 			table.insert(C, {at = at, estado = "agora"})
-		elseif feitas[at.etapa] then
+		elseif not outra_serie and feitas[at.etapa] then
 			table.insert(C, {at = at, estado = "feita"})
-		elseif not proxima_posta then
+		elseif not outra_serie and not proxima_posta then
 			proxima_posta = true
 			table.insert(C, {at = at, estado = "proxima"})
 		end

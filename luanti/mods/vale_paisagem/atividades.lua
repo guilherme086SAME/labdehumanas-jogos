@@ -900,6 +900,9 @@ function A.luneta(player, pos, nome_no)
 	if A.etapa == A.EPOCA and A.luneta_epoca then
 		return A.luneta_epoca(player, pos, nome_no)
 	end
+	if A.etapa == A.ALAGA and A.luneta_alaga then
+		return A.luneta_alaga(player, pos, nome_no)
+	end
 	if A.etapa ~= A.ROTEIRO then
 		retorno(player, tx("sem_roteiro"))
 		return false
@@ -1239,7 +1242,8 @@ function A.painel_texto()
 	local function add(s) table.insert(L, s) end
 	local aberta = (A.etapa == A.ROTEIRO) and ("roteiro do mirante, parada " .. tostring(A.parada))
 		or (A.etapa == A.EPOCA) and ("linha do tempo, época " .. tostring(A.epoca))
-		or (A.etapa == A.VILA) and ("onde fundar a vila, " .. tostring(A.vila and A.vila.passo)) or A.etapa
+		or (A.etapa == A.VILA) and ("onde fundar a vila, " .. tostring(A.vila and A.vila.passo))
+		or (A.etapa == A.ALAGA) and ("investigue o alagamento, parada " .. tostring(A.alaga and A.alaga.parada)) or A.etapa
 	add("Etapa aberta: " .. aberta .. "   Série: " .. (A.serie == "em" and "EM" or "6º ano"))
 	add("")
 	add("BANDEIRAS (certas / erradas)")
@@ -1292,6 +1296,10 @@ function A.painel_texto()
 	end
 	if A.painel_vila then
 		for _, l in ipairs(A.painel_vila()) do add(l) end
+		add("")
+	end
+	if A.painel_alaga then
+		for _, l in ipairs(A.painel_alaga()) do add(l) end
 		add("")
 	end
 	add("CHEIA")

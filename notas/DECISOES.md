@@ -211,3 +211,11 @@ Formato: data · decisão · por quê.
 - 19/12/2026 · **Uma cor por aula nos cartões** (`/aula` e menu do aluno): 6.1 azul, 6.2 amarelo, 6.3 laranja. O
   verde fica reservado para o que está aberto ou feito. Antes, cada atividade tinha a sua cor, a 6.1 era verde e as
   duas atividades da 6.3 tinham cores diferentes, sem regra que o aluno pudesse aprender.
+- 19/12/2026 · **Menu do aluno aprovado; L5 construída, esperando aprovação das capturas.** "Investigue o
+  alagamento" (`/alagamento`, só EM) roda numa cópia própria da cidade de hoje, em x = 6000, com um bairro novo de
+  10 prédios na várzea, porque a cidade de hoje não tinha prédio onde a água entra primeiro. A marca da água foi da
+  capela (no terraço, que não alaga) para o prédio da várzea mais perto da ponte nova. A foto de 2024 entrou (CC BY
+  4.0, conferida no Commons) na pergunta da parada 5 e na parede. A chuva é do mod, porque a do Mineclonia vira neve
+  nessa parte do mapa. O cartão da E6 tem cor própria (rosa), seguindo a regra de uma cor por aula. Capturas
+  `vale-80` a `vale-94`; mudanças explicadas na seção 6 da página de design.
+- 19/12/2026 · **No `/aula`, a coluna da direita se chama "Aula"** (antes "Turma"), porque as aulas são particulares.
