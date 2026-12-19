@@ -219,3 +219,9 @@ Formato: data · decisão · por quê.
   nessa parte do mapa. O cartão da E6 tem cor própria (rosa), seguindo a regra de uma cor por aula. Capturas
   `vale-80` a `vale-94`; mudanças explicadas na seção 6 da página de design.
 - 19/12/2026 · **No `/aula`, a coluna da direita se chama "Aula"** (antes "Turma"), porque as aulas são particulares.
+- 19/12/2026 · **Premissas de toda atividade** (do professor, depois de ver a L5): 1) dialogar diretamente com o que
+  foi visto na etapa expositiva do tópico, o que é inegociável; 2) aprofundar, exemplificar e visualizar o que está
+  sendo trabalhado; 3) ser clara e inteligível, porque a melhor atividade nem sempre é a mais complexa ou com mais
+  etapas. A L5 com sete paradas pedia teoria que a aula não dá e fica em revisão.
+- 19/12/2026 · **Texto justificado nas janelas do Luanti** ("Como jogar" e cartões do menu do aluno). O Luanti não
+  hifeniza; a quebra de linha é do próprio jogo.

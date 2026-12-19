@@ -266,7 +266,7 @@ local function formspec_minhas(player)
 		end
 		local yc = y + 0.68
 		table.insert(L, ("hypertext[%.2f,%.2f;%.2f,%.2f;c%s;%s]"):format(CORPO_X, yc, CORPO_W, n_corpo * LINHA + 0.15,
-			tostring(at.etapa), core.formspec_escape("<global size=15 color=" .. cor_corpo .. ">" .. solto(corpo))))
+			tostring(at.etapa), core.formspec_escape("<global size=15 halign=justify color=" .. cor_corpo .. ">" .. solto(corpo))))
 		if #prog > 0 then
 			local yp = yc + n_corpo * LINHA + 0.15
 			local cw = CORPO_W / colunas

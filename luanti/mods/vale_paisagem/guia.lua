@@ -155,7 +155,7 @@ local function formspec_como(g)
 	local function bloco(titulo, corpo)
 		return "<b>" .. titulo .. "</b>\n" .. corpo .. "\n"
 	end
-	local ht = "<global size=18 color=#FFFFFF>"
+	local ht = "<global size=18 color=#FFFFFF halign=justify>"
 		.. bloco("O que fazer", c.fazer)
 		.. bloco("Exemplo", c.exemplo)
 		.. bloco("Como jogar", c.teclas)
