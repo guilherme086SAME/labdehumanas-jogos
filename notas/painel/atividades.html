@@ -67,6 +67,7 @@ li.feito .t strong{text-decoration:line-through;text-decoration-color:var(--ok)}
 .vazio{color:var(--mute);padding:12px 0}
 footer{color:var(--mute);font-size:14px}
 footer p{max-width:80ch;margin:.4em 0}
+p,.d{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.fil{margin-left:0}}
 @media(max-width:420px){.bar{grid-template-columns:6em minmax(0,1fr) 4em;font-size:14px}}
 </style>
@@ -113,6 +114,7 @@ const A=[
 ["t","",  "Etapa A","Vale da aula de paisagens (mundo base com relevo, rio, vila, ponte, mirante e as épocas)",L,"ok","Commit local, sem push."],
 ["t","",  "Testes","Os quatro testes do pacote: Sol ao norte, minimapa, ponte até a capela, névoa vista do mirante",L,"ok","Resultados no registro de decisões: inclinação positiva, minimapa sem item, 65 m em linha reta e 107 m a pé, alcance de 300 m."],
 ["t","",  "Menu /aula","Guia em todas as atividades (Como jogar, lista, dicas) e menu do professor em cartões",L,"ok","Commit local, sem push."],
+["t","",  "Menu do aluno","Minhas atividades: mapa na barra do aluno com os cartões do que ele já fez, da aberta e da próxima",L,"ok","Fatia 1 aprovada em 19/12/2026. Commit local, sem push."],
 ["t","",  "Etapa B","Servidor das aulas no VPS e mod de personagens",L,"plan","Sem data. Precisa do seu ok para começar; sem ele os alunos não entram no vale."],
 ["t","",  "Acesso","Tutorial escrito com prints e vídeo de acesso para famílias e alunos",L,"plan","Roteiro começado em notas/design/luanti-acesso-alunos.md; depende da etapa B."],
 ["t","",  "Entregas","Pacote de entrega por pedido (LEIA-ME em docs/ambientes-3d/entregas/<código>/) para o caderno",L,"plan","Nenhum pacote escrito ainda; o caderno encaixa a partir deles."],
@@ -124,8 +126,8 @@ const A=[
 ["6","Lançamento: Unidade I","P-6.2-W1","Faça chover: mata, terra nua e asfalto na mesma encosta, em corte",D,"plan","Começa pela página de design."],
 ["6","Lançamento: Unidade I","6.1 e 6.3","Trechos 2 a 4 do vale: para onde corre o rio, onde plantar, a mata que segura o solo",L,"des","Aprovados no design do vale, fora da primeira fatia. Parte deles ficou parecida com a L3: rever antes de construir."],
 ["6","Lançamento: Unidade I","6.3","A cheia do rio: a turma corre para onde acha que a água não chega",L,"ok","/etapa 5, /cheia grande, /baixar."],
-["6","Lançamento: Unidade I","P-6.3-L3","Onde fundar a vila?: casa, estrada e roça construídas a pé, depois a chuva forte",L,"esp","Versão curta e completa prontas (commit local b5ec749). Falta você aprovar as capturas vale-50 a vale-67."],
-["6","Lançamento: Unidade I","P-6.5-L4","O terreno vira bairro: cada agente constrói e o painel mostra o preço do m²",L,"plan","Vem depois da L3 e da L5. Falta a página de design."],
+["6","Lançamento: Unidade I","P-6.3-L3","Onde fundar a vila?: casa, estrada e roça construídas a pé, depois a chuva forte",L,"ok","Aprovada em 19/12/2026, nas versões curta e completa (/vila_nova)."],
+["6","Lançamento: Unidade I","P-6.5-L4","O terreno vira bairro: cada agente constrói e o painel mostra o preço do m²",L,"plan","Vem depois da L5. Falta a página de design."],
 ["6","Lançamento: Unidade I","P-6.6-L6","Ache o norte no vale, pela inclinação do Sol",L,"plan","O teste do Sol já foi feito; falta a atividade."],
 ["6","Lançamento: Unidade I","P-6.6-W2","O Sol no céu: a sombra gira com as horas e o nascer anda com os meses",D,"plan","Começa pela página de design."],
 ["6","Lançamento: Unidade I","P-6.7-W3","Globo e coordenadas (motor do globo)",D,"plan","O caderno ainda vai escrever o 6.7."],
@@ -162,11 +164,11 @@ const A=[
 ["6","Resto do ano","6.32","A cidade de serviços",L,"plan",""],
 ["6","Resto do ano","6.32","Imagens de satélite (motor do mapa)",D,"plan",""],
 
-["e1","Lançamento","E2","Onde fundar a vila?, versão argumentativa (mesma L3 com os textos do EM)",L,"esp","Os textos do EM já estão na L3 (/serie em). Falta a aprovação das capturas."],
+["e1","Lançamento","E2","Onde fundar a vila?, versão argumentativa (mesma L3 com os textos do EM)",L,"ok","Vem com a L3 aprovada: /serie em troca os textos."],
 ["e1","Lançamento","E3","O terreno vira bairro com promotor, especulador e painel",L,"plan","Sai junto com a L4."],
 ["e1","Lançamento","E4b","Linha do tempo com números e fonte (a L2 em versão EM)",L,"ok","Textos do EM prontos em /serie em."],
 ["e1","Lançamento","E4b","Faça chover, versão EM, com medidor de infiltração",D,"plan","Sai junto com a W1."],
-["e1","Lançamento","P-E6-L5","Investigue o alagamento: sete paradas na cidade de hoje alagando",L,"des","Decisões tomadas: paradas a pé com \"Levar todos\"; a foto de 2024 só com licença clara. É a próxima a construir."],
+["e1","Lançamento","P-E6-L5","Investigue o alagamento: sete paradas na cidade de hoje alagando",L,"esp","Construída (commit local b017191), com um bairro na várzea e a foto de Porto Alegre em 2024. Falta você aprovar as capturas vale-80 a vale-94."],
 ["e1","Lançamento","E7","Da vista do alto ao mapa, versão EM",D,"plan","Sai junto com a W4."],
 ["e1","Lançamento","E8","O Sol no céu e o globo, versões EM",D,"plan","Saem junto com a W2 e a W3."],
 ["e1","Lançamento","E10","Zoom de escalas com a conta montada",D,"plan","Sai junto com a W5."],
