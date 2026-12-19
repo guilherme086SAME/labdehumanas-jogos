@@ -190,3 +190,8 @@ Formato: data · decisão · por quê.
   no `/aula`. Estrada medida no mapa: beira do rio 171 m, meia encosta 178 m (7 m a mais) com 37 m de subida; a
   frase do aluno fala da subida. Cheia de 3 m em vez de 2 m. Quarto terreno, PLANO, só para a roça. Som da chuva do
   próprio Mineclonia. A L5 só começa depois da aprovação.
+- 19/12/2026 · **Menu do aluno no Luanti ("Minhas atividades").** O professor pediu uma versão do `/aula` para o
+  aluno e aceitou as quatro recomendações: abre por um item na barra; mostra as atividades que a turma já fez, a
+  aberta e a próxima; o progresso fica só durante a aula (guardar por aluno se decide com a etapa B); a fatia 1
+  entra depois da aprovação das capturas da L3 e antes da L5. Página de design em
+  `notas/design/luanti-menu-aluno.md`, esperando aprovação.
