@@ -7,6 +7,15 @@ Uma página para conduzir a aula. Os detalhes de cada atividade estão no `LEIA-
 1. Abra o Luanti e entre no mundo "Vale da aula de paisagens".
 2. Os comandos se digitam no chat: aperte a tecla **/**, complete o comando e aperte Enter.
 3. Escolha os textos: `/serie 6` (6º ano) ou `/serie em` (Ensino Médio).
+4. Digite `/aula`. Abre o menu com um botão para cada passo de cada atividade, na ordem da tabela abaixo, e os
+   botões da turma (painel, reunir, encerrar, restaurar, voo e série). Não é preciso decorar os comandos.
+
+## O que o aluno vê em toda atividade
+
+- **Janela "Como jogar"** ao começar: o que fazer, um exemplo, as teclas e como saber que terminou. Fecha no botão
+  Entendi; `/ajuda` abre de novo.
+- **Lista à direita:** uma caixa por coisa a achar ou fazer, com o nome em verde quando ele acha.
+- **Livro de dicas na barra:** um clique abre as dicas à esquerda, outro fecha.
 
 ## As atividades prontas, na ordem das aulas
 

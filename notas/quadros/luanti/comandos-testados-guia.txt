@@ -1,0 +1,17 @@
+# Rodadas de 19/12/2026 (vistas 43, 45 e 46). As vistas 42, 44 e 47 rodaram antes, com o mesmo resultado:
+# /aula ok; /etapa 1 ok; /teste_bandeira RIO verde certa, PASTO laranja certa, PINHEIRAL verde errada;
+# /teste_dicas abertas; /etapa 5 ok; /cheia grande ok.
+[vale-43-como-jogar] /teste_fechar -> ok: Janelas fechadas.
+[vale-43-como-jogar] /teste_como sim -> ok: Janela Como jogar ligada.
+[vale-43-como-jogar] /etapa 1 -> ok: Etapa 1 aberta: todos no mirante, com 11 bandeiras de cada cor e 11 marcos para visitar.
+[vale-45-planos-lista] /teste_fechar -> ok: Janelas fechadas.
+[vale-45-planos-lista] /teste_como nao -> ok: Janela Como jogar desligada.
+[vale-45-planos-lista] /parada 1 -> ok: Parada 1 de 3 (primeiro plano): todos no mirante, com a luneta.
+[vale-45-planos-lista] /teste_luneta 106,33,11 -> ok: (106,33,11) -> pasto, 8 m, no plano
+[vale-45-planos-lista] /teste_luneta 108,37,19 -> ok: (108,37,19) -> cerca, 12 m, no plano
+[vale-45-planos-lista] /teste_dicas -> ok: Dicas abertas.
+[vale-46-planos-fundo] /teste_como nao -> ok: Janela Como jogar desligada.
+[vale-46-planos-fundo] /etapa 1 -> ok: Etapa 1 aberta: todos no mirante, com 11 bandeiras de cada cor e 11 marcos para visitar.
+[vale-46-planos-fundo] /parada 3 -> ok: Parada 3 de 3 (plano de fundo): todos no mirante, com a luneta.
+[vale-46-planos-fundo] /teste_luneta 63,28,-28 -> ok: (63,28,-28) -> marco, 55 m, fora do plano
+[vale-46-planos-fundo] /teste_luneta -71,31,86 -> ok: (-71,31,86) -> pinheiral, 187 m, no plano

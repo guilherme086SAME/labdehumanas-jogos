@@ -58,9 +58,6 @@ local T = {
 		falta1 = "Falta 1 na lista.",
 		ja_achou = "Você já tinha achado isso.",
 		tudo = "Você achou tudo desta época.",
-		titulo_dicas = "Dicas",
-		fechar_dicas = "Clique de novo com o livro para fechar.",
-		rodape = "Dicas: livro (tecla 2)",
 		marca_hoje = "Marca de 1925",
 	},
 	em = {
@@ -357,14 +354,13 @@ end
 -- O que cada aluno já achou na época aberta: [nome] = {[item ou chave] = true}.
 -- Fica só na memória e some quando outra época abre.
 local achou = {}
-local dicas_abertas = {}  -- [nome] = true
-local paineis = {}        -- [nome] = {fundo, texto, fundo_d, texto_d}
 
 local function quantos(t)
 	local n = 0
 	for _ in pairs(t or {}) do n = n + 1 end
 	return n
 end
+A.quantos_epoca = quantos
 
 local function total_da_epoca(e)
 	return (e == 4) and HOJE_PEDE or #LISTA[e]
@@ -399,123 +395,60 @@ local function texto_lista(nome, e)
 			end
 		end
 	end
-	table.insert(L, "")
-	table.insert(L, tx("rodape"))
 	return table.concat(L, "\n")
 end
 
-local function texto_dicas(nome, e)
+local function dicas_da_epoca(nome, e)
 	local feito = achou[nome] or {}
-	local L = {tx("titulo_dicas")}
-	local n = 0
+	local L = {}
 	if e == 4 then
 		if quantos(feito) < HOJE_PEDE then
-			for _, d in ipairs(HOJE_DICAS) do
-				table.insert(L, "- " .. d)
-			end
-			n = #HOJE_DICAS
+			for _, d in ipairs(HOJE_DICAS) do table.insert(L, d) end
 		end
 	else
 		-- no máximo três dicas de cada vez, para a caixa caber na tela
 		for i, it in ipairs(LISTA[e]) do
-			if not feito[i] and n < 3 then
-				table.insert(L, "- " .. it[3])
-				n = n + 1
-			end
+			if not feito[i] and #L < 3 then table.insert(L, it[3]) end
 		end
 	end
-	if n == 0 then table.insert(L, tx("tudo")) end
-	table.insert(L, "")
-	table.insert(L, tx("fechar_dicas"))
-	return table.concat(L, "\n")
+	if #L == 0 then table.insert(L, (e == 4) and tx("duas") or tx("tudo")) end
+	return L
 end
 
-local function painel_apagar(player)
-	local nome = player:get_player_name()
-	for _, id in pairs(paineis[nome] or {}) do player:hud_remove(id) end
-	paineis[nome] = nil
-end
-
--- Caixa presa na lateral (lado = 1 à direita, -1 à esquerda), com o topo em y
-local function caixa_lateral(player, txt, lado, y, max_letras, max_pct)
-	local t, w, alt, _, pad = A.medir(player, txt, 1.2, max_letras, max_pct)
-	local borda = 0.012
-	local x0 = (lado > 0) and (1 - borda - w / 100) or borda
-	local fundo = player:hud_add({
-		type = "image", position = {x = x0, y = y}, alignment = {x = 1, y = 1},
-		scale = {x = -w, y = -alt}, text = "[fill:1x1:0,0:#000000B0", z_index = 10,
-	})
-	local _, _, g = A.janela(player)
-	local texto = player:hud_add({
-		type = "text", position = {x = x0, y = y}, alignment = {x = 1, y = 1},
-		offset = {x = floor(pad / 2), y = floor(7 * g)},
-		text = t, number = 0xFFFFFF, size = {x = 1.2, y = 1.2}, style = 1, z_index = 11,
-	})
-	return fundo, texto
-end
-
--- Refaz a lista (e as dicas, se abertas) do jogador na época aberta
-local function painel_mostrar(player)
-	painel_apagar(player)
-	local e = tonumber(A.epoca)
-	if A.etapa ~= A.EPOCA or not e then return end
-	local nome = player:get_player_name()
-	local p = {}
-	p.fundo, p.texto = caixa_lateral(player, texto_lista(nome, e), 1, 0.45, 30, 30)
-	if dicas_abertas[nome] then
-		p.fundo_d, p.texto_d = caixa_lateral(player, texto_dicas(nome, e), -1, 0.45, 36, 34)
-	end
-	paineis[nome] = p
-end
-A.painel_epoca_mostrar = painel_mostrar
-table.insert(A.ao_redimensionar, function(player)
-	if paineis[player:get_player_name()] then painel_mostrar(player) end
-end)
-
-function A.dicas_trocar(player)
-	local nome = player:get_player_name()
-	if A.etapa ~= A.EPOCA or not tonumber(A.epoca) then
-		A.retorno(player, "As dicas valem na linha do tempo.")
-		return
-	end
-	dicas_abertas[nome] = not dicas_abertas[nome] or nil
-	painel_mostrar(player)
-end
-
-core.register_craftitem("vale_paisagem:dicas", {
-	description = "Dicas: clique para abrir ou fechar",
-	inventory_image = "mcl_books_book_written.png",
-	wield_image = "mcl_books_book_written.png",
-	stack_max = 1,
-	groups = {not_in_creative_inventory = 1},
-	on_use = function(itemstack, user)
-		if user and user:is_player() then A.dicas_trocar(user) end
-		return itemstack
+-- A lista e as dicas aparecem pelo guia (guia.lua)
+A.guias = A.guias or {}
+A.guias[A.EPOCA] = {
+	lista = function(player)
+		local e = tonumber(A.epoca)
+		return e and texto_lista(player:get_player_name(), e) or nil
 	end,
-	on_place = function(itemstack, user)
-		if user and user:is_player() then A.dicas_trocar(user) end
-		return itemstack
+	dicas = function(player)
+		local e = tonumber(A.epoca)
+		return e and dicas_da_epoca(player:get_player_name(), e) or nil
 	end,
-	on_secondary_use = function(itemstack, user)
-		if user and user:is_player() then A.dicas_trocar(user) end
-		return itemstack
-	end,
-	on_drop = function(itemstack) return itemstack end,
-})
-
--- Ao sair da linha do tempo (outro trecho, /etapa 0, /restaurar), a lista some
-local passo_lista = 0
-core.register_globalstep(function(dtime)
-	passo_lista = passo_lista + dtime
-	if passo_lista < 1 then return end
-	passo_lista = 0
-	if A.etapa == A.EPOCA and tonumber(A.epoca) then return end
-	for nome in pairs(paineis) do
-		local p = core.get_player_by_name(nome)
-		if p then painel_apagar(p) else paineis[nome] = nil end
-	end
-	dicas_abertas = {}
-end)
+	como = {
+		["6"] = {
+			titulo = "Linha do tempo do vale",
+			fazer = "Você vai ver o mesmo vale em quatro épocas: 1890, 1925, 1975 e hoje. Em cada época, "
+				.. "ache com a luneta as coisas que apareceram naquele tempo. Hoje, ache duas coisas que "
+				.. "já estavam no vale em 1925.",
+			exemplo = "Em 1925, clique na ponte de madeira: ela apareceu nessa época.",
+			teclas = "A luneta fica na tecla 1. Ponha a cruz do meio da tela em cima de uma coisa e clique com o "
+				.. "botão esquerdo (no celular, toque). O botão direito aproxima a vista. Você pode voar com a "
+				.. "tecla K para ver de perto.",
+			fim = "A lista à direita mostra quantas coisas há em cada época e quais você já achou.",
+		},
+		em = {
+			titulo = "Linha do tempo do vale",
+			fazer = "O mesmo vale em 1890, 1925, 1975 e hoje. Em cada período, identifique com a luneta as formas "
+				.. "produzidas naquele tempo. Na época atual, identifique duas rugosidades de 1925.",
+			exemplo = "1925: a ponte de madeira é uma forma desse período.",
+			teclas = "Luneta na tecla 1. Centralize a mira e clique com o botão esquerdo (no celular, toque). "
+				.. "O botão direito aproxima a vista; K voa.",
+			fim = "A lista à direita mostra quantas formas há em cada período e quais já foram identificadas.",
+		},
+	},
+}
 
 ----------------------------------------------------------------------
 -- Luneta nas épocas
@@ -545,7 +478,7 @@ local function marcar(player, e, chave)
 			v[3] = (v[3] or 0) + 1
 		end
 	end
-	painel_mostrar(player)
+	A.guia_atualizar(player)
 	if n >= total then
 		local fim = (e == 4) and tx("duas") or tx("tudo")
 		return novo and fim or (tx("ja_achou") .. "\n" .. fim), novo
@@ -683,14 +616,15 @@ function A.abrir_epoca(qual)
 	end
 	A.epoca = n or "fim"
 	achou = {}
-	dicas_abertas = {}
-	for _, p in ipairs(core.get_connected_players()) do A.zoom_desligar(p) end
+	for _, p in ipairs(core.get_connected_players()) do
+		A.zoom_desligar(p)
+		A.guias_apagar(p)
+	end
 	A.frase_todos(A.frase_epoca())
 	for _, p in ipairs(core.get_connected_players()) do A.retorno(p, "") end
 	if n then
 		respondeu = nil
 		ao_mirante_da_epoca(n)
-		for _, p in ipairs(core.get_connected_players()) do painel_mostrar(p) end
 		return true, ("Época %d (%s): todos no mirante, com a luneta."):format(n, ANO[n])
 	end
 	respondeu = {}
@@ -803,16 +737,6 @@ core.register_chatcommand("teste_lista", {
 	end,
 })
 
--- Teste: abre ou fecha as dicas do jogador do comando
-core.register_chatcommand("teste_dicas", {
-	description = "Teste: abre ou fecha as dicas da linha do tempo",
-	privs = {professor = true},
-	func = function(nome)
-		A.dicas_trocar(core.get_player_by_name(nome))
-		return true, dicas_abertas[nome] and "Dicas abertas." or "Dicas fechadas."
-	end,
-})
-
 -- Quem entra no meio da linha do tempo vai para a época aberta, com a luneta
 core.register_on_joinplayer(function(player)
 	if A.etapa ~= A.EPOCA then return end
@@ -825,14 +749,11 @@ core.register_on_joinplayer(function(player)
 		local e = tonumber(A.epoca) or 4
 		player:set_pos({x = V.MIRANTE.x + e * V.COPIA, y = (V.MIRANTE.y or 0) + 0.5, z = V.MIRANTE.z})
 		player:set_look_horizontal(math.pi / 2)
-		painel_mostrar(player)
 	end)
 end)
 
 core.register_on_leaveplayer(function(player)
 	local nome = player:get_player_name()
 	achou[nome] = nil
-	dicas_abertas[nome] = nil
-	paineis[nome] = nil
 	if respondeu then respondeu[nome] = nil end
 end)

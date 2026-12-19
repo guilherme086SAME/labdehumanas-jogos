@@ -1,0 +1,624 @@
+-- Guia das atividades (pedido do professor, 19/12/2026): em toda atividade o aluno
+-- vê uma lista do que precisa achar ou fazer (à direita), abre e fecha dicas com o
+-- livro da barra (à esquerda) e lê, ao começar, a janela "Como jogar" com o que
+-- fazer, um exemplo, as teclas e como saber que terminou. O professor tem o menu
+-- /aula, com um botão para cada passo de cada atividade.
+--
+-- Tudo aqui é guardado por aluno, para servir também ao modo revisão do servidor
+-- (cada aluno sozinho na sua atividade). Nada vai para arquivo.
+
+local V = vale_paisagem
+local A = V.ativ
+local floor = math.floor
+
+local function log(msg)
+	core.log("action", "[vale_paisagem] " .. msg)
+end
+
+local VERDE = "#9BE38A"
+local function feito(txt) return core.colorize(VERDE, "[x] " .. txt) end
+local function falta(txt) return "[  ] " .. txt end
+
+local function e_professor(nome)
+	return core.check_player_privs(nome, {professor = true})
+end
+
+----------------------------------------------------------------------
+-- Cada atividade se registra em A.guias[etapa] com:
+--   lista(player)  -> texto da lista (sem rodapé) ou nil
+--   dicas(player)  -> lista de dicas ou nil
+--   como           -> {titulo, fazer, exemplo, teclas, fim} (6º ano e EM)
+----------------------------------------------------------------------
+A.guias = A.guias or {}
+
+local paineis = {}       -- [nome] = {ids do HUD}
+local dicas_abertas = {} -- [nome] = atividade em que o aluno abriu as dicas
+local chave_vista = {}   -- [nome] = atividade e passo que a tela mostra
+
+local function quantos(t)
+	local n = 0
+	for _ in pairs(t or {}) do n = n + 1 end
+	return n
+end
+A.quantos = quantos
+
+local function tecla_do_livro(player)
+	local lista = player:get_inventory():get_list("main") or {}
+	for i, st in ipairs(lista) do
+		if st:get_name() == "vale_paisagem:dicas" then return i end
+	end
+end
+
+local function painel_apagar(player)
+	local nome = player:get_player_name()
+	for _, id in pairs(paineis[nome] or {}) do player:hud_remove(id) end
+	paineis[nome] = nil
+end
+
+-- Caixa presa na lateral (lado = 1 à direita, -1 à esquerda), com o topo em y
+local function caixa_lateral(player, txt, lado, y, max_letras, max_pct)
+	local _, n = txt:gsub("\n", "")
+	local size = (n >= 11) and 1.1 or 1.2
+	local t, w, alt, _, pad = A.medir(player, txt, size, max_letras, max_pct)
+	local borda = 0.012
+	local x0 = (lado > 0) and (1 - borda - w / 100) or borda
+	local fundo = player:hud_add({
+		type = "image", position = {x = x0, y = y}, alignment = {x = 1, y = 1},
+		scale = {x = -w, y = -alt}, text = "[fill:1x1:0,0:#000000B0", z_index = 10,
+	})
+	local _, _, g = A.janela(player)
+	local texto = player:hud_add({
+		type = "text", position = {x = x0, y = y}, alignment = {x = 1, y = 1},
+		offset = {x = floor(pad / 2), y = floor(7 * g)},
+		text = t, number = 0xFFFFFF, size = {x = size, y = size}, style = 1, z_index = 11,
+	})
+	return fundo, texto
+end
+
+local function guia_aberto()
+	return A.guias[A.etapa]
+end
+
+function A.guia_atualizar(player)
+	painel_apagar(player)
+	local g = guia_aberto()
+	if not g then return end
+	local nome = player:get_player_name()
+	local p = {}
+	local lista = g.lista and g.lista(player)
+	if lista then
+		local t = tecla_do_livro(player)
+		if t then lista = lista .. "\n\nDicas: livro (tecla " .. t .. ")" end
+		p.fundo, p.texto = caixa_lateral(player, lista, 1, 0.42, 30, 30)
+	end
+	if dicas_abertas[nome] == tostring(A.etapa) and g.dicas then
+		local L = {"Dicas"}
+		for _, d in ipairs(g.dicas(player) or {}) do table.insert(L, "- " .. d) end
+		table.insert(L, "")
+		table.insert(L, "Clique de novo com o livro para fechar.")
+		p.fundo_d, p.texto_d = caixa_lateral(player, table.concat(L, "\n"), -1, 0.42, 36, 34)
+	end
+	paineis[nome] = p
+end
+
+function A.guia_todos()
+	for _, p in ipairs(core.get_connected_players()) do A.guia_atualizar(p) end
+end
+
+table.insert(A.ao_redimensionar, function(player)
+	if paineis[player:get_player_name()] then A.guia_atualizar(player) end
+end)
+
+function A.dicas_trocar(player)
+	local nome = player:get_player_name()
+	local g = guia_aberto()
+	if not (g and g.dicas) then
+		A.retorno(player, "Não há dicas agora.")
+		return
+	end
+	local aqui = tostring(A.etapa)
+	dicas_abertas[nome] = (dicas_abertas[nome] ~= aqui) and aqui or nil
+	A.guia_atualizar(player)
+end
+
+core.register_craftitem("vale_paisagem:dicas", {
+	description = "Dicas: clique para abrir ou fechar",
+	inventory_image = "mcl_books_book_written.png",
+	wield_image = "mcl_books_book_written.png",
+	stack_max = 1,
+	groups = {not_in_creative_inventory = 1},
+	on_use = function(itemstack, user)
+		if user and user:is_player() then A.dicas_trocar(user) end
+		return itemstack
+	end,
+	on_place = function(itemstack, user)
+		if user and user:is_player() then A.dicas_trocar(user) end
+		return itemstack
+	end,
+	on_secondary_use = function(itemstack, user)
+		if user and user:is_player() then A.dicas_trocar(user) end
+		return itemstack
+	end,
+	on_drop = function(itemstack) return itemstack end,
+})
+
+----------------------------------------------------------------------
+-- Janela "Como jogar"
+----------------------------------------------------------------------
+local function como_texto(g)
+	local c = g.como[A.serie] or g.como["6"]
+	return c
+end
+
+local function formspec_como(g)
+	local c = como_texto(g)
+	local function bloco(titulo, corpo)
+		return "<b>" .. titulo .. "</b>\n" .. corpo .. "\n"
+	end
+	local ht = "<global size=18 color=#FFFFFF>"
+		.. bloco("O que fazer", c.fazer)
+		.. bloco("Exemplo", c.exemplo)
+		.. bloco("Como jogar", c.teclas)
+		.. bloco("Quando termina", c.fim)
+	return table.concat({
+		"formspec_version[6]size[14,11.6]",
+		"bgcolor[#00000080;true]",
+		"box[0,0;14,11.6;#1B2838FF]",
+		"style_type[label;font_size=*1.5;font=bold;textcolor=#FFE36E]",
+		"label[0.6,0.8;", core.formspec_escape(c.titulo), "]",
+		"hypertext[0.6,1.4;12.8,8.6;texto;", core.formspec_escape(ht), "]",
+		"style[ok;bgcolor=#2E8B57;textcolor=#FFFFFF;font_size=*1.3;font=bold]",
+		"button_exit[4.5,10.2;5,1.1;ok;Entendi]",
+	})
+end
+
+function A.como_mostrar(player)
+	local g = guia_aberto()
+	if not (g and g.como) then return false end
+	core.show_formspec(player:get_player_name(), "vale_paisagem:como", formspec_como(g))
+	return true
+end
+
+-- A tela de cada aluno acompanha a atividade aberta: ao trocar de atividade ou de
+-- passo, a lista se refaz; ao abrir uma atividade nova, aparece "Como jogar".
+-- O professor só vê a janela quando joga sozinho (para conferir).
+local function chave_atual()
+	return tostring(A.etapa) .. ":" .. tostring(A.parada) .. ":" .. tostring(A.epoca)
+end
+
+local passo = 0
+core.register_globalstep(function(dtime)
+	passo = passo + dtime
+	if passo < 0.5 then return end
+	passo = 0
+	local k = chave_atual()
+	for _, p in ipairs(core.get_connected_players()) do
+		local nome = p:get_player_name()
+		local antes = chave_vista[nome]
+		if antes ~= k then
+			chave_vista[nome] = k
+			A.guia_atualizar(p)
+			local etapa_antes = antes and antes:match("^[^:]*")
+			local g = guia_aberto()
+			if g and g.como and etapa_antes ~= tostring(A.etapa)
+					and (not e_professor(nome) or core.is_singleplayer() or A.como_professor) and not A.sem_como then
+				A.como_mostrar(p)
+			end
+		end
+	end
+end)
+
+core.register_on_leaveplayer(function(player)
+	local nome = player:get_player_name()
+	paineis[nome], dicas_abertas[nome], chave_vista[nome] = nil, nil, nil
+end)
+
+----------------------------------------------------------------------
+-- Natural ou cultural (trecho 1): as 11 torres
+----------------------------------------------------------------------
+A.guias[1] = {
+	lista = function(player)
+		local nome = player:get_player_name()
+		local L, n = {}, 0
+		for _, m in ipairs(V.MARCOS) do
+			local fez = A.fincou[m.i] and A.fincou[m.i][nome]
+			if fez then n = n + 1 end
+			table.insert(L, fez and feito(m.placa) or falta(m.placa))
+		end
+		table.insert(L, 1, ("Torres: %d de %d"):format(n, #V.MARCOS))
+		return table.concat(L, "\n")
+	end,
+	dicas = function()
+		return {
+			"Os nomes amarelos na tela mostram onde ficam as torres. Ande ou voe (tecla K) até uma delas.",
+			"Perto da torre, olhe em volta: isso nasceu sozinho ou alguém fez?",
+			"Verde: a natureza fez, como o rio e a mata. Laranja: as pessoas fizeram, como a casa e a estrada.",
+			"Cuidado: nem tudo que é verde é natural. Pense em quem plantou.",
+		}
+	end,
+	como = {
+		["6"] = {
+			titulo = "Natural ou cultural?",
+			fazer = "Visite as 11 torres do vale. Em cada uma, finque uma bandeira: "
+				.. "verde se a natureza fez, laranja se as pessoas fizeram.",
+			exemplo = "Na torre RIO, a água corre sozinha pelo fundo do vale: bandeira verde.",
+			teclas = "Ande com W, A, S, D e olhe com o mouse. Voe com a tecla K e corra com a J. "
+				.. "Tecla 1 escolhe a bandeira verde; tecla 2, a laranja. Perto da torre, clique "
+				.. "(no celular, toque na tela).",
+			fim = "A lista à direita mostra as torres que faltam. Quando todas estiverem marcadas, você terminou.",
+		},
+		em = {
+			titulo = "Elementos naturais e culturais",
+			fazer = "Percorra os 11 marcos do vale e classifique o elemento de cada um: "
+				.. "verde para natural, laranja para cultural (humanizado).",
+			exemplo = "Marco RIO: curso d'água formado pela natureza, elemento natural (verde).",
+			teclas = "W, A, S, D movimentam; o mouse orienta a vista. K voa, J corre. "
+				.. "Tecla 1: bandeira verde; tecla 2: laranja. Junto ao marco, clique (no celular, toque).",
+			fim = "A lista à direita indica os marcos restantes. A atividade termina com os 11 marcados.",
+		},
+	},
+}
+
+----------------------------------------------------------------------
+-- Os planos, do mirante (roteiro P-6.1-L1)
+----------------------------------------------------------------------
+-- {nome, chaves de A.classificar, dica}. Medido do mirante com /teste_planos
+-- (19/12/2026): pasto a 6 m, cerca e estrada a 9 m, lavoura a partir de 39 m;
+-- rio a 100 m, capela a 150 m, casas a 142 m; clareira a 186 m, pinheiral a 188 m.
+local PLANOS = {
+	{
+		pede = "Primeiro plano: o que está bem perto de você, a poucos passos do mirante.",
+		{"Pasto", {"pasto"}, "Logo abaixo do mirante, os animais comem capim num campo."},
+		{"Cerca", {"cerca"}, "O que separa o pasto do resto do campo?"},
+		{"Estrada", {"estrada"}, "Um caminho de terra sai do mirante e desce o vale."},
+		{"Lavoura", {"lavoura", "canal", "feno"}, "Descendo a encosta, começam os canteiros plantados."},
+		{"Mata", {"mata", "encosta", "rocha"}, "Bem ao lado do mirante há árvores que nasceram sozinhas."},
+	},
+	{
+		pede = "Segundo plano: nem perto nem longe, lá embaixo, no fundo do vale.",
+		{"Rio", {"rio", "margem", "areia"}, "A água corre pelo fundo do vale."},
+		{"Mata ciliar", {"mata_ciliar"}, "Na beira do rio há uma faixa de árvores."},
+		{"Ponte", {"ponte"}, "A estrada precisa atravessar o rio."},
+		{"Capela", {"capela"}, "Do outro lado do rio, no fim da rua da vila, está a maior construção."},
+		{"Vila", {"casa", "biblioteca", "rua", "vila_chao", "horta", "poste"}, "Do outro lado do rio há casas e uma rua."},
+	},
+	{
+		pede = "Plano de fundo: o mais longe, na encosta do outro lado do rio. "
+			.. "Aproxime a vista com o botão direito.",
+		{"Pinheiral", {"pinheiral"}, "À direita da vila, na encosta, as árvores estão em fileiras, todas iguais."},
+		{"Clareira", {"clareira"}, "À esquerda da vila, na encosta, há um pedaço sem árvores, com tocos."},
+		{"Encosta com mata", {"encosta", "mata", "rocha", "mata_ciliar"}, "O morro do outro lado do vale, coberto de mata."},
+	},
+}
+A.PLANOS_LISTA = PLANOS
+local NOME_PARADA = {"Primeiro plano", "Segundo plano", "Plano de fundo"}
+local achou_plano = {} -- [nome] = {[parada] = {[item] = true}}
+
+function A.guia_zerar_planos() achou_plano = {} end
+
+-- O aluno clicou, no plano pedido, num elemento de chave dada: marca o item e
+-- devolve a frase sobre a lista
+function A.marcar_plano(player, parada, chave)
+	local itens = PLANOS[parada]
+	if not itens then return nil end
+	local nome = player:get_player_name()
+	achou_plano[nome] = achou_plano[nome] or {}
+	local feito_p = achou_plano[nome][parada] or {}
+	achou_plano[nome][parada] = feito_p
+	local i
+	for k, it in ipairs(itens) do
+		for _, c in ipairs(it[2]) do
+			if c == chave and not i then i = k end
+		end
+	end
+	local novo = i and not feito_p[i]
+	if novo then feito_p[i] = true end
+	A.guia_atualizar(player)
+	local n, total = quantos(feito_p), #itens
+	if n >= total then
+		return novo and "Você achou tudo deste plano." or "Você já tinha achado isso. Este plano está completo."
+	end
+	return (i and not novo and "Você já tinha achado isso. " or "") .. ("Na lista: %d de %d."):format(n, total)
+end
+
+A.guias[A.ROTEIRO] = {
+	lista = function(player)
+		local n = tonumber(A.parada)
+		if not n then return nil end
+		local f = (achou_plano[player:get_player_name()] or {})[n] or {}
+		local L = {("%s: %d de %d"):format(NOME_PARADA[n], quantos(f), #PLANOS[n])}
+		for i, it in ipairs(PLANOS[n]) do
+			table.insert(L, f[i] and feito(it[1]) or falta("?"))
+		end
+		return table.concat(L, "\n")
+	end,
+	dicas = function(player)
+		local n = tonumber(A.parada)
+		if not n then return nil end
+		local f = (achou_plano[player:get_player_name()] or {})[n] or {}
+		local L, k = {PLANOS[n].pede}, 0
+		for i, it in ipairs(PLANOS[n]) do
+			if not f[i] and k < 3 then
+				table.insert(L, it[3])
+				k = k + 1
+			end
+		end
+		if k == 0 then table.insert(L, "Você achou tudo deste plano.") end
+		return L
+	end,
+	como = {
+		["6"] = {
+			titulo = "Os planos da paisagem",
+			fazer = "Fique no mirante. Em cada parada, ache com a luneta o que está a uma distância: "
+				.. "na parada 1, perto; na 2, a meia distância; na 3, longe.",
+			exemplo = "Na parada 1, clique na cerca do pasto, a poucos passos: ela está no primeiro plano.",
+			teclas = "A luneta fica na tecla 1. Ponha a cruz do meio da tela em cima de uma coisa e clique com o "
+				.. "botão esquerdo (no celular, toque). O botão direito aproxima a vista.",
+			fim = "A lista à direita mostra quantas coisas há no plano da parada. Ache todas antes de o "
+				.. "professor passar para a próxima.",
+		},
+		em = {
+			titulo = "Planos da paisagem",
+			fazer = "Do mirante, identifique com a luneta elementos de cada plano: primeiro plano (parada 1), "
+				.. "segundo plano (parada 2) e plano de fundo (parada 3).",
+			exemplo = "Parada 1: a cerca do pasto, a 9 m do observador, está no primeiro plano.",
+			teclas = "Luneta na tecla 1. Centralize a mira no elemento e clique com o botão esquerdo "
+				.. "(no celular, toque). O botão direito aproxima a vista.",
+			fim = "A lista à direita mostra quantos elementos há no plano da parada.",
+		},
+	},
+}
+
+----------------------------------------------------------------------
+-- A cheia (trecho 5)
+----------------------------------------------------------------------
+A.cheia_fase = 0 -- 0 antes, 1 aviso, 2 água subindo, 3 resultado
+A.guias[5] = {
+	lista = function()
+		local f = A.cheia_fase
+		local passos = {"Ficar na ponte", "Esperar o aviso", "Ir para um lugar seco", "Ver se ficou no seco"}
+		local L = {"A cheia"}
+		for i, txt in ipairs(passos) do
+			local ok = (i == 1) or (i == 2 and f >= 1) or (i == 3 and f >= 2) or (i == 4 and f >= 3)
+			table.insert(L, ok and feito(txt) or falta(txt))
+		end
+		return table.concat(L, "\n")
+	end,
+	dicas = function()
+		return {
+			"Olhe o terreno: onde ele é mais baixo e onde é mais alto?",
+			"Nas cheias, o rio ocupa primeiro as partes baixas perto dele.",
+			"Corra com a tecla J para chegar antes de a água subir.",
+		}
+	end,
+	como = {
+		["6"] = {
+			titulo = "A cheia do rio",
+			fazer = "O professor vai fazer o rio subir. Quando aparecer o aviso, você tem 20 segundos para ir "
+				.. "até um lugar onde acha que a água não chega.",
+			exemplo = "Olhe em volta e escolha: a beira do rio, o plano das plantações, a vila ou a encosta?",
+			teclas = "Ande com W, A, S, D e corra com a tecla J (no celular, use o controle na tela).",
+			fim = "Quando a água parar, a tela diz se você ficou na água ou no seco, e por quê.",
+		},
+		em = {
+			titulo = "Cheia e ocupação da várzea",
+			fazer = "O professor vai simular uma cheia. Depois do aviso, você tem 20 s para escolher um ponto "
+				.. "fora do alcance da água.",
+			exemplo = "Compare as opções: várzea, plano leste, terraço da vila ou encosta.",
+			teclas = "W, A, S, D movimentam; J corre (no celular, controle na tela).",
+			fim = "Com a água estabilizada, a tela informa se o ponto escolhido foi atingido e por quê.",
+		},
+	},
+}
+
+----------------------------------------------------------------------
+-- Menu do professor: /aula
+----------------------------------------------------------------------
+-- {botão, rótulo, comando, parâmetro}. Os botões chamam os mesmos comandos do chat.
+local MENU = {
+	{"6.1 · Natural ou cultural (bandeiras nas torres)", {
+		{"n1", "Abrir", "etapa", "1"},
+		{"n2", "Pergunta no mirante", "perguntar", ""},
+		{"n3", "Levar à vila", "ir", "vila"},
+		{"n4", "Pergunta na vila", "perguntar", ""},
+	}},
+	{"6.1 · Os planos, do mirante", {
+		{"p1", "Parada 1", "parada", "1"},
+		{"p2", "Parada 2", "parada", "2"},
+		{"p3", "Parada 3", "parada", "3"},
+		{"p4", "Conclusão", "parada", "fim"},
+	}},
+	{"6.2 · Linha do tempo do vale", {
+		{"t1", "1890", "epoca", "1"},
+		{"t2", "1925", "epoca", "2"},
+		{"t3", "1975", "epoca", "3"},
+		{"t4", "Hoje", "epoca", "4"},
+		{"t5", "Pergunta final", "epoca", "fim"},
+	}},
+	{"6.3 · A cheia do rio (desligue o voo antes)", {
+		{"c1", "Abrir", "etapa", "5"},
+		{"c2", "Cheia", "cheia", "grande"},
+		{"c3", "Baixar a água", "baixar", ""},
+	}},
+}
+local GERAL = {
+	{"g1", "Painel", "painel", ""},
+	{"g2", "Reunir todos", "reunir", ""},
+	{"g3", "Encerrar", "etapa", "0"},
+	{"g4", "Restaurar o vale", "restaurar", ""},
+}
+
+local function formspec_aula()
+	local L = {
+		"formspec_version[6]size[18,11.4]",
+		"bgcolor[#00000080;true]",
+		"box[0,0;18,11.4;#1B2838FF]",
+		"style_type[label;font_size=*1.15;font=bold;textcolor=#FFE36E]",
+		"style_type[button,button_exit;font_size=*1.05;textcolor=#FFFFFF;bgcolor=#3B5A7A]",
+		"label[0.5,0.6;Atividades do vale]",
+	}
+	local y = 1.3
+	for _, at in ipairs(MENU) do
+		table.insert(L, ("label[0.5,%.2f;%s]"):format(y, core.formspec_escape(at[1])))
+		y = y + 0.45
+		for k, b in ipairs(at[2]) do
+			table.insert(L, ("button_exit[%.2f,%.2f;3.3,0.9;%s;%s]"):format(0.5 + (k - 1) * 3.45, y, b[1],
+				core.formspec_escape(b[2])))
+		end
+		y = y + 1.35
+	end
+	table.insert(L, ("label[0.5,%.2f;Turma]"):format(y))
+	y = y + 0.45
+	local voo = A.voo and "Voo: liberado" or "Voo: proibido"
+	local serie = (A.serie == "em") and "Textos: EM" or "Textos: 6º ano"
+	for k, b in ipairs(GERAL) do
+		table.insert(L, ("button_exit[%.2f,%.2f;3.3,0.9;%s;%s]"):format(0.5 + (k - 1) * 3.45, y, b[1],
+			core.formspec_escape(b[2])))
+	end
+	y = y + 1.05
+	table.insert(L, ("button[0.5,%.2f;3.3,0.9;voo;%s]"):format(y, core.formspec_escape(voo)))
+	table.insert(L, ("button[3.95,%.2f;3.3,0.9;serie;%s]"):format(y, core.formspec_escape(serie)))
+	table.insert(L, ("label[7.6,%.2f;Aberta agora: %s]"):format(y + 0.45, core.formspec_escape(A.descrever_aberta())))
+	return table.concat(L)
+end
+
+function A.descrever_aberta()
+	if A.etapa == 1 then return "natural ou cultural" end
+	if A.etapa == 5 then return "a cheia" end
+	if A.etapa == A.ROTEIRO then return "os planos, parada " .. tostring(A.parada) end
+	if A.etapa == A.EPOCA then return "linha do tempo, época " .. tostring(A.epoca) end
+	return "nenhuma"
+end
+
+local function rodar(nome, comando, param)
+	local def = core.registered_chatcommands[comando]
+	if not def then return end
+	local ok, msg = def.func(nome, param)
+	if msg then core.chat_send_player(nome, (ok and "" or "Não deu: ") .. msg) end
+	log(("menu /aula: /%s %s"):format(comando, param))
+end
+
+core.register_on_player_receive_fields(function(player, formname, fields)
+	if formname ~= "vale_paisagem:aula" then return end
+	local nome = player:get_player_name()
+	if not e_professor(nome) then return true end
+	if fields.voo then
+		rodar(nome, "voo", A.voo and "nao" or "sim")
+		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula())
+		return true
+	end
+	if fields.serie then
+		rodar(nome, "serie", (A.serie == "em") and "6" or "em")
+		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula())
+		return true
+	end
+	for _, at in ipairs(MENU) do
+		for _, b in ipairs(at[2]) do
+			if fields[b[1]] then rodar(nome, b[3], b[4]) return true end
+		end
+	end
+	for _, b in ipairs(GERAL) do
+		if fields[b[1]] then rodar(nome, b[3], b[4]) return true end
+	end
+	return true
+end)
+
+core.register_chatcommand("aula", {
+	description = "Menu do professor com todas as atividades do vale",
+	privs = {professor = true},
+	func = function(nome)
+		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula())
+		return true
+	end,
+})
+
+core.register_chatcommand("ajuda", {
+	description = "Mostra de novo a janela Como jogar da atividade aberta",
+	func = function(nome)
+		local p = core.get_player_by_name(nome)
+		if p and A.como_mostrar(p) then return true end
+		return false, "Nenhuma atividade aberta agora."
+	end,
+})
+
+-- Testes para o script de captura
+core.register_chatcommand("teste_dicas", {
+	description = "Teste: abre ou fecha as dicas da atividade aberta",
+	privs = {professor = true},
+	func = function(nome)
+		A.dicas_trocar(core.get_player_by_name(nome))
+		return true, dicas_abertas[nome] and "Dicas abertas." or "Dicas fechadas."
+	end,
+})
+core.register_chatcommand("teste_como", {
+	params = "<sim|nao>",
+	description = "Teste: liga ou desliga a janela Como jogar ao abrir uma atividade",
+	privs = {professor = true},
+	func = function(_, param)
+		A.sem_como = (param == "nao") or nil
+		-- na captura o jogo roda como servidor e o jogador é professor: "sim" mostra a janela a ele
+		A.como_professor = (param == "sim") or nil
+		return true, A.sem_como and "Janela Como jogar desligada." or "Janela Como jogar ligada."
+	end,
+})
+core.register_chatcommand("teste_fechar", {
+	description = "Teste: fecha as janelas abertas do jogador",
+	privs = {professor = true},
+	func = function(nome)
+		for _, f in ipairs({"vale_paisagem:como", "vale_paisagem:aula", "vale_paisagem:pergunta",
+				"vale_paisagem:tempo", "vale_paisagem:painel"}) do
+			core.close_formspec(nome, f)
+		end
+		return true, "Janelas fechadas."
+	end,
+})
+
+-- Teste: do olho no mirante, o que a luneta reconhece em cada plano do vale da aula
+core.register_chatcommand("teste_planos", {
+	description = "Teste: conta, por plano, os elementos que a luneta reconhece vistos do mirante",
+	privs = {professor = true},
+	func = function()
+		local AR = V.AREA
+		local M = V.MIRANTE
+		local olho = {x = M.x, y = (M.y or 0) + 1.6, z = M.z}
+		local vm = core.get_voxel_manip()
+		local p1, p2 = vm:read_from_map({x = AR.x1, y = -10, z = AR.z1}, {x = AR.x2, y = 90, z = AR.z2})
+		local area = VoxelArea(p1, p2)
+		local dados = vm:get_data()
+		local ar = core.get_content_id("air")
+		local conta = {{}, {}, {}}
+		local exemplo = {{}, {}, {}}
+		for z = AR.z1, AR.z2 do
+			for x = AR.x1, AR.x2 do
+				for y = 90, -10, -1 do
+					local c = dados[area:index(x, y, z)]
+					if c ~= ar then
+						local pos = {x = x, y = y, z = z}
+						local chave = A.classificar(pos, core.get_name_from_content_id(c))
+						if chave and chave ~= "bandeira" then
+							local d = floor(vector.distance(olho, pos) + 0.5)
+							for _, k in ipairs((A.planos_de(d))) do
+								conta[k][chave] = (conta[k][chave] or 0) + 1
+								if not exemplo[k][chave] or d < exemplo[k][chave][2] then
+									exemplo[k][chave] = {core.pos_to_string(pos), d}
+								end
+							end
+						end
+						break
+					end
+				end
+			end
+		end
+		local saida = {}
+		for k = 1, 3 do
+			local L = {}
+			for chave, n in pairs(conta[k]) do
+				table.insert(L, ("%s %d (%s %d m)"):format(chave, n, exemplo[k][chave][1], exemplo[k][chave][2]))
+			end
+			table.sort(L)
+			table.insert(saida, "plano " .. k .. ": " .. table.concat(L, "; "))
+		end
+		for _, l in ipairs(saida) do log("teste_planos " .. l) end
+		return true, table.concat(saida, "\n")
+	end,
+})

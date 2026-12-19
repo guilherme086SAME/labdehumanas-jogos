@@ -1,0 +1,8 @@
+# Menu /aula, janela "Como jogar", listas e dicas em todas as atividades (19/12/2026), na janela do professor:
+#   .\capturar.ps1 -Vistas .\luanti\ferramentas\vistas-guia.txt -Ajustes 'screen_w = 1360','screen_h = 745'
+vale-42-menu-aula 102,40,12 -30,16,40 0.37 hud espera=45 cmd=/aula
+vale-43-como-jogar 102,40,12 -30,16,40 0.37 hud espera=15 cmd=/teste_fechar|/teste_como sim|/etapa 1
+vale-44-torres-lista 102,40,12 -30,16,40 0.37 hud espera=15 cmd=/teste_fechar|/teste_como nao|/teste_bandeira RIO verde|/teste_bandeira PASTO laranja|/teste_bandeira PINHEIRAL verde|/teste_dicas
+vale-45-planos-lista 102,40,12 -30,16,40 0.37 hud espera=15 cmd=/parada 1|/teste_luneta 106,33,11|/teste_luneta 108,37,19|/teste_dicas
+vale-46-planos-fundo 102,40,12 -30,16,40 0.37 hud espera=15 cmd=/parada 3|/teste_luneta 63,28,-28|/teste_luneta -71,31,86
+vale-47-cheia-lista 2,36,-4 1,13,18 0.37 hud espera=8 cmd=/etapa 5|/teste_dicas|/cheia grande

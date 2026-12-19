@@ -164,4 +164,11 @@ Formato: data · decisão · por quê.
   lista com uma caixa por coisa a achar (1 em 1890, 7 em 1925, 8 em 1975, 2 marcas de 1925 hoje), e um livro na
   barra abre e fecha as dicas do que falta. Os alunos podem voar (`/voo sim|nao`, começa liberado). A caixa da
   frase passa a ser medida na janela de cada aluno, porque vazava na janela de 1360 × 745 do professor.
-  Pendente: se o roteiro do mirante (`/parada`) passa a ser a pé.
+  O roteiro do mirante continua no mirante, com lista por plano (decisão do mesmo dia, abaixo).
+- 19/12/2026 · **Guia em todas as atividades do Luanti.** O professor notou que as atividades supunham que o
+  aluno já soubesse o que fazer. Toda atividade passa a ter a janela "Como jogar" (o que fazer, exemplo, teclas,
+  quando termina), a lista à direita e o livro de dicas; o roteiro do mirante ganhou lista por plano e fica no
+  mirante. O professor ganhou o menu `/aula`. O guia de uma página está em `luanti/GUIA-DO-PROFESSOR.md`.
+- 19/12/2026 · **Acesso dos alunos fora da aula pelo servidor no VPS** (etapa B, ainda sem data de montagem). O
+  aluno entra pelo endereço do servidor e revisa sozinho as atividades (modo revisão). Os passos vão virar um
+  tutorial escrito com prints e um vídeo para famílias e alunos: roteiro em `notas/design/luanti-acesso-alunos.md`.

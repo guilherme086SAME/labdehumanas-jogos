@@ -399,12 +399,11 @@ local function dar_ferramentas(etapa)
 		if etapa == 1 then
 			inv:add_item("main", "vale_paisagem:bandeira_verde " .. BANDEIRAS_POR_COR)
 			inv:add_item("main", "vale_paisagem:bandeira_laranja " .. BANDEIRAS_POR_COR)
-		elseif etapa == A.ROTEIRO then
+		elseif etapa == A.ROTEIRO or etapa == A.EPOCA then
 			inv:add_item("main", "vale_paisagem:luneta")
-		elseif etapa == A.EPOCA then
-			inv:add_item("main", "vale_paisagem:luneta")
-			inv:add_item("main", "vale_paisagem:dicas")
 		end
+		-- o livro de dicas vai em toda atividade
+		if etapa ~= 0 then inv:add_item("main", "vale_paisagem:dicas") end
 	end
 end
 A.dar_ferramentas = dar_ferramentas
@@ -473,6 +472,8 @@ local E = {
 		"Criação de animais (pecuária): elemento cultural."},
 	clareira = {"c", "Clareira", "Clareira: as pessoas cortaram a mata. Veja os tocos.",
 		"Clareira: desmatamento, modificação feita pela sociedade."},
+	marco = {"c", "Torre do marco", "Torre do marco: as pessoas construíram para a atividade das bandeiras.",
+		"Torre de marcação: elemento cultural."},
 }
 A.ELEMENTOS = E
 
@@ -496,6 +497,10 @@ function A.classificar(pos, nome)
 	local extra = V.zona_extra(x, z)
 	local P = ponte()
 	if A.e_bandeira(pos) then return "bandeira" end
+	-- torres dos marcos do trecho 1 (base de 5 x 5 m)
+	for _, m in ipairs(V.MARCOS or {}) do
+		if m.y and abs(x - m.x) <= 2 and abs(z - m.z) <= 2 and pos.y > m.y then return "marco" end
+	end
 
 	-- plantas baixas valem pelo chão onde estão
 	if nome:find("^mcl_flowers:") or nome == "mcl_core:reeds" then
@@ -523,12 +528,14 @@ function A.classificar(pos, nome)
 		return "lavoura"
 	end
 	if nome:find("^mcl_signs:") then return "placa" end
-	if nome:find("lantern") then return (zona == "vila") and "poste" or "ponte" end
 	local na_ponte = x >= P.xa and x <= P.xb and z >= V.ESTRADA_Z[1] - 1 and z <= V.ESTRADA_Z[2] + 1
 		and pos.y >= W - 6
 	local M = V.MIRANTE
 	local no_mirante = abs(x - M.x) <= 6 and abs(z - M.z) <= 4 and pos.y >= (M.y or 0) - 12
 	if na_ponte and not grupo(nome, "leaves") then return "ponte" end
+	if nome:find("lantern") and zona ~= "vila" and not dentro(V.VILA, x, z) then
+		return no_mirante and "mirante" or nil
+	end
 	if no_mirante and (nome:find("wood") or nome:find("fence") or nome:find("tree_oak")
 			or nome == "mcl_core:grass_path" or nome == "mcl_core:dirt") then
 		return "mirante"
@@ -921,7 +928,8 @@ function A.luneta(player, pos, nome_no)
 	if no_plano then
 		num[1] = num[1] + 1
 		if e[1] == "n" then num[3] = num[3] + 1 else num[4] = num[4] + 1 end
-		retorno(player, tx("no_plano"):format(e[2], d, onde, explic), 9)
+		local lista = A.marcar_plano and A.marcar_plano(player, alvo, chave)
+		retorno(player, tx("no_plano"):format(e[2], d, onde, explic) .. (lista and ("\n" .. lista) or ""), 9)
 	else
 		num[2] = num[2] + 1
 		retorno(player, tx("fora_plano"):format(e[2], d, onde, NOME_PLANO[alvo]), 9)
@@ -967,10 +975,14 @@ function A.abrir_parada(qual)
 		if tiradas > 0 then log(("roteiro: %d bandeiras do trecho anterior tiradas"):format(tiradas)) end
 		A.etapa = A.ROTEIRO
 		A.pergunta = nil
+		if A.guia_zerar_planos then A.guia_zerar_planos() end
 		dar_ferramentas(A.ROTEIRO)
 	end
 	A.parada = n or "fim"
-	for _, p in ipairs(core.get_connected_players()) do A.zoom_desligar(p) end
+	for _, p in ipairs(core.get_connected_players()) do
+		A.zoom_desligar(p)
+		A.guias_apagar(p)
+	end
 	if n then
 		levar_todos("mirante")
 		for _, p in ipairs(core.get_connected_players()) do p:set_look_vertical(INCLINACAO[n]) end
@@ -1165,6 +1177,8 @@ function A.cheia(espera)
 	preparar_colunas()
 	A.cheia_ocupada = true
 	local faltam = espera or 20
+	A.cheia_fase = 1
+	if A.guia_todos then A.guia_todos() end
 	local function contar()
 		if faltam > 0 then
 			frase_todos(tx("aviso"):format(faltam))
@@ -1173,6 +1187,8 @@ function A.cheia(espera)
 			return
 		end
 		frase_todos(tx("subindo"))
+		A.cheia_fase = 2
+		if A.guia_todos then A.guia_todos() end
 		local function subir()
 			A.nivel_cheia = A.nivel_cheia + 1
 			local n = nivel(A.nivel_cheia, true)
@@ -1182,6 +1198,8 @@ function A.cheia(espera)
 			else
 				core.after(2, function()
 					avaliar_cheia()
+					A.cheia_fase = 3
+					if A.guia_todos then A.guia_todos() end
 					frase_todos(tx("parou"))
 					A.cheia_ocupada = false
 				end)
@@ -1332,6 +1350,7 @@ function A.abrir_etapa(n)
 		return true, ("Etapa 1 aberta: todos no mirante, com %d bandeiras de cada cor e %d marcos para visitar.")
 			:format(BANDEIRAS_POR_COR, #V.MARCOS)
 	elseif n == 5 then
+		A.cheia_fase = 0
 		levar_todos("ponte")
 		dar_ferramentas(5)
 		frase_todos(tx("e5"))
@@ -1612,10 +1631,15 @@ core.register_on_joinplayer(function(player)
 				inv:set_list("main", {})
 				inv:add_item("main", "vale_paisagem:bandeira_verde " .. BANDEIRAS_POR_COR)
 				inv:add_item("main", "vale_paisagem:bandeira_laranja " .. BANDEIRAS_POR_COR)
+				inv:add_item("main", "vale_paisagem:dicas")
 				A.guias_mostrar(player)
 			elseif A.etapa == A.ROTEIRO then
 				inv:set_list("main", {})
 				inv:add_item("main", "vale_paisagem:luneta")
+				inv:add_item("main", "vale_paisagem:dicas")
+			elseif A.etapa == 5 then
+				inv:set_list("main", {})
+				inv:add_item("main", "vale_paisagem:dicas")
 			end
 		end)
 	end

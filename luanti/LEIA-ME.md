@@ -98,9 +98,12 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/epoca fim` | Abre a pergunta final sobre o tempo do rio e o da cidade; quem responde vê a conclusão do caderno. |
 | `/voo sim`, `/voo nao` | Libera ou proíbe o voo dos alunos (tecla K voa, J corre). Começa liberado. Desligue antes da cheia, para ninguém escapar da água voando. `/voo` sozinho diz como está. |
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
+| `/aula` | Menu do professor: um botão para cada passo de cada atividade e os botões da turma. Os botões rodam os mesmos comandos desta tabela. |
+| `/ajuda` | (qualquer jogador) Abre de novo a janela "Como jogar" da atividade aberta. |
 
 `/teste_bandeira <nº ou NOME do marco|fora> <cor>`, `/teste_marcos`, `/teste_voto`, `/teste_tempo v|c|i`,
-`/teste_lista` (confere se cada item da lista de cada época existe na cópia do vale), `/teste_dicas`, `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
+`/teste_lista` (confere se cada item da lista de cada época existe na cópia do vale), `/teste_planos` (o que a
+luneta reconhece em cada plano, visto do mirante), `/teste_dicas`, `/teste_como sim|nao`, `/teste_fechar`, `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
 para o script de captura conferir as atividades sem alunos. Os testes do pacote do caderno estão em `testes.lua`:
 
 | Comando | O que faz |
@@ -246,7 +249,8 @@ Cada comando e a resposta dele vão para `comandos_testados.txt`, na pasta do mu
 roteiro. Logo depois da cheia grande, o Luanti ainda está redesenhando uns 50 mil blocos e a foto pode sair com
 uma moldura da imagem anterior; por isso o `vistas-roteiro.txt` faz o roteiro antes da cheia e espera 75 s para
 o painel. A lista da linha do tempo com as dicas e o `/voo` estão em `comandos-testados-lista.txt` (fotos
-`vale-35` a `vale-39`, feitas na janela de 1360 × 745 do professor).
+`vale-35` a `vale-39`, feitas na janela de 1360 × 745 do professor). O menu `/aula`, a janela "Como jogar" e as
+listas e dicas das outras atividades estão em `comandos-testados-guia.txt` (fotos `vale-42` a `vale-47`).
 No fim, o mod desliga o servidor normalmente, para devolver o que as atividades mudaram no mapa.
 
 Com o jogo aberto no mundo `vale-paisagens`, o script não consegue abrir o mesmo mundo (o mapa fica travado).
@@ -285,8 +289,27 @@ para fora dela.
   cheia e painel.
 - `mods/vale_paisagem/linha_do_tempo.lua`: `/epoca`, a luneta nas épocas, a lista e as dicas de cada época, a
   pergunta final e a parte do painel.
+- `mods/vale_paisagem/guia.lua`: a lista à direita, o livro de dicas e a janela "Como jogar" de todas as
+  atividades, o menu `/aula` e os testes `/teste_planos`, `/teste_dicas`, `/teste_como` e `/teste_fechar`.
 - `mods/vale_paisagem/testes.lua`: comandos dos quatro testes do pacote do caderno.
 - `mods/vale_paisagem/captura.lua`: modo de captura, só liga quando o script pede.
 - `ferramentas/`: scripts de preparo e captura, configurações de teste e arquivos de vistas.
 - `.luacheckrc`: configuração do luacheck.
 - `LICENCAS.md`: licenças e créditos.
+
+## O guia de cada atividade (19/12/2026)
+
+Em toda atividade o aluno recebe, além da frase do alto:
+
+- a janela **Como jogar**, ao começar: o que fazer, um exemplo, as teclas e como saber que terminou (`/ajuda`
+  abre de novo). Quem tem o privilégio professor só a vê jogando sozinho, para não atrapalhar a aula;
+- a **lista** à direita: as 11 torres no trecho 1; o que existe em cada plano visto do mirante no roteiro
+  (5 coisas no primeiro plano, 5 no segundo, 3 no plano de fundo, medidas com `/teste_planos`); os itens de cada
+  época na linha do tempo; os quatro passos da cheia no trecho 5;
+- o **livro de dicas** na barra: um clique abre as dicas do que falta, outro fecha.
+
+Trocar de atividade também apaga os nomes das torres do trecho 1, que antes continuavam na tela nos planos e nas
+épocas. A torre de um marco, mirada com a luneta, agora se chama "Torre do marco" (antes saía como "Ponte").
+
+O que cada aluno achou fica só na memória do jogo, por aluno. Essa separação já serve ao modo revisão do servidor
+(`notas/design/luanti-acesso-alunos.md`).
