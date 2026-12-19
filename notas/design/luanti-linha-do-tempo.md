@@ -1,7 +1,8 @@
 # Linha do tempo do vale (P-6.2-L2, Luanti) · página de design
 
-Situação (18/12/2026): aprovada pelo professor com as quatro decisões da seção 7 e construída (commit local).
-Espera a aprovação das capturas `vale-30` a `vale-33`. Comandos testados em
+Situação (19/12/2026): aprovada pelo professor com as quatro decisões da seção 7 e construída (commit local).
+Depois de jogar, o professor pediu a lista de cada época, as dicas e o voo (fim da página). Espera a
+aprovação das capturas `vale-35` a `vale-39`. Comandos testados em
 `notas/quadros/luanti/comandos-testados-epocas.txt`.
 
 ## Em cinco frases
@@ -111,3 +112,20 @@ turma em computadores ou celulares; a transmissão do professor mostra a mesma v
 Aprovadas as quatro em 18/12/2026. Ajustes feitos depois das primeiras capturas: os prédios entre o mirante e a
 capela têm 2 ou 3 andares e os altos ficam ao sul, para a capela e a ponte velha aparecerem do mirante; em 1925, o
 plano oeste fica com árvores esparsas, como no vale da aula, para a capela e as primeiras casas aparecerem.
+
+### Lista, dicas e voo (19/12/2026)
+
+O professor jogou a linha do tempo e pediu três coisas. A luneta continua.
+
+1. **Lista na tela.** Em 1890 ele achou a trilha e não tinha como saber se era a única coisa. Agora cada época
+   tem uma lista à direita, com uma caixa por coisa a achar: `[ ] ?` enquanto falta e o nome em verde quando o
+   aluno acha. São 1 item em 1890 (trilha), 7 em 1925, 8 em 1975 e 2 marcas de 1925 hoje. Todo acerto marca uma
+   caixa: cada coisa que apareceu numa época entra num item da lista dela (a rua de 1925 vale como estrada de
+   terra; o chão aplainado da vila, como primeiras casas; a clareira, como mata derrubada).
+2. **Dicas retráteis.** Um livro na barra (tecla 2) abre e fecha, à esquerda, as dicas do que ainda falta, até
+   três de cada vez. A dica diz onde procurar e não dá o nome: "Olhe onde a estrada cruza o rio."
+3. **Voo dos alunos.** Liberado de saída (tecla K), com `/voo nao` para o professor desligar, por exemplo antes
+   da cheia.
+
+A frase do alto da tela vazava da caixa na janela do professor (1360 × 745). A caixa agora é medida na janela
+de cada aluno. Capturas `vale-35` a `vale-39`.

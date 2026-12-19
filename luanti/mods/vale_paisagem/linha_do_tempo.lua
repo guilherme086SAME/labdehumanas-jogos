@@ -7,6 +7,10 @@
 -- fim abre a pergunta sobre o tempo da natureza e o das pessoas e leva à conclusão
 -- do caderno. O painel só tem números; o que cada aluno já achou fica na memória
 -- enquanto a época está aberta e some quando outra abre.
+--
+-- Pedido do professor (19/12/2026): a lista de cada época fica na tela, com uma
+-- caixa por coisa a achar (o nome aparece quando o aluno acha), e o livro de dicas
+-- na barra abre e fecha as dicas do que falta.
 
 local V = vale_paisagem
 local A = V.ativ
@@ -27,11 +31,12 @@ local CONCLUSAO = "O rio levou centenas de milhares de anos para cavar o vale;\n
 local T = {
 	["6"] = {
 		e1 = "Vale em 1890.\nAche com a luneta o que as pessoas já tinham feito aqui e clique.",
-		e2 = "Vale em 1925.\nAche com a luneta uma coisa que apareceu nesta época e clique.",
-		e3 = "Vale em 1975.\nAche com a luneta uma coisa que apareceu nesta época e clique.",
+		e2 = "Vale em 1925.\nAche com a luneta as coisas que apareceram nesta época e clique nelas.",
+		e3 = "Vale em 1975.\nAche com a luneta as coisas que apareceram nesta época e clique nelas.",
 		e4 = "Vale hoje.\nAche duas coisas feitas pelas pessoas que já estavam aqui em 1925.",
 		fim = "O que levou mais tempo para ficar como está?\nResponda na janela.",
 		nova = "Certo: apareceu em %s.",
+		nova1 = "Certo: já estava aqui em 1890.",
 		antes_cult = "Isso já estava aqui antes de %s.\nProcure uma coisa que apareceu em %s.",
 		antes_nat = "Isso já estava aqui muito antes da primeira casa.\nProcure uma coisa que apareceu em %s.",
 		e1_nat = "Isso a natureza fez.\nProcure o que as pessoas já tinham feito aqui.",
@@ -49,14 +54,23 @@ local T = {
 		r_i = "O rio levou centenas de milhares de anos para cavar o vale;\na cidade, menos de cem. São tempos muito diferentes.",
 		vago = "Esse ponto não é claro. Mire num rio, numa mata,\nnuma casa, numa estrada...",
 		mirante = "Mirante: é daqui que olhamos o vale em todas as épocas.",
+		falta = "Faltam %d na lista.",
+		falta1 = "Falta 1 na lista.",
+		ja_achou = "Você já tinha achado isso.",
+		tudo = "Você achou tudo desta época.",
+		titulo_dicas = "Dicas",
+		fechar_dicas = "Clique de novo com o livro para fechar.",
+		rodape = "Dicas: livro (tecla 2)",
+		marca_hoje = "Marca de 1925",
 	},
 	em = {
 		e1 = "1890.\nIdentifique a forma produzida pela sociedade neste período.",
-		e2 = "1925.\nMarque uma forma produzida neste período técnico.",
-		e3 = "1975.\nMarque uma forma produzida neste período técnico.",
+		e2 = "1925.\nMarque as formas produzidas neste período técnico.",
+		e3 = "1975.\nMarque as formas produzidas neste período técnico.",
 		e4 = "Hoje.\nMarque duas rugosidades: formas de 1925 que permanecem na paisagem.",
 		fim = "Compare o tempo do entalhamento do vale com o da urbanização.\nResponda na janela.",
 		nova = "Certo: forma de %s.",
+		nova1 = "Certo: forma presente em 1890.",
 		antes_cult = "Forma anterior a %s.\nMarque uma forma produzida em %s.",
 		antes_nat = "Elemento natural, anterior à ocupação.\nMarque uma forma produzida em %s.",
 		e1_nat = "Elemento natural.\nMarque a forma produzida pela sociedade.",
@@ -76,6 +90,9 @@ local T = {
 		r_i = "As escalas são muito diferentes: tempo geológico (centenas de milhares\nde anos) e tempo histórico (menos de cem anos).",
 		vago = "Ponto ambíguo. Escolha um elemento mais claro\n(rio, mata, construção, estrada...).",
 		mirante = "Mirante: o ponto de observação, o mesmo em todas as épocas.",
+		ja_achou = "Forma já identificada.",
+		tudo = "Todas as formas do período identificadas.",
+		marca_hoje = "Rugosidade de 1925",
 	},
 }
 local function tx(chave)
@@ -284,14 +301,258 @@ function A.classificar_epoca(pos, nome, e)
 end
 
 ----------------------------------------------------------------------
+-- Lista de cada época e dicas
+----------------------------------------------------------------------
+-- {nome na lista, chaves de EL que valem para ela, dica}. Toda chave de EL que
+-- apareceu na época (ano == época) cai em um item, para que todo acerto marque
+-- uma caixa. O mirante olha para oeste: a vila fica do outro lado do rio, o
+-- deslizamento à esquerda dela e o pinheiral à direita.
+local LISTA = {
+	[1] = {
+		{"Trilha", {"trilha"}, "Um caminho estreito de terra desce do mirante, atravessa a mata e cruza o rio."},
+	},
+	[2] = {
+		{"Estrada de terra", {"estrada_terra", "rua"}, "Um caminho largo de terra desce do mirante e atravessa o vale."},
+		{"Ponte de madeira", {"ponte_velha"}, "Olhe onde a estrada cruza o rio."},
+		{"Capela", {"capela"}, "Do outro lado do rio, no fim da rua da vila, está a maior construção."},
+		{"Primeiras casas", {"casa1925", "vila_chao"}, "Do outro lado do rio, na beira da rua de terra, há onde as pessoas moram."},
+		{"Roça", {"roca"}, "No plano entre o rio e o mirante, perto da estrada, há canteiros plantados."},
+		{"Mata derrubada", {"derrubada", "clareira"},
+			"No plano entre o rio e o mirante, a mata sumiu e ficaram tocos. Na encosta do outro lado também."},
+		{"Pasto", {"pasto"}, "Bem perto do mirante, uma cerca fecha um campo."},
+	},
+	[3] = {
+		{"Estrada asfaltada", {"estrada_asfalto"}, "A estrada de terra mudou de cor."},
+		{"Casas novas e biblioteca", {"casa", "biblioteca"}, "A rua da vila ganhou mais construções."},
+		{"Horta", {"horta"}, "Na entrada da vila, perto da estrada, há canteiros."},
+		{"Lavoura", {"lavoura", "lavoura_margem"},
+			"O plano entre o rio e o mirante ficou cheio de plantação, em alguns lugares até a beira da água."},
+		{"Pinheiral", {"pinheiral"},
+			"Na encosta do outro lado do rio, à direita da vila, as árvores estão em fileiras, todas iguais."},
+		{"Criação de animais", {"criacao"},
+			"Siga a rua da vila para o lado contrário ao da capela: lá há cercados com animais."},
+		{"Postes de luz", {"poste"}, "Na rua da vila há uma coisa nova que acende à noite."},
+		{"Deslizamento", {"deslizamento"},
+			"Na encosta do outro lado do rio, à esquerda da vila, a terra desceu de uma vez."},
+	},
+}
+-- Hoje: duas marcas de 1925, quaisquer que sejam
+local HOJE_PEDE = 2
+local HOJE_NOME = {estrada_asfalto = "Traçado da estrada", rua = "Traçado da rua", ponte_velha = "Ponte de madeira"}
+local HOJE_DICAS = {
+	"Entre os prédios, uma construção da vila de 1925 continua de pé, no fim da rua.",
+	"Duas pontes cruzam o rio. Uma delas é de madeira.",
+	"A estrada de hoje passa pelo mesmo caminho da trilha de 1890.",
+}
+A.LISTA_EPOCA = LISTA
+
+local function item_da_chave(e, chave)
+	for i, it in ipairs(LISTA[e] or {}) do
+		for _, k in ipairs(it[2]) do
+			if k == chave then return i end
+		end
+	end
+end
+
+-- O que cada aluno já achou na época aberta: [nome] = {[item ou chave] = true}.
+-- Fica só na memória e some quando outra época abre.
+local achou = {}
+local dicas_abertas = {}  -- [nome] = true
+local paineis = {}        -- [nome] = {fundo, texto, fundo_d, texto_d}
+
+local function quantos(t)
+	local n = 0
+	for _ in pairs(t or {}) do n = n + 1 end
+	return n
+end
+
+local function total_da_epoca(e)
+	return (e == 4) and HOJE_PEDE or #LISTA[e]
+end
+
+local function texto_lista(nome, e)
+	local feito = achou[nome] or {}
+	local L = {}
+	local verde = "#9BE38A"
+	if e == 4 then
+		local n = quantos(feito)
+		table.insert(L, ("%s: %d de %d"):format(A.serie == "em" and "Hoje" or "Vale hoje", math.min(n, HOJE_PEDE), HOJE_PEDE))
+		local nomes = {}
+		for chave in pairs(feito) do
+			table.insert(nomes, HOJE_NOME[chave] or EL[chave][1])
+		end
+		table.sort(nomes)
+		for i = 1, math.max(HOJE_PEDE, #nomes) do
+			if nomes[i] then
+				table.insert(L, core.colorize(verde, "[x] " .. nomes[i]))
+			else
+				table.insert(L, "[  ] " .. tx("marca_hoje") .. "?")
+			end
+		end
+	else
+		table.insert(L, ("Vale em %s: %d de %d"):format(ANO[e], quantos(feito), #LISTA[e]))
+		for i, it in ipairs(LISTA[e]) do
+			if feito[i] then
+				table.insert(L, core.colorize(verde, "[x] " .. it[1]))
+			else
+				table.insert(L, "[  ] ?")
+			end
+		end
+	end
+	table.insert(L, "")
+	table.insert(L, tx("rodape"))
+	return table.concat(L, "\n")
+end
+
+local function texto_dicas(nome, e)
+	local feito = achou[nome] or {}
+	local L = {tx("titulo_dicas")}
+	local n = 0
+	if e == 4 then
+		if quantos(feito) < HOJE_PEDE then
+			for _, d in ipairs(HOJE_DICAS) do
+				table.insert(L, "- " .. d)
+			end
+			n = #HOJE_DICAS
+		end
+	else
+		-- no máximo três dicas de cada vez, para a caixa caber na tela
+		for i, it in ipairs(LISTA[e]) do
+			if not feito[i] and n < 3 then
+				table.insert(L, "- " .. it[3])
+				n = n + 1
+			end
+		end
+	end
+	if n == 0 then table.insert(L, tx("tudo")) end
+	table.insert(L, "")
+	table.insert(L, tx("fechar_dicas"))
+	return table.concat(L, "\n")
+end
+
+local function painel_apagar(player)
+	local nome = player:get_player_name()
+	for _, id in pairs(paineis[nome] or {}) do player:hud_remove(id) end
+	paineis[nome] = nil
+end
+
+-- Caixa presa na lateral (lado = 1 à direita, -1 à esquerda), com o topo em y
+local function caixa_lateral(player, txt, lado, y, max_letras, max_pct)
+	local t, w, alt, _, pad = A.medir(player, txt, 1.2, max_letras, max_pct)
+	local borda = 0.012
+	local x0 = (lado > 0) and (1 - borda - w / 100) or borda
+	local fundo = player:hud_add({
+		type = "image", position = {x = x0, y = y}, alignment = {x = 1, y = 1},
+		scale = {x = -w, y = -alt}, text = "[fill:1x1:0,0:#000000B0", z_index = 10,
+	})
+	local _, _, g = A.janela(player)
+	local texto = player:hud_add({
+		type = "text", position = {x = x0, y = y}, alignment = {x = 1, y = 1},
+		offset = {x = floor(pad / 2), y = floor(7 * g)},
+		text = t, number = 0xFFFFFF, size = {x = 1.2, y = 1.2}, style = 1, z_index = 11,
+	})
+	return fundo, texto
+end
+
+-- Refaz a lista (e as dicas, se abertas) do jogador na época aberta
+local function painel_mostrar(player)
+	painel_apagar(player)
+	local e = tonumber(A.epoca)
+	if A.etapa ~= A.EPOCA or not e then return end
+	local nome = player:get_player_name()
+	local p = {}
+	p.fundo, p.texto = caixa_lateral(player, texto_lista(nome, e), 1, 0.45, 30, 30)
+	if dicas_abertas[nome] then
+		p.fundo_d, p.texto_d = caixa_lateral(player, texto_dicas(nome, e), -1, 0.45, 36, 34)
+	end
+	paineis[nome] = p
+end
+A.painel_epoca_mostrar = painel_mostrar
+table.insert(A.ao_redimensionar, function(player)
+	if paineis[player:get_player_name()] then painel_mostrar(player) end
+end)
+
+function A.dicas_trocar(player)
+	local nome = player:get_player_name()
+	if A.etapa ~= A.EPOCA or not tonumber(A.epoca) then
+		A.retorno(player, "As dicas valem na linha do tempo.")
+		return
+	end
+	dicas_abertas[nome] = not dicas_abertas[nome] or nil
+	painel_mostrar(player)
+end
+
+core.register_craftitem("vale_paisagem:dicas", {
+	description = "Dicas: clique para abrir ou fechar",
+	inventory_image = "mcl_books_book_written.png",
+	wield_image = "mcl_books_book_written.png",
+	stack_max = 1,
+	groups = {not_in_creative_inventory = 1},
+	on_use = function(itemstack, user)
+		if user and user:is_player() then A.dicas_trocar(user) end
+		return itemstack
+	end,
+	on_place = function(itemstack, user)
+		if user and user:is_player() then A.dicas_trocar(user) end
+		return itemstack
+	end,
+	on_secondary_use = function(itemstack, user)
+		if user and user:is_player() then A.dicas_trocar(user) end
+		return itemstack
+	end,
+	on_drop = function(itemstack) return itemstack end,
+})
+
+-- Ao sair da linha do tempo (outro trecho, /etapa 0, /restaurar), a lista some
+local passo_lista = 0
+core.register_globalstep(function(dtime)
+	passo_lista = passo_lista + dtime
+	if passo_lista < 1 then return end
+	passo_lista = 0
+	if A.etapa == A.EPOCA and tonumber(A.epoca) then return end
+	for nome in pairs(paineis) do
+		local p = core.get_player_by_name(nome)
+		if p then painel_apagar(p) else paineis[nome] = nil end
+	end
+	dicas_abertas = {}
+end)
+
+----------------------------------------------------------------------
 -- Luneta nas épocas
 ----------------------------------------------------------------------
-local achou = {}  -- [nome do jogador] = {[chave] = true}, só na época de hoje
-
 local function contar(e, certo)
-	local v = A.num.epocas[e] or {0, 0}
+	local v = A.num.epocas[e] or {0, 0, 0}
 	A.num.epocas[e] = v
 	if certo then v[1] = v[1] + 1 else v[2] = v[2] + 1 end
+end
+
+-- Marca o item na lista do aluno e devolve a frase sobre o que falta
+local function marcar(player, e, chave)
+	local nome = player:get_player_name()
+	achou[nome] = achou[nome] or {}
+	local feito = achou[nome]
+	local marca = (e == 4) and chave or item_da_chave(e, chave)
+	local novo = marca and not feito[marca]
+	local antes = quantos(feito)
+	if novo then feito[marca] = true end
+	local total = total_da_epoca(e)
+	local n = quantos(feito)
+	if novo and antes < total and n >= total then
+		if e == 4 then
+			A.num.hoje[3] = A.num.hoje[3] + 1
+		else
+			local v = A.num.epocas[e]
+			v[3] = (v[3] or 0) + 1
+		end
+	end
+	painel_mostrar(player)
+	if n >= total then
+		local fim = (e == 4) and tx("duas") or tx("tudo")
+		return novo and fim or (tx("ja_achou") .. "\n" .. fim), novo
+	end
+	local falta = total - n
+	local f = (falta == 1) and (tx("falta1") or tx("falta"):format(1)) or tx("falta"):format(falta)
+	return (novo and "" or (tx("ja_achou") .. " ")) .. f, novo
 end
 
 function A.luneta_epoca(player, pos, nome_no)
@@ -332,24 +593,18 @@ function A.luneta_epoca(player, pos, nome_no)
 		contar(e, certo)
 	else
 		certo = ano ~= 0 and (ano <= 2 or el.antigo == true)
-		local nome = player:get_player_name()
 		if certo then
-			achou[nome] = achou[nome] or {}
-			local antes = 0
-			for _ in pairs(achou[nome]) do antes = antes + 1 end
-			if not achou[nome][chave] then
-				achou[nome][chave] = true
-				A.num.hoje[1] = A.num.hoje[1] + 1
-				if antes == 1 then A.num.hoje[3] = A.num.hoje[3] + 1 end
-			end
-			extra = (antes >= 1) and (tx("marca") .. "\n" .. tx("duas")) or tx("marca")
+			A.num.hoje[1] = A.num.hoje[1] + 1
+			extra = tx("marca")
 		else
 			A.num.hoje[2] = A.num.hoje[2] + 1
 			extra = (ano == 0) and tx("hoje_nat") or tx("hoje_nova"):format(ANO[ano])
 		end
 	end
-	if certo and e <= 3 then
-		A.retorno(player, texto .. "\n" .. tx("nova"):format(ANO[e]), 9)
+	if certo then
+		local falta = marcar(player, e, chave)
+		local primeira = (e == 1) and tx("nova1") or (e <= 3) and tx("nova"):format(ANO[e]) or extra
+		A.retorno(player, texto .. "\n" .. primeira .. " " .. falta, 9)
 	else
 		A.retorno(player, texto .. "\n" .. extra, 9)
 	end
@@ -428,12 +683,14 @@ function A.abrir_epoca(qual)
 	end
 	A.epoca = n or "fim"
 	achou = {}
+	dicas_abertas = {}
 	for _, p in ipairs(core.get_connected_players()) do A.zoom_desligar(p) end
 	A.frase_todos(A.frase_epoca())
 	for _, p in ipairs(core.get_connected_players()) do A.retorno(p, "") end
 	if n then
 		respondeu = nil
 		ao_mirante_da_epoca(n)
+		for _, p in ipairs(core.get_connected_players()) do painel_mostrar(p) end
 		return true, ("Época %d (%s): todos no mirante, com a luneta."):format(n, ANO[n])
 	end
 	respondeu = {}
@@ -454,13 +711,13 @@ function A.painel_epocas()
 		local v = A.num.epocas[e]
 		if v then
 			algum = true
-			table.insert(L, ("  %s: %d / %d"):format(ANO[e], v[1], v[2]))
+			table.insert(L, ("  %s: %d / %d, alunos com a lista completa %d"):format(ANO[e], v[1], v[2], v[3] or 0))
 		end
 	end
 	local h = A.num.hoje
 	if h[1] + h[2] > 0 then
 		algum = true
-		table.insert(L, ("  hoje: marcas de 1925 achadas %d, outros cliques %d, alunos que acharam duas %d")
+		table.insert(L, ("  hoje: cliques em marcas de 1925 %d, outros cliques %d, alunos que acharam duas %d")
 			:format(h[1], h[2], h[3]))
 	end
 	local t = A.num.tempo
@@ -500,6 +757,62 @@ core.register_chatcommand("teste_tempo", {
 	end,
 })
 
+-- Teste: varre a cópia de cada época (o bloco de cima de cada coluna)
+-- e diz, para cada item da lista, se há algum bloco que a luneta classifica nele
+core.register_chatcommand("teste_lista", {
+	description = "Teste: confere se cada item da lista de cada época existe na cópia do vale",
+	privs = {professor = true},
+	func = function()
+		local AR = V.AREA
+		local saida = {}
+		for e = 1, 4 do
+			local ox = e * V.COPIA
+			local vm = core.get_voxel_manip()
+			local p1, p2 = vm:read_from_map({x = AR.x1 + ox, y = -10, z = AR.z1}, {x = AR.x2 + ox, y = 90, z = AR.z2})
+			local area = VoxelArea(p1, p2)
+			local dados = vm:get_data()
+			local ar = core.get_content_id("air")
+			local achados = {}
+			for z = AR.z1, AR.z2 do
+				for x = AR.x1, AR.x2 do
+					for y = 90, -10, -1 do
+						local c = dados[area:index(x + ox, y, z)]
+						if c ~= ar then
+							local nome = core.get_name_from_content_id(c)
+							local chave = A.classificar_epoca({x = x + ox, y = y, z = z}, nome, e)
+							if chave and not achados[chave] then achados[chave] = {x = x + ox, y = y, z = z} end
+							break
+						end
+					end
+				end
+			end
+			if e <= 3 then
+				for _, it in ipairs(LISTA[e]) do
+					local onde
+					for _, k in ipairs(it[2]) do onde = onde or achados[k] end
+					table.insert(saida, ("%s %s: %s"):format(ANO[e], it[1], onde and core.pos_to_string(onde) or "NÃO ACHADO"))
+				end
+			else
+				for _, k in ipairs({"capela", "ponte_velha", "estrada_asfalto", "rua", "pasto"}) do
+					table.insert(saida, ("hoje %s: %s"):format(k, achados[k] and core.pos_to_string(achados[k]) or "NÃO ACHADO"))
+				end
+			end
+		end
+		for _, l in ipairs(saida) do log("teste_lista " .. l) end
+		return true, table.concat(saida, "\n")
+	end,
+})
+
+-- Teste: abre ou fecha as dicas do jogador do comando
+core.register_chatcommand("teste_dicas", {
+	description = "Teste: abre ou fecha as dicas da linha do tempo",
+	privs = {professor = true},
+	func = function(nome)
+		A.dicas_trocar(core.get_player_by_name(nome))
+		return true, dicas_abertas[nome] and "Dicas abertas." or "Dicas fechadas."
+	end,
+})
+
 -- Quem entra no meio da linha do tempo vai para a época aberta, com a luneta
 core.register_on_joinplayer(function(player)
 	if A.etapa ~= A.EPOCA then return end
@@ -508,14 +821,18 @@ core.register_on_joinplayer(function(player)
 		local inv = player:get_inventory()
 		inv:set_list("main", {})
 		inv:add_item("main", "vale_paisagem:luneta")
+		inv:add_item("main", "vale_paisagem:dicas")
 		local e = tonumber(A.epoca) or 4
 		player:set_pos({x = V.MIRANTE.x + e * V.COPIA, y = (V.MIRANTE.y or 0) + 0.5, z = V.MIRANTE.z})
 		player:set_look_horizontal(math.pi / 2)
+		painel_mostrar(player)
 	end)
 end)
 
 core.register_on_leaveplayer(function(player)
 	local nome = player:get_player_name()
 	achou[nome] = nil
+	dicas_abertas[nome] = nil
+	paineis[nome] = nil
 	if respondeu then respondeu[nome] = nil end
 end)

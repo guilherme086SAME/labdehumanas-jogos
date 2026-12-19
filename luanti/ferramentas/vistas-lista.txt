@@ -1,0 +1,7 @@
+# Linha do tempo com a lista e as dicas (pedido de 19/12/2026), na janela de 1360 x 745 do professor:
+#   .\capturar.ps1 -Vistas .\luanti\ferramentas\vistas-lista.txt -Ajustes 'screen_w = 1360','screen_h = 745'
+vale-35-lista-1890 1102,40,12 970,16,40 0.37 hud espera=45 cmd=/teste_lista|/epoca 1|/teste_luneta 1070,?,16
+vale-36-lista-1925 2102,40,12 1970,16,40 0.37 hud espera=20 cmd=/epoca 2|/teste_luneta 2001,?,16|/teste_luneta 1957,?,58|/teste_dicas
+vale-37-lista-1975 3102,40,12 2970,16,40 0.37 hud espera=20 cmd=/epoca 3|/teste_luneta 2957,?,58|/teste_luneta 2951,21,19|/teste_luneta 2894,?,84
+vale-38-lista-hoje 4102,40,12 3970,16,40 0.37 hud espera=20 cmd=/epoca 4|/teste_luneta 4060,?,30|/teste_luneta 3957,?,58|/teste_luneta 4001,?,16|/teste_dicas
+vale-39-voo 4102,40,12 3970,16,40 0.37 hud espera=10 cmd=/voo nao|/voo sim|/voo|/painel

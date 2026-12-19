@@ -3,11 +3,13 @@
 #   -Recriar  apaga o mundo e gera tudo de novo
 param(
     [switch]$Recriar,
-    [string]$Luanti = "$env:LOCALAPPDATA\Programs\Luanti"
+    [string]$Luanti = "$env:LOCALAPPDATA\Programs\Luanti",
+    # pasta do mundo em worlds\ (outra, para testar sem mexer no mundo em uso)
+    [string]$Mundo = 'vale-paisagens'
 )
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
-$mundo = Join-Path $Luanti 'worlds\vale-paisagens'
+$mundo = Join-Path $Luanti "worlds\$Mundo"
 
 if ($Recriar -and (Test-Path $mundo)) { Remove-Item -Recurse -Force $mundo }
 New-Item -ItemType Directory -Force (Join-Path $mundo 'worldmods') | Out-Null

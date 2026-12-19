@@ -160,3 +160,8 @@ Formato: data · decisão · por quê.
   aluno vai até cada uma e finca a bandeira no chão em volta. As placas soltas desses lugares
   saíram do mapa, e o marco ENCOSTA foi para a encosta leste, porque a placa antiga ficava dentro da clareira.
   As frases da tela quebram sozinhas em linhas de até 56 letras.
+- 19/12/2026 · **Linha do tempo do Luanti com lista e dicas.** A luneta continua. Cada época mostra na tela uma
+  lista com uma caixa por coisa a achar (1 em 1890, 7 em 1925, 8 em 1975, 2 marcas de 1925 hoje), e um livro na
+  barra abre e fecha as dicas do que falta. Os alunos podem voar (`/voo sim|nao`, começa liberado). A caixa da
+  frase passa a ser medida na janela de cada aluno, porque vazava na janela de 1360 × 745 do professor.
+  Pendente: se o roteiro do mirante (`/parada`) passa a ser a pé.

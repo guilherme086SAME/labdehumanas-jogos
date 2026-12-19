@@ -71,7 +71,8 @@ Três lugares foram feitos para a atividade das bandeiras (aprovados pelo profes
 - **Clareira**, na encosta oeste, ao sul da vila, de frente para o mirante: chão de terra exposta e tocos.
 
 Quem joga sozinho no próprio PC recebe do mod as permissões de voar (K), correr (J), atravessar blocos (H) e
-se teletransportar (`/teleport x y z`). Num servidor isso não acontece.
+se teletransportar (`/teleport x y z`). Num servidor, os alunos podem voar (K) e correr (J) enquanto o voo estiver
+liberado (`/voo`), mas não atravessam blocos nem se teletransportam.
 
 ## Comandos do professor
 
@@ -94,9 +95,11 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/parada fim` | Mostra a conclusão do caderno para o roteiro. |
 | `/epoca 1`, `/epoca 2`, `/epoca 3`, `/epoca 4` | Linha do tempo (P-6.2-L2): leva todos ao mirante do vale em 1890, 1925, 1975 ou hoje, com a luneta. |
 | `/epoca fim` | Abre a pergunta final sobre o tempo do rio e o da cidade; quem responde vê a conclusão do caderno. |
+| `/voo sim`, `/voo nao` | Libera ou proíbe o voo dos alunos (tecla K voa, J corre). Começa liberado. Desligue antes da cheia, para ninguém escapar da água voando. `/voo` sozinho diz como está. |
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
 
-`/teste_bandeira <nº ou NOME do marco|fora> <cor>`, `/teste_marcos`, `/teste_voto`, `/teste_tempo v|c|i`, `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
+`/teste_bandeira <nº ou NOME do marco|fora> <cor>`, `/teste_marcos`, `/teste_voto`, `/teste_tempo v|c|i`,
+`/teste_lista` (confere se cada item da lista de cada época existe na cópia do vale), `/teste_dicas`, `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
 para o script de captura conferir as atividades sem alunos. Os testes do pacote do caderno estão em `testes.lua`:
 
 | Comando | O que faz |
@@ -156,9 +159,24 @@ fizeram. `/epoca` leva a turma ao mirante da cópia certa, e a troca é imediata
 - hoje: prédios, calçada, avenida com ponte nova e o rio entre muros de concreto. A capela e a ponte velha
   continuam.
 
-Nas três primeiras épocas o aluno clica com a luneta numa coisa que apareceu naquela época; hoje, em duas coisas
+Nas três primeiras épocas o aluno clica com a luneta nas coisas que apareceram naquela época; hoje, em duas coisas
 feitas pelas pessoas que já estavam no vale em 1925 (capela, ponte velha, o traçado da estrada e da rua). A linha
-amarela diz o ano de cada coisa. As épocas são montadas uma vez, logo depois do vale da aula (cerca de 20 s cada);
+amarela diz o ano de cada coisa e quantas faltam.
+
+À direita da tela fica a lista da época, com uma caixa por coisa a achar: `[ ] ?` enquanto falta e o nome em
+verde quando o aluno acha. Assim ele sabe quantas são e quando terminou:
+
+| Época | Itens da lista |
+|---|---|
+| 1890 | trilha (1) |
+| 1925 | estrada de terra, ponte de madeira, capela, primeiras casas, roça, mata derrubada, pasto (7) |
+| 1975 | estrada asfaltada, casas novas e biblioteca, horta, lavoura, pinheiral, criação de animais, postes de luz, deslizamento (8) |
+| hoje | duas marcas de 1925, quaisquer (2) |
+
+Na barra, ao lado da luneta, fica o livro de dicas (tecla 2). Um clique com ele abre, à esquerda, as dicas das
+coisas que faltam (no máximo três de cada vez, para a caixa caber na tela), e outro clique fecha. A dica diz onde
+procurar sem dar o nome: "Olhe onde a estrada cruza o rio." O painel conta, por época, quantos alunos completaram
+a lista. O que cada aluno achou fica só na memória e some quando outra época abre. As épocas são montadas uma vez, logo depois do vale da aula (cerca de 20 s cada);
 num mundo criado antes delas, o mod monta só as épocas na próxima abertura.
 
 Ao montar as épocas, o Mineclonia mostra no chat de quem joga sozinho o erro "Maximum number of queued redstone
@@ -206,6 +224,8 @@ vila, as lavouras e a mata (uns 20 segundos).
 .\luanti\ferramentas\capturar.ps1 -Recriar -Vistas .\luanti\ferramentas\vistas-fatia1-10a16.txt   # só 10 a 16
 .\luanti\ferramentas\capturar.ps1 -Recriar -Vistas .\luanti\ferramentas\vistas-roteiro.txt   # roteiro e painel (17, 20 a 24)
 .\luanti\ferramentas\capturar.ps1 -Recriar -Vistas .\luanti\ferramentas\vistas-epocas.txt    # linha do tempo (30 a 34)
+.\luanti\ferramentas\capturar.ps1 -Vistas .\luanti\ferramentas\vistas-lista.txt -Ajustes 'screen_w = 1360','screen_h = 745'   # lista e dicas (35 a 39)
+.\luanti\ferramentas\capturar.ps1 -Mundo vale-paisagens-teste ...   # numa cópia do mundo, se o jogo estiver aberto
 .\luanti\ferramentas\capturar.ps1 -Ajustes 'enable_dynamic_shadows = false'   # troca uma linha da config de captura
 ```
 
@@ -224,8 +244,13 @@ Cada comando e a resposta dele vão para `comandos_testados.txt`, na pasta do mu
 10 a 16 foram refeitas depois dos ajustes de 18/12/2026, e a 17 (painel) foi refeita com as três respostas e o
 roteiro. Logo depois da cheia grande, o Luanti ainda está redesenhando uns 50 mil blocos e a foto pode sair com
 uma moldura da imagem anterior; por isso o `vistas-roteiro.txt` faz o roteiro antes da cheia e espera 75 s para
-o painel.
+o painel. A lista da linha do tempo com as dicas e o `/voo` estão em `comandos-testados-lista.txt` (fotos
+`vale-35` a `vale-39`, feitas na janela de 1360 × 745 do professor).
 No fim, o mod desliga o servidor normalmente, para devolver o que as atividades mudaram no mapa.
+
+Com o jogo aberto no mundo `vale-paisagens`, o script não consegue abrir o mesmo mundo (o mapa fica travado).
+Nesse caso, copie a pasta do mundo, em `worlds`, com outro nome (por exemplo `vale-paisagens-teste`) e passe
+esse nome em `-Mundo`.
 
 `ferramentas/mapa.py` desenha a planta vista de cima a partir de `mapa_topo.txt`, que o mod grava quando a
 configuração tem `vale_paisagem_mapa = true`. Serve para conferir a posição do rio, da mata e das lavouras.
@@ -242,9 +267,12 @@ o jogo:
 
 Erros que só aparecem com o jogo rodando ficam em `%LOCALAPPDATA%\Programs\Luanti\debug.txt`.
 
-O HUD do Luanti não quebra linha sozinho. Por isso `atividades.lua` quebra toda frase da tela em linhas de até 56
-letras e todo retorno (a linha amarela) em linhas de até 76. Texto novo pode ser escrito numa linha só: a quebra
-sai por palavra, sem cortar nenhuma.
+O HUD do Luanti não quebra linha sozinho, e a caixa de fundo não acompanha o texto. Por isso `atividades.lua`
+mede a janela de cada jogador (`core.get_player_window_information`), quebra a frase em linhas de até 56 letras e
+o retorno em até 64 (menos, se a janela for estreita) e faz a caixa do tamanho do texto. Quando o jogador muda o
+tamanho da janela, a tela se refaz. Texto novo pode ser escrito numa linha só: a quebra sai por palavra, sem
+cortar nenhuma. Até 19/12/2026 a caixa tinha largura fixa e, na janela de 1360 × 745 do professor, a frase vazava
+para fora dela.
 
 ## Arquivos
 
@@ -254,7 +282,8 @@ sai por palavra, sem cortar nenhuma.
 - `mods/vale_paisagem/marcos.lua`: os 11 marcos do trecho 1 e o teste de caminho a pé (`/teste_marcos`).
 - `mods/vale_paisagem/atividades.lua`: comandos do professor, bandeiras, pergunta, roteiro do mirante (luneta),
   cheia e painel.
-- `mods/vale_paisagem/linha_do_tempo.lua`: `/epoca`, a luneta nas épocas, a pergunta final e a parte do painel.
+- `mods/vale_paisagem/linha_do_tempo.lua`: `/epoca`, a luneta nas épocas, a lista e as dicas de cada época, a
+  pergunta final e a parte do painel.
 - `mods/vale_paisagem/testes.lua`: comandos dos quatro testes do pacote do caderno.
 - `mods/vale_paisagem/captura.lua`: modo de captura, só liga quando o script pede.
 - `ferramentas/`: scripts de preparo e captura, configurações de teste e arquivos de vistas.

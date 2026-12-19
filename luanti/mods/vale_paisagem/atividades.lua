@@ -137,15 +137,22 @@ end
 -- HUD: fundo escuro, frase da etapa e linha de retorno
 ----------------------------------------------------------------------
 local huds = {}
+-- frase da turma, sem quebra: cada jogador recebe a quebra que cabe na janela dele
 A.frase = ""
 
--- O HUD do Luanti não quebra o texto sozinho: linha que passa da caixa vaza para
--- fora dela. Toda frase passa por aqui antes de ir para a tela. Medido na captura
--- vale-40 (1600 px de largura): a caixa tem 992 px; a frase ocupa uns 16,3 px por
--- letra (cabem 60) e o retorno uns 12 px (cabem 82). Fica uma folga para letras largas.
-local MAX_FRASE, MAX_RETORNO = 56, 76
+-- O HUD do Luanti não quebra o texto sozinho, e a caixa de fundo não acompanha o
+-- texto: linha que passa da caixa vaza para fora dela. Por isso cada texto é medido
+-- na janela do próprio jogador (core.get_player_window_information) e a caixa é
+-- feita do tamanho dele. Medidas da fonte em negrito com escala 1: 8,15 px por letra
+-- e 19 px por linha para cada unidade de "size" (na captura vale-40, a frase em
+-- size 2 ocupa 16,3 px por letra; no print do professor, em 1360 x 745, a linha
+-- tem 38 px). A largura máxima de linha continua 56 letras na frase e 64 no
+-- retorno; numa janela estreita, a linha fica menor.
+local MAX_FRASE, MAX_RETORNO = 56, 64
 
 local function ulen(txt)
+	-- tira as cores de core.colorize antes de contar as letras
+	txt = txt:gsub("\27%(.-%)", ""):gsub("\27.", "")
 	return #(txt:gsub("[\128-\191]", ""))
 end
 
@@ -178,21 +185,48 @@ local function linhas(txt)
 	return n + 1
 end
 
--- 5% da altura da tela por linha; o retorno começa logo abaixo da caixa
-local function altura_frase() return 5 * math.max(2, linhas(A.frase)) end
-local function topo_retorno() return 0.2 + altura_frase() / 200 + 0.015 end
+-- Tamanho da janela do jogador (px) e escala da fonte. Sem a informação (cliente
+-- antigo ou logo na entrada), supõe 1280 x 720 com escala 1.
+local function janela(player)
+	local w = core.get_player_window_information(player:get_player_name())
+	if w and w.size and w.size.x > 0 and w.size.y > 0 then
+		return w.size.x, w.size.y, w.real_gui_scaling or 1
+	end
+	return 1280, 720, 1
+end
+A.janela = janela
+
+-- Quebra o texto para caber em max_pct da largura da janela (e em no máximo
+-- max_letras por linha) e devolve o texto quebrado, a largura e a altura da caixa
+-- (em % da janela), o número de linhas e o respiro interno em px.
+function A.medir(player, txt, size, max_letras, max_pct)
+	local W, H, g = janela(player)
+	local lp, hp, pad = 8.15 * size * g, 19 * size * g, 28 * g
+	local cabe = floor((W * max_pct / 100 - pad) / lp)
+	local t = quebrar(txt, math.min(max_letras, math.max(14, cabe)))
+	local maior = 0
+	for linha in (t .. "\n"):gmatch("(.-)\n") do
+		maior = math.max(maior, ulen(linha))
+	end
+	local n = linhas(t)
+	local wpct = math.min(max_pct, (maior * lp + pad) / W * 100)
+	local hpct = (n * hp + 14 * g) / H * 100
+	return t, wpct, hpct, n, pad
+end
+
+local FUNDO = "[fill:1x1:0,0:#000000A8"
 
 local function hud_criar(player)
 	local nome = player:get_player_name()
 	if huds[nome] then return huds[nome] end
-	local h = {}
+	local h = {txt = "", alt = 10}
 	h.fundo = player:hud_add({
 		type = "image", position = {x = 0.5, y = 0.2}, alignment = {x = 0, y = 0},
-		scale = {x = -62, y = -altura_frase()}, text = "[fill:1x1:0,0:#000000A8", z_index = 10,
+		scale = {x = 0, y = 0}, text = FUNDO, z_index = 10,
 	})
 	h.frase = player:hud_add({
 		type = "text", position = {x = 0.5, y = 0.2}, alignment = {x = 0, y = 0},
-		text = A.frase, number = 0xFFFFFF, size = {x = 2, y = 2}, style = 1, z_index = 11,
+		text = "", number = 0xFFFFFF, size = {x = 2, y = 2}, style = 1, z_index = 11,
 	})
 	huds[nome] = h
 	return h
@@ -208,24 +242,56 @@ local function hud_apagar(player)
 	huds[nome] = nil
 end
 
+-- Põe na tela de um jogador a frase h.txt, quebrada e com a caixa do tamanho dela
+local function mostrar_frase(player, h)
+	if h.txt == "" then
+		player:hud_change(h.frase, "text", "")
+		player:hud_change(h.fundo, "scale", {x = 0, y = 0})
+		h.alt = 10
+		return
+	end
+	local t, w, alt = A.medir(player, h.txt, 2, MAX_FRASE, 94)
+	h.alt = math.max(alt, 10)
+	player:hud_change(h.frase, "text", t)
+	player:hud_change(h.fundo, "scale", {x = -w, y = -h.alt})
+	h.janela = table.concat({janela(player)}, "x")
+end
+
 local function frase_todos(txt)
-	txt = quebrar(txt, MAX_FRASE)
 	A.frase = txt
 	for _, p in ipairs(core.get_connected_players()) do
 		local h = hud_criar(p)
-		p:hud_change(h.frase, "text", txt)
-		p:hud_change(h.fundo, "scale", {x = -62, y = -altura_frase()})
+		h.txt = txt
+		mostrar_frase(p, h)
 	end
 end
 A.frase_todos = frase_todos
 
 -- Troca a frase de um jogador só (a dos outros continua a da turma)
 function A.frase_de(player, txt)
-	txt = quebrar(txt, MAX_FRASE)
 	local h = hud_criar(player)
-	player:hud_change(h.frase, "text", txt)
-	player:hud_change(h.fundo, "scale", {x = -62, y = -5 * math.max(2, linhas(txt))})
+	h.txt = txt
+	mostrar_frase(player, h)
 end
+
+-- Outras partes da tela (a lista da linha do tempo) se refazem por aqui quando a
+-- janela muda de tamanho
+A.ao_redimensionar = {}
+local passo_janela = 0
+core.register_globalstep(function(dtime)
+	passo_janela = passo_janela + dtime
+	if passo_janela < 1.5 then return end
+	passo_janela = 0
+	for _, p in ipairs(core.get_connected_players()) do
+		local h = huds[p:get_player_name()]
+		local agora = table.concat({janela(p)}, "x")
+		if h and h.janela ~= agora then
+			mostrar_frase(p, h)
+			h.janela = agora
+			for _, f in ipairs(A.ao_redimensionar) do f(p) end
+		end
+	end
+end)
 
 -- O retorno (linha amarela sob a frase) é criado a cada mensagem e some sozinho.
 -- No modo de captura (A.sem_prazo) ele fica até a próxima vista, porque a foto
@@ -244,16 +310,17 @@ local function retorno(player, txt, segundos)
 	retorno_tirar(player, h)
 	retorno_vez[nome] = (retorno_vez[nome] or 0) + 1
 	if txt == "" then return end
-	txt = quebrar(txt, MAX_RETORNO)
-	local _, quebras = txt:gsub("\n", "")
+	local t, w, alt = A.medir(player, txt, 1.5, MAX_RETORNO, 94)
+	local _, _, g = janela(player)
 	-- caixa presa pelo topo, logo abaixo da frase: cresce para baixo com as linhas
+	local topo = 0.2 + h.alt / 200 + 0.012
 	h.fundo2 = player:hud_add({
-		type = "image", position = {x = 0.5, y = topo_retorno()}, alignment = {x = 0, y = 1},
-		scale = {x = -62, y = -(3 + 3.6 * (quebras + 1))}, text = "[fill:1x1:0,0:#000000A8", z_index = 10,
+		type = "image", position = {x = 0.5, y = topo}, alignment = {x = 0, y = 1},
+		scale = {x = -w, y = -alt}, text = FUNDO, z_index = 10,
 	})
 	h.retorno = player:hud_add({
-		type = "text", position = {x = 0.5, y = topo_retorno()}, alignment = {x = 0, y = 1}, offset = {x = 0, y = 12},
-		text = txt, number = 0xFFE36E, size = {x = 1.5, y = 1.5}, style = 1, z_index = 11,
+		type = "text", position = {x = 0.5, y = topo}, alignment = {x = 0, y = 1}, offset = {x = 0, y = floor(7 * g)},
+		text = t, number = 0xFFE36E, size = {x = 1.5, y = 1.5}, style = 1, z_index = 11,
 	})
 	if A.sem_prazo then return end
 	local vez = retorno_vez[nome]
@@ -332,8 +399,11 @@ local function dar_ferramentas(etapa)
 		if etapa == 1 then
 			inv:add_item("main", "vale_paisagem:bandeira_verde " .. BANDEIRAS_POR_COR)
 			inv:add_item("main", "vale_paisagem:bandeira_laranja " .. BANDEIRAS_POR_COR)
-		elseif etapa == A.ROTEIRO or etapa == A.EPOCA then
+		elseif etapa == A.ROTEIRO then
 			inv:add_item("main", "vale_paisagem:luneta")
+		elseif etapa == A.EPOCA then
+			inv:add_item("main", "vale_paisagem:luneta")
+			inv:add_item("main", "vale_paisagem:dicas")
 		end
 	end
 end
@@ -1320,6 +1390,41 @@ local function cmd(nome, def)
 	core.register_chatcommand(nome, def)
 end
 
+-- Voo dos alunos: ligado de saída, para atravessar o vale mais depressa. O professor
+-- desliga com /voo nao (por exemplo, antes da cheia, para ninguém fugir da água
+-- voando). Quem tem o privilégio professor não é afetado.
+A.voo = true
+
+local function aplicar_voo(player)
+	local nome = player:get_player_name()
+	if e_professor(nome) then return end
+	local privs = core.get_player_privs(nome)
+	privs.fly = A.voo or nil
+	privs.fast = A.voo or nil
+	core.set_player_privs(nome, privs)
+end
+
+core.register_on_joinplayer(function(player)
+	aplicar_voo(player)
+end)
+
+cmd("voo", {
+	params = "<sim|nao>",
+	description = "Libera ou proíbe o voo dos alunos (tecla K voa, J corre)",
+	func = function(_, param)
+		param = (param or ""):lower():gsub("ã", "a")
+		if param == "" then
+			return true, "O voo dos alunos está " .. (A.voo and "liberado" or "proibido") .. ". Use /voo sim ou /voo nao."
+		end
+		if param ~= "sim" and param ~= "nao" then return false, "Use /voo sim ou /voo nao." end
+		A.voo = (param == "sim")
+		for _, p in ipairs(core.get_connected_players()) do aplicar_voo(p) end
+		core.chat_send_all(A.voo and "Voo liberado: a tecla K liga e desliga o voo, e a J faz correr."
+			or "O professor desligou o voo.")
+		return true, A.voo and "Voo dos alunos liberado." or "Voo dos alunos proibido."
+	end,
+})
+
 cmd("etapa", {
 	params = "<0|1|5>",
 	description = "Abre um trecho da aula para todos (0 encerra)",
@@ -1501,8 +1606,7 @@ core.register_on_joinplayer(function(player)
 	if A.etapa > 0 then
 		core.after(1, function()
 			if not player:is_player() then return end
-			hud_criar(player)
-			player:hud_change(huds[player:get_player_name()].frase, "text", A.frase)
+			A.frase_de(player, A.frase)
 			local inv = player:get_inventory()
 			if A.etapa == 1 then
 				inv:set_list("main", {})

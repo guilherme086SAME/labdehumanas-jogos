@@ -14,7 +14,9 @@ param(
     [string]$Luanti = "$env:LOCALAPPDATA\Programs\Luanti",
     [int]$LimiteSegundos = 900,
     # linhas trocadas na configuração do cliente, como 'enable_dynamic_shadows = false'
-    [string[]]$Ajustes = @()
+    [string[]]$Ajustes = @(),
+    # pasta do mundo em worlds\ (use uma cópia quando o professor estiver jogando)
+    [string]$Mundo = 'vale-paisagens'
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
@@ -68,8 +70,8 @@ public static class Janela {
 "@
 [Janela]::SetProcessDPIAware() | Out-Null
 
-& (Join-Path $PSScriptRoot 'preparar-mundo.ps1') -Recriar:$Recriar -Luanti $Luanti | Out-Null
-$mundo = Join-Path $Luanti 'worlds\vale-paisagens'
+& (Join-Path $PSScriptRoot 'preparar-mundo.ps1') -Recriar:$Recriar -Luanti $Luanti -Mundo $Mundo | Out-Null
+$mundo = Join-Path $Luanti "worlds\$Mundo"
 New-Item -ItemType Directory -Force $Saida | Out-Null
 
 $conf = Join-Path $env:TEMP 'vale-captura.conf'
@@ -79,6 +81,9 @@ foreach ($aj in $Ajustes) {
     $linhas = @($linhas | Where-Object { ($_ -split '=')[0].Trim() -ne $chave }) + $aj
 }
 $linhas | Set-Content -Encoding ascii $conf
+# largura da janela pedida: a foto só vale quando chega a ela
+$largura = 1600
+foreach ($l in $linhas) { if ($l -match '^\s*screen_w\s*=\s*(\d+)') { $largura = [int]$Matches[1] } }
 Copy-Item $Vistas (Join-Path $mundo 'captura_pedido.txt')
 foreach ($f in 'captura_pronta.txt','captura_feita.txt','captura_fim.txt') {
     Remove-Item (Join-Path $mundo $f) -ErrorAction SilentlyContinue
@@ -106,7 +111,7 @@ try {
         for ($t = 1; $t -le 20; $t++) {
             if ($bmp) { $bmp.Dispose() }
             $bmp = [Janela]::Recortar([Janela]::Capturar($proc.MainWindowHandle))
-            if ($bmp.Width -ge 1600 -and [Janela]::QuebraVertical($bmp) -lt 0) { break }
+            if ($bmp.Width -ge $largura -and [Janela]::QuebraVertical($bmp) -lt 0) { break }
             Start-Sleep -Milliseconds 700
         }
         if ($t -gt 20) { Write-Output "  AVISO: $nome pode ter saído com moldura" }
