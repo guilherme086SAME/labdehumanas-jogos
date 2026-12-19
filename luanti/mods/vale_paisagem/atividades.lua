@@ -1239,7 +1239,7 @@ function A.painel_texto()
 	local function add(s) table.insert(L, s) end
 	local aberta = (A.etapa == A.ROTEIRO) and ("roteiro do mirante, parada " .. tostring(A.parada))
 		or (A.etapa == A.EPOCA) and ("linha do tempo, época " .. tostring(A.epoca))
-		or (A.etapa == A.VILA) and ("onde fica a vila, " .. tostring(A.vila and A.vila.passo)) or A.etapa
+		or (A.etapa == A.VILA) and ("onde fundar a vila, " .. tostring(A.vila and A.vila.passo)) or A.etapa
 	add("Etapa aberta: " .. aberta .. "   Série: " .. (A.serie == "em" and "EM" or "6º ano"))
 	add("")
 	add("BANDEIRAS (certas / erradas)")

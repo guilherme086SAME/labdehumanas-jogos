@@ -1,4 +1,4 @@
-# Onde fica a vila? (P-6.3-L3) · página de design
+# Onde fundar a vila? (P-6.3-L3) · página de design
 
 Situação (19/12/2026): **aprovada pelo professor, com as decisões da seção 7; versões curta e completa
 construídas, esperando a aprovação das capturas** (seção 8). Sem data-alvo; vem antes da P-E6-L5.

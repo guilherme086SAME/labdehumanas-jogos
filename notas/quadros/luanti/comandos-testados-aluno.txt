@@ -1,0 +1,33 @@
+﻿# Menu do aluno, fatia 1 (19/12/2026). Computador 1360 x 745 (vistas-aluno.txt) e celular deitado 960 x 450 (vistas-aluno-celular.txt).
+# As capturas são de antes da troca do nome da L3 para "Onde fundar a vila?" (só texto).
+[vale-70-aluno-comeco] /teste_como sim -> ok: Janela Como jogar ligada.
+[vale-70-aluno-comeco] /zerar_atividades -> ok: A lista das atividades já feitas foi apagada. O menu do aluno volta ao começo.
+[vale-70-aluno-comeco] /teste_atividades -> ok: Menu do aluno aberto com 1 cartão.
+[vale-71-aluno-roteiro] /teste_fechar -> ok: Janelas fechadas.
+[vale-71-aluno-roteiro] /teste_atividades feitas 1 -> ok: Atividades feitas: 1
+[vale-71-aluno-roteiro] /parada 1 -> ok: Parada 1 de 3 (primeiro plano): todos no mirante, com a luneta.
+[vale-71-aluno-roteiro] /teste_fechar -> ok: Janelas fechadas.
+[vale-71-aluno-roteiro] /teste_atividades -> ok: Menu do aluno aberto com 3 cartões.
+[vale-72-aluno-vila] /teste_fechar -> ok: Janelas fechadas.
+[vale-72-aluno-vila] /teste_atividades feitas 1,10,20 -> ok: Atividades feitas: 1,10,20
+[vale-72-aluno-vila] /vila_nova -> ok: Onde fica a vila? Passo: a casa. Todos no mirante do vale de antes da vila.
+[vale-72-aluno-vila] /teste_fechar -> ok: Janelas fechadas.
+[vale-72-aluno-vila] /teste_vila_peca casa terraco -> ok: peça posta
+[vale-72-aluno-vila] /teste_atividades -> ok: Menu do aluno aberto com 5 cartões.
+[vale-73-aluno-vila-em] /teste_fechar -> ok: Janelas fechadas.
+[vale-73-aluno-vila-em] /serie em -> ok: Textos de EM.
+[vale-73-aluno-vila-em] /teste_atividades -> ok: Menu do aluno aberto com 5 cartões.
+[vale-74-aluno-barra] /teste_fechar -> ok: Janelas fechadas.
+[vale-74-aluno-barra] /serie 6 -> ok: Textos de 6º ano.
+[vale-75-celular-roteiro] /teste_como sim -> ok: Janela Como jogar ligada.
+[vale-75-celular-roteiro] /zerar_atividades -> ok: A lista das atividades já feitas foi apagada. O menu do aluno volta ao começo.
+[vale-75-celular-roteiro] /teste_atividades feitas 1 -> ok: Atividades feitas: 1
+[vale-75-celular-roteiro] /parada 1 -> ok: Parada 1 de 3 (primeiro plano): todos no mirante, com a luneta.
+[vale-75-celular-roteiro] /teste_fechar -> ok: Janelas fechadas.
+[vale-75-celular-roteiro] /teste_atividades -> ok: Menu do aluno aberto com 3 cartões.
+[vale-76-celular-vila] /teste_fechar -> ok: Janelas fechadas.
+[vale-76-celular-vila] /teste_atividades feitas 1,10,20 -> ok: Atividades feitas: 1,10,20
+[vale-76-celular-vila] /vila_nova -> ok: Onde fica a vila? Passo: a casa. Todos no mirante do vale de antes da vila.
+[vale-76-celular-vila] /teste_fechar -> ok: Janelas fechadas.
+[vale-76-celular-vila] /teste_vila_peca casa terraco -> ok: peça posta
+[vale-76-celular-vila] /teste_atividades -> ok: Menu do aluno aberto com 5 cartões.

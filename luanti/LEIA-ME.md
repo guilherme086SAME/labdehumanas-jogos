@@ -96,7 +96,7 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/parada fim` | Mostra a conclusão do caderno para o roteiro. |
 | `/epoca 1`, `/epoca 2`, `/epoca 3`, `/epoca 4` | Linha do tempo (P-6.2-L2): leva todos ao mirante do vale em 1890, 1925, 1975 ou hoje, com a luneta. |
 | `/epoca fim` | Abre a pergunta final sobre o tempo do rio e o da cidade; quem responde vê a conclusão do caderno. |
-| `/vila_nova` | Onde fica a vila? (P-6.3-L3): leva todos ao mirante do vale de antes da vila e entrega a casa. |
+| `/vila_nova` | Onde fundar a vila? (P-6.3-L3): leva todos ao mirante do vale de antes da vila e entrega a casa. |
 | `/vila_nova estrada`, `/vila_nova roca` | Entrega o trecho de estrada ou a roça (versão completa). |
 | `/chuva_forte` | Chove forte no vale de antes da vila: o rio sobe 3 m, a encosta desliza e a água fica barrenta (cerca de 25 s). |
 | `/parar` | A água da chuva forte baixa e clareia; as casas, a estrada, as roças e o deslizamento ficam. |
@@ -105,11 +105,12 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
 | `/aula` | Menu do professor: um cartão por atividade com os passos em fila (verde = aberto, amarelo = próximo), os botões da turma e a atividade aberta. Cada botão roda um comando desta tabela e explica o que faz ao passar o mouse. |
 | `/ajuda` | (qualquer jogador) Abre de novo a janela "Como jogar" da atividade aberta. |
+| `/zerar_atividades` | Apaga a lista das atividades já feitas neste mundo; o menu do aluno volta ao começo. Use ao começar com outro aluno no mesmo mundo. `/restaurar` não apaga essa lista. |
 
 `/teste_bandeira <nº ou NOME do marco|fora> <cor>`, `/teste_marcos`, `/teste_voto`, `/teste_tempo v|c|i`,
 `/teste_vila` (vagas de cada terreno e medida das duas estradas), `/teste_vila_peca <tipo> <terreno>`,
 `/teste_vila_povoar <tipo> <terreno> <n>`, `/teste_vila_resposta <a-d>`, `/teste_lista` (confere se cada item da lista de cada época existe na cópia do vale), `/teste_planos` (o que a
-luneta reconhece em cada plano, visto do mirante), `/teste_dicas`, `/teste_como sim|nao`, `/teste_fechar`, `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
+luneta reconhece em cada plano, visto do mirante), `/teste_dicas`, `/teste_como sim|nao`, `/teste_fechar`, `/teste_atividades [feitas 1,10,20]` (abre o menu do aluno ou troca a lista das já feitas), `/teste_luneta x,y,z` (com `y` = `?`, acha o chão) e `/teste_zoom` existem só
 para o script de captura conferir as atividades sem alunos. Os testes do pacote do caderno estão em `testes.lua`:
 
 | Comando | O que faz |
@@ -193,7 +194,7 @@ Ao montar as épocas, o Mineclonia mostra no chat de quem joga sozinho o erro "M
 events": são os avisos de redstone das dezenas de milhares de blocos trocados de uma vez. Ele só apaga eventos
 pendentes (o vale não tem redstone) e aparece uma vez, na criação do mundo.
 
-### Onde fica a vila? (P-6.3-L3)
+### Onde fundar a vila? (P-6.3-L3)
 
 O vale de antes da vila é mais uma cópia, em x = 5000, igual ao vale de 1890: mata fechada, a trilha de terra
 que desce do mirante, o rio e o relevo do vale da aula, sem vila, estrada nem ponte. Nela há quatro terrenos abertos na mata, cada um com uma torre e o nome
@@ -254,6 +255,20 @@ alaga); a vila, no patamar 5 m acima do rio, fica seca. Cada aluno recebe a fras
 
 O chat mostra só a contagem. `/baixar` devolve tudo ao que era.
 
+### Minhas atividades (o menu do aluno)
+
+O aluno tem na barra um mapa, depois do livro de dicas. Um clique (no celular, um toque) abre a janela "Minhas
+atividades", no desenho do `/aula`: um cartão por atividade, com ícone, cor, número da aula e uma frase escrita para
+ele. Aparecem só as atividades que ele já fez ("Você já fez esta atividade." e a conclusão), a aberta agora, com a
+palavra AGORA (ABERTA no EM) e as caixas da lista à direita, e a próxima ("Ainda não aberta"). As futuras não
+aparecem. Os botões são "Como jogar", "Dicas" e "Fechar"; nenhum mexe na aula. Quando os cartões não cabem, a
+janela rola e começa no cartão aberto.
+
+O mundo guarda só a lista das atividades que o professor já abriu, sem nome. Como as aulas são particulares, essa
+lista é a do aluno daquele mundo; `/zerar_atividades` apaga. O professor não recebe o mapa, a não ser jogando
+sozinho ou com `/teste_como sim`, para conferir o que o aluno vê. Página de design:
+`notas/design/luanti-menu-aluno.md`.
+
 ### Nenhum nome guardado
 
 O painel só tem números da turma (decisão do professor: os alunos são menores e a aula é transmitida). A marca
@@ -304,7 +319,9 @@ roteiro. Logo depois da cheia grande, o Luanti ainda está redesenhando uns 50 m
 uma moldura da imagem anterior; por isso o `vistas-roteiro.txt` faz o roteiro antes da cheia e espera 75 s para
 o painel. A lista da linha do tempo com as dicas e o `/voo` estão em `comandos-testados-lista.txt` (fotos
 `vale-35` a `vale-39`, feitas na janela de 1360 × 745 do professor). O menu `/aula`, a janela "Como jogar" e as
-listas e dicas das outras atividades estão em `comandos-testados-guia.txt` (fotos `vale-42` a `vale-47`).
+listas e dicas das outras atividades estão em `comandos-testados-guia.txt` (fotos `vale-42` a `vale-47`). O menu
+do aluno está em `comandos-testados-aluno.txt` (fotos `vale-70` a `vale-74` em 1360 × 745 e `vale-75` e `vale-76`
+em 960 × 450, um celular deitado; vistas em `vistas-aluno.txt` e `vistas-aluno-celular.txt`).
 No fim, o mod desliga o servidor normalmente, para devolver o que as atividades mudaram no mapa.
 
 Com o jogo aberto no mundo `vale-paisagens`, o script não consegue abrir o mesmo mundo (o mapa fica travado).
@@ -347,6 +364,8 @@ para fora dela.
   forte, a pergunta final e os testes `/teste_vila*`.
 - `mods/vale_paisagem/guia.lua`: a lista à direita, o livro de dicas e a janela "Como jogar" de todas as
   atividades, o menu `/aula` e os testes `/teste_planos`, `/teste_dicas`, `/teste_como` e `/teste_fechar`.
+- `mods/vale_paisagem/menu_aluno.lua`: o mapa "Minhas atividades" na barra do aluno, a janela com os cartões,
+  a lista das atividades já feitas, `/zerar_atividades` e `/teste_atividades`.
 - `mods/vale_paisagem/testes.lua`: comandos dos quatro testes do pacote do caderno.
 - `mods/vale_paisagem/captura.lua`: modo de captura, só liga quando o script pede.
 - `ferramentas/`: scripts de preparo e captura, configurações de teste e arquivos de vistas.

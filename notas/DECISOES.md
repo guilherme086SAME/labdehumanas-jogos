@@ -195,3 +195,16 @@ Formato: data · decisão · por quê.
   aberta e a próxima; o progresso fica só durante a aula (guardar por aluno se decide com a etapa B); a fatia 1
   entra depois da aprovação das capturas da L3 e antes da L5. Página de design em
   `notas/design/luanti-menu-aluno.md`, esperando aprovação.
+- 19/12/2026 · **Capturas da L3 e página do menu do aluno aprovadas.** O professor aprovou as capturas `vale-50` a
+  `vale-67` e a página `luanti-menu-aluno.md` e liberou a fatia 1 do menu.
+- 19/12/2026 · **As aulas são particulares, não de turma.** O texto ao aluno diz "você" ("Você já fez esta
+  atividade."), nunca "a turma" ou "os colegas". O mundo guarda as atividades já feitas daquele aluno;
+  `/zerar_atividades` apaga a lista para começar com outro. Textos antigos para o professor (por exemplo, "números
+  da turma" no `/painel`) se corrigem quando o arquivo for mexido.
+- 19/12/2026 · **Menu do aluno, fatia 1 construída, esperando aprovação das capturas.** Mapa "Minhas atividades" na
+  barra, janela de cartões no desenho do `/aula`, `/zerar_atividades` e `/teste_atividades`. Capturas `vale-70` a
+  `vale-76` (computador e celular deitado).
+- 19/12/2026 · **L3 passa a se chamar "Onde fundar a vila?"** (antes "Onde fica a vila?"). O aluno escolhe onde
+  fundar a vila, então o título diz isso. Mudou no jogo (cartão do `/aula`, menu do aluno, "Como jogar", lista,
+  avisos) e nas notas. O arquivo da página de design manteve o nome `luanti-onde-fica-a-vila.md`, para não quebrar
+  os links, e o texto do pacote do caderno não muda (decisão de 19/12/2026).

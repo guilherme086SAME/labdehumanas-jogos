@@ -1,4 +1,4 @@
--- Onde fica a vila? (P-6.3-L3). Página de design: notas/design/luanti-onde-fica-a-vila.md
+-- Onde fundar a vila? (P-6.3-L3). Página de design: notas/design/luanti-onde-fica-a-vila.md
 --
 -- Uma quinta cópia do vale (x = 5000) mostra o vale de antes da vila: mata fechada,
 -- a trilha e quatro terrenos abertos, cada um com uma torre de marco: VÁRZEA,
@@ -408,7 +408,7 @@ local TX = {
 		roca_encosta = "A enxurrada levou a terra da sua roça para o rio.\nVeja a água barrenta rio abaixo.",
 		estrada_rio = "A estrada da beira do rio ficou debaixo d'água:\nninguém entra nem sai da vila.",
 		estrada_encosta = "A estrada da meia encosta ficou seca. Mas é %d m mais longa\ne sobe e desce o morro: %d m de subida no caminho.",
-		nada = "Você não construiu nada desta vez.\nOlhe o que aconteceu com as peças dos colegas.",
+		nada = "Você não construiu nada desta vez.\nOlhe o que aconteceu com as outras peças.",
 	},
 	em = {
 		casa = "Escolha o terreno da sua casa: várzea, encosta ou terraço.\nVá até ele e clique no chão.",
@@ -882,7 +882,7 @@ end
 
 function A.chuva_forte()
 	if A.etapa ~= A.VILA then
-		return false, "A chuva forte é da atividade Onde fica a vila? Abra com /vila_nova."
+		return false, "A chuva forte é da atividade Onde fundar a vila? Abra com /vila_nova."
 	end
 	if S.fase == 1 then return false, "Já está chovendo." end
 	if S.fase == 2 then return false, "A chuva já caiu. Use /parar para baixar a água, ou /restaurar." end
@@ -1062,7 +1062,7 @@ function A.abrir_vila(qual)
 	end
 	A.guia_todos()
 	local pede = {casa = "a casa", estrada = "o trecho de estrada", roca = "a roça"}
-	return true, ("Onde fica a vila? Passo: %s.%s"):format(pede[qual], nova and " Todos no mirante do vale de antes da vila." or "")
+	return true, ("Onde fundar a vila? Passo: %s.%s"):format(pede[qual], nova and " Todos no mirante do vale de antes da vila." or "")
 end
 
 -- Quem sai da atividade (outra etapa, /etapa 0, /restaurar) leva a chuva junto
@@ -1100,7 +1100,7 @@ A.guias = A.guias or {}
 A.guias[A.VILA] = {
 	lista = function(player)
 		local meu = S.meu[player:get_player_name()] or {}
-		local L = {"Onde fica a vila?"}
+		local L = {"Onde fundar a vila?"}
 		local depois = S.fase == 2 or S.passo == "baixou" or S.passo == "fim"
 		local function linha_peca(tipo, rotulo, onde)
 			if not onde then return falta(rotulo) end
@@ -1144,7 +1144,7 @@ A.guias[A.VILA] = {
 	end,
 	como = {
 		["6"] = {
-			titulo = "Onde fica a vila?",
+			titulo = "Onde fundar a vila?",
 			fazer = "O vale ainda não tem vila. Você vai escolher onde construir: primeiro a sua casa, depois "
 				.. "um pedaço de estrada e uma roça. No fim, vem uma chuva muito forte.",
 			exemplo = "Ande até o terreno da VÁRZEA, da ENCOSTA ou do TERRAÇO e clique no chão: a sua casa aparece ali.",
@@ -1155,9 +1155,9 @@ A.guias[A.VILA] = {
 				.. "com cada peça.",
 		},
 		em = {
-			titulo = "Onde fica a vila?",
+			titulo = "Onde fundar a vila?",
 			fazer = "O vale ainda não foi ocupado. Escolha onde construir a sua casa, por onde passa a via e "
-				.. "onde fica a roça. Depois, uma chuva intensa testa as escolhas da turma.",
+				.. "onde fica a roça. Depois, uma chuva intensa testa as suas escolhas.",
 			exemplo = "Vá até a VÁRZEA, a ENCOSTA ou o TERRAÇO e clique no chão para construir a casa.",
 			teclas = "Peça da vez na tecla 1. W, A, S, D movimentam; K voa. Clique no chão do terreno "
 				.. "(no celular, toque). Os nomes amarelos indicam os terrenos.",
@@ -1204,7 +1204,7 @@ end
 ----------------------------------------------------------------------
 core.register_chatcommand("vila_nova", {
 	params = "[estrada|roca|fim]",
-	description = "Onde fica a vila? Sem parâmetro: a casa; depois estrada, roça e a pergunta final",
+	description = "Onde fundar a vila? Sem parâmetro: a casa; depois estrada, roça e a pergunta final",
 	privs = {professor = true},
 	func = function(_, param) return A.abrir_vila(param) end,
 })
