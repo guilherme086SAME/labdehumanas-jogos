@@ -47,7 +47,7 @@ local T = {
 		e1 = "Ande até cada marco do vale e finque uma bandeira.\nVerde: a natureza fez. Laranja: as pessoas fizeram.",
 		chegou = "Marco %s. Olhe em volta: a natureza fez ou as pessoas fizeram?\nEscolha a cor (tecla 1 ou 2) e clique.",
 		ja_fincou = "Você já fincou sua bandeira no marco %s.\nOs nomes amarelos na tela mostram os marcos que faltam.",
-		longe = "Aqui não tem marco. Ande até uma das torres com placa\n(os nomes amarelos na tela mostram onde ficam).",
+		longe = "Aqui não tem marco. Ande até uma das bases de pedra com placa\n(os nomes amarelos na tela mostram onde ficam).",
 		todos = "Você passou por todos os marcos!",
 		e1_vila = "Olhe em volta.\nO que predomina aqui?",
 		e5 = "Fique na ponte.\nO rio vai subir: preste atenção ao aviso.",
@@ -77,15 +77,20 @@ local T = {
 		voto_vila_m = "Daqui quase não se vê a mata nem o rio. Quase tudo em volta\nfoi feito pelas pessoas: predominam elementos culturais.",
 		fecho_vila = "As duas são paisagens. Mudou o que predomina,\nporque mudou o lugar de onde você olha.",
 		-- roteiro do mirante (P-6.1-L1)
-		p1 = "Parada 1 de 3 · Primeiro plano\nMire com a luneta no que está mais perto de você e clique.",
-		p2 = "Parada 2 de 3 · Segundo plano\nMire no que está a uma distância intermediária e clique.",
-		p3 = "Parada 3 de 3 · Plano de fundo\nOlhe de perto com a luneta, mire no que está mais longe e clique.",
+		p1 = "Parada 1 de 2 · Do mirante\nCom a luneta, clique em algo perto, depois no meio, depois longe.",
+		p2 = "Parada 2 de 2 · Do outro lado do vale\nDe novo: perto, no meio e longe. Onde ficou o mirante?",
 		-- conclusão do P-6.1-L1, nas palavras do caderno
 		pfim = "Do mirante, a paisagem se divide em primeiro plano,\n"
 			.. "segundo plano e plano de fundo; de perto, descubro que\n"
 			.. "quase tudo nela mistura natureza e trabalho humano.",
-		no_plano = "%s: %d m de você. Fica %s.\n%s",
-		fora_plano = "%s: %d m de você. Fica %s.\nNesta parada, procure algo %s.",
+		plano_ok = "%s: %d m de você. Fica %s.\n%s",
+		plano_igual = "%s: %d m de você, quase tão perto quanto %s (%d m).\nOs dois ficam no mesmo plano. Procure algo mais longe.",
+		plano_troca = "%s: %d m de você, mais perto que %s (%d m).\nAgora ele fica %s. Procure algo mais longe.",
+		plano_feito = "Quanto mais longe de você, mais ao fundo: %s perto, %s no meio, %s longe.",
+		plano_depois = "%s: %d m de você. Esta parada já está completa.",
+		ponte_volta = "%s: do mirante, estava a %d m de você; daqui, está a %d m.\n"
+			.. "E o mirante, de onde você olhou antes, agora está a %d m.\n"
+			.. "O que está no fundo para uma pessoa pode estar no primeiro plano para outra.",
 		luneta_on = "Luneta: agora você vê de perto.\nClique de novo com o botão direito para voltar.",
 		sem_roteiro = "A luneta só vale no roteiro do mirante.",
 	},
@@ -93,7 +98,7 @@ local T = {
 		e1 = "Percorra os marcos do vale e classifique cada elemento.\nVerde: natural. Laranja: cultural (humanizado).",
 		chegou = "Marco %s. O elemento é natural ou cultural?\nEscolha a cor (tecla 1 ou 2) e clique.",
 		ja_fincou = "Você já classificou o marco %s.\nOs nomes amarelos na tela indicam os marcos restantes.",
-		longe = "Não há marco aqui. Vá até uma das torres com placa\n(os nomes amarelos na tela indicam onde ficam).",
+		longe = "Não há marco aqui. Vá até uma das bases de pedra com placa\n(os nomes amarelos na tela indicam onde ficam).",
 		todos = "Você classificou todos os marcos.",
 		e1_vila = "Observe a paisagem da rua.\nQue elementos predominam?",
 		e5 = "Fique na ponte.\nO rio vai subir: atenção ao aviso.",
@@ -121,11 +126,16 @@ local T = {
 		voto_vila_n = "Casas, rua, cercas e horta são elementos culturais.\nAqui a paisagem é cultural ou humanizada.",
 		voto_vila_m = "Os elementos naturais quase não aparecem deste ponto.\nPredominam os culturais: paisagem cultural ou humanizada.",
 		fecho_vila = "A paisagem é o que se percebe a partir de um ponto de observação:\nmudou o ponto, mudou o que predomina.",
-		p1 = "Parada 1 de 3 · Primeiro plano\nMarque um elemento próximo do ponto de observação.",
-		p2 = "Parada 2 de 3 · Segundo plano\nMarque um elemento a distância intermediária.",
-		p3 = "Parada 3 de 3 · Plano de fundo\nAproxime a vista com a luneta e marque um elemento distante.",
-		no_plano = "%s: %d m do ponto de observação. Fica %s.\n%s",
-		fora_plano = "%s: %d m do ponto de observação. Fica %s.\nNesta parada, marque um elemento %s.",
+		p1 = "Parada 1 de 2 · Do mirante\nMarque um elemento próximo, um intermediário e um distante.",
+		p2 = "Parada 2 de 2 · Do outro lado do vale\nOutro ponto de observação: marque de novo os três planos.",
+		plano_ok = "%s: %d m do ponto de observação. Fica %s.\n%s",
+		plano_igual = "%s: %d m, distância próxima à de %s (%d m): mesmo plano.\nMarque um elemento mais distante.",
+		plano_troca = "%s: %d m, mais próximo que %s (%d m).\nPassa a ser o elemento %s. Marque um mais distante.",
+		plano_feito = "Planos pela distância relativa: %s (primeiro), %s (segundo), %s (fundo).",
+		plano_depois = "%s: %d m do ponto de observação. Parada concluída.",
+		ponte_volta = "%s: a %d m do mirante; a %d m daqui.\n"
+			.. "O próprio mirante agora está a %d m, no plano de fundo.\n"
+			.. "O plano depende do ponto de vista.",
 		luneta_on = "Luneta: vista aproximada.\nClique de novo com o botão direito para voltar.",
 	},
 }
@@ -361,6 +371,18 @@ local LUGARES = {
 		local dz = (floor((i - 1) / 5) % 3 - 1)
 		return {x = P.x + dx, y = P.y + 0.5, z = P.z + dz}, 0
 	end,
+	-- a clareira, na encosta oeste: o outro ponto alto de onde se vê o vale inteiro
+	clareira = function(i)
+		local x = -86 + ((i - 1) % 3) * 1.5
+		local z = -12 + (floor((i - 1) / 3) % 3 - 1) * 1.5
+		local y = 60
+		while y > 0 do
+			local d = core.registered_nodes[core.get_node({x = x, y = y, z = z}).name]
+			if d and d.walkable and not (d.groups and d.groups.leaves) then break end
+			y = y - 1
+		end
+		return {x = x, y = y + 1, z = z}, 3 * math.pi / 2
+	end,
 	vila = function(i)
 		local dx = ((i - 1) % 2) * 1.5
 		local dz = floor((i - 1) / 2) % 8 * 1.5
@@ -472,8 +494,8 @@ local E = {
 		"Criação de animais (pecuária): elemento cultural."},
 	clareira = {"c", "Clareira", "Clareira: as pessoas cortaram a mata. Veja os tocos.",
 		"Clareira: desmatamento, modificação feita pela sociedade."},
-	marco = {"c", "Torre do marco", "Torre do marco: as pessoas construíram para a atividade das bandeiras.",
-		"Torre de marcação: elemento cultural."},
+	marco = {"c", "Base do marco", "Base do marco: as pessoas fizeram para a atividade das bandeiras.\n"
+		.. "Julgue o lugar em volta dela.", "Base de marcação: elemento cultural."},
 }
 A.ELEMENTOS = E
 
@@ -497,7 +519,7 @@ function A.classificar(pos, nome)
 	local extra = V.zona_extra(x, z)
 	local P = ponte()
 	if A.e_bandeira(pos) then return "bandeira" end
-	-- torres dos marcos do trecho 1 (base de 5 x 5 m)
+	-- bases dos marcos do trecho 1 (5 x 5 m)
 	for _, m in ipairs(V.MARCOS or {}) do
 		if m.y and abs(x - m.x) <= 2 and abs(z - m.z) <= 2 and pos.y > m.y then return "marco" end
 	end
@@ -852,26 +874,25 @@ end
 ----------------------------------------------------------------------
 -- Roteiro do mirante (P-6.1-L1): os planos pela distância de quem observa
 ----------------------------------------------------------------------
--- Limites usados neste vale, medidos do mirante (/teste_medir, 18/12/2026):
--- pasto a 9 m e lavoura a 35-90 m; rio e ponte a ~100 m, vila e capela a ~150 m;
--- clareira e pinheiral a ~210 m, alto da encosta oeste a 258 m. Perto de um
--- limite (10 m para cada lado) valem os dois planos.
-A.PLANOS = {60, 180}
-local FOLGA = 10
+-- Sem limites fixos em metros. Em cada parada (mirante e ponte) o aluno marca
+-- três coisas, cada uma mais longe que a anterior: primeiro plano, segundo plano
+-- e plano de fundo. "Mais longe" quer dizer ao menos 20% e 20 m a mais; menos
+-- que isso é o mesmo plano.
 local NOME_PLANO = {"no primeiro plano", "no segundo plano", "no plano de fundo"}
 A.NOME_PLANO = NOME_PLANO
 A.parada = nil
+A.planos_feitos = {} -- [nome][parada] = {{chave, d, pos}, ...}
 
--- Devolve os planos aceitos para a distância d (um ou dois) e a frase
-local function planos_de(d)
-	local l1, l2 = A.PLANOS[1], A.PLANOS[2]
-	if abs(d - l1) <= FOLGA then return {1, 2}, "entre o primeiro e o segundo plano" end
-	if abs(d - l2) <= FOLGA then return {2, 3}, "entre o segundo plano e o plano de fundo" end
-	if d < l1 then return {1}, NOME_PLANO[1] end
-	if d < l2 then return {2}, NOME_PLANO[2] end
-	return {3}, NOME_PLANO[3]
+local function bem_mais_longe(d, antes)
+	return d >= antes * 1.2 and d - antes >= 20
 end
-A.planos_de = planos_de
+A.bem_mais_longe = bem_mais_longe
+function A.nome_elemento(chave) return E[chave] and E[chave][2] or chave end
+-- o nome no meio da frase, com inicial minúscula
+local function nome_min(chave)
+	local n = A.nome_elemento(chave)
+	return n:sub(1, 1):lower() .. n:sub(2)
+end
 
 local zoom = {}
 function A.zoom_desligar(player)
@@ -915,32 +936,63 @@ function A.luneta(player, pos, nome_no)
 	end
 	local olho = vector.offset(player:get_pos(), 0, player:get_properties().eye_height or 1.5, 0)
 	local d = floor(vector.distance(olho, pos) + 0.5)
-	local aceitos, onde = planos_de(d)
 	local explic = (A.serie == "em") and e[4] or e[3]
 	local alvo = tonumber(A.parada)
 	if not alvo then
-		-- depois da última parada a luneta ainda mostra o plano, sem contar
-		retorno(player, tx("no_plano"):format(e[2], d, onde, explic), 9)
+		-- depois da última parada a luneta ainda mede, sem contar
+		retorno(player, tx("plano_depois"):format(e[2], d), 9)
 		return true, chave, d
 	end
+	local nome = player:get_player_name()
+	A.planos_feitos[nome] = A.planos_feitos[nome] or {}
+	local s = A.planos_feitos[nome][alvo] or {}
+	A.planos_feitos[nome][alvo] = s
 	local num = A.num.planos[alvo] or {0, 0, 0, 0}
 	A.num.planos[alvo] = num
-	local no_plano = false
-	for _, k in ipairs(aceitos) do
-		if k == alvo then no_plano = true end
+	local k = #s + 1
+	if k > 3 then
+		retorno(player, tx("plano_depois"):format(e[2], d), 9)
+		return true, chave, d
 	end
-	if no_plano then
+	local novo = {chave, d, vector.copy(pos)}
+	local antes = s[k - 1]
+	local aceito = false
+	local msg
+	if not antes or bem_mais_longe(d, antes[2]) then
+		s[k] = novo
+		aceito = true
 		num[1] = num[1] + 1
 		if e[1] == "n" then num[3] = num[3] + 1 else num[4] = num[4] + 1 end
-		local lista = A.marcar_plano and A.marcar_plano(player, alvo, chave)
-		retorno(player, tx("no_plano"):format(e[2], d, onde, explic) .. (lista and ("\n" .. lista) or ""), 9)
+		msg = tx("plano_ok"):format(e[2], d, NOME_PLANO[k], explic)
+	elseif d < antes[2] and (k == 2 or bem_mais_longe(d, s[k - 2][2])) then
+		-- mais perto que o anterior: troca o anterior (o aluno se corrige sozinho)
+		s[k - 1] = novo
+		num[2] = num[2] + 1
+		msg = tx("plano_troca"):format(e[2], d, nome_min(antes[1]), antes[2], NOME_PLANO[k - 1])
 	else
 		num[2] = num[2] + 1
-		retorno(player, tx("fora_plano"):format(e[2], d, onde, NOME_PLANO[alvo]), 9)
+		local perto = (d < antes[2] and s[k - 2]) or antes
+		msg = tx("plano_igual"):format(e[2], d, nome_min(perto[1]), perto[2])
 	end
+	if #s == 3 and aceito then
+		msg = msg .. "\n" .. tx("plano_feito"):format(nome_min(s[1][1]), nome_min(s[2][1]), nome_min(s[3][1]))
+		local m = alvo == 2 and A.planos_feitos[nome][1]
+		if m and #m == 3 then
+			local function dist(p) return floor(vector.distance(olho, p) + 0.5) end
+			local mir = {x = V.MIRANTE.x, y = V.MIRANTE.y or 0, z = V.MIRANTE.z}
+			msg = tx("ponte_volta"):format(A.nome_elemento(m[3][1]), m[3][2], dist(m[3][3]), dist(mir))
+			num.completos = (num.completos or 0) + 1
+		elseif alvo == 1 then
+			num.completos = (num.completos or 0) + 1
+		end
+		retorno(player, msg, 14)
+	else
+		retorno(player, msg, 9)
+	end
+	if A.guia_atualizar then A.guia_atualizar(player) end
 	log(("luneta na parada %d em %s: %s a %d m (%s)"):format(alvo, core.pos_to_string(pos), chave, d,
-		no_plano and "no plano" or "fora"))
-	return true, chave, d, no_plano
+		aceito and ("plano " .. k) or "recusado"))
+	return true, chave, d, aceito
 end
 
 core.register_craftitem("vale_paisagem:luneta", {
@@ -966,20 +1018,23 @@ core.register_craftitem("vale_paisagem:luneta", {
 	on_drop = function(itemstack) return itemstack end,
 })
 
--- Para onde a turma olha em cada parada: sempre para oeste, cada vez mais longe
-local INCLINACAO = {0.6, 0.25, 0.05}
+-- Onde fica cada parada: o mirante olha para oeste; a clareira, do outro lado, para leste.
+-- (A ponte foi testada e não serve: no fundo do vale a mata ciliar fecha a vista.)
+local LUGAR_PARADA = {"mirante", "clareira"}
+local OLHAR = {math.pi / 2, 3 * math.pi / 2}
+local INCLINACAO = {0.3, 0.12}
 
 function A.abrir_parada(qual)
 	local n = tonumber(qual)
-	if not (n == 1 or n == 2 or n == 3 or qual == "fim") then
-		return false, "Use /parada 1, /parada 2, /parada 3 ou /parada fim."
+	if not (n == 1 or n == 2 or qual == "fim") then
+		return false, "Use /parada 1 (mirante), /parada 2 (clareira) ou /parada fim."
 	end
 	if A.etapa ~= A.ROTEIRO then
 		local tiradas = A.tirar_bandeiras(A.ROTEIRO)
 		if tiradas > 0 then log(("roteiro: %d bandeiras do trecho anterior tiradas"):format(tiradas)) end
 		A.etapa = A.ROTEIRO
 		A.pergunta = nil
-		if A.guia_zerar_planos then A.guia_zerar_planos() end
+		A.planos_feitos = {}
 		dar_ferramentas(A.ROTEIRO)
 	end
 	A.parada = n or "fim"
@@ -988,11 +1043,14 @@ function A.abrir_parada(qual)
 		A.guias_apagar(p)
 	end
 	if n then
-		levar_todos("mirante")
-		for _, p in ipairs(core.get_connected_players()) do p:set_look_vertical(INCLINACAO[n]) end
+		levar_todos(LUGAR_PARADA[n])
+		for _, p in ipairs(core.get_connected_players()) do
+			p:set_look_horizontal(OLHAR[n])
+			p:set_look_vertical(INCLINACAO[n])
+		end
 		frase_todos(tx("p" .. n))
 		for _, p in ipairs(core.get_connected_players()) do retorno(p, "") end
-		return true, ("Parada %d de 3 (%s): todos no mirante, com a luneta."):format(n, NOME_PLANO[n]:sub(4))
+		return true, ("Parada %d de 2: todos %s, com a luneta."):format(n, n == 1 and "no mirante" or "na clareira")
 	end
 	frase_todos(tx("pfim"))
 	for _, p in ipairs(core.get_connected_players()) do retorno(p, "") end
@@ -1279,13 +1337,14 @@ function A.painel_texto()
 	end
 	if not algum then add("  nenhuma pergunta feita") end
 	add("")
-	add("ROTEIRO DO MIRANTE (no plano / fora; no plano: naturais / culturais)")
+	add("OS PLANOS (marcados / mesmo plano ou trocados; marcados: naturais / culturais; completos)")
 	local algum_plano = false
-	for k = 1, 3 do
+	for k = 1, 2 do
 		local v = A.num.planos[k]
 		if v then
 			algum_plano = true
-			add(("  parada %d, %s: %d / %d; %d / %d"):format(k, A.NOME_PLANO[k]:sub(4), v[1], v[2], v[3], v[4]))
+			add(("  parada %d, %s: %d / %d; %d / %d; %d"):format(k, k == 1 and "mirante" or "clareira",
+				v[1], v[2], v[3], v[4], v.completos or 0))
 		end
 	end
 	if not algum_plano then add("  nenhuma parada feita") end
@@ -1565,7 +1624,7 @@ cmd("teste_bandeira", {
 	description = "Teste: bandeira num marco",
 	func = function(nome, param)
 		local qual, cor = param:match("^(.-)%s+(%S+)$")
-		if not qual or not LA[cor] then return false, "Use /teste_bandeira 3 verde ou /teste_bandeira PASTO laranja" end
+		if not qual or not LA[cor] then return false, "Use /teste_bandeira 3 verde ou /teste_bandeira PONTE laranja" end
 		local m
 		if qual ~= "fora" then
 			m = V.MARCOS[tonumber(qual) or 0]
@@ -1604,9 +1663,9 @@ cmd("teste_luneta", {
 			return true, ("%s -> %s, %s, %s"):format(core.pos_to_string(pos), tostring(chave), tostring(ano),
 				ok and (certo == nil and "sem contar" or (certo and "certo" or "outro")) or "não valeu")
 		end
-		local ok, chave, d, no_plano = A.luneta(player, pos, core.get_node(pos).name)
+		local ok, chave, d, aceito = A.luneta(player, pos, core.get_node(pos).name)
 		return true, ("%s -> %s, %s m, %s"):format(core.pos_to_string(pos), tostring(chave), tostring(d),
-			ok and (no_plano == nil and "sem contar" or (no_plano and "no plano" or "fora do plano")) or "não valeu")
+			ok and (aceito == nil and "sem contar" or (aceito and "marcado" or "recusado")) or "não valeu")
 	end,
 })
 

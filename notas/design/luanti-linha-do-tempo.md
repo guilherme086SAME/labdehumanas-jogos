@@ -129,3 +129,10 @@ O professor jogou a linha do tempo e pediu três coisas. A luneta continua.
 
 A frase do alto da tela vazava da caixa na janela do professor (1360 × 745). A caixa agora é medida na janela
 de cada aluno. Capturas `vale-35` a `vale-39`.
+
+### Revisão com as três premissas (19/12/2026)
+
+Aprovada pelo professor. As listas tinham 1, 8 e 8 itens (1890, 1925 e 1975). Agora são grupos: 1890, trilha;
+1925, vila (casas e capela), estrada e ponte, campo (roça e pasto); 1975, vila (casas novas), estrada asfaltada,
+campo e encosta. Em cada uma das três épocas há também "O que não muda": o rio ou as encostas, que a natureza fez.
+Assim o contraste entre o tempo da natureza e o da sociedade aparece em cada época, e não só na pergunta final.

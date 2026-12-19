@@ -264,3 +264,12 @@ cliques caíram no plano pedido e quantas em elemento natural ou cultural, sem n
 
 Pendentes: outros biomas e animais nativos (fora desta página) e a etapa B, que só começa com o ok do professor e
 segue o item 6.
+
+### Revisão com as três premissas (19/12/2026)
+
+Aprovada pelo professor. **Marcos:** 8 bases baixas no lugar de 11 torres (saíram PASTO, VILA e CRIAÇÃO). Num mundo
+antigo, o mod desmonta as torres na primeira abertura. **Planos:** sem 60 m e 180 m. Em cada parada o aluno marca
+três coisas, cada uma ao menos 20% e 20 m mais longe que a anterior; um clique mais perto troca o anterior. Parada 1
+no mirante (olhando para oeste) e parada 2 na clareira (olhando para leste), onde a linha amarela compara as
+distâncias e traz a frase do caderno: "o que está no fundo para uma pessoa pode estar no primeiro plano para
+outra". A ponte, proposta antes, foi testada e não serve: a mata ciliar fecha a vista. **Cheia:** fora do `/aula`.

@@ -214,7 +214,7 @@ core.register_on_leaveplayer(function(player)
 end)
 
 ----------------------------------------------------------------------
--- Natural ou cultural (trecho 1): as 11 torres
+-- Natural ou cultural (trecho 1): os 8 marcos
 ----------------------------------------------------------------------
 A.guias[1] = {
 	lista = function(player)
@@ -225,13 +225,13 @@ A.guias[1] = {
 			if fez then n = n + 1 end
 			table.insert(L, fez and feito(m.placa) or falta(m.placa))
 		end
-		table.insert(L, 1, ("Torres: %d de %d"):format(n, #V.MARCOS))
+		table.insert(L, 1, ("Marcos: %d de %d"):format(n, #V.MARCOS))
 		return table.concat(L, "\n")
 	end,
 	dicas = function()
 		return {
-			"Os nomes amarelos na tela mostram onde ficam as torres. Ande ou voe (tecla K) até uma delas.",
-			"Perto da torre, olhe em volta: isso nasceu sozinho ou alguém fez?",
+			"Os nomes amarelos na tela mostram onde ficam os marcos. Ande ou voe (tecla K) até um deles.",
+			"Perto do marco, olhe o lugar em volta: isso nasceu sozinho ou alguém fez?",
 			"Verde: a natureza fez, como o rio e a mata. Laranja: as pessoas fizeram, como a casa e a estrada.",
 			"Cuidado: nem tudo que é verde é natural. Pense em quem plantou.",
 		}
@@ -239,132 +239,86 @@ A.guias[1] = {
 	como = {
 		["6"] = {
 			titulo = "Natural ou cultural?",
-			fazer = "Visite as 11 torres do vale. Em cada uma, finque uma bandeira: "
+			fazer = "Visite os 8 marcos do vale. Em cada um, olhe o lugar em volta e finque uma bandeira: "
 				.. "verde se a natureza fez, laranja se as pessoas fizeram.",
-			exemplo = "Na torre RIO, a água corre sozinha pelo fundo do vale: bandeira verde.",
+			exemplo = "No marco RIO, a água corre sozinha pelo fundo do vale: bandeira verde.",
 			teclas = "Ande com W, A, S, D e olhe com o mouse. Voe com a tecla K e corra com a J. "
-				.. "Tecla 1 escolhe a bandeira verde; tecla 2, a laranja. Perto da torre, clique "
+				.. "Tecla 1 escolhe a bandeira verde; tecla 2, a laranja. Perto do marco, clique "
 				.. "(no celular, toque na tela).",
-			fim = "A lista à direita mostra as torres que faltam. Quando todas estiverem marcadas, você terminou.",
+			fim = "A lista à direita mostra os marcos que faltam. Quando todos estiverem marcados, você terminou.",
 		},
 		em = {
 			titulo = "Elementos naturais e culturais",
-			fazer = "Percorra os 11 marcos do vale e classifique o elemento de cada um: "
+			fazer = "Percorra os 8 marcos do vale e classifique o elemento de cada um: "
 				.. "verde para natural, laranja para cultural (humanizado).",
 			exemplo = "Marco RIO: curso d'água formado pela natureza, elemento natural (verde).",
 			teclas = "W, A, S, D movimentam; o mouse orienta a vista. K voa, J corre. "
 				.. "Tecla 1: bandeira verde; tecla 2: laranja. Junto ao marco, clique (no celular, toque).",
-			fim = "A lista à direita indica os marcos restantes. A atividade termina com os 11 marcados.",
+			fim = "A lista à direita indica os marcos restantes. A atividade termina com os 8 marcados.",
 		},
 	},
 }
 
 ----------------------------------------------------------------------
--- Os planos, do mirante (roteiro P-6.1-L1)
+-- Os planos, do mirante e da clareira (roteiro P-6.1-L1)
 ----------------------------------------------------------------------
--- {nome, chaves de A.classificar, dica}. Medido do mirante com /teste_planos
--- (19/12/2026): pasto a 6 m, cerca e estrada a 9 m, lavoura a partir de 39 m;
--- rio a 100 m, capela a 150 m, casas a 142 m; clareira a 186 m, pinheiral a 188 m.
-local PLANOS = {
-	{
-		pede = "Primeiro plano: o que está bem perto de você, a poucos passos do mirante.",
-		{"Pasto", {"pasto"}, "Logo abaixo do mirante, os animais comem capim num campo."},
-		{"Cerca", {"cerca"}, "O que separa o pasto do resto do campo?"},
-		{"Estrada", {"estrada"}, "Um caminho de terra sai do mirante e desce o vale."},
-		{"Lavoura", {"lavoura", "canal", "feno"}, "Descendo a encosta, começam os canteiros plantados."},
-		{"Mata", {"mata", "encosta", "rocha"}, "Bem ao lado do mirante há árvores que nasceram sozinhas."},
-	},
-	{
-		pede = "Segundo plano: nem perto nem longe, lá embaixo, no fundo do vale.",
-		{"Rio", {"rio", "margem", "areia"}, "A água corre pelo fundo do vale."},
-		{"Mata ciliar", {"mata_ciliar"}, "Na beira do rio há uma faixa de árvores."},
-		{"Ponte", {"ponte"}, "A estrada precisa atravessar o rio."},
-		{"Capela", {"capela"}, "Do outro lado do rio, no fim da rua da vila, está a maior construção."},
-		{"Vila", {"casa", "biblioteca", "rua", "vila_chao", "horta", "poste"}, "Do outro lado do rio há casas e uma rua."},
-	},
-	{
-		pede = "Plano de fundo: o mais longe, na encosta do outro lado do rio. "
-			.. "Aproxime a vista com o botão direito.",
-		{"Pinheiral", {"pinheiral"}, "À direita da vila, na encosta, as árvores estão em fileiras, todas iguais."},
-		{"Clareira", {"clareira"}, "À esquerda da vila, na encosta, há um pedaço sem árvores, com tocos."},
-		{"Encosta com mata", {"encosta", "mata", "rocha", "mata_ciliar"}, "O morro do outro lado do vale, coberto de mata."},
-	},
+-- Medido com /teste_planos (19/12/2026). Do mirante: pasto a 6 m, lavoura a
+-- partir de 39 m, rio a 100 m, capela a 150 m, pinheiral a 188 m. Da clareira,
+-- do outro lado do vale, as distâncias se invertem: é o que a parada 2 mostra.
+local DICA_PLANO = {
+	{"Primeiro plano: clique no que está mais perto de você.",
+		"Do mirante: o pasto e a cerca, logo abaixo.", "Daqui: o pasto das ovelhas, logo abaixo."},
+	{"Segundo plano: clique em algo bem mais longe que o primeiro.",
+		"Do mirante: o rio, a ponte ou a vila.", "Daqui: as casas da vila."},
+	{"Plano de fundo: clique no mais longe de tudo. O botão direito aproxima a vista.",
+		"Do mirante: a encosta do outro lado do rio.", "Daqui: o mirante, onde você estava, e a mata em volta dele."},
 }
-A.PLANOS_LISTA = PLANOS
-local NOME_PARADA = {"Primeiro plano", "Segundo plano", "Plano de fundo"}
-local achou_plano = {} -- [nome] = {[parada] = {[item] = true}}
-
-function A.guia_zerar_planos() achou_plano = {} end
-
--- O aluno clicou, no plano pedido, num elemento de chave dada: marca o item e
--- devolve a frase sobre a lista
-function A.marcar_plano(player, parada, chave)
-	local itens = PLANOS[parada]
-	if not itens then return nil end
-	local nome = player:get_player_name()
-	achou_plano[nome] = achou_plano[nome] or {}
-	local feito_p = achou_plano[nome][parada] or {}
-	achou_plano[nome][parada] = feito_p
-	local i
-	for k, it in ipairs(itens) do
-		for _, c in ipairs(it[2]) do
-			if c == chave and not i then i = k end
-		end
-	end
-	local novo = i and not feito_p[i]
-	if novo then feito_p[i] = true end
-	A.guia_atualizar(player)
-	local n, total = quantos(feito_p), #itens
-	if n >= total then
-		return novo and "Você achou tudo deste plano." or "Você já tinha achado isso. Este plano está completo."
-	end
-	return (i and not novo and "Você já tinha achado isso. " or "") .. ("Na lista: %d de %d."):format(n, total)
-end
 
 A.guias[A.ROTEIRO] = {
 	lista = function(player)
 		local n = tonumber(A.parada)
 		if not n then return nil end
-		local f = (achou_plano[player:get_player_name()] or {})[n] or {}
-		local L = {("%s: %d de %d"):format(NOME_PARADA[n], quantos(f), #PLANOS[n])}
-		for i, it in ipairs(PLANOS[n]) do
-			table.insert(L, f[i] and feito(it[1]) or falta("?"))
+		local s = ((A.planos_feitos or {})[player:get_player_name()] or {})[n] or {}
+		local L = {("%s: %d de 3"):format(n == 1 and "Do mirante" or "Da clareira", #s)}
+		for k, nome in ipairs({"Primeiro plano", "Segundo plano", "Plano de fundo"}) do
+			local it = s[k]
+			table.insert(L, it and feito(("%s: %s, %d m"):format(nome, A.nome_elemento(it[1]), it[2])) or falta(nome))
 		end
 		return table.concat(L, "\n")
 	end,
 	dicas = function(player)
 		local n = tonumber(A.parada)
 		if not n then return nil end
-		local f = (achou_plano[player:get_player_name()] or {})[n] or {}
-		local L, k = {PLANOS[n].pede}, 0
-		for i, it in ipairs(PLANOS[n]) do
-			if not f[i] and k < 3 then
-				table.insert(L, it[3])
-				k = k + 1
-			end
+		local s = ((A.planos_feitos or {})[player:get_player_name()] or {})[n] or {}
+		local k = #s + 1
+		if k > 3 then
+			return {n == 1 and "Parada completa. Na próxima, você olha do outro lado do vale."
+				or "Parada completa. Compare as distâncias com as do mirante."}
 		end
-		if k == 0 then table.insert(L, "Você achou tudo deste plano.") end
-		return L
+		return {DICA_PLANO[k][1], DICA_PLANO[k][n + 1]}
 	end,
 	como = {
 		["6"] = {
 			titulo = "Os planos da paisagem",
-			fazer = "Fique no mirante. Em cada parada, ache com a luneta o que está a uma distância: "
-				.. "na parada 1, perto; na 2, a meia distância; na 3, longe.",
-			exemplo = "Na parada 1, clique na cerca do pasto, a poucos passos: ela está no primeiro plano.",
+			fazer = "Clique com a luneta em três coisas: uma perto de você, uma no meio e uma longe. "
+				.. "Cada uma precisa estar bem mais longe que a anterior. Faça isso no mirante e depois na clareira, "
+				.. "do outro lado do vale.",
+			exemplo = "No mirante: o pasto (perto), o rio (no meio), a encosta do outro lado (longe). "
+				.. "Na clareira, o mirante é que fica longe.",
 			teclas = "A luneta fica na tecla 1. Ponha a cruz do meio da tela em cima de uma coisa e clique com o "
 				.. "botão esquerdo (no celular, toque). O botão direito aproxima a vista.",
-			fim = "A lista à direita mostra quantas coisas há no plano da parada. Ache todas antes de o "
-				.. "professor passar para a próxima.",
+			fim = "A lista à direita mostra o que você já marcou e a distância de cada coisa. "
+				.. "Se errar, clique em algo mais perto: ele toma o lugar do anterior.",
 		},
 		em = {
 			titulo = "Planos da paisagem",
-			fazer = "Do mirante, identifique com a luneta elementos de cada plano: primeiro plano (parada 1), "
-				.. "segundo plano (parada 2) e plano de fundo (parada 3).",
-			exemplo = "Parada 1: a cerca do pasto, a 9 m do observador, está no primeiro plano.",
+			fazer = "Em cada ponto de observação (mirante e clareira), marque com a luneta um elemento do primeiro plano, "
+				.. "um do segundo e um do plano de fundo, pela distância relativa.",
+			exemplo = "Do mirante, a clareira está no plano de fundo; da clareira, o mirante é que está. "
+				.. "O plano depende do ponto de vista.",
 			teclas = "Luneta na tecla 1. Centralize a mira no elemento e clique com o botão esquerdo "
 				.. "(no celular, toque). O botão direito aproxima a vista.",
-			fim = "A lista à direita mostra quantos elementos há no plano da parada.",
+			fim = "A lista à direita mostra os elementos marcados e as distâncias.",
 		},
 	},
 }
@@ -421,21 +375,21 @@ A.guias[5] = {
 local MENU = {
 	{etapa = 1, aula = "6.1", titulo = "Natural ou cultural",
 		icone = "mcl_banners:banner_item_lime", icone2 = "vale_paisagem:bandeira_verde", cor = "#4A8FD0",
-		faz = "O aluno anda até as 11 torres e finca bandeira verde ou laranja.", passos = {
+		faz = "O aluno anda até os 8 marcos e finca bandeira verde ou laranja.", passos = {
 		{"n1", "Abrir", "etapa", "1", "Leva todos ao mirante e entrega as bandeiras."},
 		{"n2", "Pergunta: mirante", "perguntar", "", "Abre para todos: o que predomina aqui? (no mirante)"},
 		{"n3", "Levar à vila", "ir", "vila", "Leva todos, com você, para a rua da vila."},
 		{"n4", "Pergunta: vila", "perguntar", "", "Abre de novo a pergunta, agora valendo para a vila."},
 	}},
-	{etapa = A.ROTEIRO, aula = "6.1", titulo = "Os planos, do mirante", icone = "vale_paisagem:luneta", cor = "#4A8FD0",
-		faz = "No mirante, o aluno acha com a luneta o que está perto, a meia distância e longe.", passos = {
-		{"p1", "Parada 1", "parada", "1", "Primeiro plano: o que está perto do mirante."},
-		{"p2", "Parada 2", "parada", "2", "Segundo plano: o fundo do vale (rio, ponte, vila)."},
-		{"p3", "Parada 3", "parada", "3", "Plano de fundo: a encosta do outro lado."},
-		{"p4", "Conclusão", "parada", "fim", "Mostra a frase de conclusão do caderno."},
+	{etapa = A.ROTEIRO, aula = "6.1", titulo = "Os planos da paisagem", icone = "vale_paisagem:luneta", cor = "#4A8FD0",
+		faz = "No mirante e na clareira, o aluno marca com a luneta algo perto, no meio e longe.", passos = {
+		{"p1", "Do mirante", "parada", "1", "Parada 1. O aluno marca algo perto, no meio e longe, visto do mirante."},
+		{"p2", "Da clareira", "parada", "2", "Parada 2. Os mesmos três planos, vistos da clareira, do outro lado: "
+			.. "o plano depende do ponto de vista."},
+		{"p3", "Conclusão", "parada", "fim", "Mostra a frase de conclusão do caderno."},
 	}},
 	{etapa = A.EPOCA, aula = "6.2", titulo = "Linha do tempo do vale", icone = "mcl_clock:clock", cor = "#D9A441",
-		faz = "O mesmo vale em quatro épocas: o aluno acha com a luneta o que apareceu em cada uma.", passos = {
+		faz = "O mesmo vale em quatro épocas: o aluno acha o que apareceu em cada uma e o que não mudou.", passos = {
 		{"t1", "1890", "epoca", "1", "Mata fechada e uma trilha."},
 		{"t2", "1925", "epoca", "2", "Estrada de terra, ponte de madeira, capela e as primeiras casas."},
 		{"t3", "1975", "epoca", "3", "Vila, lavouras, pinheiral, estrada asfaltada e o deslizamento."},
@@ -443,19 +397,13 @@ local MENU = {
 		{"t5", "Pergunta final", "epoca", "fim", "O que levou mais tempo: o vale ou a cidade?"},
 	}},
 	{etapa = A.VILA, aula = "6.3", titulo = "Onde fundar a vila?", icone = "mcl_farming:wheat_item", cor = "#E07B39",
-		faz = "No vale de antes da vila, cada aluno constrói casa, estrada e roça; depois vem a chuva forte.", passos = {
+		faz = "No vale de antes da vila, o aluno constrói a casa (no EM, também estrada e roça); depois, a chuva.", passos = {
 		{"v1", "Casa", "vila_nova", "", "Leva todos ao vale de antes da vila e entrega a casa. Versão curta: Casa, Chuva e Pergunta."},
-		{"v2", "Estrada", "vila_nova", "estrada", "Cada aluno abre um trecho: pela beira do rio ou pela meia encosta."},
-		{"v3", "Roça", "vila_nova", "roca", "Cada aluno planta uma roça: no plano ou na encosta."},
+		{"v2", "Estrada", "vila_nova", "estrada", "Só EM. O aluno abre um trecho: pela beira do rio ou pela meia encosta."},
+		{"v3", "Roça", "vila_nova", "roca", "Só EM. O aluno planta uma roça: no plano ou na encosta."},
 		{"v4", "Chuva", "chuva_forte", "", "O rio sobe 3 m, a encosta desliza e a água fica barrenta (cerca de 25 s)."},
 		{"v5", "Baixar", "parar", "", "A água baixa e clareia; o estrago fica."},
 		{"v6", "Pergunta", "vila_nova", "fim", "Por que a vila de verdade foi feita no terraço? Depois, a conclusão."},
-	}},
-	{etapa = 5, aula = "6.3", titulo = "A cheia do rio", icone = "mcl_buckets:bucket_river_water", cor = "#E07B39",
-		faz = "Na ponte, o aluno corre para onde acha que a água não chega. Desligue o voo antes.", passos = {
-		{"c1", "Abrir", "etapa", "5", "Leva todos à ponte."},
-		{"c2", "Cheia", "cheia", "grande", "Aviso de 20 s; depois o rio sobe 4 m."},
-		{"c3", "Baixar a água", "baixar", "", "A água volta ao nível normal."},
 	}},
 	{etapa = A.ALAGA, aula = "E6", serie = "em", titulo = "Investigue o alagamento", icone = "mcl_buckets:bucket_water",
 		icone2 = "vale_paisagem:luneta", cor = "#C76B98",
@@ -487,7 +435,7 @@ local function passo_aberto()
 		if A.menu_ultimo == "n3" then return "n3" end
 		return "n1"
 	elseif A.etapa == A.ROTEIRO then
-		return (tonumber(A.parada) and ("p" .. A.parada)) or "p4"
+		return (tonumber(A.parada) and ("p" .. A.parada)) or "p3"
 	elseif A.etapa == A.EPOCA then
 		return (tonumber(A.epoca) and ("t" .. A.epoca)) or "t5"
 	elseif A.etapa == A.VILA then
@@ -715,21 +663,25 @@ core.register_chatcommand("teste_fechar", {
 	end,
 })
 
--- Teste: do olho no mirante, o que a luneta reconhece em cada plano do vale da aula
+-- Teste: a que distância a luneta reconhece cada elemento, do mirante ou da ponte
 core.register_chatcommand("teste_planos", {
-	description = "Teste: conta, por plano, os elementos que a luneta reconhece vistos do mirante",
+	params = "[clareira]",
+	description = "Teste: menor distância de cada elemento que a luneta reconhece, do mirante (ou da clareira)",
 	privs = {professor = true},
-	func = function()
+	func = function(_, param)
 		local AR = V.AREA
-		local M = V.MIRANTE
-		local olho = {x = M.x, y = (M.y or 0) + 1.6, z = M.z}
+		local olho
+		if param == "clareira" then
+			olho = {x = -86, y = 27.6, z = -12}
+		else
+			olho = {x = V.MIRANTE.x, y = (V.MIRANTE.y or 0) + 1.6, z = V.MIRANTE.z}
+		end
 		local vm = core.get_voxel_manip()
 		local p1, p2 = vm:read_from_map({x = AR.x1, y = -10, z = AR.z1}, {x = AR.x2, y = 90, z = AR.z2})
 		local area = VoxelArea(p1, p2)
 		local dados = vm:get_data()
 		local ar = core.get_content_id("air")
-		local conta = {{}, {}, {}}
-		local exemplo = {{}, {}, {}}
+		local perto = {}
 		for z = AR.z1, AR.z2 do
 			for x = AR.x1, AR.x2 do
 				for y = 90, -10, -1 do
@@ -738,29 +690,21 @@ core.register_chatcommand("teste_planos", {
 						local pos = {x = x, y = y, z = z}
 						local chave = A.classificar(pos, core.get_name_from_content_id(c))
 						if chave and chave ~= "bandeira" then
-							local d = floor(vector.distance(olho, pos) + 0.5)
-							for _, k in ipairs((A.planos_de(d))) do
-								conta[k][chave] = (conta[k][chave] or 0) + 1
-								if not exemplo[k][chave] or d < exemplo[k][chave][2] then
-									exemplo[k][chave] = {core.pos_to_string(pos), d}
-								end
-							end
+							local d = math.floor(vector.distance(olho, pos) + 0.5)
+							if not perto[chave] or d < perto[chave] then perto[chave] = d end
 						end
 						break
 					end
 				end
 			end
 		end
+		local L = {}
+		for chave, d in pairs(perto) do table.insert(L, {chave, d}) end
+		table.sort(L, function(a, b) return a[2] < b[2] end)
 		local saida = {}
-		for k = 1, 3 do
-			local L = {}
-			for chave, n in pairs(conta[k]) do
-				table.insert(L, ("%s %d (%s %d m)"):format(chave, n, exemplo[k][chave][1], exemplo[k][chave][2]))
-			end
-			table.sort(L)
-			table.insert(saida, "plano " .. k .. ": " .. table.concat(L, "; "))
-		end
-		for _, l in ipairs(saida) do log("teste_planos " .. l) end
-		return true, table.concat(saida, "\n")
+		for _, v in ipairs(L) do table.insert(saida, ("%s %d m"):format(v[1], v[2])) end
+		local txt = (param == "clareira" and "da clareira: " or "do mirante: ") .. table.concat(saida, "; ")
+		log("teste_planos " .. txt)
+		return true, txt
 	end,
 })

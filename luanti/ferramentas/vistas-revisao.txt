@@ -1,0 +1,9 @@
+﻿# Revisão aprovada em 19/12/2026: planos (mirante e clareira), linha do tempo, marcos baixos, /aula
+vale-90-planos-como 102,40,12 -30,16,40 0.37 hud espera=60 cmd=/teste_como sim|/serie 6|/parada 1
+vale-91-planos-mesmo-plano 102,40,12 -30,16,40 0.37 hud espera=8 cmd=/teste_fechar|/teste_como nao|/teste_luneta 93,?,14|/teste_luneta 85,?,12
+vale-92-planos-mirante 102,40,12 -30,16,40 0.37 hud espera=6 cmd=/teste_luneta 1,?,16|/teste_luneta -110,?,40
+vale-93-planos-clareira -86,27,-12 102,30,12 0.37 hud espera=10 cmd=/parada 2
+vale-94-planos-clareira-fim -86,27,-12 102,30,12 0.37 hud espera=6 cmd=/teste_luneta -60,?,-12|/teste_luneta -20,?,-5|/teste_luneta 102,?,12
+vale-95-epoca-1925 2102,40,12 1970,16,40 0.37 hud espera=40 cmd=/epoca 2|/teste_luneta 2000,?,35|/teste_luneta 1957,?,58
+vale-96-marco-baixo 24,22,63 15,15,55 0.37 hud espera=20 cmd=/teste_fechar
+vale-97-aula 102,40,12 -30,16,40 0.37 hud espera=6 cmd=/aula

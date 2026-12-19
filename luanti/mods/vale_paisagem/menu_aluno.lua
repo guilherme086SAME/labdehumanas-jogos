@@ -31,28 +31,27 @@ end
 ----------------------------------------------------------------------
 local TEXTO = {
 	[1] = {
-		["6"] = {"Ande até as 11 torres. Em cada uma, finque a bandeira verde (a natureza fez) ou a laranja (as pessoas fizeram).",
+		["6"] = {"Ande até os 8 marcos. Em cada um, finque a bandeira verde (a natureza fez) ou a laranja (as pessoas fizeram).",
 			"Do mirante, natureza e trabalho humano aparecem misturados; na rua da vila, predomina o que as pessoas fizeram."},
-		em = {"Visite os 11 marcos e marque cada elemento como natural (verde) ou cultural (laranja).",
+		em = {"Visite os 8 marcos e marque cada elemento como natural (verde) ou cultural (laranja).",
 			"Do mirante, elementos naturais e culturais se misturam; na rua da vila, predominam os culturais."},
 	},
 	[A.ROTEIRO] = {
-		["6"] = {"Do mirante, use a luneta para achar coisas perto, a meia distância e longe.",
+		["6"] = {"No mirante e depois na clareira, clique com a luneta em algo perto, algo no meio e algo longe.",
 			"Do mirante, a paisagem se divide em primeiro plano, segundo plano e plano de fundo; de perto, "
 				.. "descubro que quase tudo nela mistura natureza e trabalho humano."},
-		em = {"Do mirante, identifique com a luneta elementos do primeiro plano, do segundo plano e do plano de fundo.",
+		em = {"Do mirante e da clareira, marque com a luneta um elemento de cada plano, pela distância relativa.",
 			"Do mirante, a paisagem se divide em primeiro plano, segundo plano e plano de fundo; de perto, "
 				.. "quase tudo nela mistura natureza e trabalho humano."},
 	},
 	[A.EPOCA] = {
-		["6"] = {"Visite o vale em 1890, 1925, 1975 e hoje. Ache com a luneta o que apareceu em cada época.",
+		["6"] = {"Visite o vale em 1890, 1925, 1975 e hoje. Ache com a luneta o que apareceu em cada época e o que não mudou.",
 			"O rio levou centenas de milhares de anos para cavar o vale; as pessoas mudaram tudo em menos de cem."},
 		em = {"Compare o vale em quatro épocas e identifique as marcas de cada tempo na paisagem.",
 			"O rio levou centenas de milhares de anos para cavar o vale; as pessoas mudaram tudo em menos de cem."},
 	},
 	[A.VILA] = {
-		["6"] = {"No vale de antes da vila, escolha onde construir a sua casa, a sua estrada e a sua roça. "
-				.. "Depois vem a chuva forte.",
+		["6"] = {"No vale de antes da vila, escolha onde construir a sua casa. Depois vem a chuva forte.",
 			"O relevo e o rio não mandam onde construir, mas cobram caro de quem ignora o que eles fazem."},
 		em = {"Escolha onde ocupar o vale (casa, via e roça) e observe as consequências de uma chuva intensa.",
 			"O relevo e o rio não mandam onde construir, mas cobram caro de quem ignora o que eles fazem. "

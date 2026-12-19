@@ -1022,6 +1022,10 @@ function A.abrir_vila(qual)
 	if not (qual == "casa" or qual == "estrada" or qual == "roca" or qual == "fim") then
 		return false, "Use /vila_nova, /vila_nova estrada, /vila_nova roca ou /vila_nova fim."
 	end
+	-- versão completa (estrada e roça) só no EM (decisão do professor, 19/12/2026)
+	if (qual == "estrada" or qual == "roca") and A.serie ~= "em" then
+		return false, "A estrada e a roça são da versão completa, só do EM. No 6º ano: casa, chuva e pergunta."
+	end
 	if not V.vila_nova_pronta then
 		return false, "O vale de antes da vila ainda está sendo montado. Tente de novo em um minuto."
 	end

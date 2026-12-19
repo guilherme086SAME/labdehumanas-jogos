@@ -36,9 +36,12 @@ da encosta leste quase sem árvores, ao sul do pasto.
 
 ### Marcos do trecho 1
 
-São 11 torres de 14 m, com base de pedra de 5 × 5 m, torre de tronco e tábua, lanterna no alto e o nome do lugar
-em placas nos quatro lados da base (`marcos.lua`). A torre passa da copa da mata, e do mirante se veem várias.
-Em volta de cada uma, num raio de 5 m, a mata e a plantação foram tiradas para sobrar chão para as bandeiras.
+São 8 marcos baixos: uma base de pedra de 5 × 5 m, rente ao chão, com o nome do lugar em placas nos quatro lados
+(`marcos.lua`). Em volta de cada um, num raio de 5 m, a mata e a plantação foram tiradas para sobrar chão para as
+bandeiras. Até 19/12/2026 eram 11 torres de 14 m; a revisão tirou as torres, porque a torre é uma construção e o
+aluno podia julgar a torre em vez do lugar, e tirou os marcos PASTO, VILA e CRIAÇÃO, para a atividade caber em
+menos tempo. Num mundo que já tinha as torres, o mod as desmonta na primeira abertura: os 8 marcos que ficam
+viram bases baixas, e onde ficavam os 3 que saíram sobra grama com uma placa com o nome.
 
 | Marco | Onde | Certo |
 |---|---|---|
@@ -47,15 +50,12 @@ Em volta de cada uma, num raio de 5 m, a mata e a plantação foram tiradas para
 | MATA | pé da encosta leste, ao sul do pasto (z = -30) | verde |
 | ENCOSTA | encosta leste quase sem árvores, ao sul do pasto (z = -14) | verde |
 | LAVOURA | lavoura que chega à beira do rio, margem leste (z = 55) | laranja |
-| PASTO | ao lado da cerca do pasto, a oeste dele | laranja |
 | PONTE | cabeceira leste da ponte | laranja |
-| VILA | entrada da vila | laranja |
-| CRIAÇÃO | ponta leste dos cercados | laranja |
 | CLAREIRA | pé da encosta oeste, na clareira | laranja |
 | PINHEIRAL | encosta oeste, na ponta sul do pinheiral | laranja |
 
 `/teste_marcos` confere se dá para chegar a pé do mirante a cada marco (sem voar, subindo um bloco por vez e
-sem pular cerca). Em 18/12/2026, todos foram alcançados: o mais perto é o PASTO (45 passos) e o mais longe, a
+sem pular cerca). Em 18/12/2026, todos foram alcançados: o mais perto era o PASTO (45 passos, marco que saiu em 19/12) e o mais longe, a
 CLAREIRA (267 passos, cerca de um minuto andando).
 
 Ao sul da vila ficam quatro cercados de criação (porcos, galinhas, vacas e ovelhas), com bebedouro e feno.
@@ -91,13 +91,13 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/cheia grande` | Aviso de 20 s na tela; depois o rio sobe 1 m a cada 3 s até 4 m e cada aluno vê se ficou na água ou no seco. |
 | `/baixar` | A água da cheia baixa, 1 m a cada 2 s. |
 | `/serie 6`, `/serie em` | Troca os textos da tela entre 6º ano e EM. |
-| `/painel` | Mostra os números da aula: bandeiras certas e erradas por elemento, votos em cada uma das três respostas e quantos ficaram na água na cheia e, no roteiro do mirante, os cliques de cada parada. |
-| `/parada 1`, `/parada 2`, `/parada 3` | Roteiro do mirante (P-6.1-L1): todos vão ao mirante, recebem a luneta e leem o pedido da parada (primeiro plano, segundo plano, plano de fundo). Tira as bandeiras de outro trecho. |
+| `/painel` | Mostra os números da aula: bandeiras certas e erradas por elemento, votos em cada uma das três respostas e quantos ficaram na água na cheia e, nos planos, os cliques de cada parada. |
+| `/parada 1`, `/parada 2` | Os planos (P-6.1-L1): a parada 1 leva todos ao mirante, olhando para oeste; a 2, à clareira, do outro lado do vale, olhando para leste. Todos recebem a luneta. Tira as bandeiras de outro trecho. |
 | `/parada fim` | Mostra a conclusão do caderno para o roteiro. |
 | `/epoca 1`, `/epoca 2`, `/epoca 3`, `/epoca 4` | Linha do tempo (P-6.2-L2): leva todos ao mirante do vale em 1890, 1925, 1975 ou hoje, com a luneta. |
 | `/epoca fim` | Abre a pergunta final sobre o tempo do rio e o da cidade; quem responde vê a conclusão do caderno. |
 | `/vila_nova` | Onde fundar a vila? (P-6.3-L3): leva todos ao mirante do vale de antes da vila e entrega a casa. |
-| `/vila_nova estrada`, `/vila_nova roca` | Entrega o trecho de estrada ou a roça (versão completa). |
+| `/vila_nova estrada`, `/vila_nova roca` | Entrega o trecho de estrada ou a roça (versão completa, só EM). |
 | `/chuva_forte` | Chove forte no vale de antes da vila: o rio sobe 3 m, a encosta desliza e a água fica barrenta (cerca de 25 s). |
 | `/parar` | A água da chuva forte baixa e clareia; as casas, a estrada, as roças e o deslizamento ficam. Com o alagamento aberto, baixa a água da cidade e para a chuva; as estacas ficam. |
 | `/vila_nova fim` | Abre a pergunta final: por que a vila de verdade foi feita no terraço? Quem responde vê a conclusão. |
@@ -137,10 +137,10 @@ amarelo, com a distância; o nome some quando o aluno finca a bandeira naquele m
 
 O aluno anda até o marco. A até 7 m dele, a linha amarela mostra o nome do lugar e pede a cor (tecla 1 ou 2) e o
 clique. Não é preciso mirar: qualquer clique, com o botão esquerdo ou o direito, finca a bandeira (mastro de
-2 m com pano de 2 m) no chão em volta da torre, no lugar livre mais perto do aluno. Longe de um marco, o clique
-não finca nada e a linha amarela manda andar até uma torre. Cada aluno finca uma bandeira por marco. Se
+2 m com pano de 2 m) no chão em volta da base, no lugar livre mais perto do aluno. Longe de um marco, o clique
+não finca nada e a linha amarela manda andar até um marco. Cada aluno finca uma bandeira por marco. Se
 estiver certa, aparece a explicação em amarelo. Se estiver errada, a explicação aparece, a bandeira troca de
-cor na frente de todos depois de 1,5 s e o chat avisa a turma sem dizer quem fincou. Quem passa pelos 11 marcos
+cor na frente de todos depois de 1,5 s e o chat avisa a turma sem dizer quem fincou. Quem passa pelos 8 marcos
 lê que terminou. Depois, `/perguntar` no
 mirante e de novo na vila. A janela tem três respostas: predominam elementos naturais; predominam elementos
 culturais (humanos); natureza e trabalho humano misturados quase por igual. No mirante a certa é a mistura,
@@ -152,15 +152,28 @@ e as encostas ocupam muito da vista.
 Quando o professor abre outro trecho, as bandeiras do trecho 1 saem do vale e os blocos voltam ao que eram. O
 `/etapa 0` não tira as bandeiras, para a turma ainda poder conversar sobre elas.
 
-### Roteiro do mirante (P-6.1-L1)
+### Os planos (P-6.1-L1)
 
-`/parada 1` leva todos ao mirante e dá a luneta. A frase da tela pede uma coisa por parada: o que está mais perto,
-o que está a uma distância intermediária e, na parada 3, o que está mais longe, olhando antes de perto com a
-luneta. O aluno mira a luneta num ponto do vale e clica (botão esquerdo), e a linha amarela diz o nome, a distância
-e o plano: "Rio: 107 m de você. Fica no segundo plano." Embaixo vem a frase de natural ou cultural, a mesma das
-bandeiras. O botão direito aproxima e afasta a vista. Neste vale, o primeiro plano vai até 60 m do mirante e o
-segundo até 180 m; perto dessas divisas (10 m para cada lado), vale qualquer dos dois. `/parada fim` mostra a
-conclusão do caderno.
+O caderno define os planos pela distância de quem observa e diz que "o plano depende do ponto de vista: o que está
+no fundo para uma pessoa pode estar no primeiro plano para outra". A atividade não usa limites fixos em metros.
+Em cada parada, o aluno clica com a luneta em três coisas, em ordem: uma perto (primeiro plano), uma no meio
+(segundo plano) e uma longe (plano de fundo). Cada uma precisa estar bem mais longe que a anterior, ao menos 20%
+e 20 m a mais. A linha amarela diz o nome, a distância e o plano ("Rio: 100 m de você. Fica no segundo plano."),
+com a frase de natural ou cultural das bandeiras embaixo. Se o clique cai quase à mesma distância do anterior, a
+linha avisa que os dois ficam no mesmo plano. Se cai mais perto, ele toma o lugar do anterior, e assim o aluno se
+corrige sem comando do professor. A lista à direita mostra o que ele marcou e a distância de cada coisa.
+
+- `/parada 1`: no mirante, olhando para oeste. Por exemplo, o pasto a 12 m, a ponte a 103 m, a mata da encosta
+  oeste a 213 m.
+- `/parada 2`: na clareira, na encosta oeste, olhando para leste. Por exemplo, o pasto das ovelhas a 28 m, a mata
+  ciliar a 66 m, o mirante a 190 m. Quando o aluno completa a parada, a linha amarela compara: a coisa que ele pôs
+  no plano de fundo do mirante e a que distância ela está agora (a mata da encosta, de 213 m para 63 m), a
+  distância do próprio mirante e a frase do caderno.
+
+A segunda parada ia ser na ponte, mas no fundo do vale a mata ciliar fecha a vista e só se veem árvores a poucos
+metros; a rua da vila tem o mesmo problema. A clareira é o outro ponto alto do vale. `/parada fim` mostra a
+conclusão do caderno. `/teste_planos` e `/teste_planos clareira` listam a menor distância de cada coisa que a
+luneta reconhece, vista de cada parada.
 
 ### Linha do tempo (P-6.2-L2)
 
@@ -175,18 +188,23 @@ fizeram. `/epoca` leva a turma ao mirante da cópia certa, e a troca é imediata
 - hoje: prédios, calçada, avenida com ponte nova e o rio entre muros de concreto. A capela e a ponte velha
   continuam.
 
-Nas três primeiras épocas o aluno clica com a luneta nas coisas que apareceram naquela época; hoje, em duas coisas
-feitas pelas pessoas que já estavam no vale em 1925 (capela, ponte velha, o traçado da estrada e da rua). A linha
-amarela diz o ano de cada coisa e quantas faltam.
+Nas três primeiras épocas o aluno clica com a luneta nas coisas que apareceram naquela época e no que não mudou
+(o rio ou as encostas, que a natureza fez e estão iguais em todas as épocas); hoje, em duas coisas feitas pelas
+pessoas que já estavam no vale em 1925 (capela, ponte velha, o traçado da estrada e da rua). A linha amarela diz o
+ano de cada coisa e quantas faltam. Assim o contraste entre o tempo da natureza e o da sociedade aparece em cada
+época, e não só na pergunta final.
 
 À direita da tela fica a lista da época, com uma caixa por coisa a achar: `[ ] ?` enquanto falta e o nome em
 verde quando o aluno acha. Assim ele sabe quantas são e quando terminou:
 
 | Época | Itens da lista |
 |---|---|
-| 1890 | trilha (1) |
-| 1925 | estrada de terra, ponte de madeira, capela, primeiras casas, roça, mata derrubada, pasto (7) |
-| 1975 | estrada asfaltada, casas novas e biblioteca, horta, lavoura, pinheiral, criação de animais, postes de luz, deslizamento (8) |
+| 1890 | trilha; o que não muda (2) |
+| 1925 | na vila: casas e capela; estrada e ponte; no campo: roça e pasto; o que não muda (4) |
+| 1975 | na vila: casas novas; estrada asfaltada; no campo e na encosta; o que não muda (4) |
+
+Cada item aceita qualquer coisa do grupo: em 1925, "Na vila" vale para as casas, a capela ou a rua. Até 19/12/2026
+eram 1, 7 e 8 itens, um por coisa.
 | hoje | duas marcas de 1925, quaisquer (2) |
 
 Na barra, ao lado da luneta, fica o livro de dicas (tecla 2). Um clique com ele abre, à esquerda, as dicas das
@@ -240,9 +258,10 @@ lista, o que aconteceu com cada peça dele:
 cheias). As outras três explicam o erro: o rio não obriga ninguém, a terra da várzea é boa, espaço havia. O
 painel conta as peças por terreno, o que aconteceu com elas e os votos.
 
-**Versão curta:** só a casa. `/vila_nova` → `/chuva_forte` → `/parar` → `/vila_nova fim`.
-**Versão completa:** `/vila_nova` → `/vila_nova estrada` → `/vila_nova roca` → `/chuva_forte` → `/parar` →
-`/vila_nova fim`.
+**Versão curta (6º ano):** só a casa. `/vila_nova` → `/chuva_forte` → `/parar` → `/vila_nova fim`.
+**Versão completa (só EM):** `/vila_nova` → `/vila_nova estrada` → `/vila_nova roca` → `/chuva_forte` → `/parar` →
+`/vila_nova fim`. A estrada e a roça trazem medidas (171 m contra 178 m, 37 m de subida) que vão além da aula do 6º
+ano; com `/serie 6`, `/vila_nova estrada` e `/vila_nova roca` não entregam a peça e avisam o professor.
 
 Para recomeçar depois da chuva, `/restaurar` desfaz as peças, o deslizamento e a água. A cópia é montada uma vez,
 na primeira abertura do mundo com o mod novo (cerca de 45 s).
@@ -273,6 +292,9 @@ tentativas erradas e as escolhas e as distâncias das estacas. `/restaurar` devo
 ao que era. Página de design: `notas/design/luanti-investigue-o-alagamento.md`.
 
 ### Trecho 5: a cheia
+
+Desde 19/12/2026 a cheia não aparece no `/aula`: repetia a ideia da chuva da L3, com menos sentido (o aluno corre
+20 s em vez de ver o resultado de uma escolha dele). O código e os comandos continuam funcionando.
 
 Com `/etapa 5` todos vão à ponte. `/cheia grande` dá o aviso e a água cobre a várzea e o plano leste (a lavoura
 alaga); a vila, no patamar 5 m acima do rio, fica seca. Cada aluno recebe a frase do lugar onde está:
@@ -387,7 +409,7 @@ para fora dela.
 - `mods/vale_paisagem/terreno.lua`: relevo, rio e solo.
 - `mods/vale_paisagem/decoracao.lua`: vila, lavouras, estrada, ponte, pasto, mirante, pinheiral, clareira,
   margem sem mata, placas e vegetação.
-- `mods/vale_paisagem/marcos.lua`: os 11 marcos do trecho 1 e o teste de caminho a pé (`/teste_marcos`).
+- `mods/vale_paisagem/marcos.lua`: os 8 marcos do trecho 1 (e a troca das torres antigas por bases baixas) e o teste de caminho a pé (`/teste_marcos`).
 - `mods/vale_paisagem/atividades.lua`: comandos do professor, bandeiras, pergunta, roteiro do mirante (luneta),
   cheia e painel.
 - `mods/vale_paisagem/linha_do_tempo.lua`: `/epoca`, a luneta nas épocas, a lista e as dicas de cada época, a
@@ -412,13 +434,12 @@ Em toda atividade o aluno recebe, além da frase do alto:
 
 - a janela **Como jogar**, ao começar: o que fazer, um exemplo, as teclas e como saber que terminou (`/ajuda`
   abre de novo). Quem tem o privilégio professor só a vê jogando sozinho, para não atrapalhar a aula;
-- a **lista** à direita: as 11 torres no trecho 1; o que existe em cada plano visto do mirante no roteiro
-  (5 coisas no primeiro plano, 5 no segundo, 3 no plano de fundo, medidas com `/teste_planos`); os itens de cada
-  época na linha do tempo; os quatro passos da cheia no trecho 5;
+- a **lista** à direita: os 8 marcos no trecho 1; nos planos, o que o aluno marcou em cada plano, com a distância;
+  os itens de cada época na linha do tempo; os quatro passos da cheia no trecho 5;
 - o **livro de dicas** na barra: um clique abre as dicas do que falta, outro fecha.
 
-Trocar de atividade também apaga os nomes das torres do trecho 1, que antes continuavam na tela nos planos e nas
-épocas. A torre de um marco, mirada com a luneta, agora se chama "Torre do marco" (antes saía como "Ponte").
+Trocar de atividade também apaga os nomes dos marcos do trecho 1, que antes continuavam na tela nos planos e nas
+épocas. A base de um marco, mirada com a luneta, se chama "Base do marco".
 
 O que cada aluno achou fica só na memória do jogo, por aluno. Essa separação já serve ao modo revisão do servidor
 (`notas/design/luanti-acesso-alunos.md`).

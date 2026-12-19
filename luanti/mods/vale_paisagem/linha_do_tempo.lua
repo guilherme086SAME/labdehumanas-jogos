@@ -30,9 +30,9 @@ local CONCLUSAO = "O rio levou centenas de milhares de anos para cavar o vale;\n
 
 local T = {
 	["6"] = {
-		e1 = "Vale em 1890.\nAche com a luneta o que as pessoas já tinham feito aqui e clique.",
-		e2 = "Vale em 1925.\nAche com a luneta as coisas que apareceram nesta época e clique nelas.",
-		e3 = "Vale em 1975.\nAche com a luneta as coisas que apareceram nesta época e clique nelas.",
+		e1 = "Vale em 1890.\nAche o que as pessoas já tinham feito e o que não muda com o tempo.",
+		e2 = "Vale em 1925.\nAche o que apareceu nesta época e o que não mudou.",
+		e3 = "Vale em 1975.\nAche o que apareceu nesta época e o que não mudou.",
 		e4 = "Vale hoje.\nAche duas coisas feitas pelas pessoas que já estavam aqui em 1925.",
 		fim = "O que levou mais tempo para ficar como está?\nResponda na janela.",
 		nova = "Certo: apareceu em %s.",
@@ -43,7 +43,8 @@ local T = {
 		marca = "Certo: isso já estava aqui em 1925.",
 		duas = "Você achou duas marcas de outras épocas.",
 		hoje_nova = "Isso é de %s.\nProcure uma coisa que já estava aqui em 1925.",
-		hoje_nat = "Isso a natureza fez.\nProcure uma construção que já estava aqui em 1925.",
+		hoje_nat = "Isso a natureza fez e não mudou desde 1890.\nProcure uma construção que já estava aqui em 1925.",
+		nao_mudou = "Isso não muda: a natureza fez, e está igual em todas as épocas.",
 		pergunta = "O que levou mais tempo para ficar como está?",
 		op_v = "O vale, cavado pelo rio",
 		op_c = "A cidade, desde as primeiras casas",
@@ -61,9 +62,9 @@ local T = {
 		marca_hoje = "Marca de 1925",
 	},
 	em = {
-		e1 = "1890.\nIdentifique a forma produzida pela sociedade neste período.",
-		e2 = "1925.\nMarque as formas produzidas neste período técnico.",
-		e3 = "1975.\nMarque as formas produzidas neste período técnico.",
+		e1 = "1890.\nIdentifique a forma produzida pela sociedade e uma forma natural.",
+		e2 = "1925.\nMarque as formas deste período técnico e uma que permanece igual.",
+		e3 = "1975.\nMarque as formas deste período técnico e uma que permanece igual.",
 		e4 = "Hoje.\nMarque duas rugosidades: formas de 1925 que permanecem na paisagem.",
 		fim = "Compare o tempo do entalhamento do vale com o da urbanização.\nResponda na janela.",
 		nova = "Certo: forma de %s.",
@@ -71,6 +72,7 @@ local T = {
 		antes_cult = "Forma anterior a %s.\nMarque uma forma produzida em %s.",
 		antes_nat = "Elemento natural, anterior à ocupação.\nMarque uma forma produzida em %s.",
 		e1_nat = "Elemento natural.\nMarque a forma produzida pela sociedade.",
+		nao_mudou = "Forma natural: permanece igual em todos os períodos. O tempo da natureza é outro.",
 		marca = "Certo: rugosidade, forma de 1925 que permanece.",
 		duas = "Duas rugosidades identificadas.",
 		hoje_nova = "Forma de %s.\nMarque uma forma de 1925 que permanece.",
@@ -302,35 +304,28 @@ end
 ----------------------------------------------------------------------
 -- {nome na lista, chaves de EL que valem para ela, dica}. Toda chave de EL que
 -- apareceu na época (ano == época) cai em um item, para que todo acerto marque
--- uma caixa. O mirante olha para oeste: a vila fica do outro lado do rio, o
+-- uma caixa. O último item de 1890, 1925 e 1975, "O que não muda", vale para o
+-- que a natureza fez (ano 0), igual em todas as épocas. O mirante olha para oeste: a vila fica do outro lado do rio, o
 -- deslizamento à esquerda dela e o pinheiral à direita.
 local LISTA = {
 	[1] = {
 		{"Trilha", {"trilha"}, "Um caminho estreito de terra desce do mirante, atravessa a mata e cruza o rio."},
+		{"O que não muda", {"nao_mudou"}, "O rio e as encostas: estão iguais em todas as épocas?"},
 	},
 	[2] = {
-		{"Estrada de terra", {"estrada_terra", "rua"}, "Um caminho largo de terra desce do mirante e atravessa o vale."},
-		{"Ponte de madeira", {"ponte_velha"}, "Olhe onde a estrada cruza o rio."},
-		{"Capela", {"capela"}, "Do outro lado do rio, no fim da rua da vila, está a maior construção."},
-		{"Primeiras casas", {"casa1925", "vila_chao"}, "Do outro lado do rio, na beira da rua de terra, há onde as pessoas moram."},
-		{"Roça", {"roca"}, "No plano entre o rio e o mirante, perto da estrada, há canteiros plantados."},
-		{"Mata derrubada", {"derrubada", "clareira"},
-			"No plano entre o rio e o mirante, a mata sumiu e ficaram tocos. Na encosta do outro lado também."},
-		{"Pasto", {"pasto"}, "Bem perto do mirante, uma cerca fecha um campo."},
+		{"Na vila: casas e capela", {"casa1925", "vila_chao", "capela", "rua"},
+			"Do outro lado do rio, na beira de uma rua de terra, há as primeiras construções."},
+		{"Estrada e ponte", {"estrada_terra", "ponte_velha"}, "Um caminho largo de terra desce do mirante e cruza o rio."},
+		{"No campo: roça e pasto", {"roca", "pasto", "derrubada", "clareira"},
+			"No plano entre o rio e o mirante, a mata deu lugar a canteiros e a um campo cercado."},
+		{"O que não muda", {"nao_mudou"}, "O rio e as encostas: estão iguais em todas as épocas?"},
 	},
 	[3] = {
+		{"Na vila: casas novas", {"casa", "biblioteca", "horta", "poste"}, "A rua da vila ganhou mais construções."},
 		{"Estrada asfaltada", {"estrada_asfalto"}, "A estrada de terra mudou de cor."},
-		{"Casas novas e biblioteca", {"casa", "biblioteca"}, "A rua da vila ganhou mais construções."},
-		{"Horta", {"horta"}, "Na entrada da vila, perto da estrada, há canteiros."},
-		{"Lavoura", {"lavoura", "lavoura_margem"},
-			"O plano entre o rio e o mirante ficou cheio de plantação, em alguns lugares até a beira da água."},
-		{"Pinheiral", {"pinheiral"},
-			"Na encosta do outro lado do rio, à direita da vila, as árvores estão em fileiras, todas iguais."},
-		{"Criação de animais", {"criacao"},
-			"Siga a rua da vila para o lado contrário ao da capela: lá há cercados com animais."},
-		{"Postes de luz", {"poste"}, "Na rua da vila há uma coisa nova que acende à noite."},
-		{"Deslizamento", {"deslizamento"},
-			"Na encosta do outro lado do rio, à esquerda da vila, a terra desceu de uma vez."},
+		{"No campo e na encosta", {"lavoura", "lavoura_margem", "pinheiral", "criacao", "deslizamento"},
+			"O plano entre o rio e o mirante ficou cheio de plantação; na encosta, árvores em fileiras."},
+		{"O que não muda", {"nao_mudou"}, "O rio e as encostas: estão iguais em todas as épocas?"},
 	},
 }
 -- Hoje: duas marcas de 1925, quaisquer que sejam
@@ -510,6 +505,13 @@ function A.luneta_epoca(player, pos, nome_no)
 	if A.epoca == "fim" then
 		A.retorno(player, texto, 9)
 		return true, chave, ano, nil
+	end
+	if e <= 3 and ano == 0 then
+		contar(e, true)
+		local falta = marcar(player, e, "nao_mudou")
+		A.retorno(player, texto .. "\n" .. tx("nao_mudou") .. " " .. falta, 9)
+		log(("luneta na época %d em %s: %s (não muda)"):format(e, core.pos_to_string(pos), chave))
+		return true, chave, ano, true
 	end
 	local certo, extra
 	if e <= 3 then
@@ -723,7 +725,7 @@ core.register_chatcommand("teste_lista", {
 			if e <= 3 then
 				for _, it in ipairs(LISTA[e]) do
 					local onde
-					for _, k in ipairs(it[2]) do onde = onde or achados[k] end
+					for _, k in ipairs(it[2]) do onde = onde or achados[(k == "nao_mudou") and "rio" or k] end
 					table.insert(saida, ("%s %s: %s"):format(ANO[e], it[1], onde and core.pos_to_string(onde) or "NÃO ACHADO"))
 				end
 			else

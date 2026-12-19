@@ -655,7 +655,7 @@ end
 
 -- Lugares que ganharam um marco do trecho 1 (marcos.lua): o nome fica no marco, e a
 -- placa antiga não é posta. A pergunta continua guardada aqui.
-V.PLACAS_NOS_MARCOS = {"mata_ciliar", "lavoura", "ponte", "criacao", "vila", "encosta"}
+V.PLACAS_NOS_MARCOS = {"mata_ciliar", "lavoura", "ponte", "encosta"}
 
 local function colocar_placas()
 	local no_marco = {}

@@ -1,7 +1,8 @@
--- Marcos do trecho 1 (bandeiras): uma torre de pedra e madeira, com placa, em cada
--- lugar que a turma classifica. O aluno anda até o marco e finca ali a bandeira,
--- sem mirar de longe (pedido do professor, 18/12/2026). Só existem no vale da aula
--- (cópia 0).
+-- Marcos do trecho 1 (bandeiras): uma base baixa de pedra, com o nome em placas, em
+-- cada lugar que o aluno classifica. O aluno anda até o marco e finca ali a bandeira,
+-- sem mirar de longe (pedido do professor, 18/12/2026). Até 19/12/2026 eram 11 torres
+-- de 14 m; o professor aprovou passar a 8 marcos baixos, para o aluno julgar o lugar e
+-- não a torre. Só existem no vale da aula (cópia 0).
 
 local V = vale_paisagem
 local armazem = core.get_mod_storage()
@@ -39,14 +40,20 @@ function V.definir_marcos()
 		{chave = "mata", placa = "MATA", x = na_encosta(-30, 1, 1), z = -30},
 		-- trecho da encosta leste quase sem árvores, ao sul do pasto: o relevo aparece
 		{chave = "encosta", placa = "ENCOSTA", x = na_encosta(-14, 1, 6), z = -14},
-		{chave = "pasto", placa = "PASTO", x = 74, z = 28},
 		{chave = "ponte", placa = "PONTE", x = xp + 2, z = 10},
-		{chave = "vila", placa = "VILA", x = -37, z = 12},
-		{chave = "criacao", placa = "CRIAÇÃO", x = -50, z = -33},
 		{chave = "clareira", placa = "CLAREIRA", x = na_encosta(-12, -1, 1), z = -12},
 		{chave = "pinheiral", placa = "PINHEIRAL", x = na_encosta(80, -1, 5), z = 80},
 	}
 	for i, m in ipairs(V.MARCOS) do m.i = i end
+	-- os 11 da versão 1, na ordem em que a altura deles foi guardada
+	V.MARCOS_V1 = {
+		V.MARCOS[1], V.MARCOS[2], V.MARCOS[3], V.MARCOS[4], V.MARCOS[5],
+		{placa = "PASTO", x = 74, z = 28, sai = true},
+		V.MARCOS[6],
+		{placa = "VILA", x = -37, z = 12, sai = true},
+		{placa = "CRIAÇÃO", x = -50, z = -33, sai = true},
+		V.MARCOS[7], V.MARCOS[8],
+	}
 	return V.MARCOS
 end
 V.definir_marcos()
@@ -215,8 +222,7 @@ core.register_chatcommand("teste_marcos", {
 -- A torre tem 14 m: passa da copa da mata e se vê do mirante. A placa com o nome
 -- fica nos quatro lados da base. Em volta, num raio de 5 m, a mata e a plantação
 -- saem, para sobrar chão para as bandeiras da turma.
-local PEDRA, TRONCO, TABUA = "mcl_core:stonebrick", "mcl_trees:tree_oak", "mcl_trees:wood_oak"
-local CERCA, LANTERNA = "mcl_fences:oak_fence", "mcl_lanterns:lantern_floor"
+local PEDRA = "mcl_core:stonebrick"
 
 local function por(x, y, z, nome, p2)
 	core.set_node({x = x, y = y, z = z}, {name = nome, param2 = p2 or 0})
@@ -263,24 +269,9 @@ local function construir_marco(m)
 		for dz = -2, 2 do
 			local g = chao(x + dx, z + dz, gy + 1) or gy
 			for y = g + 1, gy + 1 do por(x + dx, y, z + dz, PEDRA) end
-			for y = gy + 2, gy + 15 do por(x + dx, y, z + dz, "air") end
+			for y = gy + 2, gy + 4 do por(x + dx, y, z + dz, "air") end
 		end
 	end
-	-- torre de 3 × 3 m
-	for dx = -1, 1 do
-		for dz = -1, 1 do
-			local canto = dx ~= 0 and dz ~= 0
-			for y = gy + 2, gy + 3 do por(x + dx, y, z + dz, PEDRA) end
-			for y = gy + 4, gy + 8 do por(x + dx, y, z + dz, canto and TRONCO or TABUA) end
-		end
-	end
-	-- cobertura de 5 × 5 m, lanternas nos cantos e mastro no meio
-	for dx = -2, 2 do
-		for dz = -2, 2 do por(x + dx, gy + 9, z + dz, TABUA) end
-	end
-	for _, c in ipairs({{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) do por(x + c[1], gy + 10, z + c[2], LANTERNA) end
-	for y = gy + 10, gy + 13 do por(x, y, z, CERCA) end
-	por(x, gy + 14, z, LANTERNA)
 	for _, l in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
 		placa(x + 2 * l[1], gy + 2, z + 2 * l[2], l[1], l[2], m.placa)
 	end
@@ -306,7 +297,7 @@ local function tirar_placas_antigas()
 	end
 end
 
-V.versao_marcos = 1
+V.versao_marcos = 2
 
 local function guardar()
 	local ys = {}
@@ -315,20 +306,57 @@ local function guardar()
 	armazem:set_int("marcos", V.versao_marcos)
 end
 
-local function construir_marcos()
-	local faltam = #V.MARCOS
+-- Versão 1 -> 2: tira as torres (fica a base com as placas) e desfaz os três marcos que
+-- saíram (PASTO, VILA, CRIAÇÃO): a base vira grama e sobra uma placa com o nome do lugar
+local function migrar_v1(ys)
+	for i, m in ipairs(V.MARCOS_V1) do
+		local gy = ys[i] and (ys[i] - 1)
+		if gy then
+			for dx = -2, 2 do
+				for dz = -2, 2 do
+					for y = gy + 2, gy + 15 do por(m.x + dx, y, m.z + dz, "air") end
+				end
+			end
+			if m.sai then
+				for dx = -2, 2 do
+					for dz = -2, 2 do por(m.x + dx, gy + 1, m.z + dz, "mcl_core:dirt_with_grass") end
+				end
+				placa(m.x, gy + 2, m.z, 0, -1, m.placa)
+			else
+				m.y = gy + 1
+				for _, l in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
+					placa(m.x + 2 * l[1], gy + 2, m.z + 2 * l[2], l[1], l[2], m.placa)
+				end
+			end
+		end
+	end
+end
+
+local function construir_marcos(ys_v1)
+	local faltam
 	local t0 = os.clock()
-	for _, m in ipairs(V.MARCOS) do
+	local lista = ys_v1 and V.MARCOS_V1 or V.MARCOS
+	faltam = #lista
+	for _, m in ipairs(lista) do
 		core.emerge_area({x = m.x - 8, y = V.FUNDO, z = m.z - 8}, {x = m.x + 8, y = 120, z = m.z + 8},
 			function(_, _, resto)
 				if resto > 0 then return end
 				faltam = faltam - 1
 				if faltam > 0 then return end
-				for _, mm in ipairs(V.MARCOS) do construir_marco(mm) end
-				tirar_placas_antigas()
+				if ys_v1 then
+					migrar_v1(ys_v1)
+				else
+					for _, mm in ipairs(V.MARCOS) do construir_marco(mm) end
+					tirar_placas_antigas()
+				end
 				guardar()
 				V.marcos_prontos = true
-				log(("%d marcos prontos em %.1f s"):format(#V.MARCOS, os.clock() - t0))
+				local onde = {}
+				for _, mm in ipairs(V.MARCOS) do
+					table.insert(onde, ("%s %d,%s,%d"):format(mm.chave, mm.x, tostring(mm.y), mm.z))
+				end
+				log(("%d marcos prontos em %.1f s%s: %s"):format(#V.MARCOS, os.clock() - t0,
+					ys_v1 and " (torres da versão 1 trocadas por bases baixas)" or "", table.concat(onde, "; ")))
 			end)
 	end
 end
@@ -350,7 +378,12 @@ core.register_globalstep(function(dtime)
 		return
 	end
 	V.marcos_construindo = true
-	construir_marcos()
+	local ys_v1
+	if armazem:get_int("marcos") == 1 then
+		ys_v1 = {}
+		for y in armazem:get_string("marcos_y"):gmatch("[^,]+") do table.insert(ys_v1, tonumber(y)) end
+	end
+	construir_marcos(ys_v1)
 end)
 
 -- O marco mais perto do jogador, se ele estiver a até 7 m (na horizontal) dele

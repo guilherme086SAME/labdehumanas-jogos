@@ -228,3 +228,15 @@ Formato: data · decisão · por quê.
 - 19/12/2026 · **L5 refeita em quatro paradas, aprovada pelo professor.** Localização, distribuição, extensão e
   conexão, com o nome do princípio, a pergunta do Sete lentes e a definição da Cena 3 na tela. Saíram a analogia (e
   a foto de 2024), a diferenciação e a ordem. Seção 7 da página de design; capturas `vale-80` a `vale-89`.
+
+- 19/12/2026 · **Revisão de L1 a L3 com as três premissas, aprovada ("Aprovo todas").** Bandeiras: 8 marcos baixos
+  (base de pedra rente ao chão) no lugar de 11 torres, porque a torre era ela mesma uma construção; saíram PASTO,
+  VILA e CRIAÇÃO, e as armadilhas (pinheiral, clareira) ficaram. Planos: sem limites fixos de 60 m e 180 m, que
+  eram regra inventada; o aluno marca perto, meio e longe pela distância relativa, no mirante e num segundo ponto.
+  Linha do tempo: 2 a 4 itens por época, em grupos, e "o que não muda" em 1890, 1925 e 1975. L3: a versão completa
+  (estrada e roça) fica só para o EM. A cheia do rio saiu do `/aula` (o código fica). Capturas `vale-90` a
+  `vale-97`.
+- 19/12/2026 · **A segunda parada dos planos ficou na clareira, não na ponte.** A proposta aprovada dizia ponte,
+  mas no teste a mata ciliar fecha a vista no fundo do vale (ponte e rua da vila): só se veem árvores a poucos
+  metros. A clareira, na encosta oeste, é o outro ponto alto: dali o mirante fica no plano de fundo, a 190 m, e a
+  mata da encosta oeste, que do mirante estava a 213 m, fica a 63 m. Falta o professor confirmar a troca.

@@ -160,3 +160,8 @@ Mesmas peças e mesma chuva. Muda o texto:
 - Som: o da chuva do Mineclonia. O som do lab3d não entrou.
 - Capturas: `notas/quadros/luanti/vale-50` a `vale-67`.
 
+## 9. Revisão com as três premissas (19/12/2026)
+
+Aprovada pelo professor. A versão curta (só a casa e a chuva) é a do 6º ano; a completa, com a estrada, a roça e as
+medidas (171 m contra 178 m, 37 m de subida), fica só para o EM. Com `/serie 6`, `/vila_nova estrada` e
+`/vila_nova roca` não entregam a peça e avisam o professor. Os botões do `/aula` dizem "Só EM." na dica.
