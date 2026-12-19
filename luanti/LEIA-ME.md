@@ -3,7 +3,8 @@
 Mundo do Luanti para a aula de paisagem natural e paisagem humanizada (encontros 6.1 e 6.3). Todo o mapa sai
 do código do mod `mods/vale_paisagem`: ninguém precisa construir nem andar pelo mundo para montá-lo. As
 atividades da aula ao vivo estão descritas na página de design `notas/design/luanti-vale-atividades.md`, e os
-textos do caderno (6.1 e 6.3) e o resumo do pacote da sessão do caderno ficam em `notas/caderno/`.
+textos do caderno (6.1 e 6.3) e o resumo do pacote da sessão do caderno ficam em `notas/caderno/`. Para conduzir a aula,
+veja o `GUIA-DO-PROFESSOR.md`: as atividades prontas, os comandos em ordem e o tempo de cada uma.
 
 O vale corre de sul a norte. No Luanti o norte é +Z, como mostram o minimapa e a bússola do jogo (a regra
 "Norte = −Z" do lab vale para o Godot); 1 bloco = 1 metro. O rio desce do sul para o norte pelo fundo do vale.
