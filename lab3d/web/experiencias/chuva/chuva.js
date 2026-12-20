@@ -336,10 +336,10 @@ palco.aoQuadro.push(() => {
 });
 parcelas.forEach((p) => { p.rotulo = rotulo(NOME[p.tipo], new THREE.Vector3(p.cx, 4.2, -10), 'parcela'); });
 const rotPotes = parcelas.map((p) => POTE.dx.map((dx, i) =>
-  // no celular cada rótulo sai para o seu lado do pote, com o texto curto, senão os dois se encavalam
+  // o rótulo pende da borda de baixo do pote, sem tapar a água; no celular cada um sai para o seu lado, com texto curto
   rotulo(i === 0 ? 'escorreu' : (CELULAR ? 'entrou' : 'entrou no chão'),
-    new THREE.Vector3(p.cx + dx, POTE.base - 0.1, POTE.z + 0.55), 'pote' + (CELULAR ? (i === 0 ? ' esq' : ' dir') : ''))));
-const rotBueiro = rotulo('bueiro', new THREE.Vector3(-12.4, -2.9, 2.9), 'apagado');
+    new THREE.Vector3(p.cx + dx, POTE.base, POTE.z + POTE.r), 'pote' + (i === 0 ? ' esq' : ' dir'))));
+const rotBueiro = rotulo('bueiro', new THREE.Vector3(-12.9, -2.85, 1.7), 'apagado bueiro');   // à esquerda da grelha, longe dos potes
 
 // ---------- som ----------
 const sons = {};
