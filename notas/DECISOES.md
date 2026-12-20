@@ -313,3 +313,6 @@ Formato: data · decisão · por quê.
   tentadores). Fontes dos números conferidas: FISRWG 1998, figura 3.21 (cobertura natural, 10% de escoamento; 75
   a 100% impermeável, 55%), e a tabela de perdas por erosão de Bertoni e Lombardi Neto. Habilidade central
   EF06GE04. Cinco decisões na seção 7, esperando o professor.
+- 20/12/2026 · **Faça chover aprovado** com as cinco recomendações: frente `lab3d`; potes da mata e do asfalto
+  com as proporções do FISRWG e terra nua sem número (no EM, as duas medidas separadas, cada uma com a sua
+  fonte); bueiro na etapa 4; previsão sem ponto na etapa 1; encosta genérica com córrego e rua.
