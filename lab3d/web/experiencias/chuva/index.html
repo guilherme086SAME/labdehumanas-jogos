@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faça chover</title>
+<style>
+  :root { --painel: #0d121b; --borda: #26324a; --texto: #eef2f8; --suave: #a9b6cc; --ciano: #7fe0ff; --verde: #7ee2a0; --vermelho: #ff9b8a; --amarelo: #ffd27a; }
+  html, body { height: 100%; margin: 0; overflow: hidden; color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #2a3340; }
+  #palco { position: absolute; inset: 0; touch-action: none; }
+  #palco canvas { display: block; width: 100%; height: 100%; }
+  #rotulos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .rotulo { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; font-weight: 700; color: #10151f; background: #ffd27a;
+    padding: 3px 8px; border-radius: 7px; transform: translate(-50%, -130%); transition: opacity .25s; }
+  .rotulo.verde { background: #7ee2a0; }
+  .topo { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); pointer-events: none; max-width: calc(100% - 140px); }
+  .topo small { display: block; font-size: 11px; letter-spacing: .12em; color: #d9c9b8; }
+  .topo h1 { margin: 2px 0 8px; font-size: 24px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; }
+  .selo { display: inline-block; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #1a2333; color: var(--amarelo); border: 1px solid #3b4660; }
+  .lado { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); display: flex; gap: 8px; z-index: 3; }
+  .lado button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto);
+    font: 700 18px system-ui, sans-serif; cursor: pointer; padding: 0 12px; }
+  .lado button#som { font-size: 14px; font-weight: 600; }
+
+  #painel { position: absolute; right: calc(16px + env(safe-area-inset-right)); top: 68px; width: 370px; max-height: calc(100% - 84px); overflow: auto;
+    background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 12px 16px 14px; box-sizing: border-box; }
+  .cab { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--suave); }
+  #recolher { background: none; border: 0; color: var(--ciano); font: inherit; cursor: pointer; padding: 6px 0 6px 10px; min-height: 44px; }
+  .trilho { height: 5px; background: #1c2536; border-radius: 3px; margin: 2px 0 12px; overflow: hidden; }
+  #barra { height: 100%; width: 0; background: var(--ciano); transition: width .4s; }
+  #passo-t { margin: 0 0 4px; font-size: 19px; }
+  #passo-i { margin: 0 0 10px; font-size: 15px; line-height: 1.45; }
+  .retorno { font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
+  .retorno:empty { display: none; }
+  .retorno.certo { color: var(--verde); } .retorno.errado { color: var(--vermelho); } .retorno.aviso { color: var(--amarelo); }
+  .conta { font: 700 16px ui-monospace, Consolas, monospace; color: var(--ciano); margin: 4px 0 10px; }
+  .conta:empty { display: none; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+  [hidden] { display: none !important; }
+  button.bt { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto); font: 600 15px system-ui, sans-serif; cursor: pointer; }
+  button.bt.prim { background: #2c7da0; border-color: #49a3c8; color: #fff; }
+  button.bt.errado { border-color: #a5493f; background: #3a1d1b; }
+  button.bt.certo { border-color: #3f9d63; background: #173726; }
+  button.bt:disabled { opacity: .45; cursor: default; }
+  button.bt.chama { animation: pulsa 1.2s infinite; }
+  @keyframes pulsa { 50% { box-shadow: 0 0 0 6px rgba(127, 224, 255, .25); } }
+    background: #0b1422; color: var(--texto); font: inherit; text-align: center; }
+  #hidro { width: 100%; height: auto; background: #0b1422; border: 1px solid #26324a; border-radius: 8px; margin: 4px 0 6px; }
+  .fonte { font-size: 12px; line-height: 1.4; color: var(--suave); margin: 0 0 8px; }
+  .fonte:empty { display: none; }
+  .rotulo.pote { background: #d8ecff; font-size: 12px; padding: 2px 6px; transform: translate(-50%, -50%); }
+  .rotulo.parcela { background: #fff3d6; }
+  .rotulo.apagado { opacity: 0; }
+  .frase { font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--amarelo); margin: 6px 0 10px; }
+  .frase:empty { display: none; }
+  .creditos { font-size: 11px; color: var(--suave); margin: 12px 0 0; line-height: 1.4; }
+  body.recolhido #painel .corpo { display: none; }
+  @media (max-width: 899px) {
+    #painel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 44%; border-radius: 14px 14px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .topo h1 { font-size: 20px; margin-bottom: 6px; }
+    #passo-t { font-size: 17px; }
+    .topo { max-width: calc(100% - 200px); }
+    .topo small { display: none; }
+    .topo h1 { font-size: 18px; }
+    .lado { gap: 6px; }
+    .lado button { padding: 0 10px; }
+  }
+</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three-0.170.0/build/three.module.js","three/addons/":"../../vendor/three-0.170.0/addons/"}}</script>
+</head>
+<body>
+<div id="palco"></div>
+<div id="rotulos"></div>
+<div class="topo">
+  <small>GEOGRAFIA · PAISAGEM</small>
+  <h1>Faça chover</h1>
+  <span class="selo" id="selo">Encosta com três coberturas</span>
+</div>
+<div class="lado">
+  <button id="mais" type="button" aria-label="Aproximar">+</button>
+  <button id="menos" type="button" aria-label="Afastar a vista">−</button>
+  <button id="som" type="button" aria-pressed="true">Som ligado</button>
+</div>
+
+<section id="painel" aria-live="polite">
+  <div class="cab"><span>Etapa <b id="passo-n">1 de 5</b></span><button id="recolher" type="button">Recolher ▾</button></div>
+  <div class="corpo">
+    <div class="trilho"><div id="barra"></div></div>
+    <h2 id="passo-t"></h2>
+    <p id="passo-i"></p>
+    <p id="conta" class="conta"></p>
+    <p id="retorno" class="retorno"></p>
+    <p id="frase" class="frase"></p>
+    <div class="botoes" id="opcoes"></div>
+    <div class="botoes">
+      <button class="bt" id="bt-acao" type="button" hidden></button>
+      <button class="bt prim chama" id="bt-proxima" type="button" hidden>Próxima etapa</button>
+    </div>
+    <canvas id="hidro" width="640" height="300" hidden aria-label="Hidrograma: água que chega ao bueiro ao longo da chuva"></canvas>
+    <p id="fonte" class="fonte"></p>
+    <p class="creditos">Texturas e plantas: Poly Haven (CC0). Grama: ambientCG (CC0). Chuva: BigSoundBank, Joseph Sardin (CC0).
+      Sons de interface: Kenney (CC0).</p>
+  </div>
+</section>
+<script type="module" src="./chuva.js"></script>
+</body>
+</html>
