@@ -362,3 +362,7 @@ Formato: data · decisão · por quê.
   enxurrada, erosão, assoreamento, impermeabilização; no EM também evapotranspiração, pico da cheia, hidrograma e
   soluções baseadas na natureza) aparecem no texto com cor própria e abrem, ao toque, uma janela flutuante que se
   arrasta, com a explicação (`componentes/termos.js`, reaproveitável nos outros jogos).
+- 21/12/2026 · **Faça chover: destaque da escolha.** Na aposta (etapa 1) e na troca (etapa 4), a parte tocada ganha
+  moldura amarela nas bordas, preenchimento amarelo que pulsa e o nome com contorno; a aposta fica marcada com "sua
+  aposta" até o fim. O bueiro, pequeno e na beira do bloco, ganha também uma seta amarela por cima. Com o mouse,
+  passar por cima de uma parcela já acende um preenchimento fraco.

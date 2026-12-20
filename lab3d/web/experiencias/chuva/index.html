@@ -57,6 +57,9 @@
   .rotulo[data-cob="asfalto"] { background: #c9ced6; }
   .rotulo[data-cob="parque"] { background: #d6f29a; }
   .rotulo.pote { border: 2px solid rgba(16, 21, 31, .35); }
+  /* a parte que o aluno escolheu: o nome ganha moldura amarela, como a moldura no chão */
+  .rotulo.escolhida { outline: 3px solid #ffd27a; outline-offset: 2px; box-shadow: 0 0 0 7px rgba(255, 210, 122, .35); }
+  .rotulo.aposta { background: #ffd27a; color: #10151f; font-size: 13px; }
   @media (max-width: 600px) { .rotulo.pote { font-size: 10px; padding: 1px 4px; } }
   .rotulo.pote.esq { transform: translate(calc(-100% + 6px), 4px); }
   .rotulo.pote.dir { transform: translate(-6px, 4px); }

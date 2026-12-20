@@ -577,8 +577,77 @@ renderer.domElement.addEventListener('pointerup', (ev) => {
   if (a) aoTocar(a);
 });
 renderer.domElement.addEventListener('pointermove', (ev) => {
-  if (!aoTocar || ev.buttons) return;
-  renderer.domElement.style.cursor = alvoEm(ev) ? 'pointer' : '';
+  if (!aoTocar || ev.buttons) { if (!aoTocar) realce(null); return; }
+  const a = alvoEm(ev);
+  renderer.domElement.style.cursor = a ? 'pointer' : '';
+  realce(a ? (a.bueiro ? 'bueiro' : a.parcela) : null);
+});
+
+// ---------- destaque do que o aluno escolheu ----------
+// moldura amarela nas bordas da parcela (ou da grelha do bueiro) e um preenchimento que pulsa por cima do chão;
+// antes do toque, passar o mouse acende só o preenchimento, mais fraco
+const COR_ESCOLHA = 0xffd27a;
+const matMoldura = new THREE.MeshBasicMaterial({ color: COR_ESCOLHA, toneMapped: false });
+function moldura(cantos, esp = 0.24) {
+  const g = new THREE.Group();
+  cantos.forEach((a, i) => {
+    const b = cantos[(i + 1) % cantos.length], d = b.clone().sub(a);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(esp, esp, d.length() + esp), matMoldura);
+    m.position.copy(a).add(b).multiplyScalar(0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.normalize());
+    g.add(m);
+  });
+  return g;
+}
+function preenchimento(geo) {
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: COR_ESCOLHA, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+  m.renderOrder = 3;
+  return m;
+}
+const destaques = new Map();
+parcelas.forEach((p) => {
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const g = new THREE.Group();
+  const mol = moldura([V(-3.9, 0.2, -0.1), V(3.9, 0.2, -0.1), V(3.9, 4.7, -17.9), V(-3.9, 4.7, -17.9)]);
+  const ench = preenchimento(geoLamina.clone().translate(0, 0.14, 0));
+  g.add(mol, ench);
+  g.visible = false;
+  p.grupo.add(g);
+  destaques.set(p, { g, mol, ench, rot: () => p.rotulo });
+});
+{
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const g = new THREE.Group();
+  const mol = moldura([V(-13.5, -2.7, 0.9), V(-11.3, -2.7, 0.9), V(-11.3, -2.7, 2.5), V(-13.5, -2.7, 2.5)], 0.18);
+  const ench = preenchimento(new THREE.PlaneGeometry(2.2, 1.6).rotateX(-Math.PI / 2).translate(-12.4, -2.74, 1.7));
+  // a grelha é pequena e fica na beira do bloco: uma seta amarela aponta para ela de cima
+  const seta = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.1, 20).rotateX(Math.PI), matMoldura);
+  seta.position.set(-12.4, -1.5, 1.7);
+  mol.add(seta);
+  g.add(mol, ench);
+  g.visible = false;
+  cena.add(g);
+  destaques.set('bueiro', { g, mol, ench, rot: () => rotBueiro });
+}
+let escolhido = null, sobre = null;
+function atualizarDestaques() {
+  for (const [alvo, d] of destaques) {
+    const esc = alvo === escolhido, por = alvo === sobre && !esc;
+    d.g.visible = esc || por;
+    d.mol.visible = esc;
+    d.ench.userData.alvo = esc ? 1 : por ? 0.4 : 0;
+    d.rot()?.el.classList.toggle('escolhida', esc);
+  }
+}
+function destacar(alvo) { escolhido = alvo; sobre = null; atualizarDestaques(); }
+function realce(alvo) { if (alvo !== sobre) { sobre = alvo; atualizarDestaques(); } }
+let relogioDestaque = 0;
+palco.aoQuadro.push((dt) => {
+  relogioDestaque += dt;
+  const pulso = 0.4 + 0.15 * Math.sin(relogioDestaque * 4);
+  for (const d of destaques.values()) if (d.g.visible) d.ench.material.opacity = pulso * (d.ench.userData.alvo || 0);
+  const s = destaques.get('bueiro').mol.children.at(-1);
+  s.position.y = -1.5 + 0.18 * Math.sin(relogioDestaque * 4);
 });
 
 // ---------- painel ----------
@@ -648,6 +717,9 @@ function etapaPrever() {
     aposta = a.parcela.tipo;
     aoTocar = null;
     renderer.domElement.style.cursor = '';
+    destacar(a.parcela);
+    rotulo('sua aposta', new THREE.Vector3(a.parcela.cx, 6.4, -10), 'aposta');
+
     tocar('select_001');
     retorno(`Você apostou na parcela de ${NOME[aposta].toLowerCase()}. Vamos ver.`, 'aviso');
     proxima(etapaChover, 'Ir para a chuva');
@@ -658,6 +730,7 @@ function etapaPrever() {
 function etapaChover() {
   passo(2, 'Chover', 'Na frente de cada parcela há dois potes: o da esquerda recolhe a água que escorreu por cima do chão; o da direita, a água que o solo absorveu. Toque em "Chover".');
   acao('Chover', async () => {
+    destacar(null);
     $('selo').textContent = 'Chuva fraca';
     await chover('fraca');
     retorno('Na mata, o solo absorveu quase toda a água: o corte escureceu fundo e o pote da esquerda quase não encheu. No asfalto foi o contrário: a água escorreu e foi para a rua. A terra nua ficou no meio. A água que o solo absorve é a infiltração; a que corre por cima é o escoamento.', 'certo');
@@ -729,6 +802,7 @@ function etapaConsertar() {
       retorno(MOTIVO[erro], 'errado');
       acao('Desfazer e tentar outra', async () => {
         $('opcoes').innerHTML = '';
+        destacar(null);
         bueiroLargo = false;
         parcelas.forEach((p, k) => { if (p.tipo !== ORIGINAL[k]) cobrir(p, ORIGINAL[k]); });
         await secar();
@@ -748,6 +822,7 @@ function etapaConsertar() {
   aoTocar = (a) => {
     if (chovendo || !original()) return;
     tocar('select_001');
+    destacar(a.bueiro ? 'bueiro' : a.parcela);
     if (a.bueiro) {
       instrucao('O bueiro engole a água da rua. Quer trocar por um bueiro maior?');
       botoes([{ t: 'Alargar o bueiro', f: () => { bueiroLargo = true; aoTocar = null; $('opcoes').innerHTML = ''; retorno('Bueiro alargado. Agora faça chover forte.', 'aviso'); testar(); } }]);
@@ -768,6 +843,7 @@ function etapaConsertar() {
 
 // ---------- etapa 5: pergunta ----------
 function etapaPergunta() {
+  destacar(null);
   passo(5, 'Pergunta', EM
     ? 'Na chuva forte, qual cobertura teve o maior escoamento superficial?'
     : 'Uma cidade cobriu quase todo o chão com asfalto e concreto. Por que as enchentes aumentaram?');
