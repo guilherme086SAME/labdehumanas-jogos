@@ -270,3 +270,7 @@ Formato: data · decisão · por quê.
   da direita): "6.1 a 6.3: a paisagem", "6.5 a 6.9: espaço, orientação e mapa" e "Só EM". A janela abre na aba da
   atividade aberta, marcada "(aberta)"; o que o aluno faz quebra em até duas linhas dentro do cartão. Capturas
   `vale-171` a `vale-173`.
+- 19/12/2026 · **Temas no lugar dos números**, a pedido do professor: nenhum livro didático apresenta o conteúdo
+  pelo número do encontro. Nas telas do Luanti (`/aula` e menu do aluno) cada cartão mostra o tema, como nos
+  livros, antes do título; as abas são Paisagem, Espaço geográfico, Orientação e cartografia e EM. Os números
+  (6.1, P-6.6-L6...) ficam só nos arquivos de planejamento. Capturas `vale-171` a `vale-175`.

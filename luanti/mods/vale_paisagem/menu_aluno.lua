@@ -289,7 +289,7 @@ local function formspec_minhas(player)
 		local esmaecido = (c.estado == "proxima")
 		table.insert(L, ("style_type[label;font_size=*1.15;font=bold;textcolor=%s]"):format(esmaecido and "#8FA3B5" or at.cor))
 		table.insert(L, ("label[%.2f,%.2f;%s]"):format(CORPO_X, y + 0.38,
-			core.formspec_escape("Aula " .. at.aula .. "  ·  " .. at.titulo)))
+			core.formspec_escape(at.tema .. "  ·  " .. at.titulo)))
 		if c.estado == "agora" then
 			local rot = (A.serie == "em") and "ABERTA" or "AGORA"
 			table.insert(L, ("box[%.2f,%.2f;1.5,0.46;#2E8B57]"):format(largura - 1.8, y + 0.15))

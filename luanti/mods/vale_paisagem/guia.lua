@@ -443,7 +443,7 @@ local MENU = {
 	}},
 	{etapa = A.ALAGA, aula = "E6", serie = "em", titulo = "Investigue o alagamento", icone = "mcl_buckets:bucket_water",
 		icone2 = "vale_paisagem:luneta", cor = "#C76B98",
-		faz = "Só EM. Quatro princípios do raciocínio geográfico, um por parada.",
+		faz = "Quatro princípios do raciocínio geográfico, um por parada.",
 		extra = {"a_levar", "Levar todos", "alagamento", "levar", "Leva todos ao lugar da parada aberta, se faltar tempo."},
 		passos = {
 		{"a0", "Chuva", "alagamento", "", "Leva todos ao centro antigo; chove e o rio enche entre os muros."},
@@ -455,6 +455,25 @@ local MENU = {
 		{"a6", "Baixar", "parar", "", "A água baixa; as estacas ficam."},
 	}},
 }
+-- O que aparece na tela é o tema, como nos livros didáticos, e não o número do
+-- encontro do caderno (o campo aula fica só para a organização interna).
+-- aba: 1 Paisagem, 2 Espaço geográfico, 3 Orientação e cartografia, 4 EM
+local TEMA = {
+	[1] = {"Elementos naturais e culturais", 1},
+	[A.ROTEIRO] = {"Observação da paisagem", 1},
+	[A.EPOCA] = {"Transformação da paisagem", 1},
+	[A.VILA] = {"Relevo e ocupação humana", 1},
+	[A.BAIRRO] = {"Produção do espaço urbano", 2},
+	[A.NORTE] = {"Orientação e pontos cardeais", 3},
+	[A.SUBIR] = {"Visão vertical e mapa", 3},
+	[A.CEM] = {"Escala cartográfica", 3},
+	[A.ALAGA] = {"Raciocínio geográfico", 4},
+}
+for _, at in ipairs(MENU) do
+	local t = TEMA[at.etapa]
+	at.tema = t and t[1] or at.titulo
+	at.aba = t and t[2] or 1
+end
 A.MENU = MENU
 local GERAL = {
 	{"g1", "Painel", "painel", "", "Números da turma, sem nome de aluno."},
@@ -542,12 +561,8 @@ local FAZ_H = 0.8      -- duas linhas para o que o aluno faz, quebradas dentro d
 local function altura_cartao(at) return 1.42 + FAZ_H - 0.2 + (fileiras(at) - 1) * 0.72 end
 
 -- Abas do /aula: os cartões se dividem em grupos de aulas, para sobrar espaço aos textos
-local ABAS = {"6.1 a 6.3: a paisagem", "6.5 a 6.9: espaço, orientação e mapa", "Só EM"}
-local function aba_de(at)
-	if at.serie == "em" then return 3 end
-	local n = tonumber(at.aula)
-	return (n and n < 6.4) and 1 or 2
-end
+local ABAS = {"Paisagem", "Espaço geográfico", "Orientação e cartografia", "EM"}
+local function aba_de(at) return at.aba end
 local aba_escolhida = {}   -- por professor, só enquanto a janela está em uso
 local function aba_aberta()
 	for _, at in ipairs(MENU) do
@@ -596,7 +611,7 @@ local function formspec_aula(nome)
 			table.insert(L, ("item_image[%.2f,%.2f;0.9,0.9;%s]"):format(x0 + 0.42, y + 0.2, icone))
 			table.insert(L, ("style_type[label;font_size=*1.15;font=bold;textcolor=%s]"):format(at.cor))
 			table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.24,
-				core.formspec_escape(at.aula .. "  ·  " .. at.titulo)))
+				core.formspec_escape(at.tema .. "  ·  " .. at.titulo)))
 			-- o que o aluno faz: quebra dentro do cartão (não passa por baixo dos botões da direita)
 			local faz_w = largura - 1.7 - 0.3 - (at.extra and 3.2 or 0)
 			table.insert(L, ("hypertext[%.2f,%.2f;%.2f,%.2f;faz%d;%s]"):format(x0 + 1.62, y + 0.45, faz_w, FAZ_H, i_at,
@@ -744,12 +759,12 @@ core.register_chatcommand("ajuda", {
 
 -- Testes para o script de captura
 core.register_chatcommand("teste_aula_aba", {
-	params = "<1|2|3>",
+	params = "<1|2|3|4>",
 	description = "Teste: abre o /aula numa aba",
 	privs = {professor = true},
 	func = function(nome, param)
 		local n = tonumber(param)
-		if not (n and ABAS[n]) then return false, "Use 1, 2 ou 3." end
+		if not (n and ABAS[n]) then return false, "Use 1, 2, 3 ou 4." end
 		aba_escolhida[nome] = n
 		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula(nome))
 		return true, ABAS[n]
