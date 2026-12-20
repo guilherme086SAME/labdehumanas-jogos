@@ -1,6 +1,6 @@
 # Subir sobre o vale (P-6.8-L7) · página de design
 
-Situação (19/12/2026): **construída, esperando a aprovação das capturas.** As decisões da seção 7 foram aprovadas como recomendadas. O texto do
+Situação (20/12/2026): **aprovada, com as capturas.** As decisões da seção 7 foram aprovadas como recomendadas. O texto do
 caderno da 6.8 ainda não existe; a página parte do plano do caderno e do fundamento registrado em
 `notas/caderno/fundamento-L7-L8.md`, e as frases e a pergunta final se ajustam quando o texto chegar.
 

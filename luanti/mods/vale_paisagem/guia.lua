@@ -464,12 +464,12 @@ local TEMA = {
 	[1] = {1, "Elementos naturais e culturais", "EF06GE01"},
 	[A.ROTEIRO] = {1, "Observação e descrição da paisagem", "EF06GE01"},
 	[A.EPOCA] = {1, "Transformação da paisagem no tempo", "EF06GE01, EF06GE02"},
-	[A.VILA] = {1, "Relevo, rio e ocupação humana", "EF06GE01"},
+	[A.VILA] = {1, "Relevo, rio e ocupação humana", "EF06GE07, EF06GE04"},
 	[A.BAIRRO] = {2, "Produção do espaço urbano", "EF06GE06, EF06GE07"},
-	[A.NORTE] = {3, "Orientação pelos pontos cardeais", "EF06GE09"},
-	[A.SUBIR] = {3, "Visão oblíqua, visão vertical e mapa", "EF06GE09"},
+	[A.NORTE] = {3, "Orientação pelos pontos cardeais", "EF04GE09, EF06GE03"},
+	[A.SUBIR] = {3, "Visão oblíqua, visão vertical e mapa", "EF02GE09, EF03GE07"},
 	[A.CEM] = {3, "Escala cartográfica", "EF06GE08"},
-	[A.ALAGA] = {4, "Raciocínio geográfico", ""},
+	[A.ALAGA] = {4, "Raciocínio geográfico", "EM13CHS206"},
 }
 for _, at in ipairs(MENU) do
 	local t = TEMA[at.etapa] or {1, at.titulo, ""}
@@ -614,12 +614,14 @@ local function formspec_aula(nome)
 			table.insert(L, ("style_type[label;font_size=*1.15;font=bold;textcolor=%s]"):format(at.cor))
 			table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.24,
 				core.formspec_escape(at.tema .. "  ·  " .. at.titulo)))
-		if at.bncc ~= "" and not at.extra then
-			-- código da BNCC, só para o professor
-			-- uma habilidade por linha, numa coluna à direita do cartão
-			table.insert(L, ("hypertext[%.2f,%.2f;2.3,0.95;bncc%d;%s]"):format(x0 + largura - 2.45, y + 0.08, i_at,
-				core.formspec_escape("<global halign=right size=13 color=#8FA3B5>BNCC " .. at.bncc:gsub(", ", "\n"))))
-		end
+			-- código da BNCC, só para o professor: uma habilidade por linha, numa coluna à
+			-- direita do cartão; no cartão com botão extra, numa linha embaixo do botão
+			if at.bncc ~= "" then
+				local by, bw, bh = y + 0.08, 2.3, 0.95
+				if at.extra then by, bw, bh = y + 0.62, 3.0, 0.6 end
+				table.insert(L, ("hypertext[%.2f,%.2f;%.2f,%.2f;bncc%d;%s]"):format(x0 + largura - 0.15 - bw, by, bw, bh, i_at,
+					core.formspec_escape("<global halign=right size=13 color=#8FA3B5>BNCC " .. at.bncc:gsub(", ", "\n"))))
+			end
 			-- o que o aluno faz: quebra dentro do cartão (não passa por baixo dos botões da direita)
 			local faz_w = largura - 1.7 - 0.3 - (at.extra and 3.2 or (at.bncc ~= "") and 2.5 or 0)
 			table.insert(L, ("hypertext[%.2f,%.2f;%.2f,%.2f;faz%d;%s]"):format(x0 + 1.62, y + 0.45, faz_w, FAZ_H, i_at,

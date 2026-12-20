@@ -1,6 +1,6 @@
 # Cem metros a pé (P-6.9-L8) · página de design
 
-Situação (19/12/2026): **construída, esperando a aprovação das capturas.** As decisões da seção 7 foram aprovadas como recomendadas. O texto do
+Situação (20/12/2026): **aprovada, com as capturas.** As decisões da seção 7 foram aprovadas como recomendadas. O texto do
 caderno da 6.9 vai ser reescrito; a página parte do plano do caderno e do fundamento registrado em
 `notas/caderno/fundamento-L7-L8.md`, e as frases e as perguntas se ajustam quando o texto chegar.
 

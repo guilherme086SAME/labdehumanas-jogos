@@ -281,3 +281,20 @@ Formato: data · decisão · por quê.
   caderno dizia EF06GE06 e 07), a orientação com EF06GE09 (o texto da habilidade fala de representação) e o EM,
   ainda sem habilidades ligadas. O calendário do pacote do caderno não vale: foi criado por uma sessão por conta
   própria; não usar datas dele.
+- 20/12/2026 · **L7 e L8 aprovadas** com as capturas `vale-150` a `vale-170` (o E10 vai junto com a L8).
+- 20/12/2026 · **Códigos da BNCC conferidos no documento oficial do MEC** (PDF da versão final, Geografia 6º ano
+  p. 384-385; Ensino Médio, CHS p. 561), a pedido do professor. A orientação por pontos cardeais e a passagem da
+  visão oblíqua à vertical não têm habilidade no 6º ano: a BNCC as põe nos anos iniciais, e o 6º ano as retoma.
+  Ficou assim:
+  - vila (relevo, rio e ocupação): EF06GE07 ("mudanças na interação humana com a natureza a partir do surgimento
+    das cidades") e EF06GE04 (ciclo da água, escoamento, bacias no modelado), pela chuva e pela várzea;
+  - bairro: EF06GE06 e EF06GE07, mantidos;
+  - norte: EF04GE09 ("utilizar as direções cardeais na localização de componentes físicos e humanos") e EF06GE03
+    (movimentos do planeta); o EF06GE09 saiu, porque fala de modelos tridimensionais e perfis;
+  - subir: EF02GE09 (visão vertical e visão oblíqua) e EF03GE07 (legendas com símbolos);
+  - cem metros: EF06GE08, mantido;
+  - alagamento (EM): EM13CHS206 ("princípios de localização, distribuição, ordem, extensão, conexão [...]").
+  O cartão do alagamento mostra o código embaixo do botão "Levar todos".
+- 20/12/2026 · **Zoom de escalas (P-6.9-W5 e E10): página de design** em `notas/design/3d-zoom-de-escalas.md`, na
+  frente `lab3d` (Blender, Krita e three.js), com folhas reais do IBGE em três escalas. Quatro decisões na seção 7,
+  esperando o professor.
