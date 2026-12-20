@@ -31,6 +31,11 @@ ARQUIVOS = [
     "experiencias/paisagem/dados/movimento.json",
     "experiencias/paisagem/panorama/*",
     "experiencias/paisagem/sons/*",
+    "modelos/escala-mesa.glb",
+    "experiencias/mapa/index.html",
+    "experiencias/mapa/escala.js",
+    "experiencias/mapa/dados/*",
+    "experiencias/mapa/media/**/*",
     "vendor/three-0.170.0/LICENSE",
     "vendor/three-0.170.0/build/three.module.js",
 ]

@@ -298,3 +298,12 @@ Formato: data · decisão · por quê.
 - 20/12/2026 · **Zoom de escalas (P-6.9-W5 e E10): página de design** em `notas/design/3d-zoom-de-escalas.md`, na
   frente `lab3d` (Blender, Krita e three.js), com folhas reais do IBGE em três escalas. Quatro decisões na seção 7,
   esperando o professor.
+- 20/12/2026 · **L5 aprovada** com as capturas `vale-80` a `vale-89`. **Zoom de escalas aprovado** com as quatro
+  recomendações: Porto Alegre; os dois pontos escolhidos na folha 1:50 000 de verdade; a folha sobre a mesa, com
+  régua e alfinetes modelados no Blender; a cópia ampliada também no 6º ano, só com a pergunta.
+- 20/12/2026 · **Zoom de escalas em Florianópolis**, escolha do professor: o IBGE não publica folha 1:50 000 nem
+  1:250 000 de Porto Alegre (o RS foi mapeado pela DSG, do Exército). Folhas: Florianópolis 1:50 000 (1981),
+  Florianópolis 1:250 000 e Curitiba 1:1 000 000 (2004). Medida: Ponte Hercílio Luz → Capela do Bom Jesus, 6,0 cm
+  na 1:50 000 = 3 km; 1,2 cm na 1:250 000; 0,3 cm na 1:1 000 000. Distratores: 300 m, 30 km e 300 km. Saíram o
+  destaque da estrada em amarelo (seria desenhar sobre o mapa) e o Krita (o recorte é feito por script). Versões
+  6º ano e EM construídas em `lab3d/web/experiencias/mapa/`, ainda sem publicar.

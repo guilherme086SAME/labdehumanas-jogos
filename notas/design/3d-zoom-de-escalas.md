@@ -1,13 +1,17 @@
 # Zoom de escalas (P-6.9-W5 e E10) · página de design
 
-Situação (20/12/2026): **página escrita, esperando a aprovação do professor.** Nada foi modelado nem programado.
+Situação (20/12/2026): **aprovada com as quatro recomendações da seção 7**, com uma troca: o lugar passou de Porto
+Alegre para **Florianópolis**, porque o IBGE não tem folha 1:50 000 nem 1:250 000 de Porto Alegre (o RS foi
+mapeado pelo Exército, na DSG). Medida: **Ponte Hercílio Luz → Capela do Bom Jesus (Coqueiros), 6,0 cm na folha
+1:50 000 = 3 km**. Construída: `lab3d/web/experiencias/mapa/` (6º ano `?etapa=escala`, EM `?etapa=escala-m`),
+quadros em `lab3d/web/experiencias/mapa/quadros/`.
 Frente: `lab3d` (Blender → imagens e GLB → three.js no navegador). Endereços previstos, pelo contrato do caderno:
 `?etapa=escala` (6º ano) e `?etapa=escala-m` (1ª série do EM), na pasta do motor do mapa.
 
 ## Em cinco frases
 
 O aluno abre uma folha de mapa de verdade, do IBGE, de um lugar real, com a escala impressa no canto. Ele finca
-dois alfinetes, um na ponte e outro na igreja, e uma régua na tela mede quantos centímetros da folha há entre eles.
+dois alfinetes, um na Ponte Hercílio Luz e outro na Capela do Bom Jesus, e uma régua na tela mede quantos centímetros da folha há entre eles.
 Com a escala gráfica, conta quantos trechos cabem nessa reta, e depois escolhe a distância real entre quatro
 opções; cada opção errada mostra no mapa o tamanho que ela teria. Em seguida, afasta o mapa: o mesmo lugar aparece
 em folhas de escala cada vez menor, a cidade vira um ponto, e ele vê que o número de baixo cresce enquanto o
@@ -59,16 +63,18 @@ Desenho da tela (celular deitado e computador):
 | Conceito da aula | O que o aluno faz | O que acontece na tela | Erro típico | Como a experiência mostra o erro | Habilidade / questão |
 |---|---|---|---|---|---|
 | Distância no mapa | Finca um alfinete em cada ponto (ponte e igreja da folha) | Uma régua graduada em centímetros **da folha** liga os dois. Ela aumenta e diminui junto com o mapa, então a medida não depende do tamanho da tela | — | — | EF06GE08 |
-| Escala gráfica | Arrasta a barra de escala para cima da reta e solta, trecho por trecho | Cada trecho encaixado acende e soma ("1 km, 2 km..."); o último pedaço mostra a fração ("e meio") | Contar os trechos e esquecer o valor de cada um | O total só aparece com a unidade: "4 trechos de 500 m" | EF06GE08 |
-| Escala numérica | Lê "1:50 000" no canto, vê a conta e escolhe a distância real entre 2 km, 20 km, 200 m e 200 km | A certa acende a reta verde e diz: "4 cm × 50 000 = 200 000 cm = 2 km" | 1 e 2 | Cada opção errada desenha no mapa um círculo do tamanho que ela teria: 200 m não passa da ponte; 20 km sai da folha; 200 km sai do estado. A frase diz qual conversão faltou | EF06GE08; distratores do pacote |
+| Escala gráfica | Arrasta a barra de escala recortada da própria folha para cima da reta e solta | A barra encaixa no alfinete da esquerda e os trechos acendem um por um ("1 km, 2 km, 3 km") | Contar os trechos e esquecer o valor de cada um | O total só aparece com a unidade: "3 trechos de 1 000 m" | EF06GE08 |
+| Escala numérica | Lê "1:50 000" no canto, vê a conta e escolhe a distância real entre 3 km, 30 km, 300 m e 300 km | A certa acende a reta verde e diz: "6 cm × 50 000 = 300 000 cm = 3 000 m = 3 km" | 1 e 2 | 300 m desenha um círculo que nem chega à capela; 30 km, um círculo que passa da borda da mesa; 300 km "nem cabem na mesa: seriam 6 metros de papel". A frase diz qual conversão faltou | EF06GE08; distratores do pacote |
 | Escala grande × escala pequena | Toca em "Afastar" três vezes | O mapa troca de folha, do mesmo lugar: 1:50 000, 1:250 000, 1:1 000 000. A barra de escala muda de valor, a ponte some, a cidade vira um ponto | 3 | Depois do último afastamento: "Qual destas escalas é maior?", com 1:50 000, 1:1 000 000 e "são iguais, só muda o papel". O erro devolve o aluno à folha 1:50 000 ao lado da de 1:1 000 000, com a mesma ponte nas duas | EF06GE08; EM13CHS106 |
-| Escala gráfica × numérica numa cópia | Toca em "Ampliar a folha" (a folha dobra de tamanho, como numa fotocópia a 200%) | A barra de escala cresce junto com o mapa; o "1:50 000" impresso no canto continua o mesmo | 4 | "A régua da folha ampliada mede 8 cm. Qual escala ainda serve?" Quem escolhe a numérica vê a conta dar 4 km, o dobro da reta verde | EF06GE08; ENEM e UFRGS |
-| Linha reta × caminho (retomada do Luanti) | Na frase final, compara a reta com a estrada da folha | A estrada entre os dois pontos acende em amarelo, mais longa que a reta | 5 | "Como no vale: a régua mede a reta. A estrada é mais longa." | — |
+| Escala gráfica × numérica numa cópia | Toca em "Ampliar a folha" (a folha dobra de tamanho, como numa fotocópia a 200%) | A barra de escala cresce junto com o mapa; o "1:50 000" impresso no canto continua o mesmo | 4 | "A régua agora marca 12 cm. Qual escala ainda serve?" Quem escolhe a numérica vê a conta dar 6 km, o dobro dos 3 km | EF06GE08; ENEM e UFRGS |
+| Linha reta × caminho (retomada do Luanti) | Lê a frase final | — | 5 | "A régua mede a linha reta; o caminho pelas ruas é mais longo, como no vale." (o destaque da estrada em amarelo saiu: pintar sobre a folha seria desenhar no mapa) | — |
 
 No EM, os mesmos passos com três mudanças:
-- a conta aparece montada e o aluno completa as lacunas (centímetros da folha, denominador, conversão);
-- no passo de afastar, duas folhas ficam lado a lado (1:50 000 e 1:250 000) e ele mede a mesma reta nas duas;
-- a pergunta da cópia pede a nova escala numérica (1:25 000).
+- a conta aparece montada e o aluno completa as lacunas: 6 cm × 50 000 = 300 000 cm = 3 km. Cada lacuna errada
+  tem sua explicação, e 0,3 km e 30 km desenham o círculo, como no 6º ano;
+- no passo de afastar, a folha 1:250 000 abre ao lado da 1:50 000, com a mesma reta medida nas duas (6 cm e
+  1,2 cm), e a pergunta "qual está na escala maior?" traz a generalização cartográfica na resposta;
+- a pergunta da cópia pede a nova escala numérica: 1:25 000 (distratores 1:100 000 e 1:50 000).
 
 Testes de validação:
 
@@ -102,8 +108,11 @@ Nada é desenhado à mão nem gerado: o mapa é o próprio mapa real.
 - **Mapas:** folhas topográficas do IBGE nas escalas 1:50 000, 1:250 000 e 1:1 000 000, que cobrem o mesmo
   lugar (o IBGE oferece as folhas "editoradas" em PDF, JPG e PNG). Antes de usar, conferir o termo de uso das
   folhas e pôr o crédito na tela.
-- **Krita:** recortar as folhas, alinhar as três pelo mesmo ponto (coordenada da ponte) e limpar margens. É
-  edição de imagem real, sem pintura de cenário.
+- **Recorte:** `lab3d/referencias/ibge-florianopolis/preparar.py` baixa os PDFs do IBGE, recorta 16 × 12 cm de
+  cada folha no tamanho real do papel, centrado entre a ponte e a capela, e recorta a escala gráfica impressa. O
+  Krita acabou desnecessário: o recorte e o ajuste de níveis saem do script, sem retoque.
+- **Folhas usadas:** Florianópolis SG-22-Z-D-V-2 (MI-2909-2), 1:50 000, IBGE 1981; Florianópolis SG-22-Z-D
+  (MIR-524), 1:250 000; Curitiba SG-22 da Carta Internacional do Mundo, 1:1 000 000, IBGE 2004.
 - **Blender:** a mesa onde a folha fica, a régua e os alfinetes, modelados com medida real (régua escolar de 30
   cm, alfinete de mapa) e exportados em GLB; a luz da mesa e a sombra dos alfinetes dão a sensação de folha de
   papel. As folhas viram textura de um plano com o tamanho exato do papel, para que 1 cm na régua seja 1 cm da
@@ -129,7 +138,7 @@ Nada é desenhado à mão nem gerado: o mapa é o próprio mapa real.
 
 ## 7. Decisões para o professor
 
-1. **Lugar do mapa.** Recomendo **Porto Alegre** (Guaíba e centro), porque as aulas são no RS, a enchente de
+1. **Lugar do mapa.** (Decidido: Florianópolis; ver a situação no alto.) Recomendei **Porto Alegre** (Guaíba e centro), porque as aulas são no RS, a enchente de
    2024 volta no EM (E4, enchente em várias escalas) e o mesmo mapa serve aos dois. Outras opções: um lugar
    neutro do Brasil, ou um lugar diferente para cada aluno (mais trabalho, um mapa por aluno).
 2. **Os dois pontos da medida.** Recomendo dois lugares que aparecem na folha 1:50 000 e que o aluno reconhece

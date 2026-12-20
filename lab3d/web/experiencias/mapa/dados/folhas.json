@@ -1,0 +1,128 @@
+{
+ "px_por_cm": 100,
+ "largura_cm": 16,
+ "altura_cm": 12,
+ "deslocamento_m": [
+  -2597.5,
+  1500.5
+ ],
+ "folhas": [
+  {
+   "id": "50mil",
+   "denominador": 50000,
+   "titulo": "Florianópolis, folha SG-22-Z-D-V-2 (MI-2909-2), 1:50 000",
+   "edicao": "IBGE, primeira edição 1981, segunda impressão 1995",
+   "imagem": "media/folha-50mil.webp",
+   "ponte_cm": [
+    10.598,
+    4.499
+   ],
+   "capela_cm": [
+    5.403,
+    7.501
+   ],
+   "escala": {
+    "imagem": "media/escala-50mil.webp",
+    "largura_cm": 11.113,
+    "altura_cm": 1.305,
+    "zero_cm": [
+     3.1,
+     0.83
+    ],
+    "tracos": [
+     {
+      "metros": 1000,
+      "x_cm": 5.06
+     },
+     {
+      "metros": 2000,
+      "x_cm": 7.04
+     },
+     {
+      "metros": 3000,
+      "x_cm": 9.015
+     }
+    ],
+    "inclinacao": 1.21
+   }
+  },
+  {
+   "id": "250mil",
+   "denominador": 250000,
+   "titulo": "Florianópolis, folha SG-22-Z-D (MIR-524), 1:250 000",
+   "edicao": "IBGE",
+   "imagem": "media/folha-250mil.webp",
+   "ponte_cm": [
+    8.519,
+    5.7
+   ],
+   "capela_cm": [
+    7.48,
+    6.3
+   ],
+   "escala": {
+    "imagem": "media/escala-250mil.webp",
+    "largura_cm": 13.053,
+    "altura_cm": 1.305,
+    "zero_cm": [
+     2.9,
+     0.9
+    ],
+    "tracos": [
+     {
+      "metros": 5000,
+      "x_cm": 4.88
+     },
+     {
+      "metros": 10000,
+      "x_cm": 6.89
+     },
+     {
+      "metros": 20000,
+      "x_cm": 10.88
+     }
+    ],
+    "inclinacao": 1.0
+   }
+  },
+  {
+   "id": "1milhao",
+   "denominador": 1000000,
+   "titulo": "Curitiba, folha SG-22 da Carta Internacional do Mundo, 1:1 000 000",
+   "edicao": "IBGE, terceira edição 2004",
+   "imagem": "media/folha-1milhao.webp",
+   "ponte_cm": [
+    8.13,
+    5.925
+   ],
+   "capela_cm": [
+    7.87,
+    6.075
+   ],
+   "escala": {
+    "imagem": "media/escala-1milhao.webp",
+    "largura_cm": 12.665,
+    "altura_cm": 1.658,
+    "zero_cm": [
+     0.875,
+     1.36
+    ],
+    "tracos": [
+     {
+      "metros": 10000,
+      "x_cm": 1.875
+     },
+     {
+      "metros": 50000,
+      "x_cm": 5.87
+     },
+     {
+      "metros": 100000,
+      "x_cm": 10.87
+     }
+    ],
+    "inclinacao": 0.0
+   }
+  }
+ ]
+}
