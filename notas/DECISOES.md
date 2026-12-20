@@ -330,3 +330,14 @@ Formato: data · decisão · por quê.
   procurar lugar. Nos dois segmentos, a Ponte Hercílio Luz e a Capela do Bom Jesus aparecem com um anel pulsando na
   cor de cada alfinete e o nome ao lado; o aluno arrasta cada alfinete até a sua marca e segue para a régua. Os
   nomes saem na etapa da escala gráfica, quando os alfinetes já marcam os pontos.
+- 21/12/2026 · **Zoom de escalas: mesa de cartógrafo e terreno debaixo da folha**, pedido do professor (o
+  exercício de escala é o mais pedido nos atendimentos, e a mesa parecia uma superfície sem graça). A mesa ganhou
+  luz quente de luminária com sombra, papel com margem, duas outras folhas por baixo e peças da Poly Haven (bússola
+  aberta e luminária articulada); a página abre com a câmera baixa, do lado de quem senta à mesa, e desce até a vista
+  de trabalho. Depois da escala gráfica, o botão "Ver o terreno" põe a imagem Sentinel-2 cloudless 2016 (EOX, CC BY
+  4.0) sobre a folha, o relevo SRTM sobe com exagero vertical de 3 vezes e a câmera desce: os alfinetes viram
+  marcadores altos na ponte e na capela, ligados pela reta de 3 km que acompanha o chão. O botão "Terreno" continua
+  no alto da tela até a etapa de ampliar; nas folhas 1:250 000 e 1:1 000 000 o terreno mostra, em amarelo, o
+  contorno da folha anterior dentro da atual. O exagero é o mesmo nas três folhas, e o texto ao aluno diz isso. Os
+  recortes de relevo e imagem saem de `lab3d/blender/scripts/escala_terreno.py`. A ajuda de comandos de cada jogo
+  agora segue os comandos dele: na mesa do mapa o arraste move a vista; no terreno, gira.

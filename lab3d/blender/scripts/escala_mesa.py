@@ -15,12 +15,16 @@ Origem de cada peça, para o three.js:
 
 Textura da mesa: Fine Grained Wood, Poly Haven (CC0), em _pacotes/polyhaven/fine_grained_wood (2k,
 reduzida a 1k na exportação).
+Peças da mesa, também da Poly Haven (CC0), em _pacotes/polyhaven/<nome> (glTF 1k): Seadogs Compass (Benny Weimer)
+e Desk Lamp Arm 01 (Kuutti Siitonen e Yann Kervran). A luz da luminária é um holofote posto pelo three.js.
 """
+import math
 import os
 import runpy
 
 import bpy
 import bmesh
+from mathutils import Matrix
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, "..", ".."))
@@ -39,6 +43,14 @@ def _achar_pacotes():
 
 
 PACOTES = os.path.join(_achar_pacotes(), "polyhaven", "fine_grained_wood")
+POLYHAVEN = os.path.join(_achar_pacotes(), "polyhaven")
+# Peças da mesa do cartógrafo, todas da Poly Haven (CC0), em tamanho real. Posição em metros na vista do three.js
+# convertida para o Blender: (x, -z). Ficam fora da folha e do caminho dos alfinetes e da escala gráfica.
+PECAS = [
+    # nome, x, y (Blender), giro em graus, deitar (para peça que vem de pé no arquivo)
+    ("seadogs_compass", -0.04, 0.128, 105, False),
+    ("desk_lamp_arm_01", -0.48, 0.36, -40, False),
+]
 
 
 def limpar():
@@ -87,7 +99,7 @@ def juntar(objetos, nome):
 
 
 def mesa():
-    ob = caixa("Mesa", 0.9, 0.6, 0.03, (0, 0, -0.015))
+    ob = caixa("Mesa", 2.0, 1.4, 0.03, (0, 0, -0.015))
     m = bpy.data.materials.new("Madeira")
     m.use_nodes = True
     nt = m.node_tree
@@ -169,6 +181,39 @@ def alfinete(nome, cor):
     return ob
 
 
+def peca(nome, x, y, giro, deitar):
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(POLYHAVEN, nome, nome + "_1k.gltf"))
+    novos = [o for o in bpy.data.objects if o not in antes]
+    malhas = [o for o in novos if o.type == "MESH"]
+    # aplica as transformações herdadas antes de juntar, para a peça ficar inteira e sem pai
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in malhas:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = malhas[0]
+    bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    for o in novos:
+        if o.type != "MESH":
+            bpy.data.objects.remove(o)
+    ob = juntar(malhas, nome) if len(malhas) > 1 else malhas[0]
+    ob.name = nome
+    if deitar:
+        ob.data.transform(Matrix.Rotation(math.radians(90), 4, "X"))
+    # apoia na mesa: o ponto mais baixo em z = 0, centro da base na origem
+    vs = [ob.matrix_world @ v.co for v in ob.data.vertices]
+    cx = (min(v.x for v in vs) + max(v.x for v in vs)) / 2
+    cy = (min(v.y for v in vs) + max(v.y for v in vs)) / 2
+    z0 = min(v.z for v in vs)
+    for v in ob.data.vertices:
+        v.co.x -= cx; v.co.y -= cy; v.co.z -= z0
+    ob.location = (x, y, 0)
+    ob.rotation_euler = (0, 0, math.radians(giro))
+    d = ob.dimensions
+    print(f"peça {nome}: {d.x:.3f} × {d.y:.3f} × {d.z:.3f} m, {len(ob.data.vertices)} vértices")
+    return ob
+
+
 def montar():
     limpar()
     mesa()
@@ -176,6 +221,8 @@ def montar():
     a = alfinete("AlfineteA", (0.78, 0.08, 0.06))
     b = alfinete("AlfineteB", (0.07, 0.25, 0.75))
     a.location.x, b.location.x = -0.05, 0.05
+    for p in PECAS:
+        peca(*p)
     os.makedirs(os.path.join(RAIZ, "blender", "cenas"), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(RAIZ, "blender", "cenas", "escala-mesa.blend"))
     for img in bpy.data.images:

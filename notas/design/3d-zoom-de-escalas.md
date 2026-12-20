@@ -5,6 +5,9 @@ Alegre para **Florianópolis**, porque o IBGE não tem folha 1:50 000 nem 1:250 
 mapeado pelo Exército, na DSG). Medida: **Ponte Hercílio Luz → Capela do Bom Jesus (Coqueiros), 6,0 cm na folha
 1:50 000 = 3 km**. Construída: `lab3d/web/experiencias/mapa/` (6º ano `?etapa=escala`, EM `?etapa=escala-m`),
 quadros em `lab3d/web/experiencias/mapa/quadros/`.
+Acabamento de 21/12/2026: mesa de cartógrafo (luz de luminária, papel com margem, bússola e luminária da Poly Haven,
+abertura com a câmera descendo) e terreno debaixo de cada folha, com imagem Sentinel-2 e relevo SRTM (exagero de
+3 vezes), aberto pelo botão "Terreno" a partir da escala gráfica. Registro em `notas/DECISOES.md`.
 Frente: `lab3d` (Blender → imagens e GLB → three.js no navegador). Endereços previstos, pelo contrato do caderno:
 `?etapa=escala` (6º ano) e `?etapa=escala-m` (1ª série do EM), na pasta do motor do mapa.
 

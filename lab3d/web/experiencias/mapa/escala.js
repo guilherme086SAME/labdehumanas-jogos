@@ -2,7 +2,7 @@
 // Unidades: metros. A folha fica deitada em y = 0; Norte da folha = -Z. Design: notas/design/3d-zoom-de-escalas.md
 import * as THREE from 'three';
 import { criarPalco, carregarModelo, CELULAR } from '../../componentes/visualizador.js';
-import { painelMovel } from '../../componentes/painel.js';
+import { painelMovel, AJUDA_GIRAR } from '../../componentes/painel.js';
 
 const params = new URLSearchParams(location.search);
 if (params.has('cena')) {   // erros visíveis para a ferramenta de quadros
@@ -18,14 +18,15 @@ const dados = await (await fetch('./dados/folhas.json')).json();
 const L = dados.largura_cm, A = dados.altura_cm;
 
 // ---------- palco ----------
-const palco = CELULAR
-  ? criarPalco($('palco'), { fundo: 0x1b1512, camera: [0, 0.42, 0.21], alvo: [0, 0, 0.045], lente: 35 })
-  : criarPalco($('palco'), { fundo: 0x1b1512, camera: [0.055, 0.30, 0.12], alvo: [0.055, 0, 0.012], lente: 35 });
+// vista de trabalho: quase de cima, com a folha à esquerda do painel (no celular, acima dele)
+const CENTRO = CELULAR ? new THREE.Vector3(0, 0, 0.088) : new THREE.Vector3(0.05, 0, 0.012);
+const DIST = CELULAR ? 0.6 : 0.37;
+const DIR_CAM = CELULAR ? new THREE.Vector3(0, 0.42, 0.165).normalize() : new THREE.Vector3(0, 0.30, 0.108).normalize();
+const VISTA = CENTRO.clone().addScaledVector(DIR_CAM, DIST);
+const palco = criarPalco($('palco'), { fundo: 0x14100d, camera: VISTA.toArray(), alvo: CENTRO.toArray(), lente: 35 });
 const { cena, cam, controles, sol, renderer } = palco;
-const CENTRO = CELULAR ? new THREE.Vector3(0, 0, 0.045) : new THREE.Vector3(0.055, 0, 0.012);
 // papel e madeira com as cores da foto: sem o tom de cinema do visualizador
 renderer.toneMapping = THREE.NoToneMapping;
-cena.children.filter((o) => o.isHemisphereLight).forEach((h) => { h.intensity = 1.1; });
 controles.enableRotate = false;
 controles.screenSpacePanning = true;
 controles.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
@@ -33,11 +34,23 @@ controles.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN };
 controles.minDistance = 0.05;
 controles.maxDistance = 1.5;
 cam.near = 0.005; cam.far = 20; cam.updateProjectionMatrix();
-sol.position.set(0.35, 1.0, 0.25);
-sol.intensity = 1.5;
-Object.assign(sol.shadow.camera, { left: -0.6, right: 0.6, top: 0.6, bottom: -0.6, near: 0.1, far: 3 });
+// luz da mesa: a luminária no canto de cima, à esquerda, quente e com sombra macia; o sol só ilumina o relevo
+sol.position.set(-0.55, 0.55, -0.35);
+sol.intensity = 0.25;
+Object.assign(sol.shadow.camera, { left: -0.15, right: 0.15, top: 0.15, bottom: -0.15, near: 0.1, far: 2 });
 sol.shadow.camera.updateProjectionMatrix();
-sol.shadow.bias = -0.0002; sol.shadow.normalBias = 0.002;
+sol.shadow.bias = -0.0002; sol.shadow.normalBias = 0.001;
+const ceu = cena.children.find((o) => o.isHemisphereLight);
+ceu.color.set(0xe8ecf5); ceu.groundColor.set(0x2a2017);
+const LUZ_CEU = 0.8, LUZ_LAMPADA = 1.5;
+const lampada = new THREE.SpotLight(0xffeedb, LUZ_LAMPADA, 0, 0.6, 0.9, 0);
+lampada.position.set(-0.34, 0.5, -0.3);
+lampada.target.position.set(0.03, 0, 0.02);
+lampada.castShadow = true;
+lampada.shadow.mapSize.set(CELULAR ? 1024 : 2048, CELULAR ? 1024 : 2048);
+lampada.shadow.bias = -0.0004; lampada.shadow.normalBias = 0.0008; lampada.shadow.radius = 4;
+lampada.shadow.camera.near = 0.2; lampada.shadow.camera.far = 1.5;
+cena.add(lampada, lampada.target);
 
 const carregar = (url) => new Promise((ok) => new THREE.TextureLoader().load(url, (t) => {
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); ok(t);
@@ -53,6 +66,9 @@ glb.scene.traverse((o) => { if (o.isMesh && o.material.transparent) o.castShadow
 const regua = glb.scene.getObjectByName('Regua');
 const pinos = [glb.scene.getObjectByName('AlfineteA'), glb.scene.getObjectByName('AlfineteB')];
 regua.visible = false;
+const bussola = glb.scene.getObjectByName('seadogs_compass');
+// a luminária fica fora do quadro: a sombra do braço dela cairia na folha como duas faixas sem explicação
+glb.scene.getObjectByName('desk_lamp_arm_01').traverse((o) => { o.castShadow = false; });
 
 // ---------- a folha ----------
 const grupo = new THREE.Group();          // folha e escala gráfica: crescem juntas na cópia ampliada
@@ -62,6 +78,25 @@ const matFolha = new THREE.MeshStandardMaterial({ map: texFolha[0], roughness: 0
 const folha = new THREE.Mesh(new THREE.PlaneGeometry(L / 100, A / 100).rotateX(-Math.PI / 2), matFolha);
 folha.receiveShadow = true;
 grupo.add(folha);
+// o papel da folha, com margem (mais larga embaixo, como nas folhas do IBGE), e outras duas folhas por baixo
+const MARGEM = [0.007, 0.007, 0.007, 0.012];   // esquerda, cima, direita, baixo
+function papel(tex, y) {
+  const w = L / 100 + MARGEM[0] + MARGEM[2], h = A / 100 + MARGEM[1] + MARGEM[3];
+  const g = new THREE.Group();
+  const p = new THREE.Mesh(new THREE.BoxGeometry(w, 0.0001, h), new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: 0.95 }));
+  p.position.set((MARGEM[2] - MARGEM[0]) / 2, y, (MARGEM[3] - MARGEM[1]) / 2);
+  p.castShadow = true; g.add(p);
+  if (tex) {
+    const m = new THREE.Mesh(folha.geometry, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92 }));
+    m.position.y = y + 0.00006; g.add(m);
+  }
+  return g;
+}
+grupo.add(papel(null, -0.00015));
+const pilha = [papel(texFolha[1], -0.00035), papel(texFolha[2], -0.00025)];
+pilha[0].position.set(0.009, 0, -0.007); pilha[0].rotation.y = 0.05;
+pilha[1].position.set(-0.007, 0, 0.008); pilha[1].rotation.y = -0.035;
+pilha.forEach((p) => { p.position.y = 0.0004; cena.add(p); });
 
 let iFolha = 0;
 const F = () => dados.folhas[iFolha];
@@ -297,6 +332,174 @@ function marcarLugar(k) {
   marcas[k] = m;
 }
 function apagarMarca(k) { if (marcas[k]) { cena.remove(marcas[k]); marcas[k] = null; } }
+
+// ---------- o terreno debaixo da folha ----------
+// Mesmo retângulo da folha, com a imagem de satélite e o relevo (dados de escala_terreno.py). A maquete fica na
+// escala da folha: 1 cm de maquete = 1 cm de papel. O relevo sobe 3 vezes mais que o real, nas três folhas.
+const EXAGERO = 3;
+const GX = 256, GY = 192;
+const terrenos = [];   // por folha: { malha, alt (Float32Array, metros) }
+async function lerRelevo(url) {
+  const bmp = await createImageBitmap(await (await fetch(url)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
+  const px = g.getImageData(0, 0, c.width, c.height).data, alt = new Float32Array(c.width * c.height);
+  for (let i = 0; i < alt.length; i++) alt[i] = (px[i * 4] * 256 + px[i * 4 + 1]) / 10;
+  return alt;
+}
+const matTerreno = (tex) => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, transparent: true, opacity: 0, depthWrite: true });
+async function terreno(i) {
+  if (terrenos[i]) return terrenos[i];
+  const f = dados.folhas[i];
+  const [alt, tex] = await Promise.all([lerRelevo(`dados/relevo-${f.id}.png`), carregar(`media/terreno-${f.id}.webp`)]);
+  const geo = new THREE.PlaneGeometry(L / 100, A / 100, GX, GY).rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  for (let k = 0; k < pos.count; k++) pos.setY(k, alt[k] * EXAGERO / f.denominador);
+  geo.computeVertexNormals();
+  // paredes da maquete: descem da borda do relevo até a mesa, em cor de terra
+  const borda = [];
+  for (let x = 0; x <= GX; x++) borda.push(x);
+  for (let y = 1; y <= GY; y++) borda.push(y * (GX + 1) + GX);
+  for (let x = GX - 1; x >= 0; x--) borda.push(GY * (GX + 1) + x);
+  for (let y = GY - 1; y >= 0; y--) borda.push(y * (GX + 1));
+  const pv = [], idx = [];
+  borda.forEach((k, n) => {
+    pv.push(pos.getX(k), pos.getY(k), pos.getZ(k), pos.getX(k), -0.0004, pos.getZ(k));
+    if (n) { const a = (n - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  });
+  const gp = new THREE.BufferGeometry();
+  gp.setAttribute('position', new THREE.Float32BufferAttribute(pv, 3)); gp.setIndex(idx); gp.computeVertexNormals();
+  const malha = new THREE.Mesh(geo, matTerreno(tex));
+  const parede = new THREE.Mesh(gp, new THREE.MeshStandardMaterial({ color: 0x6b4a32, roughness: 1, side: THREE.DoubleSide, transparent: true, opacity: 0 }));
+  malha.add(parede);
+  malha.position.y = 0.0002; malha.scale.y = 0.001; malha.visible = false;
+  malha.castShadow = malha.receiveShadow = true;
+  grupo.add(malha);
+  return (terrenos[i] = { malha, parede, alt, f });
+}
+// altura da maquete (metros de cena, já com o exagero) num ponto da folha dado em centímetros
+function alturaEm(t, [u, v]) {
+  const x = THREE.MathUtils.clamp(u / L * GX, 0, GX - 0.001), y = THREE.MathUtils.clamp(v / A * GY, 0, GY - 0.001);
+  const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, W = GX + 1, a = t.alt;
+  const h = (a[y0 * W + x0] * (1 - fx) + a[y0 * W + x0 + 1] * fx) * (1 - fy) + (a[(y0 + 1) * W + x0] * (1 - fx) + a[(y0 + 1) * W + x0 + 1] * fx) * fy;
+  return h * EXAGERO / t.f.denominador * t.malha.scale.y;
+}
+const cmDe = (p) => { const l = grupo.worldToLocal(p.clone()); return [(l.x + L / 200) * 100, (l.z + A / 200) * 100]; };
+// linha que acompanha o chão entre dois pontos da folha (em cm), um pouco acima dele
+function fioNoChao(t, de, ate, raio, cor) {
+  const pts = [];
+  for (let n = 0; n <= 80; n++) {
+    const s = n / 80, cm = [de[0] + (ate[0] - de[0]) * s, de[1] + (ate[1] - de[1]) * s];
+    pts.push(mundo(cm).setY(0.0004 + alturaEm(t, cm) + raio * 1.5));
+  }
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, raio, 6), new THREE.MeshBasicMaterial({ color: cor }));
+  cena.add(m); return m;
+}
+const AJUDA_MESA = {
+  celular: '<b>Mover a vista:</b> arraste com um dedo. <b>Aproximar:</b> dois dedos, ou os botões + e −.',
+  pc: '<b>Mover a vista:</b> arraste o fundo com o mouse. <b>Aproximar:</b> roda do mouse, ou os botões + e −.',
+};
+let trocarAjuda = () => {};
+let noTerreno = false, guardado = null;
+const fios = [];
+// no terreno, cada alfinete sobe numa haste da cor dele: um marcador alto, visível de longe
+const HASTE = 0.022;
+const hastes = pinos.map((p, k) => {
+  const h = new THREE.Mesh(new THREE.CylinderGeometry(0.0005, 0.0005, HASTE, 10).translate(0, HASTE / 2, 0),
+    new THREE.MeshStandardMaterial({ color: COR_PINO[k], roughness: 0.5 }));
+  h.visible = false; h.castShadow = true; cena.add(h); return h;
+});
+function irParaVista(pos, alvoNovo, dur) {
+  const p0 = cam.position.clone(), a0 = controles.target.clone();
+  return animar(dur, (s) => { cam.position.lerpVectors(p0, pos, s); controles.target.lerpVectors(a0, alvoNovo, s); });
+}
+async function verTerreno() {
+  if (noTerreno) return;
+  noTerreno = true;
+  const t = await terreno(iFolha), den = t.f.denominador;
+  guardado = {
+    cam: cam.position.clone(), alvo: controles.target.clone(), arr: arrastaveis, rot: rotulos.splice(0),
+    pinos: pinos.map((p) => p.position.clone()), faixa: faixa.visible, regua: regua.visible, linha: linhaCerta?.visible,
+  };
+  guardado.rot.forEach((r) => { r.el.hidden = true; });
+  arrastaveis = []; faixa.visible = false; regua.visible = false; if (linhaCerta) linhaCerta.visible = false;
+  $('terreno').textContent = 'Folha'; $('terreno').setAttribute('aria-pressed', 'true');
+  tocar('open_002');
+  // 1. a foto de satélite aparece por cima da folha
+  t.malha.visible = true;
+  await animar(0.9, (s) => { t.malha.material.opacity = s; });
+  t.malha.material.transparent = false;
+  // 2. o relevo sobe, e a câmera desce para olhar de lado
+  const cmPinos = [alvo(0), alvo(1)].map(cmDe);
+  const meio = mundo([(cmPinos[0][0] + cmPinos[1][0]) / 2, (cmPinos[0][1] + cmPinos[1][1]) / 2]);
+  // a maquete inteira, vista do sul e um pouco do leste; ao lado do painel (no celular, acima dele)
+  const foco = CELULAR ? new THREE.Vector3(0, 0.004, 0.075) : new THREE.Vector3(0.042, 0.004, 0.008);
+  const vista = foco.clone().add(new THREE.Vector3(0.035, 0.135, 0.165).multiplyScalar(CELULAR ? 2.3 : 1));
+  cam.near = 0.001; cam.updateProjectionMatrix();
+  irParaVista(vista, foco, 2.2);
+  await animar(2.2, (s) => {
+    t.malha.scale.y = Math.max(0.001, s);
+    t.parede.material.opacity = s;
+    sol.intensity = 0.25 + 1.55 * s; lampada.intensity = LUZ_LAMPADA * (1 - 0.75 * s); ceu.intensity = LUZ_CEU - 0.1 * s;
+    pinos.forEach((p, k) => {
+      const chao = alturaEm(t, cmPinos[k]);
+      p.position.copy(alvo(k)).setY(chao + HASTE * s);
+      hastes[k].position.set(p.position.x, chao, p.position.z); hastes[k].scale.y = Math.max(0.001, s); hastes[k].visible = true;
+    });
+  });
+  // 3. a reta entre os alfinetes, agora sobre o terreno, e o contorno da folha anterior
+  const raio = 0.00028;
+  fios.push(fioNoChao(t, cmPinos[0], cmPinos[1], raio, 0x2bd46a));
+  // na folha 1:50 000 cada alfinete tem nome; nas outras os dois ficam juntos e o "3 km" vai para baixo da reta
+  if (iFolha === 0) LUGAR.forEach((n, k) => rotulo(n, pinos[k].position.clone().setY(pinos[k].position.y + 0.005), 'lugar'));
+  const mR = pinos[0].position.clone().lerp(pinos[1].position, 0.5).setY(0.004);
+  rotulo(iFolha === 0 ? '3 km' : 'ponte e capela: 3 km', iFolha === 0 ? mR : mR.add(new THREE.Vector3(0, -0.002, 0.009)), 'verde');
+  if (iFolha > 0) {   // a área da folha mais detalhada, desenhada dentro desta
+    const ant = dados.folhas[iFolha - 1], k = ant.denominador / den;
+    const p0 = t.f.ponte_cm, a0 = ant.ponte_cm;
+    const canto = (u, v) => [p0[0] + (u - a0[0]) * k, p0[1] + (v - a0[1]) * k];
+    const c = [canto(0, 0), canto(L, 0), canto(L, A), canto(0, A)];
+    for (let n = 0; n < 4; n++) fios.push(fioNoChao(t, c[n], c[(n + 1) % 4], raio * 0.8, 0xffd75a));
+    rotulo('folha 1:' + ant.denominador.toLocaleString('pt-BR').replace(/\./g, ' '), mundo(c[0]).setY(0.004), 'amarelo');
+  }
+  if (t.f.id === '50mil' && !CELULAR) {   // onde fica cada parte de Florianópolis (no celular não cabe junto dos nomes)
+    rotulo('Ilha de Santa Catarina', mundo([14.4, 5.6]).setY(0.006), 'regiao');
+    rotulo('Continente', mundo([1.6, 5.2]).setY(0.006), 'regiao');
+  }
+  controles.enableRotate = true;
+  controles.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+  controles.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+  controles.maxPolarAngle = 1.4; controles.minDistance = 0.02;
+  trocarAjuda(AJUDA_GIRAR);
+}
+async function voltarMesa() {
+  if (!noTerreno || !guardado) return;
+  const t = terrenos[iFolha];
+  limparRotulos(); fios.splice(0).forEach((m) => { cena.remove(m); m.geometry.dispose(); });
+  controles.enableRotate = false; controles.maxPolarAngle = Math.PI; controles.minDistance = 0.05;
+  controles.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+  controles.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN };
+  trocarAjuda(AJUDA_MESA);
+  const pin0 = pinos.map((p) => p.position.clone());
+  irParaVista(guardado.cam, guardado.alvo, 1.6);
+  await animar(1.6, (s) => {
+    t.malha.scale.y = Math.max(0.001, 1 - s); t.parede.material.opacity = 1 - s;
+    sol.intensity = 1.8 - 1.55 * s; lampada.intensity = LUZ_LAMPADA * (0.25 + 0.75 * s); ceu.intensity = LUZ_CEU - 0.1 + 0.1 * s;
+    pinos.forEach((p, k) => p.position.lerpVectors(pin0[k], guardado.pinos[k], s));
+    hastes.forEach((h, k) => { h.scale.y = Math.max(0.001, 1 - s); h.position.y = pin0[k].y - HASTE; });
+  });
+  hastes.forEach((h) => { h.visible = false; });
+  t.malha.material.transparent = true;
+  await animar(0.6, (s) => { t.malha.material.opacity = 1 - s; });
+  t.malha.visible = false;
+  cam.near = 0.005; cam.updateProjectionMatrix();
+  arrastaveis = guardado.arr; faixa.visible = guardado.faixa; regua.visible = guardado.regua;
+  if (linhaCerta) linhaCerta.visible = guardado.linha;
+  guardado.rot.forEach((r) => { r.el.hidden = false; rotulos.push(r); });
+  guardado = null; noTerreno = false;
+  $('terreno').textContent = 'Terreno'; $('terreno').setAttribute('aria-pressed', 'false');
+}
+$('terreno').onclick = () => (noTerreno ? voltarMesa() : verTerreno());
 palco.aoQuadro.push(() => {   // as marcas pulsam devagar, para o olho achar
   const s = 1 + 0.18 * Math.sin(performance.now() / 260);
   for (const m of marcas) if (m) m.scale.set(s, 1, s);
@@ -380,7 +583,24 @@ function etapaGrafica() {
         tocar('select_001');
       }
       retorno(`Cabem ${tracos.length} trechos de 1 000 m entre os alfinetes: 3 km em linha reta.`, 'certo');
-      proxima(EM ? etapaNumericaEM : etapaNumerica);
+      await esperar(0.8);
+      instrucao('Agora veja o lugar que esta folha representa.');
+      acao('Ver o terreno', async () => {
+        await verTerreno();
+        $('terreno').hidden = false;
+        instrucao(EM
+          ? 'A mesma área da folha, com imagem de satélite e relevo, na escala da folha. Os alfinetes ficaram na ponte e na capela. Gire a vista para olhar o terreno.'
+          : 'Este é o lugar que a folha mostra, numa foto de satélite com o relevo. Os alfinetes ficaram na ponte e na capela. Gire a vista para olhar.');
+        retorno(EM
+          ? 'A linha verde mede 3 km no terreno e 6 cm na folha. O relevo tem exagero vertical de 3 vezes.'
+          : 'A linha verde tem 3 km no terreno e 6 cm na folha. O relevo está 3 vezes mais alto que o real, para aparecer melhor.', 'certo');
+        acao('Voltar à mesa', async () => {
+          await voltarMesa();
+          instrucao('O botão "Terreno", no alto da tela, mostra o lugar de novo quando você quiser.');
+          retorno('');
+          proxima(EM ? etapaNumericaEM : etapaNumerica);
+        });
+      });
     },
   }];
 }
@@ -402,7 +622,7 @@ function etapaNumerica() {
       ao: () => { apagarMarcas(); } },
   ], () => {
     apagarMarcas(); desenharLinha();
-    irPara(CENTRO, CELULAR ? 0.47 : 0.33);
+    irPara(CENTRO, DIST);
     $('conta').textContent = '6 cm × 50 000 = 300 000 cm = 3 000 m = 3 km';
     proxima(etapaAfastar);
   });
@@ -410,6 +630,7 @@ function etapaNumerica() {
 
 // ---------- etapa 4: afastar ----------
 async function trocarFolha(i) {
+  if (noTerreno) await voltarMesa();
   matFolha.opacity = 1;
   await animar(0.25, (s) => { matFolha.opacity = 1 - s * 0.85; });
   iFolha = i; matFolha.map = texFolha[i]; matFolha.needsUpdate = true;
@@ -428,10 +649,11 @@ function etapaAfastar() {
   apagarMarcas();
   const textos = [
     null,
-    (cm) => `Folha 1:250 000. A mesma reta mede ${cm1(cm)} cm. A ponte virou um traço, e aparecem as cidades vizinhas.`,
-    (cm) => `Folha 1:1 000 000. A mesma reta mede ${cm1(cm)} cm. Florianópolis virou uma mancha amarela.`,
+    (cm) => `Folha 1:250 000. A mesma reta mede ${cm1(cm)} cm. A ponte virou um traço, e aparecem as cidades vizinhas. Toque em "Terreno" para ver quanto lugar cabe nesta folha.`,
+    (cm) => `Folha 1:1 000 000. A mesma reta mede ${cm1(cm)} cm. Florianópolis virou uma mancha amarela. Toque em "Terreno" e procure a folha 1:250 000 dentro desta.`,
   ];
   const afastar = async () => {
+    if (noTerreno) await voltarMesa();
     const cm = await trocarFolha(iFolha + 1);
     retorno(textos[iFolha](cm), 'aviso');
     if (iFolha < 2) acao('Afastar', afastar);
@@ -482,7 +704,7 @@ function etapaNumericaEM() {
       tocar('confirmation_002');
       if (!errou) { certas++; avisar('acerto'); }
       apagarMarcas(); desenharLinha();
-      irPara(CENTRO, CELULAR ? 0.47 : 0.33);
+      irPara(CENTRO, DIST);
       retorno('Certo. A reta verde mede 3 km no terreno.', 'certo');
       $('conta').textContent = '6 cm × 50 000 = 300 000 cm = 3 000 m = 3 km';
       proxima(etapaAfastarEM);
@@ -512,6 +734,8 @@ function etapaAfastarEM() {
   passo(4, 'Duas folhas', 'Toque em "Abrir a outra folha" para pôr ao lado uma folha do mesmo lugar, em escala 1:250 000.');
   apagarMarcas();
   acao('Abrir a outra folha', async () => {
+    if (noTerreno) await voltarMesa();
+    $('terreno').hidden = true;
     tocar('open_002');
     const f2 = dados.folhas[1];
     grupo2.visible = true;
@@ -532,14 +756,16 @@ function etapaAfastarEM() {
     ], () => proxima(() => {
       grupo2.visible = false; regua2.visible = false; pinos2.forEach((p) => { p.visible = false; });
       limparRotulos();
-      irPara(CENTRO, CELULAR ? 0.47 : 0.33);
+      irPara(CENTRO, DIST);
       etapaAmpliar();
     }));
   });
 }
 
 // ---------- etapa 5: ampliar a folha ----------
-function etapaAmpliar() {
+async function etapaAmpliar() {
+  if (noTerreno) await voltarMesa();
+  $('terreno').hidden = true;
   passo(5, 'Ampliar a folha', 'Uma cópia a 200% dobra o tamanho de tudo o que está impresso na folha, a escala gráfica também. Toque em "Ampliar a folha".');
   regua.visible = false;
   faixa.visible = true;
@@ -547,7 +773,9 @@ function etapaAmpliar() {
   acao('Ampliar a folha', async () => {
     tocar('open_002');
     irPara(CENTRO.clone().multiplyScalar(1.9).add(new THREE.Vector3(-0.01, 0, 0.01)), CELULAR ? 0.9 : 0.62, 1.0);
+    const b0 = bussola.position.clone(), b1 = b0.clone().add(new THREE.Vector3(-0.03, 0, -0.1));
     await animar(1.0, (s) => {
+      bussola.position.lerpVectors(b0, b1, s);   // a cópia cresce e a bússola sai de cima dela
       grupo.scale.setScalar(1 + s);
       pinos.forEach((p, k) => p.position.copy(alvo(k).setY(0)));
     });
@@ -587,8 +815,11 @@ if (EM) $('selo').textContent = 'Folha 1:50 000 · EM';
 etapaMedir();
 
 // ?cena=<nome>: faz sozinho as ações até um ponto da experiência, para os quadros de revisão
+// espera uma condição (a cena pesada anda mais devagar que o relógio quando a janela não aparece)
+const quando = (f, max = 30) => new Promise((ok) => { const t0 = performance.now(); const v = () => (f() || performance.now() - t0 > max * 1000 ? ok() : setTimeout(v, 100)); v(); });
+const visivel = (id) => quando(() => !$(id).hidden);
 async function simular(ate) {
-  const ordem = ['medida', 'grafica', 'erro30', 'numerica', 'afastar1', 'afastar2', 'ampliar', 'fim'];
+  const ordem = ['medida', 'grafica', 'terreno', 'mesa', 'erro30', 'numerica', 'afastar1', 'terreno250', 'afastar2', 'terreno1m', 'ampliar', 'fim'];
   const soltarEm = (obj, pos) => { const a = arrastaveis.find((x) => x.obj === obj); obj.position.copy(pos); return a.solto(); };
   const clicar = (texto) => [...document.querySelectorAll('#opcoes button')].find((b) => b.textContent === texto).click();
   const passos = [
@@ -599,13 +830,17 @@ async function simular(ate) {
     ['grafica', async () => {
       $('bt-proxima').click();
       const l = grupo.worldToLocal(pinos[0].position.clone()); faixa.position.set(l.x + 0.01, 0.0006, l.z + 0.008);
-      await arrastaveis[0].solto(); await esperar(0.3);
+      await arrastaveis[0].solto(); await esperar(1.0);
     }],
+    ['terreno', async () => { await visivel('bt-acao'); $('bt-acao').click(); await visivel('bt-acao'); await esperar(0.3); }],
+    ['mesa', async () => { $('bt-acao').click(); await visivel('bt-proxima'); }],
     ['erro30', async () => { $('bt-proxima').click(); clicar('30 km'); await esperar(1.0); }],
     ['numerica', async () => { $('bt-proxima').click(); clicar('3 km'); await esperar(1.0); }],
-    ['afastar1', async () => { $('bt-proxima').click(); $('bt-acao').click(); await esperar(1.2); }],
-    ['afastar2', async () => { $('bt-acao').click(); await esperar(1.2); }],
-    ['ampliar', async () => { clicar('1:50 000'); await esperar(1.0); $('bt-proxima').click(); await esperar(0.5); $('bt-acao').click(); await esperar(4.2); }],
+    ['afastar1', async () => { $('bt-proxima').click(); $('bt-acao').click(); await quando(() => iFolha === 1 && !$('bt-acao').hidden); await esperar(0.5); }],
+    ['terreno250', async () => { $('terreno').click(); await quando(() => noTerreno && fios.length); await esperar(0.3); }],
+    ['afastar2', async () => { $('bt-acao').click(); await quando(() => iFolha === 2 && $('opcoes').children.length); await esperar(0.5); }],
+    ['terreno1m', async () => { $('terreno').click(); await quando(() => noTerreno && fios.length); await esperar(0.3); }],
+    ['ampliar', async () => { clicar('1:50 000'); await visivel('bt-proxima'); $('bt-proxima').click(); await visivel('bt-acao'); $('bt-acao').click(); await quando(() => $('opcoes').children.length); await esperar(0.5); }],
     ['fim', async () => { clicar('A escala gráfica (a barra)'); await esperar(0.3); }],
   ];
   if (EM) {
@@ -613,12 +848,12 @@ async function simular(ate) {
       [['l-cm', '6'], ['l-den', '50 000'], ['l-res', '300 000'], ['l-km', km]].forEach(([i, x]) => { $(i).value = x; });
       $('bt-acao').click();
     };
-    ordem.splice(2, ordem.length - 2, 'lacunas30', 'numerica', 'lado', 'ampliar', 'fim');
-    passos.splice(2, passos.length - 2,
+    ordem.splice(4, ordem.length - 4, 'lacunas30', 'numerica', 'lado', 'ampliar', 'fim');
+    passos.splice(4, passos.length - 4,
       ['lacunas30', async () => { $('bt-proxima').click(); preencher('30'); await esperar(1.0); }],
       ['numerica', async () => { $('bt-proxima').click(); preencher('3'); await esperar(1.0); }],
-      ['lado', async () => { $('bt-proxima').click(); $('bt-acao').click(); await esperar(2.0); }],
-      ['ampliar', async () => { clicar('1:50 000'); await esperar(0.3); $('bt-proxima').click(); await esperar(1.0); $('bt-acao').click(); await esperar(4.2); }],
+      ['lado', async () => { $('bt-proxima').click(); $('bt-acao').click(); await quando(() => $('opcoes').children.length); await esperar(0.8); }],
+      ['ampliar', async () => { clicar('1:50 000'); await visivel('bt-proxima'); $('bt-proxima').click(); await visivel('bt-acao'); $('bt-acao').click(); await quando(() => $('opcoes').children.length); await esperar(0.5); }],
       ['fim', async () => { clicar('1:25 000'); await esperar(0.3); }]);
   }
   const ultimo2 = ordem.indexOf(ate);
@@ -626,8 +861,17 @@ async function simular(ate) {
     if (ordem.indexOf(nome) > ultimo2) continue;
     if (nome === 'lacunas30' && ate !== 'lacunas30') continue;
     if (nome === 'erro30' && ate !== 'erro30') continue;
+    if (['terreno250', 'terreno1m'].includes(nome) && ate !== nome) continue;
     await f();
   }
+}
+trocarAjuda = painelMovel(AJUDA_MESA);
+// abertura: a câmera começa baixa, do lado de quem senta à mesa, e desce até a vista de trabalho
+// (?intro deixa parada no começo, para o quadro de revisão)
+if (!params.has('cena') && !params.has('depurar')) {
+  cam.position.set(...(CELULAR ? [0.1, 0.26, 0.42] : [0.16, 0.15, 0.33])); controles.target.set(-0.04, 0.0, -0.04);
+  controles.enabled = false;
+  if (!params.has('intro')) esperar(0.5).then(() => irParaVista(VISTA, CENTRO, 3.0)).then(() => { controles.enabled = true; });
 }
 if (params.get('cena')) await simular(params.get('cena'));
 // ?depurar: posição na tela de um alfinete e do lugar certo dele, para testar o arrasto de verdade
@@ -638,7 +882,8 @@ if (params.has('depurar')) {
     pino: (k) => tela(pinos[k].position.clone().setY(0.016)), alvo: (k) => tela(alvo(k)),
     faixa: () => tela(grupo.localToWorld(faixa.position.clone()).add(new THREE.Vector3(0.02, 0, 0))),
     texto: () => $('passo-i').textContent + ' || ' + $('retorno').textContent,
+    // ponto da mesa (y = 0) que aparece num ponto da tela, em frações da largura e da altura
+    mesa: (fx, fy) => { ray.setFromCamera(new THREE.Vector2(fx * 2 - 1, 1 - fy * 2), cam); const p = new THREE.Vector3(); ray.ray.intersectPlane(chao, p); return [+p.x.toFixed(3), +p.z.toFixed(3)]; },
   };
 }
-painelMovel();
 window.pronto = true;

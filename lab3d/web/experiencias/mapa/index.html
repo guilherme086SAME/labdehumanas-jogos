@@ -9,11 +9,17 @@
   html, body { height: 100%; margin: 0; overflow: hidden; color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #1b1512; }
   #palco { position: absolute; inset: 0; touch-action: none; }
   #palco canvas { display: block; width: 100%; height: 100%; }
+  /* vinheta de lente: a luz da luminária cai nas bordas da mesa */
+  #palco::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 38% 45%, transparent 50%, rgba(8,5,3,.55) 100%); }
   #rotulos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .rotulo { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; font-weight: 700; color: #10151f; background: #ffd27a;
     padding: 3px 8px; border-radius: 7px; transform: translate(-50%, -130%); transition: opacity .25s; }
   .rotulo.verde { background: #7ee2a0; }
   .rotulo.lugar { background: #fff3d6; font-size: 13px; }
+  .rotulo.amarelo { background: #ffd75a; font-size: 12px; }
+  .rotulo.regiao { background: rgba(16,21,31,.72); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+  .rotulo[hidden] { display: none; }
+  .lado button#terreno { font-size: 14px; font-weight: 600; }
   .topo { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); pointer-events: none; max-width: calc(100% - 140px); }
   .topo small { display: block; font-size: 11px; letter-spacing: .12em; color: #d9c9b8; }
   .topo h1 { margin: 2px 0 8px; font-size: 24px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; }
@@ -62,7 +68,7 @@
     .topo { max-width: calc(100% - 200px); }
     .topo small { display: none; }
     .topo h1 { font-size: 18px; }
-    .lado { gap: 6px; }
+    .lado { gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 168px; }
     .lado button { padding: 0 10px; }
   }
 </style>
@@ -79,6 +85,7 @@
 <div class="lado">
   <button id="mais" type="button" aria-label="Aproximar">+</button>
   <button id="menos" type="button" aria-label="Afastar a vista">−</button>
+  <button id="terreno" type="button" aria-pressed="false" hidden>Terreno</button>
   <button id="som" type="button" aria-pressed="true">Som ligado</button>
 </div>
 
@@ -97,7 +104,7 @@
       <button class="bt prim chama" id="bt-proxima" type="button" hidden>Próxima etapa</button>
     </div>
     <p class="creditos">Mapas: folhas topográficas do IBGE (Florianópolis 1:50 000, 1981; Florianópolis 1:250 000; Curitiba 1:1 000 000,
-      2004), recortadas sem retoque. Mesa: textura Fine Grained Wood, Poly Haven (CC0). Sons: Kenney (CC0).</p>
+      2004), recortadas sem retoque. Terreno: imagem Sentinel-2 cloudless 2016, EOX IT Services (CC BY 4.0, dados Copernicus modificados); relevo SRTM, NASA. Mesa: madeira Fine Grained Wood, bússola Seadogs Compass e luminária Desk Lamp Arm 01, Poly Haven (CC0). Sons: Kenney (CC0).</p>
   </div>
 </section>
 <script type="module" src="./escala.js"></script>

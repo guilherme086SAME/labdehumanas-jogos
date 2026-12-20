@@ -1,12 +1,20 @@
 // Janela de instruções que se arrasta pelo cabeçalho, mais uma linha curta de como mexer na cena.
-// Uso: import { painelMovel } from '../../componentes/painel.js'; painelMovel();
+// Uso: import { painelMovel } from '../../componentes/painel.js'; const ajuda = painelMovel();
+// Sem argumento, a ajuda é a da câmera que gira (OrbitControls padrão). Outra cena passa { pc, celular } em HTML;
+// a função devolve um trocador, ajuda({ pc, celular }), para quando os comandos mudam no meio da atividade.
 // Espera #painel com um .cab (cabeçalho) e um .corpo; a ajuda entra antes dos créditos.
 import { CELULAR } from './visualizador.js';
 
-export function painelMovel() {
+export const AJUDA_GIRAR = {
+  celular: '<b>Girar:</b> arraste com um dedo. <b>Aproximar e mover:</b> dois dedos.',
+  pc: '<b>Girar:</b> arraste com o botão esquerdo. <b>Mover:</b> Ctrl + arraste, ou o botão direito. <b>Aproximar:</b> roda do mouse.',
+};
+const JANELA = ' <b>Janela:</b> arraste pela barra de cima.';
+
+export function painelMovel(textos = AJUDA_GIRAR) {
   const p = document.getElementById('painel');
   const cab = p.querySelector('.cab');
-  if (!p || !cab) return;
+  if (!p || !cab) return () => {};
 
   const estilo = document.createElement('style');
   estilo.textContent = `
@@ -25,9 +33,8 @@ export function painelMovel() {
 
   const ajuda = document.createElement('p');
   ajuda.className = 'ajuda';
-  ajuda.innerHTML = CELULAR
-    ? '<b>Girar:</b> arraste com um dedo. <b>Aproximar e mover:</b> dois dedos. <b>Janela:</b> arraste pela barra de cima.'
-    : '<b>Girar:</b> arraste com o botão esquerdo. <b>Mover:</b> Ctrl + arraste, ou o botão direito. <b>Aproximar:</b> roda do mouse. <b>Janela:</b> arraste pela barra de cima.';
+  const trocar = (t) => { ajuda.innerHTML = (CELULAR ? t.celular : t.pc) + JANELA; };
+  trocar(textos);
   const creditos = p.querySelector('.creditos');
   (creditos?.parentElement || p.querySelector('.corpo') || p).insertBefore(ajuda, creditos || null);
 
@@ -63,4 +70,5 @@ export function painelMovel() {
   cab.addEventListener('pointerup', largar);
   cab.addEventListener('pointercancel', largar);
   addEventListener('resize', () => { if (p.classList.contains('solto')) prender(); });
+  return trocar;
 }
