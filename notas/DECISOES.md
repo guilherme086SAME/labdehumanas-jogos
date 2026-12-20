@@ -341,3 +341,6 @@ Formato: data · decisão · por quê.
   contorno da folha anterior dentro da atual. O exagero é o mesmo nas três folhas, e o texto ao aluno diz isso. Os
   recortes de relevo e imagem saem de `lab3d/blender/scripts/escala_terreno.py`. A ajuda de comandos de cada jogo
   agora segue os comandos dele: na mesa do mapa o arraste move a vista; no terreno, gira.
+- 21/12/2026 · **O Sol no céu (P-6.6-W2 e E8): página de design** em `notas/design/3d-sol-no-ceu.md`, frente
+  `lab3d`, na Orla do Guaíba, com a posição do Sol calculada para Porto Alegre. Cinco decisões na seção 7, esperando
+  o professor. Nada programado.
