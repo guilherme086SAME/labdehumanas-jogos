@@ -344,3 +344,14 @@ Formato: data · decisão · por quê.
 - 21/12/2026 · **O Sol no céu (P-6.6-W2 e E8): página de design** em `notas/design/3d-sol-no-ceu.md`, frente
   `lab3d`, na Orla do Guaíba, com a posição do Sol calculada para Porto Alegre. Cinco decisões na seção 7, esperando
   o professor. Nada programado.
+- 21/12/2026 · **O Sol no céu aprovado e construído** (`lab3d/web/experiencias/sol/`, `?etapa=sol` e `?etapa=sol-m`).
+  O professor trocou o menino de pacote pelo Hu, mascote do lab; o resto segue as recomendações (Orla do Guaíba,
+  março, junho e dezembro, Porto Alegre e Manaus no EM, hora solar com a nota do relógio no EM). O Hu é o
+  `hu-parado.glb` da Expedição sem GPS (exportado por `expedicao_hu.py` na cópia principal), com os braços abertos
+  pelas articulações dos ombros no navegador; as expressões são as texturas da tela do rosto. O Sol sai do ângulo
+  horário, da latitude e da declinação do dia (0°, +23,44° e −23,44°). O céu é o Sky do three.js, que também gera a
+  luz ambiente e o reflexo do Guaíba. Em volta da ponta da estaca, um céu desenhado de 3,2 m de raio mostra o
+  caminho do Sol, a marca do Sol e o raio que passa pela ponta da estaca até a ponta da sombra; assim o Sol e a
+  sombra cabem na mesma vista. O horizonte (40 km, relevo SRTM e imagem Sentinel-2 cloudless 2016) sai de
+  `lab3d/blender/scripts/sol_horizonte.py`. A proposta anterior do Sol no céu, no Vale
+  (`lab3d/web/experiencias/sol-no-ceu/` na cópia principal), fica substituída.
