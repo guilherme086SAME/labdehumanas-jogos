@@ -538,13 +538,31 @@ end
 
 -- um cartão com mais de 6 passos divide os botões em duas fileiras
 local function fileiras(at) return (#at.passos > 6) and 2 or 1 end
-local function altura_cartao(at) return 1.42 + (fileiras(at) - 1) * 0.72 end
+local FAZ_H = 0.8      -- duas linhas para o que o aluno faz, quebradas dentro do cartão
+local function altura_cartao(at) return 1.42 + FAZ_H - 0.2 + (fileiras(at) - 1) * 0.72 end
 
-local function formspec_aula()
+-- Abas do /aula: os cartões se dividem em grupos de aulas, para sobrar espaço aos textos
+local ABAS = {"6.1 a 6.3: a paisagem", "6.5 a 6.9: espaço, orientação e mapa", "Só EM"}
+local function aba_de(at)
+	if at.serie == "em" then return 3 end
+	local n = tonumber(at.aula)
+	return (n and n < 6.4) and 1 or 2
+end
+local aba_escolhida = {}   -- por professor, só enquanto a janela está em uso
+local function aba_aberta()
+	for _, at in ipairs(MENU) do
+		if at.etapa == A.etapa then return aba_de(at) end
+	end
+	return 1
+end
+
+local function formspec_aula(nome)
 	-- a janela tem altura fixa; os cartões ficam numa área com rolagem, para a
 	-- letra não encolher quando a lista cresce
 	local W, H = 20.4, 12.3
-	local AREA_Y, AREA_H = 1.05, H - 1.45
+	local aba = (nome and aba_escolhida[nome]) or aba_aberta()
+	local AREA_Y = 1.75
+	local AREA_H = H - AREA_Y - 0.4
 	local agora = passo_aberto()
 	local L = {
 		("formspec_version[6]size[%.1f,%.1f]"):format(W, H),
@@ -556,58 +574,69 @@ local function formspec_aula()
 		"label[0.5,0.55;Atividades do vale]",
 		"style_type[label;font_size=*0.95;font=normal;textcolor=#C9D4DE]",
 		"label[5.2,0.55;Os passos vão da esquerda para a direita. Verde: aberto agora. Amarelo: próximo.]",
+		"style_type[tabheader;font_size=*1.0;textcolor=#FFFFFF]",
 	}
+	local nomes = {}
+	for i, t in ipairs(ABAS) do
+		local aberta = (i == aba_aberta()) and A.etapa and A.etapa ~= 0
+		nomes[i] = core.formspec_escape(t .. (aberta and "  (aberta)" or ""))
+	end
+	table.insert(L, ("tabheader[0.4,1.6;15.0,0.6;abas;%s;%d;false;true]"):format(table.concat(nomes, ","), aba))
 	-- cartões das atividades
 	table.insert(L, ("scroll_container[0,%.2f;15.45,%.2f;aula_rolar;vertical;0.1]"):format(AREA_Y, AREA_H))
 	local y, y_agora = 0, nil
 	local x0, largura = 0.4, 15.0
-	for _, at in ipairs(MENU) do
-		local altura = altura_cartao(at)
-		if at.etapa == A.etapa then y_agora = y end
-		table.insert(L, ("box[%.2f,%.2f;%.2f,%.2f;#22344A]"):format(x0, y, largura, altura))
-		table.insert(L, ("box[%.2f,%.2f;0.12,%.2f;%s]"):format(x0, y, altura, at.cor))
-		local icone = core.registered_items[at.icone] and at.icone or at.icone2 or "vale_paisagem:luneta"
-		table.insert(L, ("item_image[%.2f,%.2f;0.9,0.9;%s]"):format(x0 + 0.42, y + 0.2, icone))
-		table.insert(L, ("style_type[label;font_size=*1.15;font=bold;textcolor=%s]"):format(at.cor))
-		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.24,
-			core.formspec_escape(at.aula .. "  ·  " .. at.titulo)))
-		table.insert(L, "style_type[label;font_size=*0.95;font=normal;textcolor=#C9D4DE]")
-		table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.56, core.formspec_escape(at.faz)))
-		-- passos com setas
-		-- os botões ocupam a largura do cartão
-		if at.extra then
-			local e = at.extra
-			table.insert(L, ("style[%s;bgcolor=#5A4A7A;textcolor=#FFFFFF]"):format(e[1]))
-			table.insert(L, ("button_exit[%.2f,%.2f;2.9,0.55;%s;%s]"):format(x0 + largura - 3.2, y + 0.08, e[1],
-				core.formspec_escape(e[2])))
-			table.insert(L, ("tooltip[%s;%s]"):format(e[1], core.formspec_escape(e[5])))
-		end
-		local seta = 0.42
-		local por_fileira = math.ceil(#at.passos / fileiras(at))
-		local bx = x0 + 1.7
-		local by0 = y + 0.76
-		local bw = (largura - 1.7 - 0.3 - (por_fileira - 1) * seta) / por_fileira
-		local proximo
-		for k, b in ipairs(at.passos) do
-			if b[1] == agora then proximo = at.passos[k + 1] and at.passos[k + 1][1] end
-		end
-		for k, b in ipairs(at.passos) do
-			local cor = (b[1] == agora) and "#2E8B57" or "#2E4560"
-			local texto = (b[1] == proximo) and "#FFE36E" or "#FFFFFF"
-			table.insert(L, ("style[%s;bgcolor=%s;textcolor=%s]"):format(b[1], cor, texto))
-			table.insert(L, ("button_exit[%.2f,%.2f;%.2f,0.6;%s;%s]"):format(bx, by0, bw, b[1],
-				core.formspec_escape(k .. "  " .. b[2])))
-			table.insert(L, ("tooltip[%s;%s]"):format(b[1], core.formspec_escape(b[5])))
-			bx = bx + bw
-			if k < #at.passos and k % por_fileira == 0 then
-				bx, by0 = x0 + 1.7, by0 + 0.72
-			elseif k < #at.passos then
-				table.insert(L, "style_type[label;font_size=*1.2;font=bold;textcolor=#8FA3B5]")
-				table.insert(L, ("label[%.2f,%.2f;>]"):format(bx + 0.11, by0 + 0.3))
-				bx = bx + seta
+	for i_at, at in ipairs(MENU) do
+		if aba_de(at) == aba then
+			local altura = altura_cartao(at)
+			if at.etapa == A.etapa then y_agora = y end
+			table.insert(L, ("box[%.2f,%.2f;%.2f,%.2f;#22344A]"):format(x0, y, largura, altura))
+			table.insert(L, ("box[%.2f,%.2f;0.12,%.2f;%s]"):format(x0, y, altura, at.cor))
+			local icone = core.registered_items[at.icone] and at.icone or at.icone2 or "vale_paisagem:luneta"
+			table.insert(L, ("item_image[%.2f,%.2f;0.9,0.9;%s]"):format(x0 + 0.42, y + 0.2, icone))
+			table.insert(L, ("style_type[label;font_size=*1.15;font=bold;textcolor=%s]"):format(at.cor))
+			table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.24,
+				core.formspec_escape(at.aula .. "  ·  " .. at.titulo)))
+			-- o que o aluno faz: quebra dentro do cartão (não passa por baixo dos botões da direita)
+			local faz_w = largura - 1.7 - 0.3 - (at.extra and 3.2 or 0)
+			table.insert(L, ("hypertext[%.2f,%.2f;%.2f,%.2f;faz%d;%s]"):format(x0 + 1.62, y + 0.45, faz_w, FAZ_H, i_at,
+				core.formspec_escape("<global size=15 halign=justify color=#C9D4DE>" .. at.faz)))
+			-- passos com setas
+			-- os botões ocupam a largura do cartão
+			if at.extra then
+				local e = at.extra
+				table.insert(L, ("style[%s;bgcolor=#5A4A7A;textcolor=#FFFFFF]"):format(e[1]))
+				table.insert(L, ("button_exit[%.2f,%.2f;2.9,0.55;%s;%s]"):format(x0 + largura - 3.2, y + 0.08, e[1],
+					core.formspec_escape(e[2])))
+				table.insert(L, ("tooltip[%s;%s]"):format(e[1], core.formspec_escape(e[5])))
 			end
+			local seta = 0.42
+			local por_fileira = math.ceil(#at.passos / fileiras(at))
+			local bx = x0 + 1.7
+			local by0 = y + 0.45 + FAZ_H + 0.05
+			local bw = (largura - 1.7 - 0.3 - (por_fileira - 1) * seta) / por_fileira
+			local proximo
+			for k, b in ipairs(at.passos) do
+				if b[1] == agora then proximo = at.passos[k + 1] and at.passos[k + 1][1] end
+			end
+			for k, b in ipairs(at.passos) do
+				local cor = (b[1] == agora) and "#2E8B57" or "#2E4560"
+				local texto = (b[1] == proximo) and "#FFE36E" or "#FFFFFF"
+				table.insert(L, ("style[%s;bgcolor=%s;textcolor=%s]"):format(b[1], cor, texto))
+				table.insert(L, ("button_exit[%.2f,%.2f;%.2f,0.6;%s;%s]"):format(bx, by0, bw, b[1],
+					core.formspec_escape(k .. "  " .. b[2])))
+				table.insert(L, ("tooltip[%s;%s]"):format(b[1], core.formspec_escape(b[5])))
+				bx = bx + bw
+				if k < #at.passos and k % por_fileira == 0 then
+					bx, by0 = x0 + 1.7, by0 + 0.72
+				elseif k < #at.passos then
+					table.insert(L, "style_type[label;font_size=*1.2;font=bold;textcolor=#8FA3B5]")
+					table.insert(L, ("label[%.2f,%.2f;>]"):format(bx + 0.11, by0 + 0.3))
+					bx = bx + seta
+				end
+			end
+			y = y + altura + 0.12
 		end
-		y = y + altura + 0.12
 	end
 	table.insert(L, "scroll_container_end[]")
 	-- rolagem só quando os cartões não cabem; começa no cartão aberto
@@ -661,12 +690,12 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 	if not e_professor(nome) then return true end
 	if fields.voo then
 		rodar(nome, "voo", A.voo and "nao" or "sim")
-		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula())
+		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula(nome))
 		return true
 	end
 	if fields.serie then
 		rodar(nome, "serie", (A.serie == "em") and "6" or "em")
-		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula())
+		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula(nome))
 		return true
 	end
 	for _, at in ipairs(MENU) do
@@ -685,6 +714,12 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 	for _, b in ipairs(GERAL) do
 		if fields[b[1]] then rodar(nome, b[3], b[4]) return true end
 	end
+	-- troca de aba (vem por último: os outros botões também mandam a aba atual)
+	local nova = tonumber(fields.abas or "")
+	if nova and ABAS[nova] and not fields.quit then
+		aba_escolhida[nome] = nova
+		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula(nome))
+	end
 	return true
 end)
 
@@ -692,7 +727,8 @@ core.register_chatcommand("aula", {
 	description = "Menu do professor com todas as atividades do vale",
 	privs = {professor = true},
 	func = function(nome)
-		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula())
+		aba_escolhida[nome] = nil   -- abre na aba da atividade aberta
+		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula(nome))
 		return true
 	end,
 })
@@ -707,6 +743,18 @@ core.register_chatcommand("ajuda", {
 })
 
 -- Testes para o script de captura
+core.register_chatcommand("teste_aula_aba", {
+	params = "<1|2|3>",
+	description = "Teste: abre o /aula numa aba",
+	privs = {professor = true},
+	func = function(nome, param)
+		local n = tonumber(param)
+		if not (n and ABAS[n]) then return false, "Use 1, 2 ou 3." end
+		aba_escolhida[nome] = n
+		core.show_formspec(nome, "vale_paisagem:aula", formspec_aula(nome))
+		return true, ABAS[n]
+	end,
+})
 core.register_chatcommand("teste_dicas", {
 	description = "Teste: abre ou fecha as dicas da atividade aberta",
 	privs = {professor = true},

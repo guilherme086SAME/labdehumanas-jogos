@@ -266,3 +266,7 @@ Formato: data · decisão · por quê.
   configuração do aparelho (`minimap_shape_round = false`), não do servidor. O fio da L8 subiu para acima das
   copas da mata ciliar (a 4 m do chão ele sumia nelas), com mastros 3 m além das pontas. A janela `/aula` ganhou
   rolagem para os 9 cartões. Capturas `vale-150` a `vale-170` esperando aprovação.
+- 19/12/2026 · **`/aula` em abas**, a pedido do professor (o texto dos cartões passava por baixo da coluna
+  da direita): "6.1 a 6.3: a paisagem", "6.5 a 6.9: espaço, orientação e mapa" e "Só EM". A janela abre na aba da
+  atividade aberta, marcada "(aberta)"; o que o aluno faz quebra em até duas linhas dentro do cartão. Capturas
+  `vale-171` a `vale-173`.

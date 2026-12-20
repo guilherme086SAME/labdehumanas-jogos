@@ -1,0 +1,4 @@
+﻿vale-171-aula-aba1 -51.5,19.6,44 -43,20,58 0.45 hud espera=40 cmd=/subir 1|/teste_aula_aba 1
+vale-172-aula-aba2 -51.5,19.6,44 -43,20,58 0.45 hud espera=6 cmd=/aula
+vale-173-aula-aba3 -51.5,19.6,44 -43,20,58 0.45 hud espera=6 cmd=/teste_aula_aba 3
+vale-174-aula-restaurar -51.5,19.6,44 -43,20,58 0.45 hud espera=8 cmd=/restaurar

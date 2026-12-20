@@ -121,7 +121,7 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/alagamento fim` | Mostra a frase final do caderno. |
 | `/voo sim`, `/voo nao` | Libera ou proíbe o voo dos alunos (tecla K voa, J corre). Começa liberado. Desligue antes da cheia, para ninguém escapar da água voando. `/voo` sozinho diz como está. |
 | `/restaurar` | Tira as bandeiras, baixa a água, zera os números e encerra o trecho. |
-| `/aula` | Menu do professor: um cartão por atividade com os passos em fila (verde = aberto, amarelo = próximo), os botões da aula e a atividade aberta. Cada botão roda um comando desta tabela e explica o que faz ao passar o mouse. |
+| `/aula` | Menu do professor, em três abas (6.1 a 6.3, 6.5 a 6.9 e Só EM; abre na aba da atividade aberta): um cartão por atividade com os passos em fila (verde = aberto, amarelo = próximo), os botões da aula e a atividade aberta. Cada botão roda um comando desta tabela e explica o que faz ao passar o mouse. |
 | `/ajuda` | (qualquer jogador) Abre de novo a janela "Como jogar" da atividade aberta. |
 | `/zerar_atividades` | Apaga a lista das atividades já feitas neste mundo; o menu do aluno volta ao começo. Use ao começar com outro aluno no mesmo mundo. `/restaurar` não apaga essa lista. |
 
