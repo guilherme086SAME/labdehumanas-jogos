@@ -1,6 +1,8 @@
 # O Sol no céu (P-6.6-W2 e E8) · página de design
 
-Situação (21/12/2026): **página escrita, esperando o professor.** Nada programado. Cinco decisões na seção 7.
+Situação (21/12/2026): **aprovada pelo professor**, com o Hu, mascote do lab, no lugar do menino. As outras quatro
+decisões da seção 7 seguem as recomendações. Substitui a proposta anterior do Sol no céu, no Vale
+(`lab3d/web/experiencias/sol-no-ceu/`, fora deste ramo), que não chegou a ser aprovada.
 Frente: `lab3d` (Blender → GLB → three.js). Endereços do contrato do caderno: `sol/`, `?etapa=sol` (6º ano) e
 `?etapa=sol-m` (1ª série do EM). Substitui a cena 3D atual da Cena 1 do 6.6 (a do mascote Hu).
 
@@ -8,7 +10,7 @@ Frente: `lab3d` (Blender → GLB → three.js). Endereços do contrato do cadern
 
 O aluno está na beira do Guaíba, em Porto Alegre, ao lado de uma estaca fincada no chão. Ele arrasta as horas do
 dia: o Sol nasce, sobe, desce, e a sombra da estaca gira e deixa um rastro de pontos no chão. Ao meio-dia a sombra
-fica mais curta e aponta para o sul. Depois ele gira um menino até o braço direito apontar para onde o Sol nasceu,
+fica mais curta e aponta para o sul. Depois ele gira o Hu até o braço direito apontar para onde o Sol nasceu,
 e a rosa dos ventos aparece em volta dos pés dele. Por fim, troca o mês: o Sol nasce em outro ponto do horizonte,
 sempre do lado leste.
 
@@ -21,7 +23,7 @@ Desenho da tela (computador; no celular, o painel vai para baixo):
 │     céu ── ☀ caminho do Sol (arco pontilhado)  │        │
 │  horizonte: morros a leste, Guaíba a oeste     │        │
 │          [2] estaca, sombra e rastro           │        │
-│              menino de braços abertos          │        │
+│              o Hu de braços abertos            │        │
 │ [3] relógio de arrastar: 6h ─────●───── 18h     │        │
 │ [4] mês: março · junho · dezembro               │        │
 └──────────────────────────────────────────────────────────┘
@@ -65,9 +67,9 @@ Números de Porto Alegre (30° S), calculados pela posição do Sol (declinaçã
 |---|---|---|---|---|---|
 | Nascente e poente | Arrasta as horas de 6h a 18h | O Sol nasce atrás dos morros, a leste, e se põe no Guaíba, a oeste; o arco do caminho fica pontilhado no céu | — | — | EF06GE03; pergunta rápida 1 |
 | A sombra gira com as horas | Continua arrastando; a cada hora um ponto marca a ponta da sombra no chão | O rastro de pontos forma uma curva; a sombra mais curta é a do meio-dia | 1 | Pergunta: "Ao meio-dia, para onde aponta a sombra?" (sul, norte, leste, oeste). Quem escolhe norte vê uma seta vermelha no chão apontando para o norte e o Sol do mesmo lado: "A sombra fica do lado oposto ao Sol. O Sol está ao norte, então a sombra vai para o sul." | distratores do pacote |
-| Braço direito para o nascente | Gira o menino (arrasta em volta dele) até o braço direito apontar para o ponto onde o Sol nasceu | A rosa dos ventos acende no chão: Norte à frente, Sul atrás, Oeste à esquerda. A sombra do meio-dia cai exatamente na linha norte-sul da rosa | 4 | Se ele alinha o braço esquerdo, a rosa acende virada e a sombra do meio-dia cai fora da linha norte-sul: "Foi o braço esquerdo: com ele no nascente, o norte fica atrás." | EF04GE09; pergunta rápida 2; exercício fixo 1 |
+| Braço direito para o nascente | Gira o Hu (arrasta em volta dele) até o braço direito apontar para o ponto onde o Sol nasceu | A rosa dos ventos acende no chão: Norte à frente, Sul atrás, Oeste à esquerda. A sombra do meio-dia cai exatamente na linha norte-sul da rosa | 4 | Se ele alinha o braço esquerdo, a rosa acende virada e a sombra do meio-dia cai fora da linha norte-sul: "Foi o braço esquerdo: com ele no nascente, o norte fica atrás." | EF04GE09; pergunta rápida 2; exercício fixo 1 |
 | O nascer muda ao longo do ano | Troca o mês para junho e depois para dezembro e arrasta até o nascer | Cada nascer deixa uma marca no horizonte: as três ficam do lado leste, espalhadas por 54° | 2 e 3 | Antes de tocar em junho: "Onde o Sol vai nascer em junho?" (a nordeste do leste, exatamente a leste, a sudeste). Cada erro roda o dia de junho e mostra o nascer de verdade ao lado da marca escolhida | distratores do pacote; conclusão do caderno |
-| O lado continua o mesmo | Lê a frase final | As três marcas do horizonte e o braço do menino juntos | — | — | "O Sol nasce do lado leste, mas não sempre no mesmo ponto." |
+| O lado continua o mesmo | Lê a frase final | As três marcas do horizonte e o braço do Hu juntos | — | — | "O Sol nasce do lado leste, mas não sempre no mesmo ponto." |
 
 No EM, os mesmos passos e mais um, a altura do Sol ao meio-dia em duas latitudes:
 
@@ -91,7 +93,7 @@ Testes de validação:
 
 Quatro etapas no 6º ano, cinco no EM:
 1. **O dia passa:** arrastar as horas; o rastro da sombra; pergunta do meio-dia.
-2. **Braço direito:** girar o menino; a rosa acende.
+2. **Braço direito:** girar o Hu; a rosa acende.
 3. **Outro mês:** prever onde nasce em junho; ver junho e dezembro; três marcas no horizonte.
 4. **Conclusão:** a frase do caderno.
 5. (EM) **Duas latitudes:** Porto Alegre e Manaus em 21 de dezembro.
@@ -109,8 +111,8 @@ o aluno pode conferir em casa que ele muda de lugar ao longo do ano.
   fica só ao longe, onde não aparece borrada.
 - **Céu:** o shader de céu físico do three.js (Sky), com o Sol na posição calculada; luz e sombra seguem o Sol.
   Nascer e pôr com a cor do céu mudando sozinha.
-- **Menino:** personagem CC0 do Quaternius ("Ultimate Animated Character Pack"), com a pose de braços abertos
-  feita no Blender.
+- **Hu:** o mascote do lab, modelado no Blender (`hu-parado.glb`, o mesmo da Expedição sem GPS), com os braços
+  abertos pelas articulações dos ombros e as expressões da tela do rosto.
 - **Rosa dos ventos e marcas:** sinais de interface (como os anéis do Zoom de escalas), não ilustração.
 - **Som:** vento e água baixos (BigSoundBank, CC0) e os sons de interface da Kenney.
 
@@ -124,17 +126,16 @@ o aluno pode conferir em casa que ele muda de lugar ao longo do ano.
 
 ## 6. Celular, duração e peso
 
-- Relógio de arrastar e botões de mês com 44 px; girar o menino com um dedo.
+- Relógio de arrastar e botões de mês com 44 px; girar o Hu com um dedo.
 - Duração: 6 a 8 minutos (EM, 8 a 10).
-- Peso estimado: cena do calçadão e menino em GLB (2 a 3 MB), horizonte (relevo e imagem, cerca de 0,4 MB), sons
+- Peso estimado: cena do calçadão e o Hu em GLB (2 a 3 MB), horizonte (relevo e imagem, cerca de 0,4 MB), sons
   (0,5 MB). Dentro dos 6 MB do contrato.
 
 ## 7. Decisões para o professor
 
 1. **Lugar.** Recomendo a Orla do Guaíba, em Porto Alegre (pôr do sol conhecido, aulas no RS, mesma cidade do E4).
    Outra opção: um campo aberto genérico, mais leve e mais rápido de fazer, mas sem lugar de verdade.
-2. **Quem abre o braço.** Recomendo um menino de pacote CC0 (Quaternius). Outra opção: o mascote Hu, que já está na
-   cena atual do site.
+2. **Quem abre o braço.** Decidido: o Hu.
 3. **Meses.** Recomendo março, junho e dezembro (equinócio e os dois solstícios). Outra opção: todos os 12 meses
    num controle de arrastar, que mostra o nascer indo e voltando, mas é mais uma coisa para o aluno mexer.
 4. **Duas latitudes no EM.** Recomendo Porto Alegre e Manaus, as mesmas do globo do EM. Outra opção: Porto Alegre e
