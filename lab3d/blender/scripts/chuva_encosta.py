@@ -18,7 +18,7 @@ Peças, para o three.js:
 - Medidor: os dois potes de vidro, a calha e os canos de uma parcela, na mesma origem das coberturas.
 - Bueiro, Saida: a grelha na sarjeta e a boca do cano no barranco do córrego.
 
-Arte só de pacotes CC0: texturas da Poly Haven (forest_leaves_02, brown_mud_02, asphalt_02, gravel_floor_02,
+Arte só de pacotes CC0: texturas da Poly Haven (forrest_ground_01, bark_brown_02, boulder_01, brown_mud_02, asphalt_02, gravel_floor_02,
 red_laterite_soil_stones, rock_face_03, white_plaster_rough_01), a grama Grass001 da ambientCG
 e plantas da Poly Haven: fern_02, shrub_04 e grass_medium_01 como malha; island_tree_01 e 02 renderizadas por
 chuva_arvores.py e montadas em planos cruzados.
@@ -111,8 +111,8 @@ def MATS():
     return {
         "laterita": mat_textura("Laterita", "red_laterite_soil_stones", 2.0),
         "laterita_dura": mat_textura("LateritaCompactada", "red_laterite_soil_stones", 2.0, (0.78, 0.72, 0.68)),
-        "folhas": mat_textura("Serapilheira", "forest_leaves_02", 2.0, (0.5, 0.42, 0.33)),
-        "humus": mat_textura("SoloOrganico", "forest_leaves_02", 1.0, (0.32, 0.25, 0.2)),
+        "folhas": mat_textura("Serapilheira", "forrest_ground_01", 2.5, (0.55, 0.52, 0.42)),
+        "humus": mat_textura("SoloOrganico", "forrest_ground_01", 1.0, (0.3, 0.24, 0.18)),
         "barro": mat_textura("TerraNua", "brown_mud_02", 2.5),
         "crosta": mat_textura("Crosta", "brown_mud_02", 1.0, (0.7, 0.62, 0.55)),
         "asfalto": mat_textura("Asfalto", "asphalt_02", 3.0, rugosidade=0.85),
@@ -262,6 +262,12 @@ def malha_planta(nome, taxa=1.0):
         bpy.ops.object.join()
     ob = bpy.context.active_object
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    if taxa < 0.1:   # malha escaneada: os vértices vêm duplicados nas costuras e travam a redução
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.002)
+        bm.to_mesh(ob.data)
+        bm.free()
     if taxa < 1:
         mod = ob.modifiers.new("menos", "DECIMATE")
         mod.ratio = taxa
@@ -349,9 +355,107 @@ def mata_densa():
     return lista
 
 
+def raizes(pai):
+    """Raízes saindo do corte da mata, no solo de cima: a casca é a bark_brown_02 da Poly Haven."""
+    import random
+    r = random.Random(3)
+    casca = mat_textura("Casca", "bark_brown_02", 0.5, (0.8, 0.72, 0.65))
+    bm = bmesh.new()
+    for _ in range(13):
+        x, z = r.uniform(-3.7, 3.7), -0.02
+        grossura = r.uniform(0.025, 0.05)
+        pts = [(x, -0.015, z)]
+        for _k in range(4):
+            x += r.uniform(-0.3, 0.3)
+            z -= r.uniform(0.05, 0.11)
+            pts.append((x, -r.uniform(0.008, 0.03), z))
+        for kk in range(4):
+            cano(bm, pts[kk], pts[kk + 1], grossura * (1 - kk * 0.2), 0)
+    uv_caixa(bm)
+    ob = objeto(pai.name + "_raizes", bm, [casca])
+    ob.parent = pai
+    return ob
+
+
+def pedras():
+    """Seixos da Poly Haven (boulder_01) no leito e nas margens do córrego."""
+    import random
+    r = random.Random(11)
+    me = malha_planta("boulder_01", 0.02)
+    tam = max(me.vertices[i].co[j] for i in range(len(me.vertices)) for j in (0, 1)) * 2 or 1
+    for n in range(16):
+        # na linha d'água das duas margens, meio enterradas: aparecem acima da água
+        y = r.choice((r.uniform(CORREGO[0] + 0.5, CORREGO[0] + 1.0), r.uniform(CORREGO[1] - 1.0, CORREGO[1] - 0.5)))
+        ob = bpy.data.objects.new(f"Pedra{n}", me)
+        bpy.context.collection.objects.link(ob)
+        ob.location = (r.uniform(-12.8, 12.8), y, chao_z(y) - 0.05)
+        e = r.uniform(0.35, 0.8) / tam
+        ob.scale = (e, e * r.uniform(0.8, 1.2), e * r.uniform(0.5, 0.8))
+        ob.rotation_euler.z = r.uniform(0, 6.28)
+
+
+def refinar(ob, passo=1.0):
+    """Divide as faces grandes para a sombra dos cantos (gravada nos vértices) ter onde aparecer."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    for _ in range(7):
+        longas = [e for e in bm.edges if e.calc_length() > passo]
+        if not longas:
+            break
+        bmesh.ops.subdivide_edges(bm, edges=longas, cuts=1, use_grid_fill=True)
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
+def assar_sombra_dos_cantos():
+    """Oclusão ambiente do Cycles gravada como cor de vértice: escurece cantos, pés de muro e o fundo do córrego."""
+    cena = bpy.context.scene
+    cena.render.engine = "CYCLES"
+    cena.cycles.samples = 64
+    cena.cycles.device = "CPU"
+    if cena.world is None:
+        cena.world = bpy.data.worlds.new("Mundo")
+    cena.world.light_settings.distance = 1.2
+    alvos = ["Rua", "Chao", "Muretas", "Bloco", "Saida", "Cob_mata", "Cob_terra", "Cob_asfalto", "Cob_parque"]
+    for nome in alvos:
+        ob = bpy.data.objects[nome]
+        if not ob.data.shape_keys:
+            refinar(ob)
+        cor = ob.data.color_attributes.new("Sombra", "BYTE_COLOR", "CORNER")
+        ob.data.color_attributes.active_color = cor
+    escondidos = [o for o in bpy.data.objects if o.type == "MESH" and (o.parent is not None or o.name in ("Medidor", "Bueiro"))]
+    for o in escondidos:
+        o.hide_render = True
+    lugar = {"Cob_mata": -8.6, "Cob_terra": 0.0, "Cob_asfalto": 8.6, "Cob_parque": 8.6}
+
+    def assar(nomes, fora):
+        for n, x in lugar.items():
+            bpy.data.objects[n].location.x = x
+            bpy.data.objects[n].hide_render = n in fora
+        bpy.ops.object.select_all(action="DESELECT")
+        for n in nomes:
+            bpy.data.objects[n].select_set(True)
+        bpy.context.view_layer.objects.active = bpy.data.objects[nomes[0]]
+        bpy.ops.object.bake(type="AO", target="VERTEX_COLORS")
+
+    assar([n for n in alvos if n != "Cob_parque"], {"Cob_parque"})
+    assar(["Cob_parque"], {"Cob_asfalto"})
+    for n in lugar:
+        bpy.data.objects[n].location.x = 0
+        bpy.data.objects[n].hide_render = False
+    for o in escondidos:
+        o.hide_render = False
+    for nome in alvos:   # sombra suave: o canto mais fechado fica com 45% da luz, não preto
+        for d in bpy.data.objects[nome].data.color_attributes["Sombra"].data:
+            c = d.color
+            v = 0.45 + 0.55 * c[0]
+            d.color = (v, v, v, 1)
+
+
 def coberturas(M):
     mata = cobertura("Cob_mata", M["folhas"], [(0.35, M["humus"]), (0.15, M["laterita"])], M)
     plantar(mata_densa(), mata)
+    raizes(mata)
     cobertura("Cob_terra", M["barro"], [(0.08, M["crosta"]), (0.42, M["laterita"])], M, sulcos=True)
     cobertura("Cob_asfalto", M["asfalto"], [(0.1, M["asfalto"]), (0.35, M["brita"]), (0.05, M["laterita_dura"])], M)
     parque = cobertura("Cob_parque", M["grama"], [(0.25, M["humus"]), (0.25, M["laterita"])], M)
@@ -436,7 +540,7 @@ def topo_por_normal(ob, mat_topo, filtro=None):
     i = len(ob.data.materials)
     ob.data.materials.append(mat_topo)
     for f in ob.data.polygons:
-        if f.normal.z > 0.5 and (filtro is None or filtro(f.center)):
+        if f.normal.z > 0.15 and (filtro is None or filtro(f.center)):   # as margens inclinadas também têm grama
             f.material_index = i
 
 
@@ -506,10 +610,12 @@ def montar():
     medidor(M)
     rua(M)
     base(M)
+    pedras()
+    assar_sombra_dos_cantos()
     os.makedirs(os.path.join(RAIZ, "blender", "cenas"), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(RAIZ, "blender", "cenas", "chuva-encosta.blend"))
     for img in bpy.data.images:
-        lado = 512 if any(k in img.name for k in ("gravel", "plaster", "rock", "fern", "shrub", "grass_medium")) else 1024
+        lado = 512 if any(k in img.name for k in ("gravel", "plaster", "rock", "boulder", "bark", "forrest", "fern", "shrub", "grass_medium")) else 1024
         if img.name.startswith("arvore-"):
             img.scale(1536, int(1536 * img.size[1] / img.size[0]))
             continue
@@ -519,7 +625,7 @@ def montar():
     for mat in list(bpy.data.materials):
         if mat.users == 0:
             bpy.data.materials.remove(mat)
-    m["exportar"]("chuva-encosta", export_image_format="WEBP", export_morph=True)
+    m["exportar"]("chuva-encosta", export_image_format="WEBP", export_morph=True, export_vertex_color="ACTIVE")
 
 
 montar()

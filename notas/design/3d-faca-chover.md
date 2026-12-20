@@ -1,6 +1,6 @@
 # Faça chover (P-6.2-W1 e E4b) · página de design
 
-Situação (20/12/2026): **aprovada com as cinco recomendações da seção 7**. Em construção.
+Situação (20/12/2026): **aprovada com as cinco recomendações da seção 7**. Construída em `lab3d/web/experiencias/chuva/`; quadros esperando o professor.
 Frente: `lab3d` (Blender → GLB → three.js no navegador), como o Zoom de escalas. Endereços previstos, pelo contrato
 do caderno: `?etapa=chuva` (6º ano) e `?etapa=chuva-m` (1ª série do EM), na pasta `experiencias/chuva/`.
 

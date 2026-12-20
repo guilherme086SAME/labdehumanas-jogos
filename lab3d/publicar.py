@@ -36,11 +36,15 @@ ARQUIVOS = [
     "experiencias/mapa/escala.js",
     "experiencias/mapa/dados/*",
     "experiencias/mapa/media/**/*",
+    "modelos/chuva-encosta.glb",
+    "experiencias/chuva/index.html",
+    "experiencias/chuva/chuva.js",
+    "experiencias/chuva/media/**/*",
     "vendor/three-0.170.0/LICENSE",
     "vendor/three-0.170.0/build/three.module.js",
 ]
 # módulos do three.js importados pelas experiências; as dependências deles entram sozinhas
-ADDONS = ["controls/OrbitControls.js", "loaders/GLTFLoader.js", "objects/Sky.js"]
+ADDONS = ["controls/OrbitControls.js", "loaders/GLTFLoader.js", "loaders/RGBELoader.js", "objects/Sky.js"]
 
 
 def addons_com_dependencias():

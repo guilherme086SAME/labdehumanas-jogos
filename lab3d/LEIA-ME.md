@@ -44,6 +44,7 @@ no navegador com three.js. Regras da frente em `CLAUDE.md`.
 | Projete o globo (E11) | `http://localhost:8766/experiencias/projecoes/?etapa=projecoes-m` (6º ano: `?etapa=projecoes`) | nenhuma: geometria calculada pelas fórmulas; dados em `referencias/natural-earth/preparar.py` |
 | Elementos da paisagem (6.1) | `http://localhost:8766/experiencias/paisagem/panorama.html` (EM: `?etapa=paisagem-m`; `?pergunta=1..9` abre numa pergunta, `?depurar` expõe o estado no console) | `blender/scripts/paisagem_panorama.py` (panoramas e mapas) e `paisagem_movimento.py` (estrada e voos para `dados/movimento.json`); cena em `blender/cenas/paisagem.blend` |
 | Zoom de escalas (6.9 e E10) | `http://localhost:8766/experiencias/mapa/?etapa=escala` (EM: `?etapa=escala-m`; `?cena=medida\|grafica\|...\|fim` avança sozinho, `?depurar` expõe as posições na tela) | `blender/scripts/escala_mesa.py` (mesa, régua e alfinetes) → `blender/cenas/escala-mesa.blend`; folhas em `referencias/ibge-florianopolis/preparar.py` |
+| Faça chover (6.4 e E4b) | `http://localhost:8766/experiencias/chuva/` (EM: `?etapa=chuva-m`; `?cena=prever\|fraca\|fraca-fim\|forte\|forte-fim\|muito\|asfaltar\|bueiro\|consertado\|fim` avança sozinho; `?cam=x,y,z&alvo=x,y,z` só para ajustar o enquadramento) | `blender/scripts/chuva_encosta.py` (bloco-diagrama, coberturas, sombra dos cantos) → `blender/cenas/chuva-encosta.blend`; `chuva_arvores.py` (copas renderizadas para `blender/renders/`), `chuva_ceu.py` (céu nublado) e `chuva_sons.py` (laços de chuva) |
 
 ## Publicação
 

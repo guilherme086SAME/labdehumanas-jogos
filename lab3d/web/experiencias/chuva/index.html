@@ -45,11 +45,15 @@
   button.bt.chama { animation: pulsa 1.2s infinite; }
   @keyframes pulsa { 50% { box-shadow: 0 0 0 6px rgba(127, 224, 255, .25); } }
     background: #0b1422; color: var(--texto); font: inherit; text-align: center; }
+  #palco canvas#hidro { width: 100%; height: auto; }   /* a regra do canvas da cena não vale para o gráfico */
   #hidro { width: 100%; height: auto; background: #0b1422; border: 1px solid #26324a; border-radius: 8px; margin: 4px 0 6px; }
   .fonte { font-size: 12px; line-height: 1.4; color: var(--suave); margin: 0 0 8px; }
   .fonte:empty { display: none; }
   .rotulo.pote { background: #d8ecff; font-size: 12px; padding: 2px 6px; transform: translate(-50%, -50%); }
   .rotulo.parcela { background: #fff3d6; }
+  @media (max-width: 600px) { .rotulo.pote { font-size: 10px; padding: 1px 4px; } }
+  .rotulo.pote.esq { transform: translate(calc(-100% + 4px), -50%); }
+  .rotulo.pote.dir { transform: translate(-4px, -50%); }
   .rotulo.apagado { opacity: 0; }
   .frase { font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--amarelo); margin: 6px 0 10px; }
   .frase:empty { display: none; }

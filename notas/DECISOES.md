@@ -316,3 +316,12 @@ Formato: data · decisão · por quê.
 - 20/12/2026 · **Faça chover aprovado** com as cinco recomendações: frente `lab3d`; potes da mata e do asfalto
   com as proporções do FISRWG e terra nua sem número (no EM, as duas medidas separadas, cada uma com a sua
   fonte); bueiro na etapa 4; previsão sem ponto na etapa 1; encosta genérica com córrego e rua.
+- 20/12/2026 · **Faça chover construído**, depois do pedido de apresentação melhor ("está meio cru"). A encosta
+  virou bloco-diagrama: rocha, laterita, solo de cima e o córrego em corte nas duas pontas, sob o céu nublado
+  kloofendal_overcast_puresky. A mata é fechada: 17 árvores island_tree_01 e 02 da Poly Haven, renderizadas no
+  Blender de três lados e montadas em planos cruzados, com samambaias (fern_02) e arbustos (shrub_04) como malha,
+  chão forrest_ground_01 e raízes de bark_brown_02 saindo do corte. Seixos boulder_01 na linha d'água do córrego.
+  A sombra dos cantos (oclusão ambiente do Cycles) vai gravada nos vértices. Saiu todo o Quaternius. As
+  porcentagens dos potes no EM aparecem só na chuva comum, a que a figura do FISRWG descreve; nas chuvas fortes os
+  potes ficam sem número, porque os valores do modelo não são medidos. Modelo de 3,9 MB. Quadros em
+  `lab3d/web/experiencias/chuva/quadros`, ainda sem publicar.

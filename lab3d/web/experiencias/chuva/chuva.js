@@ -35,8 +35,8 @@ const POTE = { r: 0.39, h: 1.15, base: -2.85 + 0.04, z: 0.5, dx: [-1.5, 1.5], bi
 
 // ---------- palco ----------
 const palco = CELULAR
-  ? criarPalco($('palco'), { fundo: 0x8fa9c2, camera: [0, 13, 40], alvo: [0, -2.5, 2.5], lente: 40 })
-  : criarPalco($('palco'), { fundo: 0x8fa9c2, camera: [-17, 10, 25], alvo: [3, -1, -2], lente: 40 });
+  ? criarPalco($('palco'), { fundo: 0x8fa9c2, camera: [-38, 60, 70], alvo: [-7, -10, 9], lente: 40 })
+  : criarPalco($('palco'), { fundo: 0x8fa9c2, camera: [-24, 14, 32], alvo: [1, -2.5, -1], lente: 40 });
 const { cena, cam, controles, sol, renderer } = palco;
 if (params.has('cam')) {   // ?cam=x,y,z&alvo=x,y,z: só para ajustar o enquadramento
   cam.position.set(...params.get('cam').split(',').map(Number));
@@ -68,7 +68,7 @@ cena.add(new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderM
     gl_FragColor = vec4(c, 1.0); }`,
 })));
 controles.minDistance = 6;
-controles.maxDistance = 70;
+controles.maxDistance = CELULAR ? 110 : 70;   // na tela em pé o bloco inteiro só cabe de longe
 controles.maxPolarAngle = 1.45;
 controles.minAzimuthAngle = -1.2;
 controles.maxAzimuthAngle = 1.2;
@@ -137,8 +137,8 @@ function materialFrente() {
     fragmentShader: `uniform float uF; varying vec2 vP;
       void main(){
         float d = -vP.y + 0.08 * sin(vP.x * 4.3) + 0.05 * sin(vP.x * 11.0 + 1.3);
-        float a = 0.68 * smoothstep(uF + 0.07, uF - 0.07, d) * step(0.001, uF);
-        gl_FragColor = vec4(0.06, 0.05, 0.07, a);
+        float a = 0.5 * smoothstep(uF + 0.07, uF - 0.07, d) * step(0.001, uF);
+        gl_FragColor = vec4(0.2, 0.08, 0.04, a);   // terra molhada: mais escura e mais vermelha, não preta
       }`,
   });
 }
@@ -213,11 +213,31 @@ function materialAgua(cor) {   // água parada ou correndo: cor, transparência 
     uniforms: { uT: { value: 0 }, uA: { value: 0 }, uCor: { value: new THREE.Color(cor) } },
     vertexShader: 'varying vec3 vM; void main(){ vec4 m = modelMatrix * vec4(position,1.0); vM = m.xyz; gl_Position = projectionMatrix * viewMatrix * m; }',
     fragmentShader: `uniform float uT; uniform float uA; uniform vec3 uCor; varying vec3 vM;
+      // altura da ondulação: ondas em direções diferentes, para não formar desenho repetido
+      float h(vec2 p){
+        float a = 0.0;
+        a += sin(dot(p, vec2(0.83, 0.55)) * 2.1 + uT * 1.9) * 0.5;
+        a += sin(dot(p, vec2(-0.41, 0.91)) * 3.3 + uT * 2.6) * 0.3;
+        a += sin(dot(p, vec2(0.97, -0.24)) * 5.7 + uT * 3.4) * 0.18;
+        // as ondas finas somem de longe, senão viram listras
+        float f = clamp(1.0 - fwidth(p.x + p.y) * 6.0, 0.0, 1.0);
+        a += sin(dot(p, vec2(-0.72, -0.69)) * 9.1 + uT * 4.1) * 0.1 * f;
+        a += sin(dot(p, vec2(0.15, 0.99)) * 14.3 + uT * 5.3) * 0.06 * f * f;
+        return a;
+      }
       void main(){
-        float r = sin(vM.x * 6.0 + uT * 3.0 + sin(vM.z * 4.0)) + sin(vM.x * 3.7 - vM.z * 5.3 + uT * 2.1)
-                + sin(vM.z * 8.1 + vM.x * 2.3 - uT * 1.7);
-        vec3 c = mix(uCor, vec3(0.74, 0.83, 0.9), 0.22 + 0.14 * smoothstep(0.3, 2.2, r));
-        gl_FragColor = vec4(c, uA);
+        vec2 p = vM.xz;
+        float e = 0.05;
+        float dx = (h(p + vec2(e, 0.0)) - h(p - vec2(e, 0.0))) / (2.0 * e);
+        float dz = (h(p + vec2(0.0, e)) - h(p - vec2(0.0, e))) / (2.0 * e);
+        vec3 n = normalize(vec3(-dx * 0.045, 1.0, -dz * 0.045));
+        vec3 v = normalize(cameraPosition - vM);
+        float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);
+        vec3 ceu = vec3(0.78, 0.84, 0.9);
+        vec3 c = mix(uCor, ceu, 0.12 + 0.6 * fres);
+        vec3 L = normalize(vec3(-16.0, 26.0, 14.0));
+        c += vec3(1.0) * pow(max(dot(reflect(-v, n), L), 0.0), 80.0) * 0.35;
+        gl_FragColor = vec4(c, mix(uA, 1.0, fres * 0.5) * step(0.001, uA));
       }`,
   });
 }
@@ -316,8 +336,10 @@ palco.aoQuadro.push(() => {
 });
 parcelas.forEach((p) => { p.rotulo = rotulo(NOME[p.tipo], new THREE.Vector3(p.cx, 4.2, -10), 'parcela'); });
 const rotPotes = parcelas.map((p) => POTE.dx.map((dx, i) =>
-  rotulo(i === 0 ? 'escorreu' : 'entrou no chão', new THREE.Vector3(p.cx + dx, POTE.base - 0.1, POTE.z + 0.55), 'pote')));
-const rotBueiro = rotulo('bueiro', new THREE.Vector3(-12.4, -2.5, 1.7), 'apagado');
+  // no celular cada rótulo sai para o seu lado do pote, com o texto curto, senão os dois se encavalam
+  rotulo(i === 0 ? 'escorreu' : (CELULAR ? 'entrou' : 'entrou no chão'),
+    new THREE.Vector3(p.cx + dx, POTE.base - 0.1, POTE.z + 0.55), 'pote' + (CELULAR ? (i === 0 ? ' esq' : ' dir') : ''))));
+const rotBueiro = rotulo('bueiro', new THREE.Vector3(-12.4, -2.9, 2.9), 'apagado');
 
 // ---------- som ----------
 const sons = {};
@@ -402,14 +424,14 @@ function curva(tipo) {   // água chegando ao bueiro ao longo do tempo, pela som
 }
 function desenharHidrograma() {
   const c = $('hidro'), g = c.getContext('2d'), W = c.width, H = c.height;
-  const m = { e: 56, d: 14, c: 18, b: 46 };
+  const m = { e: 64, d: 14, c: 18, b: 52 };
   g.clearRect(0, 0, W, H);
   g.strokeStyle = '#3b4a66'; g.lineWidth = 2;
   g.beginPath(); g.moveTo(m.e, m.c); g.lineTo(m.e, H - m.b); g.lineTo(W - m.d, H - m.b); g.stroke();
-  g.fillStyle = '#a9b6cc'; g.font = '20px system-ui, sans-serif';
-  g.fillText('tempo desde o começo da chuva →', m.e + 8, H - 14);
-  g.save(); g.translate(22, H - m.b - 4); g.rotate(-Math.PI / 2); g.fillText('água no bueiro →', 0, 0); g.restore();
-  const qmax = 0.9;
+  g.fillStyle = '#a9b6cc'; g.font = '26px system-ui, sans-serif';
+  g.fillText('tempo desde o começo da chuva →', m.e + 8, H - 16);
+  g.save(); g.translate(28, H - m.b - 4); g.rotate(-Math.PI / 2); g.fillText('água no bueiro →', 0, 0); g.restore();
+  const qmax = 1.1 * Math.max(0.3, ...historico.slice(-2).flatMap((h) => h.pts.map((p) => p[1])));   // a curva mais alta cabe inteira
   const xy = ([t, q]) => [m.e + t / 12 * (W - m.e - m.d), H - m.b - Math.min(q, qmax) / qmax * (H - m.b - m.c)];
   historico.slice(-2).forEach((h, i, arr) => {
     const atual = i === arr.length - 1;
@@ -421,7 +443,9 @@ function desenharHidrograma() {
     const pico = h.pts.reduce((a, b) => (b[1] > a[1] ? b : a));
     const [x, y] = xy(pico);
     g.setLineDash([]); g.fillStyle = atual ? '#7fe0ff' : '#8f9bb0';
-    g.fillText(h.nome, Math.min(x + 8, W - 190), Math.max(y - 8, 30));
+    g.textAlign = 'right';
+    g.fillText(h.nome, W - m.d - 6, m.c + 28 + i * 32);   // legenda no canto, uma linha por curva
+    g.textAlign = 'left';
   });
   g.setLineDash([]);
 }
@@ -431,6 +455,9 @@ async function chover(tipo, nomeCurva) {
   if (chovendo) return;
   chovendo = true;
   const R = resultado(tipo);
+  if (tipo !== 'fraca') {   // as porcentagens medidas valem só para a chuva comum; nas fortes, os potes falam por si
+    rotPotes.forEach((par) => par.forEach((r, i) => { r.el.textContent = i === 0 ? 'escorreu' : (CELULAR ? 'entrou' : 'entrou no chão'); }));
+  }
   // potes esvaziam e a chuva começa
   await Promise.all(parcelas.map((p) => animar(0.4, (s) => p.potes.forEach((q) => { q.m.scale.y = Math.max(0.0001, q.nivel * (1 - s)); }))));
   parcelas.forEach((p) => { p.potes.forEach((q) => { q.nivel = 0; }); p.frente.material.uniforms.uF.value = 0; });
@@ -610,7 +637,7 @@ function etapaForte() {
   passo(3, 'Chover forte', 'Agora uma chuva forte, daquelas de verão. Toque em "Chover forte" e olhe a terra nua, o córrego e a rua.');
   acao('Chover forte', async () => {
     $('selo').textContent = 'Chuva forte';
-    await irPara(CELULAR ? new THREE.Vector3(-14, 14, 44) : new THREE.Vector3(-17, 9, 29), CELULAR ? new THREE.Vector3(1, -2.5, 2) : new THREE.Vector3(2, -2, 2.5));
+    await irPara(CELULAR ? new THREE.Vector3(-40, 68, 80) : new THREE.Vector3(-20, 11, 33), CELULAR ? new THREE.Vector3(-7, -14, 12) : new THREE.Vector3(2, -2.5, 1.5));
     const R = await chover('forte', 'chuva forte');
     rotBueiro.el.classList.remove('apagado');
     retorno('Na terra nua a enxurrada abriu sulcos e levou terra: a água do pote saiu marrom e o córrego ficou barrento. É a erosão, e a terra que chega ao córrego vai enchendo o fundo dele (assoreamento). A água do asfalto e da terra nua desceu junta para a rua, mais do que o bueiro dá conta, e a rua alagou.', 'aviso');
@@ -757,5 +784,4 @@ async function simular(ate) {
   }
 }
 if (params.get('cena')) await simular(params.get('cena'));
-window.__palco = palco;
 window.pronto = true;
