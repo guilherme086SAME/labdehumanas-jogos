@@ -272,7 +272,7 @@ local function formspec_minhas(player)
 		local prog = c.prog or {}
 		local colunas = (#prog > 6) and 2 or 1
 		local por_coluna = ceil(#prog / colunas)
-		local altura = 0.8 + n_corpo * LINHA + ((#prog > 0) and (por_coluna * LINHA + 0.25) or 0) + 0.25
+		local altura = 0.8 + LINHA + n_corpo * LINHA + ((#prog > 0) and (por_coluna * LINHA + 0.25) or 0) + 0.25
 		altura = math.max(altura, 1.45)
 		if c.estado == "agora" then y_agora = y end
 		local fundo = (c.estado == "agora") and "#26405A" or "#22344A"
@@ -289,14 +289,19 @@ local function formspec_minhas(player)
 		local esmaecido = (c.estado == "proxima")
 		table.insert(L, ("style_type[label;font_size=*1.15;font=bold;textcolor=%s]"):format(esmaecido and "#8FA3B5" or at.cor))
 		table.insert(L, ("label[%.2f,%.2f;%s]"):format(CORPO_X, y + 0.38,
-			core.formspec_escape(at.tema .. "  ·  " .. at.titulo)))
+			core.formspec_escape(at.titulo)))
 		if c.estado == "agora" then
 			local rot = (A.serie == "em") and "ABERTA" or "AGORA"
 			table.insert(L, ("box[%.2f,%.2f;1.5,0.46;#2E8B57]"):format(largura - 1.8, y + 0.15))
 			table.insert(L, "style_type[label;font_size=*0.9;font=bold;textcolor=#FFFFFF]")
 			table.insert(L, ("label[%.2f,%.2f;%s]"):format(largura - 1.6, y + 0.38, rot))
 		end
-		local yc = y + 0.68
+		-- eixo e conteúdo, com os nomes que aparecem em qualquer livro
+		table.insert(L, ("style_type[label;font_size=*0.95;font=normal;textcolor=%s]"):format(
+			esmaecido and "#8FA3B5" or "#C9D4DE"))
+		table.insert(L, ("label[%.2f,%.2f;%s]"):format(CORPO_X, y + 0.82,
+			core.formspec_escape(at.eixo .. "  ›  " .. at.tema)))
+		local yc = y + 0.68 + LINHA
 		table.insert(L, ("hypertext[%.2f,%.2f;%.2f,%.2f;c%s;%s]"):format(CORPO_X, yc, CORPO_W, n_corpo * LINHA + 0.15,
 			tostring(at.etapa), core.formspec_escape("<global size=15 halign=justify color=" .. cor_corpo .. ">" .. solto(corpo))))
 		if #prog > 0 then

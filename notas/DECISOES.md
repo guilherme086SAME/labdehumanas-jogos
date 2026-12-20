@@ -274,3 +274,10 @@ Formato: data · decisão · por quê.
   pelo número do encontro. Nas telas do Luanti (`/aula` e menu do aluno) cada cartão mostra o tema, como nos
   livros, antes do título; as abas são Paisagem, Espaço geográfico, Orientação e cartografia e EM. Os números
   (6.1, P-6.6-L6...) ficam só nos arquivos de planejamento. Capturas `vale-171` a `vale-175`.
+- 19/12/2026 · **Nomenclatura em três camadas**, aprovada pelo professor: os alunos vêm de escolas e livros
+  diferentes, e o código da BNCC é o que todo livro aprovado no PNLD indica. Eixo (aba do `/aula`): Paisagem,
+  Espaço geográfico, Cartografia, EM. Conteúdo (termo de qualquer livro) antes do título da atividade. Código da
+  habilidade só na tela do professor. Tabela em `guia.lua` (TEMA). A conferir: a vila com EF06GE01 (o pacote do
+  caderno dizia EF06GE06 e 07), a orientação com EF06GE09 (o texto da habilidade fala de representação) e o EM,
+  ainda sem habilidades ligadas. O calendário do pacote do caderno não vale: foi criado por uma sessão por conta
+  própria; não usar datas dele.

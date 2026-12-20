@@ -455,24 +455,26 @@ local MENU = {
 		{"a6", "Baixar", "parar", "", "A água baixa; as estacas ficam."},
 	}},
 }
--- O que aparece na tela é o tema, como nos livros didáticos, e não o número do
--- encontro do caderno (o campo aula fica só para a organização interna).
--- aba: 1 Paisagem, 2 Espaço geográfico, 3 Orientação e cartografia, 4 EM
+-- Nomenclatura em três camadas (aprovada em 19/12/2026), para servir a alunos de
+-- escolas e livros diferentes: eixo (a aba), conteúdo (o termo que aparece em
+-- qualquer livro) e código da habilidade da BNCC (só na tela do professor). O
+-- campo aula, número do encontro do caderno, fica só para a organização interna.
+local EIXOS = {"Paisagem", "Espaço geográfico", "Cartografia", "EM"}
 local TEMA = {
-	[1] = {"Elementos naturais e culturais", 1},
-	[A.ROTEIRO] = {"Observação da paisagem", 1},
-	[A.EPOCA] = {"Transformação da paisagem", 1},
-	[A.VILA] = {"Relevo e ocupação humana", 1},
-	[A.BAIRRO] = {"Produção do espaço urbano", 2},
-	[A.NORTE] = {"Orientação e pontos cardeais", 3},
-	[A.SUBIR] = {"Visão vertical e mapa", 3},
-	[A.CEM] = {"Escala cartográfica", 3},
-	[A.ALAGA] = {"Raciocínio geográfico", 4},
+	[1] = {1, "Elementos naturais e culturais", "EF06GE01"},
+	[A.ROTEIRO] = {1, "Observação e descrição da paisagem", "EF06GE01"},
+	[A.EPOCA] = {1, "Transformação da paisagem no tempo", "EF06GE01, EF06GE02"},
+	[A.VILA] = {1, "Relevo, rio e ocupação humana", "EF06GE01"},
+	[A.BAIRRO] = {2, "Produção do espaço urbano", "EF06GE06, EF06GE07"},
+	[A.NORTE] = {3, "Orientação pelos pontos cardeais", "EF06GE09"},
+	[A.SUBIR] = {3, "Visão oblíqua, visão vertical e mapa", "EF06GE09"},
+	[A.CEM] = {3, "Escala cartográfica", "EF06GE08"},
+	[A.ALAGA] = {4, "Raciocínio geográfico", ""},
 }
 for _, at in ipairs(MENU) do
-	local t = TEMA[at.etapa]
-	at.tema = t and t[1] or at.titulo
-	at.aba = t and t[2] or 1
+	local t = TEMA[at.etapa] or {1, at.titulo, ""}
+	at.aba, at.tema, at.bncc = t[1], t[2], t[3]
+	at.eixo = EIXOS[at.aba]
 end
 A.MENU = MENU
 local GERAL = {
@@ -561,7 +563,7 @@ local FAZ_H = 0.8      -- duas linhas para o que o aluno faz, quebradas dentro d
 local function altura_cartao(at) return 1.42 + FAZ_H - 0.2 + (fileiras(at) - 1) * 0.72 end
 
 -- Abas do /aula: os cartões se dividem em grupos de aulas, para sobrar espaço aos textos
-local ABAS = {"Paisagem", "Espaço geográfico", "Orientação e cartografia", "EM"}
+local ABAS = {"Paisagem", "Espaço geográfico", "Cartografia", "EM"}
 local function aba_de(at) return at.aba end
 local aba_escolhida = {}   -- por professor, só enquanto a janela está em uso
 local function aba_aberta()
@@ -612,8 +614,14 @@ local function formspec_aula(nome)
 			table.insert(L, ("style_type[label;font_size=*1.15;font=bold;textcolor=%s]"):format(at.cor))
 			table.insert(L, ("label[%.2f,%.2f;%s]"):format(x0 + 1.7, y + 0.24,
 				core.formspec_escape(at.tema .. "  ·  " .. at.titulo)))
+		if at.bncc ~= "" and not at.extra then
+			-- código da BNCC, só para o professor
+			-- uma habilidade por linha, numa coluna à direita do cartão
+			table.insert(L, ("hypertext[%.2f,%.2f;2.3,0.95;bncc%d;%s]"):format(x0 + largura - 2.45, y + 0.08, i_at,
+				core.formspec_escape("<global halign=right size=13 color=#8FA3B5>BNCC " .. at.bncc:gsub(", ", "\n"))))
+		end
 			-- o que o aluno faz: quebra dentro do cartão (não passa por baixo dos botões da direita)
-			local faz_w = largura - 1.7 - 0.3 - (at.extra and 3.2 or 0)
+			local faz_w = largura - 1.7 - 0.3 - (at.extra and 3.2 or (at.bncc ~= "") and 2.5 or 0)
 			table.insert(L, ("hypertext[%.2f,%.2f;%.2f,%.2f;faz%d;%s]"):format(x0 + 1.62, y + 0.45, faz_w, FAZ_H, i_at,
 				core.formspec_escape("<global size=15 halign=justify color=#C9D4DE>" .. at.faz)))
 			-- passos com setas
