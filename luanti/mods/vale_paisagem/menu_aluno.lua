@@ -77,6 +77,24 @@ local TEXTO = {
 		em = {"Oriente-se pelo Sol ao lado da vila: Norte geográfico, pontos colaterais e o Sol ao meio-dia nesta latitude.",
 			"Quem abre o braço direito para onde o Sol nasce fica com o Norte à frente, o Sul atrás e o Oeste à esquerda."},
 	},
+	[A.SUBIR] = {
+		["6"] = {"Ache a mesma capela da rua, de 30 m e de 120 m de altura. Depois, voe até a ponte guiado só pelo mapa.",
+			"Quanto mais alto, mais lugar cabe na tela e menos detalhe se vê. O mapa escolhe o que mostrar e usa "
+				.. "símbolos, explicados na legenda."},
+		em = {"Compare a capela vista do nível do observador, em vista oblíqua e em vista vertical; depois, use o "
+			.. "minimapa para chegar à ponte.",
+			"A imagem vertical registra o lugar visto de cima; o mapa é uma generalização: seleciona, simplifica e "
+				.. "usa símbolos explicados na legenda."},
+	},
+	[A.CEM] = {
+		["6"] = {"Dê um palpite e ande da ponte até a porta da capela, contando os metros. Depois, compare com a "
+			.. "linha reta.",
+			"A régua do mapa mede a linha reta; o caminho de verdade faz curvas e é mais longo."},
+		em = {"Estime e meça a distância a pé da ponte à capela; depois, compare com a linha reta e faça a conta da "
+			.. "escala.",
+			"A escala relaciona a distância no mapa à distância real em linha reta; o percurso a pé é sempre maior "
+				.. "ou igual."},
+	},
 	[A.ALAGA] = {
 		em = {"Na cidade alagada, use quatro princípios do raciocínio geográfico: localização, distribuição, "
 			.. "extensão e conexão. Em cada parada, responda fazendo algo no lugar.",

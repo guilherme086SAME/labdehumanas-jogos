@@ -1,6 +1,6 @@
 # Subir sobre o vale (P-6.8-L7) · página de design
 
-Situação (19/12/2026): **proposta provisória, esperando a aprovação do professor.** Nada programado. O texto do
+Situação (19/12/2026): **construída, esperando a aprovação das capturas.** As decisões da seção 7 foram aprovadas como recomendadas. O texto do
 caderno da 6.8 ainda não existe; a página parte do plano do caderno e do fundamento registrado em
 `notas/caderno/fundamento-L7-L8.md`, e as frases e a pergunta final se ajustam quando o texto chegar.
 
@@ -95,3 +95,19 @@ numa captura de 960 x 450.
    fachada e torre na rua, e do alto vira um telhado parecido com os outros.
 3. **O minimapa quadrado** (Norte sempre em cima, como o mapa) e não o redondo (que gira com o olhar)? Recomendo o
    quadrado.
+
+## 8. O que mudou na construção
+
+- **A capela não tem torre.** É um pavilhão de colunas de pedra com vitral colorido e telhado de madeira; as frases
+  falam das colunas, do vitral e do beiral, não de fachada com torre.
+- **Os pontos:** na rua, 16 m ao sul da capela (x = −51,5, z = 44); a 30 m, acima da rua mais ao sul (z = 28); a
+  120 m, sobre o lado oeste da vila (x = −60,5, z = 50). Com o jogador sobre a rua, a capela ficava atrás da frase
+  do alto da tela.
+- **Parado no ar** nos passos 2 e 3 (sem gravidade e sem andar). No passo 4 o aluno não cai: voa com K e desce com
+  Shift; a chegada vale até 15 m acima da ponte.
+- **Erros a 120 m:** o telhado de uma casa e a biblioteca têm cada um a sua frase.
+- **O minimapa quadrado** depende de uma configuração do aparelho (`minimap_shape_round = false`); o servidor não
+  escolhe o formato. O guia do professor pede para desligar o redondo antes da aula.
+- **A janela `/aula`** ganhou rolagem: com 9 cartões a letra encolhia e os textos se sobrepunham. Ela abre rolada
+  até a atividade aberta.
+- Capturas: `notas/quadros/luanti/vale-150` a `vale-160`.

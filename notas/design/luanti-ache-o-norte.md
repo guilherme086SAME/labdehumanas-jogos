@@ -1,7 +1,7 @@
 # Ache o norte no vale (P-6.6-L6) · página de design
 
-Situação (19/12/2026): **construída, esperando a aprovação das capturas** (`notas/quadros/luanti/vale-130` a
-`vale-141`). A página e as quatro decisões foram aprovadas como recomendadas; o que mudou na construção está na
+Situação (19/12/2026): **aprovada** (capturas `notas/quadros/luanti/vale-130` a `vale-141`, aprovadas em
+19/12/2026). A página e as quatro decisões foram aprovadas como recomendadas; o que mudou na construção está na
 seção 8.
 
 ## Em cinco frases

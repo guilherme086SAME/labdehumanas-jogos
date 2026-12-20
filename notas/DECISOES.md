@@ -258,3 +258,11 @@ Formato: data · decisão · por quê.
   no gramado entre o marco CLAREIRA e a vila, não no alto (o marco fica no pé da encosta, junto dos cercados);
   manhã às 7h30 e céu sem nuvens para o Sol aparecer. O `/restaurar` passou a devolver a grama sem recalcular a cor
   (antes ficava uma mancha azulada). Capturas `vale-130` a `vale-141` esperando aprovação.
+- 19/12/2026 · **L6 aprovada** com as capturas `vale-130` a `vale-141`. As páginas da L7 (Subir sobre o vale) e
+  da L8 (Cem metros a pé) foram aprovadas com as decisões recomendadas: construir já, com as frases provisórias,
+  capela como alvo, minimapa quadrado, palpite em quatro faixas, fio listrado a cada 10 m e voo desligado.
+- 19/12/2026 · **L7 "Subir sobre o vale" e L8 "Cem metros a pé" construídas** (`subir.lua`, `cem.lua`). A capela
+  do vale é um pavilhão de colunas e vitral, sem torre: as frases da L7 falam dele como é. O minimapa quadrado é
+  configuração do aparelho (`minimap_shape_round = false`), não do servidor. O fio da L8 subiu para acima das
+  copas da mata ciliar (a 4 m do chão ele sumia nelas), com mastros 3 m além das pontas. A janela `/aula` ganhou
+  rolagem para os 9 cartões. Capturas `vale-150` a `vale-170` esperando aprovação.

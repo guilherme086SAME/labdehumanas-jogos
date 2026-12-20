@@ -425,6 +425,22 @@ local MENU = {
 		{"o4", "Meio-dia", "norte", "4", "O aluno aposta onde vai estar o Sol; o relógio vai a 12 h e o Sol aparece ao norte."},
 		{"o5", "Pergunta", "norte", "fim", "O Sol nasce à esquerda: para onde a pessoa olha? Depois, a conclusão."},
 	}},
+	{etapa = A.SUBIR, aula = "6.8", titulo = "Subir sobre o vale", icone = "vale_paisagem:luneta", cor = "#7A9A3A",
+		faz = "O aluno acha a mesma capela da rua, de 30 m e de 120 m, e depois voa até a ponte pelo mapa.",
+		passos = {
+		{"s1", "Rua", "subir", "1", "Todos na rua da vila, de frente para a capela. Clique nela com a luneta."},
+		{"s2", "30 m", "subir", "2", "Todos sobem a 30 m, parados no ar: vista oblíqua. Clique na capela de novo."},
+		{"s3", "120 m", "subir", "3", "Todos a 120 m, olhando reto para baixo: vista vertical. Os telhados se parecem."},
+		{"s4", "Mapa", "subir", "4", "Liga o minimapa e o voo. O aluno voa até a ponte guiado só pelo mapa."},
+		{"s5", "Pergunta", "subir", "fim", "O que o mapa mostra que a vista do alto não mostra? Depois, a conclusão."},
+	}},
+	{etapa = A.CEM, aula = "6.9", titulo = "Cem metros a pé", icone = "mcl_wool:red", cor = "#B5654A",
+		faz = "Da ponte à porta da capela: o aluno dá um palpite, anda contando os metros e compara com a linha reta.",
+		passos = {
+		{"m1", "Caminhada", "cem", "1", "Todos na ponte, voo desligado. Palpite em 4 faixas; depois o contador soma os metros."},
+		{"m2", "Linha reta", "cem", "2", "Quando todos chegarem: o fio listrado a cada 10 m liga a ponte à capela (65 m)."},
+		{"m3", "Pergunta", "cem", "fim", "Por que você andou mais que a régua do mapa? (EM: a conta da escala.)"},
+	}},
 	{etapa = A.ALAGA, aula = "E6", serie = "em", titulo = "Investigue o alagamento", icone = "mcl_buckets:bucket_water",
 		icone2 = "vale_paisagem:luneta", cor = "#C76B98",
 		faz = "Só EM. Quatro princípios do raciocínio geográfico, um por parada.",
@@ -466,6 +482,12 @@ local function passo_aberto()
 	elseif A.etapa == A.NORTE then
 		local p = A.norte.passo
 		return (p == "fim") and "o5" or ("o" .. tostring(p or 1))
+	elseif A.etapa == A.SUBIR then
+		local p = A.subir.passo
+		return (p == "fim") and "s5" or ("s" .. tostring(p or 1))
+	elseif A.etapa == A.CEM then
+		local p = A.cem.passo
+		return (p == "fim") and "m3" or ("m" .. tostring(p or 1))
 	elseif A.etapa == A.ALAGA then
 		local S = A.alaga
 		if S.baixou then return "a6" end
@@ -492,6 +514,14 @@ function A.descrever_aberta()
 		local p = A.norte.passo
 		return "ache o norte, " .. (({"manhã", "nordeste", "tarde", "meio-dia"})[tonumber(p) or 0] or "pergunta")
 	end
+	if A.etapa == A.SUBIR then
+		local p = A.subir.passo
+		return "subir sobre o vale, " .. (({"rua", "30 m", "120 m", "mapa"})[tonumber(p) or 0] or "pergunta")
+	end
+	if A.etapa == A.CEM then
+		local p = A.cem.passo
+		return "cem metros a pé, " .. (({"caminhada", "linha reta"})[tonumber(p) or 0] or "pergunta")
+	end
 	if A.etapa == A.ALAGA then
 		local p = A.alaga.parada
 		return "alagamento, " .. ((p == 0) and "chuva" or (p == "fim") and "frase final" or ("parada " .. tostring(p)))
@@ -511,9 +541,10 @@ local function fileiras(at) return (#at.passos > 6) and 2 or 1 end
 local function altura_cartao(at) return 1.42 + (fileiras(at) - 1) * 0.72 end
 
 local function formspec_aula()
-	local W, H = 20.4, 1.05 + 0.25
-	for _, at in ipairs(MENU) do H = H + altura_cartao(at) + 0.12 end
-	H = math.max(12.3, H)
+	-- a janela tem altura fixa; os cartões ficam numa área com rolagem, para a
+	-- letra não encolher quando a lista cresce
+	local W, H = 20.4, 12.3
+	local AREA_Y, AREA_H = 1.05, H - 1.45
 	local agora = passo_aberto()
 	local L = {
 		("formspec_version[6]size[%.1f,%.1f]"):format(W, H),
@@ -527,10 +558,12 @@ local function formspec_aula()
 		"label[5.2,0.55;Os passos vão da esquerda para a direita. Verde: aberto agora. Amarelo: próximo.]",
 	}
 	-- cartões das atividades
-	local y = 1.05
+	table.insert(L, ("scroll_container[0,%.2f;15.45,%.2f;aula_rolar;vertical;0.1]"):format(AREA_Y, AREA_H))
+	local y, y_agora = 0, nil
 	local x0, largura = 0.4, 15.0
 	for _, at in ipairs(MENU) do
 		local altura = altura_cartao(at)
+		if at.etapa == A.etapa then y_agora = y end
 		table.insert(L, ("box[%.2f,%.2f;%.2f,%.2f;#22344A]"):format(x0, y, largura, altura))
 		table.insert(L, ("box[%.2f,%.2f;0.12,%.2f;%s]"):format(x0, y, altura, at.cor))
 		local icone = core.registered_items[at.icone] and at.icone or at.icone2 or "vale_paisagem:luneta"
@@ -575,6 +608,15 @@ local function formspec_aula()
 			end
 		end
 		y = y + altura + 0.12
+	end
+	table.insert(L, "scroll_container_end[]")
+	-- rolagem só quando os cartões não cabem; começa no cartão aberto
+	local sobra = y - 0.12 - AREA_H
+	if sobra > 0 then
+		local maximo = math.ceil(sobra * 10)
+		local inicio = y_agora and math.min(maximo, math.floor(math.max(0, y_agora - 0.2) * 10)) or 0
+		table.insert(L, ("scrollbaroptions[min=0;max=%d;smallstep=4;largestep=20]"):format(maximo))
+		table.insert(L, ("scrollbar[15.45,%.2f;0.28,%.2f;vertical;aula_rolar;%d]"):format(AREA_Y, AREA_H, inicio))
 	end
 	-- coluna da turma
 	local cx, cw = x0 + largura + 0.35, W - (x0 + largura + 0.35) - 0.4

@@ -1,6 +1,6 @@
 # Cem metros a pé (P-6.9-L8) · página de design
 
-Situação (19/12/2026): **proposta provisória, esperando a aprovação do professor.** Nada programado. O texto do
+Situação (19/12/2026): **construída, esperando a aprovação das capturas.** As decisões da seção 7 foram aprovadas como recomendadas. O texto do
 caderno da 6.9 vai ser reescrito; a página parte do plano do caderno e do fundamento registrado em
 `notas/caderno/fundamento-L7-L8.md`, e as frases e as perguntas se ajustam quando o texto chegar.
 
@@ -97,3 +97,16 @@ caminhada é a mesma.
    celular, digitar atrapalha, e a ordem de grandeza é o que importa.
 3. **O fio listrado a cada 10 m** como régua no ar? Recomendo que sim: é a escala gráfica do tamanho do vale.
 4. **Voo desligado** durante a caminhada? Recomendo que sim, para o contador medir o caminho a pé.
+
+## 8. O que mudou na construção
+
+- **O fio não fica a 4 m do chão.** A essa altura ele passava por dentro das copas da mata ciliar e sumia. Ficou
+  reto, numa altura só, 2 m acima da copa mais alta da linha (y = 33).
+- **Mastros fora do caminho:** o fio termina sobre a ponte e sobre a porta; dali, 3 m de lã preta (fora da conta
+  dos 10 m) levam a dois mastros de cerca, para ninguém ficar preso num poste no meio da ponte ou na porta.
+- **A porta** é a ponta do caminho de terra que sai da rua para a capela (x = −43, z = 63), a mesma do teste de
+  18/12/2026. A chegada vale a 2,5 m dela.
+- **O contador** fica embaixo, acima da barra de itens; conta só o deslocamento horizontal e ignora saltos de
+  mais de 3 m em 0,2 s (teletransporte). Quem fecha a janela do palpite sem escolher vê a janela de novo.
+- **Corte pelo mato:** abaixo de 90 m a frase da chegada explica por que o número ficou menor.
+- Capturas: `notas/quadros/luanti/vale-161` a `vale-170`.

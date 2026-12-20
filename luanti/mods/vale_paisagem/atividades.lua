@@ -935,6 +935,9 @@ function A.luneta(player, pos, nome_no)
 	if A.etapa == A.ALAGA and A.luneta_alaga then
 		return A.luneta_alaga(player, pos, nome_no)
 	end
+	if A.etapa == A.SUBIR and A.luneta_subir then
+		return A.luneta_subir(player, pos, nome_no)
+	end
 	if A.etapa ~= A.ROTEIRO then
 		retorno(player, tx("sem_roteiro"))
 		return false
@@ -1314,7 +1317,9 @@ function A.painel_texto()
 		or (A.etapa == A.VILA) and ("onde fundar a vila, " .. tostring(A.vila and A.vila.passo))
 		or (A.etapa == A.ALAGA) and ("investigue o alagamento, parada " .. tostring(A.alaga and A.alaga.parada))
 		or (A.etapa == A.BAIRRO) and ("o terreno vira bairro, " .. tostring(A.bairro and A.bairro.passo))
-		or (A.etapa == A.NORTE) and ("ache o norte, passo " .. tostring(A.norte and A.norte.passo)) or A.etapa
+		or (A.etapa == A.NORTE) and ("ache o norte, passo " .. tostring(A.norte and A.norte.passo))
+		or (A.etapa == A.SUBIR) and ("subir sobre o vale, passo " .. tostring(A.subir and A.subir.passo))
+		or (A.etapa == A.CEM) and ("cem metros a pé, passo " .. tostring(A.cem and A.cem.passo)) or A.etapa
 	add("Etapa aberta: " .. aberta .. "   Série: " .. (A.serie == "em" and "EM" or "6º ano"))
 	add("")
 	add("BANDEIRAS (certas / erradas)")
@@ -1374,8 +1379,8 @@ function A.painel_texto()
 		for _, l in ipairs(A.painel_bairro()) do add(l) end
 		add("")
 	end
-	if A.painel_norte then
-		local Ln = A.painel_norte()
+	for _, f in ipairs({A.painel_norte, A.painel_subir, A.painel_cem}) do
+		local Ln = f()
 		for _, l in ipairs(Ln) do add(l) end
 		if #Ln > 0 then add("") end
 	end
@@ -1518,6 +1523,7 @@ local function aplicar_voo(player)
 	core.set_player_privs(nome, privs)
 end
 
+A.aplicar_voo = aplicar_voo
 core.register_on_joinplayer(function(player)
 	aplicar_voo(player)
 end)

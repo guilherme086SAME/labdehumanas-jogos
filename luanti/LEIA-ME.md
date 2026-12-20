@@ -108,6 +108,13 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/norte 1` | Ache o norte no vale (P-6.6-L6): leva todos à rosa dos ventos, no gramado entre a clareira e a vila, com o relógio às 7h30. |
 | `/norte 2`, `/norte 3`, `/norte 4` | Nordeste e meia-volta; fim da tarde (17 h); palpite do meio-dia (o relógio vai a 12 h quando todos apostam). |
 | `/norte fim` | Abre a pergunta final; quem responde vê a conclusão do caderno. |
+| `/subir 1` | Subir sobre o vale (P-6.8-L7): leva todos à rua da vila, de frente para a capela, com a luneta e o voo desligado. |
+| `/subir 2`, `/subir 3` | Sobe todos a 30 m (vista oblíqua) ou a 120 m (olhando reto para baixo); o aluno fica parado no ar. |
+| `/subir 4` | Liga o minimapa e o voo; a chegada à ponte, guiada pelo mapa, conta na lista. |
+| `/subir fim` | Abre a pergunta final; quem responde vê a conclusão do caderno. |
+| `/cem 1` | Cem metros a pé (P-6.9-L8): todos na ponte, voo desligado, janela do palpite; depois o contador soma os metros até a porta da capela. |
+| `/cem 2` | Monta o fio da ponte à capela, em linha reta, trocando de cor a cada 10 m. |
+| `/cem fim` | Abre a pergunta final (no EM, a conta da escala 1:1.000). |
 | `/alagamento` | Investigue o alagamento (P-E6-L5, só EM): chuva forte na cópia da cidade de hoje, todos no centro antigo, e o rio enche 2 m entre os muros. |
 | `/alagamento 1` a `/alagamento 4` | Abre a parada. Na 1 a água passa para 3 m; na 2, para 4 m, e aparecem os postes de marca azul. |
 | `/alagamento levar` | Leva todos ao lugar da parada aberta (o botão "Levar todos" do `/aula`), se faltar tempo para ir a pé. |
@@ -338,6 +345,51 @@ erros por tipo, os palpites do meio-dia e os votos.
 atividade também devolve o relógio, o céu e o minimapa. Para testar sem virar o corpo: `/teste_norte 0` (olha
 para o Norte e clica; 90 é o Leste, 45 o Nordeste), `/teste_norte cima` e `/teste_norte_resposta a`.
 
+### Subir sobre o vale (P-6.8-L7)
+
+No vale da aula, sem cópia. O alvo é a capela, no fim da rua da vila, do lado do rio: um pavilhão de colunas de
+pedra com vitral colorido. Em cada altura o aluno clica nela com a luneta, e a linha amarela diz o que se vê dali.
+
+| Passo | Onde fica o aluno | O que conta | Erro que a linha amarela explica |
+|---|---|---|---|
+| `/subir 1` | na rua, 16 m ao sul da capela, de frente para ela | clicar na capela: colunas, vitral, beiral | clicar em outra coisa |
+| `/subir 2` | 30 m acima da rua, parado no ar, olhando para a capela | clicar na capela: telhado e um pouco das colunas (vista oblíqua) | — |
+| `/subir 3` | 120 m acima da vila, olhando reto para baixo, Norte no alto da tela | clicar no telhado da capela (vista vertical) | clicar no telhado de uma casa ou na biblioteca |
+| `/subir 4` | onde estava, sem cair; K liga o voo, Shift desce | chegar à ponte guiado pelo minimapa (modo superfície, 256 m) | — |
+
+A lista à direita mostra quanto chão cabe na tela em cada altura (uns 40, 150 e 300 m). A pergunta final é "O
+que o mapa mostra que a vista do alto não mostra?" (símbolos e só o que interessa, explicados na legenda). O
+painel conta os acertos de cada altura, os cliques em telhado de casa a 120 m, as chegadas à ponte e os votos.
+
+O minimapa quadrado fica com o Norte em cima, como o mapa; o redondo gira com o olhar. O formato é escolha do
+aparelho, não do servidor: antes da aula, desligue o minimapa redondo nas configurações do Luanti do aluno
+(`minimap_shape_round = false`).
+
+`/restaurar` desliga o minimapa, devolve o voo e põe no chão quem estiver no alto; abrir outra atividade também
+devolve voo, minimapa e física. Testes: `/teste_subir capela|casa|biblioteca` (mira no prédio e clica),
+`/teste_subir ponte` (põe o jogador sobre a ponte) e `/teste_subir_resposta a`.
+
+### Cem metros a pé (P-6.9-L8)
+
+No vale da aula, sem cópia. `/cem 1` leva todos à ponte, desliga o voo e abre a janela do palpite: cerca de 30 m,
+100 m, 300 m ou 1 km até a porta da capela, pela estrada e pela rua. Depois do palpite, um contador embaixo da
+tela soma só o deslocamento horizontal, como a régua (um salto de mais de 3 m em 0,2 s não conta). A porta é a
+ponta do caminho de terra que liga a capela à rua; a menos de 2,5 m dela, o aluno lê "Você andou N m. Seu
+palpite era ...". Quem corta caminho pelo mato e anda menos de 90 m lê também por que o número ficou menor.
+
+`/cem 2` monta o fio: lã vermelha e branca trocando a cada 10 m, da ponte à porta (65 m, 6 trechos e meio), numa
+altura só, 2 m acima da copa mais alta da mata ciliar (y = 33); dentro das copas ele ficaria escondido. As duas
+pontas de lã preta levam a mastros 3 m além da ponte e da porta, para não ficarem no meio do caminho. A frase diz a
+reta; a linha amarela compara com o que cada um andou (107 m pela estrada e pela rua).
+
+A pergunta final do 6º ano é "No mapa do caderno, a régua mede 65 m da ponte à capela. Por que você andou mais?"
+(o mapa mede a linha reta; o caminho faz curvas). No EM: "Num mapa na escala 1:1.000, quantos centímetros tem a
+reta?" (6,5 cm; 65 cm, 0,65 cm e 10,7 cm explicam cada erro). O painel conta os palpites por faixa, quantos
+chegaram e quanto andaram (sem nome) e os votos.
+
+`/restaurar` tira o fio e os mastros e devolve o voo. Testes: `/teste_cem_palpite 1-4`, `/teste_cem_andar
+estrada|mato` (soma o caminho e põe o jogador na porta) e `/teste_cem_resposta a`.
+
 ### Investigue o alagamento (P-E6-L5, só EM)
 
 A cidade de hoje ganhou uma cópia só para esta atividade, em x = 6000, para a água não mexer na época "hoje" da
@@ -492,6 +544,10 @@ para fora dela.
   as construções, o preço do m², a pergunta final, a parte do painel, `/agente` e `/teste_bairro`.
 - `mods/vale_paisagem/norte.lua`: Ache o norte no vale: a rosa dos ventos (item e blocos), o relógio, o céu
   inclinado, os quatro passos, a pergunta final, a parte do painel, `/norte` e `/teste_norte`.
+- `mods/vale_paisagem/subir.lua`: Subir sobre o vale: as três alturas, o jogador parado no ar, o clique na
+  capela, o minimapa e a chegada à ponte, a pergunta final, a parte do painel, `/subir` e `/teste_subir`.
+- `mods/vale_paisagem/cem.lua`: Cem metros a pé: o palpite, o contador de metros, a chegada à porta da capela,
+  o fio listrado, a pergunta final, a parte do painel, `/cem` e `/teste_cem_*`.
 - `mods/vale_paisagem/alagamento.lua`: a cópia da cidade com o bairro da várzea, a água, a chuva, as quatro
   paradas, a pergunta da distribuição, a parte do painel, `/alagamento` e `/teste_alaga`.
 - `mods/vale_paisagem/guia.lua`: a lista à direita, o livro de dicas e a janela "Como jogar" de todas as
