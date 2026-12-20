@@ -307,3 +307,9 @@ Formato: data · decisão · por quê.
   na 1:50 000 = 3 km; 1,2 cm na 1:250 000; 0,3 cm na 1:1 000 000. Distratores: 300 m, 30 km e 300 km. Saíram o
   destaque da estrada em amarelo (seria desenhar sobre o mapa) e o Krita (o recorte é feito por script). Versões
   6º ano e EM construídas em `lab3d/web/experiencias/mapa/`, ainda sem publicar.
+- 20/12/2026 · **Faça chover (P-6.2-W1 e E4b): página de design** em `notas/design/3d-faca-chover.md`, na frente
+  `lab3d`: encosta em corte com mata, terra nua e asfalto, potes de escoamento e infiltração como no simulador de
+  chuva das aulas de solos, e a etapa de consertar a rua (asfaltar o barro e alargar o bueiro como erros
+  tentadores). Fontes dos números conferidas: FISRWG 1998, figura 3.21 (cobertura natural, 10% de escoamento; 75
+  a 100% impermeável, 55%), e a tabela de perdas por erosão de Bertoni e Lombardi Neto. Habilidade central
+  EF06GE04. Cinco decisões na seção 7, esperando o professor.
