@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { criarPalco, carregarModelo, CELULAR } from '../../componentes/visualizador.js';
 import { painelMovel } from '../../componentes/painel.js';
+import { termos } from '../../componentes/termos.js';
 
 const params = new URLSearchParams(location.search);
 if (params.has('cena')) {
@@ -15,6 +16,40 @@ if (params.has('cena')) {
 const EM = (params.get('etapa') || 'chuva').endsWith('-m');
 const LAB = 'chuva';
 const $ = (id) => document.getElementById(id);
+
+// ---------- conceitos da aula: cor própria no texto e janela com a explicação ----------
+const marcar = termos({
+  infiltracao: { nome: 'Infiltração', cor: '#6fc3ff', formas: ['infiltração', 'infiltrar', 'infiltra'],
+    texto: EM
+      ? 'Entrada da água da chuva no solo. Depende da cobertura, do tipo de solo e de quanto ele já está encharcado. A água infiltrada recarrega o lençol freático e chega aos rios devagar, pelas nascentes.'
+      : 'É a água da chuva que entra no chão. Ela vai descendo pelo solo, enche o lençol freático e chega aos rios aos poucos, pelas nascentes.' },
+  escoamento: { nome: 'Escoamento', cor: '#5fe0c8', formas: ['escoamento superficial', 'escoamento', 'escoa'],
+    texto: EM
+      ? 'Escoamento superficial: a parte da chuva que não infiltra e corre sobre o terreno, encosta abaixo, até a rede de drenagem e os rios. Cresce com a impermeabilização e com a chuva intensa.'
+      : 'É a água da chuva que não entra no chão e corre por cima dele, morro abaixo, até a rua, o córrego e o rio.' },
+  enxurrada: { nome: 'Enxurrada', cor: '#b9a4ff', formas: ['enxurrada'],
+    texto: 'Água de chuva forte correndo com força pelo chão. Ela arrasta terra, folhas e lixo e abre sulcos onde o solo está descoberto.' },
+  erosao: { nome: 'Erosão', cor: '#ff9b5c', formas: ['erosão'],
+    texto: EM
+      ? 'Desgaste e transporte do solo pela água, pelo vento ou pelo gelo. Na erosão pela chuva, a enxurrada arranca as partículas da terra descoberta e abre sulcos e ravinas. A vegetação protege o solo do impacto das gotas e segura a terra com as raízes.'
+      : 'É o desgaste do solo. A enxurrada arranca a terra solta e leva embora, abrindo sulcos no chão. Onde há mata, as folhas e as raízes protegem o solo.' },
+  assoreamento: { nome: 'Assoreamento', cor: '#e2b96f', formas: ['assoreamento'],
+    texto: EM
+      ? 'Acúmulo de sedimentos (terra, areia, cascalho) no leito de rios, lagos e represas, trazidos pela erosão das encostas. O leito fica mais raso, a água transborda com mais facilidade e a vida aquática é prejudicada. A mata ciliar reduz o problema.'
+      : 'É a terra levada pela erosão que se junta no fundo do córrego e do rio. O rio fica mais raso e transborda mais fácil quando chove.' },
+  impermeavel: { nome: 'Impermeabilização', cor: '#c9d3e3', formas: ['impermeabilização', 'impermeável', 'impermeáveis'],
+    texto: 'Cobrir o chão com asfalto, concreto e telhados, que não deixam a água entrar no solo. Numa cidade muito impermeabilizada, quase toda a chuva vira escoamento.' },
+  ...(EM ? {
+    evapo: { nome: 'Evapotranspiração', cor: '#a8e88f', formas: ['evapotranspiração'],
+      texto: 'Água que volta para a atmosfera: a que evapora do solo, das folhas molhadas e das superfícies, mais a que as plantas soltam pela transpiração.' },
+    pico: { nome: 'Pico da cheia', cor: '#ff7f7f', formas: ['pico da cheia'],
+      texto: 'O momento de maior vazão num rio ou num bueiro depois da chuva. Com mais escoamento superficial, o pico fica maior e chega mais cedo; com mais infiltração, fica menor e atrasa.' },
+    hidrograma: { nome: 'Hidrograma', cor: '#f7a8d8', formas: ['hidrograma', 'gráfico'],
+      texto: 'Gráfico da vazão (a quantidade de água que passa num ponto) ao longo do tempo. Mostra a subida durante a chuva, o pico e a descida depois.' },
+    sbn: { nome: 'Soluções baseadas na natureza', cor: '#7ee2a0', formas: ['soluções baseadas na natureza'],
+      texto: 'Usar matas, parques, jardins de chuva e áreas alagáveis para resolver problemas da cidade, como as enchentes. Essas áreas aumentam a infiltração e seguram a água por mais tempo.' },
+  } : {}),
+});
 
 // ---------- números da simulação ----------
 // Fração da chuva que escorre por cima e que entra no chão, por cobertura e por chuva.
@@ -198,6 +233,7 @@ function cobrir(p, tipo) {
   p.potes.forEach((q) => { q.nivel = 0; q.m.scale.y = 0.0001; });
   p.frente.material.uniforms.uF.value = 0;
   if (p.rotulo) p.rotulo.el.textContent = NOME[tipo];
+  for (const r of [p.rotulo, ...(p.rotPotes || [])]) if (r) r.el.dataset.cob = tipo;
 }
 function malhasSulcos(p) {   // a terra nua vem em três partes (superfície, crosta, solo), todas com a forma-chave
   const ms = [];
@@ -336,10 +372,12 @@ palco.aoQuadro.push(() => {
   }
 });
 parcelas.forEach((p) => { p.rotulo = rotulo(NOME[p.tipo], new THREE.Vector3(p.cx, 4.2, -10), 'parcela'); });
-const rotPotes = parcelas.map((p) => POTE.dx.map((dx, i) =>
+const rotPotes = parcelas.map((p) => (p.rotPotes = POTE.dx.map((dx, i) =>
   // o rótulo pende da borda de baixo do pote, sem tapar a água; no celular cada um sai para o seu lado, com texto curto
   rotulo(i === 0 ? 'escorreu' : 'absorveu',
-    new THREE.Vector3(p.cx + dx, POTE.base, POTE.z + POTE.r), 'pote' + (i === 0 ? ' esq' : ' dir'))));
+    new THREE.Vector3(p.cx + dx, POTE.base, POTE.z + POTE.r), 'pote' + (i === 0 ? ' esq' : ' dir')))));
+// cada parcela tem a sua cor: o nome dela e os dois potes da frente
+parcelas.forEach((p) => { for (const r of [p.rotulo, ...p.rotPotes]) r.el.dataset.cob = p.tipo; });
 const rotBueiro = rotulo('bueiro', new THREE.Vector3(-12.9, -2.85, 1.7), 'apagado bueiro');   // à esquerda da grelha, longe dos potes
 
 // ---------- som ----------
@@ -551,12 +589,13 @@ function passo(n, titulo, texto) {
   $('passo-n').textContent = `${n} de ${TOTAL}`;
   $('barra').style.width = ((n - 1) / TOTAL * 100) + '%';
   $('passo-t').textContent = titulo;
-  $('passo-i').textContent = texto;
+  $('passo-i').innerHTML = marcar(texto);
   retorno(''); $('frase').textContent = ''; $('conta').textContent = ''; $('fonte').textContent = '';
   $('opcoes').innerHTML = ''; $('bt-acao').hidden = true; $('bt-proxima').hidden = true;
 }
-const instrucao = (t) => { $('passo-i').textContent = t; };
-function retorno(t, tipo = '') { const r = $('retorno'); r.textContent = t; r.className = 'retorno ' + tipo; }
+const instrucao = (t) => { $('passo-i').innerHTML = marcar(t); };
+function retorno(t, tipo = '') { const r = $('retorno'); r.innerHTML = marcar(t); r.className = 'retorno ' + tipo; }
+const fonte = (t) => { $('fonte').innerHTML = marcar(t); };
 function acao(texto, f) {
   const b = $('bt-acao'); b.textContent = texto; b.hidden = false; b.disabled = false; b.classList.add('chama');
   b.onclick = () => { b.hidden = true; b.classList.remove('chama'); f(); };
@@ -626,7 +665,7 @@ function etapaChover() {
       const fr = FRACAO.fraca;
       rotPotes[0][0].el.textContent = `escorreu ${pct(fr.mata[0])}`; rotPotes[0][1].el.textContent = `absorveu ${pct(fr.mata[1])}`;
       rotPotes[2][0].el.textContent = `escorreu ${pct(fr.asfalto[0])}`; rotPotes[2][1].el.textContent = `absorveu ${pct(fr.asfalto[1])}`;
-      $('fonte').textContent = 'Mata e asfalto: proporções médias de uma bacia com cobertura natural e com 75 a 100% de superfície impermeável. O que falta para 100% volta ao ar pela evapotranspiração (40% e 30%). Fonte: FISRWG, Stream Corridor Restoration, 1998, fig. 3.21. A terra nua fica entre as duas; a figura não traz esse caso.';
+      fonte('Mata e asfalto: proporções médias de uma bacia com cobertura natural e com 75 a 100% de superfície impermeável. O que falta para 100% volta ao ar pela evapotranspiração (40% e 30%). Fonte: FISRWG, Stream Corridor Restoration, 1998, fig. 3.21. A terra nua fica entre as duas; a figura não traz esse caso.');
     }
     await secar();
     proxima(etapaForte);
@@ -643,7 +682,7 @@ function etapaForte() {
     rotBueiro.el.classList.remove('apagado');
     retorno('Na terra nua a enxurrada abriu sulcos e levou terra: a água do pote saiu marrom e o córrego ficou barrento. É a erosão, e a terra que chega ao córrego vai enchendo o fundo dele (assoreamento). A água do asfalto e da terra nua desceu junta para a rua, mais do que o bueiro dá conta, e a rua alagou.', 'aviso');
     if (EM) {
-      $('fonte').textContent = 'Perda de solo medida em talhões de pesquisa no estado de São Paulo, por ano: mata, 0,004 t/ha; lavoura de algodão, com o solo descoberto entre as fileiras, 26,6 t/ha. Fonte: Bertoni e Lombardi Neto, Conservação do solo.';
+      fonte('Perda de solo medida em talhões de pesquisa no estado de São Paulo, por ano: mata, 0,004 t/ha; lavoura de algodão, com o solo descoberto entre as fileiras, 26,6 t/ha. Fonte: Bertoni e Lombardi Neto, Conservação do solo.');
       instrucao('O gráfico mostra a água chegando ao bueiro ao longo da chuva (modelo simplificado). Agora toque em "Chuva muito forte".');
       acao('Chuva muito forte', async () => {
         $('selo').textContent = 'Chuva muito forte';
@@ -703,7 +742,7 @@ function etapaConsertar() {
     avisar('acerto');
     const qual = `${NOME[mudou.tipo].toLowerCase()} no lugar de ${NOME[ORIGINAL[mudou.k]].toLowerCase()}`;
     retorno(`Com ${qual}, o solo absorveu mais água e a que escorreu chegou mais devagar: a rua ficou na sarjeta${ORIGINAL[mudou.k] === 'terra' ? ', e o córrego voltou a ficar limpo' : ''}. A solução não estava na rua, mas na encosta, de onde a água vem.`, 'certo');
-    if (EM) $('fonte').textContent = 'Parques e matas na cidade são chamados de soluções baseadas na natureza: aumentam a infiltração e baixam o pico da cheia.';
+    if (EM) fonte('Parques e matas na cidade são chamados de soluções baseadas na natureza: aumentam a infiltração e baixam o pico da cheia.');
     proxima(etapaPergunta);
   });
   aoTocar = (a) => {
@@ -750,9 +789,9 @@ function etapaPergunta() {
 function terminar() {
   $('barra').style.width = '100%';
   const ap = aposta ? `Você tinha apostado na ${NOME[aposta].toLowerCase()}${aposta === 'asfalto' ? ', e acertou' : '; quem mandou mais água para a rua foi o asfalto'}. ` : '';
-  $('frase').textContent = ap + (EM
+  $('frase').innerHTML = marcar(ap + (EM
     ? 'A retirada da vegetação e a impermeabilização reduzem a infiltração, aumentam o escoamento superficial e antecipam o pico da cheia. Quando a mata sai, a chuva não entra no chão.'
-    : 'Quando a mata sai, a chuva não entra no chão: a terra vai embora com a enxurrada, e a água desce toda de uma vez para a rua e para o rio.');
+    : 'Quando a mata sai, a chuva não entra no chão: a terra vai embora com a enxurrada, e a água desce toda de uma vez para a rua e para o rio.'));
   avisar('fim', { certas, total, erros, aposta });
 }
 

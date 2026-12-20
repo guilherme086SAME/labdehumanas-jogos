@@ -355,3 +355,10 @@ Formato: data · decisão · por quê.
   sombra cabem na mesma vista. O horizonte (40 km, relevo SRTM e imagem Sentinel-2 cloudless 2016) sai de
   `lab3d/blender/scripts/sol_horizonte.py`. A proposta anterior do Sol no céu, no Vale
   (`lab3d/web/experiencias/sol-no-ceu/` na cópia principal), fica substituída.
+- 21/12/2026 · **Faça chover: cores, janela e conceitos**, a pedido do professor. Os rótulos "escorreu" e
+  "absorveu" têm a cor da parcela (mata verde, terra nua cor de terra, asfalto cinza, parque verde-claro), a mesma do
+  nome da parcela, e mudam quando a cobertura muda. A janela de instruções ganhou um canto que muda o tamanho
+  (`componentes/painel.js`, vale para todos os jogos do lab3d). Os conceitos da aula (infiltração, escoamento,
+  enxurrada, erosão, assoreamento, impermeabilização; no EM também evapotranspiração, pico da cheia, hidrograma e
+  soluções baseadas na natureza) aparecem no texto com cor própria e abrem, ao toque, uma janela flutuante que se
+  arrasta, com a explicação (`componentes/termos.js`, reaproveitável nos outros jogos).

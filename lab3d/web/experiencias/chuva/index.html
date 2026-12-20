@@ -51,6 +51,12 @@
   .fonte:empty { display: none; }
   .rotulo.pote { background: #d8ecff; font-size: 12px; padding: 2px 6px; transform: translate(-50%, 4px); }   /* embaixo do pote: o nível da água fica à vista */
   .rotulo.parcela { background: #fff3d6; }
+  /* cada cobertura com a sua cor, no nome da parcela e nos dois potes dela */
+  .rotulo[data-cob="mata"] { background: #8fdc9a; }
+  .rotulo[data-cob="terra"] { background: #f0bf86; }
+  .rotulo[data-cob="asfalto"] { background: #c9ced6; }
+  .rotulo[data-cob="parque"] { background: #d6f29a; }
+  .rotulo.pote { border: 2px solid rgba(16, 21, 31, .35); }
   @media (max-width: 600px) { .rotulo.pote { font-size: 10px; padding: 1px 4px; } }
   .rotulo.pote.esq { transform: translate(calc(-100% + 6px), 4px); }
   .rotulo.pote.dir { transform: translate(-6px, 4px); }

@@ -16,6 +16,7 @@ DESTINO = Path(__file__).resolve().parents[1] / "docs" / "lab3d"
 ARQUIVOS = [
     "componentes/visualizador.js",
     "componentes/painel.js",
+    "componentes/termos.js",
     "modelos/anatomia-da-terra.glb",
     "modelos/paisagem-moveis.glb",
     "experiencias/anatomia-da-terra/index.html",
