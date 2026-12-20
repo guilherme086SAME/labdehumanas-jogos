@@ -394,7 +394,7 @@ local MENU = {
 		{"t2", "1925", "epoca", "2", "Estrada de terra, ponte de madeira, capela e as primeiras casas."},
 		{"t3", "1975", "epoca", "3", "Vila, lavouras, pinheiral, estrada asfaltada e o deslizamento."},
 		{"t4", "Hoje", "epoca", "4", "Cidade: o aluno acha duas coisas de 1925 que continuam lá."},
-		{"t5", "Pergunta final", "epoca", "fim", "O que levou mais tempo: o vale ou a cidade?"},
+		{"t5", "Pergunta", "epoca", "fim", "O que levou mais tempo: o vale ou a cidade?"},
 	}},
 	{etapa = A.VILA, aula = "6.3", titulo = "Onde fundar a vila?", icone = "mcl_farming:wheat_item", cor = "#E07B39",
 		faz = "No vale de antes da vila, o aluno constrói a casa (no EM, também estrada e roça); depois, a chuva.", passos = {

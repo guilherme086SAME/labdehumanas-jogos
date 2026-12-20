@@ -172,7 +172,7 @@ end)
 -- A janela
 ----------------------------------------------------------------------
 local W, H = 16.6, 11.4
-local CORPO_X, CORPO_W = 1.75, 13.55   -- texto do cartão, dentro da área de rolagem
+local CORPO_X, CORPO_W = 1.75, 13.05   -- texto do cartão, termina 0,4 antes da borda do cartão (15,2)
 -- A janela encolhe para caber na tela, mas a letra não: num celular deitado cabem
 -- menos letras por linha e cada linha ocupa mais unidades. Medidas das capturas de
 -- 19/12/2026: em 1360 x 745, 53 px por unidade, 7 px por letra e 18 px por linha
