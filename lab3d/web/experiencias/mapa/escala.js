@@ -2,6 +2,7 @@
 // Unidades: metros. A folha fica deitada em y = 0; Norte da folha = -Z. Design: notas/design/3d-zoom-de-escalas.md
 import * as THREE from 'three';
 import { criarPalco, carregarModelo, CELULAR } from '../../componentes/visualizador.js';
+import { painelMovel } from '../../componentes/painel.js';
 
 const params = new URLSearchParams(location.search);
 if (params.has('cena')) {   // erros visíveis para a ferramenta de quadros
@@ -639,4 +640,5 @@ if (params.has('depurar')) {
     texto: () => $('passo-i').textContent + ' || ' + $('retorno').textContent,
   };
 }
+painelMovel();
 window.pronto = true;

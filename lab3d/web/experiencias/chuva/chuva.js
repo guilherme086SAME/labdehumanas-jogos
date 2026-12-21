@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { criarPalco, carregarModelo, CELULAR } from '../../componentes/visualizador.js';
+import { painelMovel } from '../../componentes/painel.js';
 
 const params = new URLSearchParams(location.search);
 if (params.has('cena')) {
@@ -337,7 +338,7 @@ palco.aoQuadro.push(() => {
 parcelas.forEach((p) => { p.rotulo = rotulo(NOME[p.tipo], new THREE.Vector3(p.cx, 4.2, -10), 'parcela'); });
 const rotPotes = parcelas.map((p) => POTE.dx.map((dx, i) =>
   // o rótulo pende da borda de baixo do pote, sem tapar a água; no celular cada um sai para o seu lado, com texto curto
-  rotulo(i === 0 ? 'escorreu' : (CELULAR ? 'entrou' : 'entrou no chão'),
+  rotulo(i === 0 ? 'escorreu' : 'absorveu',
     new THREE.Vector3(p.cx + dx, POTE.base, POTE.z + POTE.r), 'pote' + (i === 0 ? ' esq' : ' dir'))));
 const rotBueiro = rotulo('bueiro', new THREE.Vector3(-12.9, -2.85, 1.7), 'apagado bueiro');   // à esquerda da grelha, longe dos potes
 
@@ -456,7 +457,7 @@ async function chover(tipo, nomeCurva) {
   chovendo = true;
   const R = resultado(tipo);
   if (tipo !== 'fraca') {   // as porcentagens medidas valem só para a chuva comum; nas fortes, os potes falam por si
-    rotPotes.forEach((par) => par.forEach((r, i) => { r.el.textContent = i === 0 ? 'escorreu' : (CELULAR ? 'entrou' : 'entrou no chão'); }));
+    rotPotes.forEach((par) => par.forEach((r, i) => { r.el.textContent = i === 0 ? 'escorreu' : 'absorveu'; }));
   }
   // potes esvaziam e a chuva começa
   await Promise.all(parcelas.map((p) => animar(0.4, (s) => p.potes.forEach((q) => { q.m.scale.y = Math.max(0.0001, q.nivel * (1 - s)); }))));
@@ -616,15 +617,15 @@ function etapaPrever() {
 
 // ---------- etapa 2: chuva fraca ----------
 function etapaChover() {
-  passo(2, 'Chover', 'Na frente de cada parcela há dois potes: o da esquerda recolhe a água que escorreu por cima do chão; o da direita, a água que entrou no chão e atravessou o solo. Toque em "Chover".');
+  passo(2, 'Chover', 'Na frente de cada parcela há dois potes: o da esquerda recolhe a água que escorreu por cima do chão; o da direita, a água que o solo absorveu. Toque em "Chover".');
   acao('Chover', async () => {
     $('selo').textContent = 'Chuva fraca';
     await chover('fraca');
-    retorno('Na mata, quase toda a água entrou no chão: o corte escureceu fundo e o pote da esquerda quase não encheu. No asfalto foi o contrário: a água escorreu e foi para a rua. A terra nua ficou no meio. A água que entra no chão é a infiltração; a que corre por cima é o escoamento.', 'certo');
+    retorno('Na mata, o solo absorveu quase toda a água: o corte escureceu fundo e o pote da esquerda quase não encheu. No asfalto foi o contrário: a água escorreu e foi para a rua. A terra nua ficou no meio. A água que o solo absorve é a infiltração; a que corre por cima é o escoamento.', 'certo');
     if (EM) {
       const fr = FRACAO.fraca;
-      rotPotes[0][0].el.textContent = `escorreu ${pct(fr.mata[0])}`; rotPotes[0][1].el.textContent = `entrou ${pct(fr.mata[1])}`;
-      rotPotes[2][0].el.textContent = `escorreu ${pct(fr.asfalto[0])}`; rotPotes[2][1].el.textContent = `entrou ${pct(fr.asfalto[1])}`;
+      rotPotes[0][0].el.textContent = `escorreu ${pct(fr.mata[0])}`; rotPotes[0][1].el.textContent = `absorveu ${pct(fr.mata[1])}`;
+      rotPotes[2][0].el.textContent = `escorreu ${pct(fr.asfalto[0])}`; rotPotes[2][1].el.textContent = `absorveu ${pct(fr.asfalto[1])}`;
       $('fonte').textContent = 'Mata e asfalto: proporções médias de uma bacia com cobertura natural e com 75 a 100% de superfície impermeável. O que falta para 100% volta ao ar pela evapotranspiração (40% e 30%). Fonte: FISRWG, Stream Corridor Restoration, 1998, fig. 3.21. A terra nua fica entre as duas; a figura não traz esse caso.';
     }
     await secar();
@@ -701,7 +702,7 @@ function etapaConsertar() {
     total++;
     avisar('acerto');
     const qual = `${NOME[mudou.tipo].toLowerCase()} no lugar de ${NOME[ORIGINAL[mudou.k]].toLowerCase()}`;
-    retorno(`Com ${qual}, mais água entrou no chão e a que escorreu chegou mais devagar: a rua ficou na sarjeta${ORIGINAL[mudou.k] === 'terra' ? ', e o córrego voltou a ficar limpo' : ''}. A solução não estava na rua, mas na encosta, de onde a água vem.`, 'certo');
+    retorno(`Com ${qual}, o solo absorveu mais água e a que escorreu chegou mais devagar: a rua ficou na sarjeta${ORIGINAL[mudou.k] === 'terra' ? ', e o córrego voltou a ficar limpo' : ''}. A solução não estava na rua, mas na encosta, de onde a água vem.`, 'certo');
     if (EM) $('fonte').textContent = 'Parques e matas na cidade são chamados de soluções baseadas na natureza: aumentam a infiltração e baixam o pico da cheia.';
     proxima(etapaPergunta);
   });
@@ -784,4 +785,5 @@ async function simular(ate) {
   }
 }
 if (params.get('cena')) await simular(params.get('cena'));
+painelMovel();
 window.pronto = true;
