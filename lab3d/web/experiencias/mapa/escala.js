@@ -278,11 +278,34 @@ $('recolher').onclick = () => {
 };
 
 // ---------- etapa 1: medir ----------
+// os dois lugares vêm marcados: a etapa é medir, não procurar nome miúdo numa cidade desconhecida
+const LUGAR = ['Ponte Hercílio Luz', 'Capela do Bom Jesus'];
+const COR_PINO = [0xe0433a, 0x2f6fd6];
+const marcas = [];
+function marcarLugar(k) {
+  const m = new THREE.Mesh(new THREE.RingGeometry(0.0042, 0.006, 48).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: COR_PINO[k], transparent: true, opacity: 0.9, depthWrite: false }));
+  // contorno branco: o anel vermelho some sobre o vermelho da cidade na folha
+  const borda = new THREE.Mesh(new THREE.RingGeometry(0.0034, 0.0068, 48).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95, depthWrite: false }));
+  borda.position.y = -0.0002;
+  m.renderOrder = 3; borda.renderOrder = 2;   // depois da folha, que também é transparente
+  m.add(borda);
+  m.position.copy(alvo(k)).setY(0.0012);
+  cena.add(m);
+  marcas[k] = m;
+}
+function apagarMarca(k) { if (marcas[k]) { cena.remove(marcas[k]); marcas[k] = null; } }
+palco.aoQuadro.push(() => {   // as marcas pulsam devagar, para o olho achar
+  const s = 1 + 0.18 * Math.sin(performance.now() / 260);
+  for (const m of marcas) if (m) m.scale.set(s, 1, s);
+});
 function etapaMedir() {
-  passo(1, 'Medir no mapa', 'Esta é uma folha de mapa do IBGE, de Florianópolis. Arraste o alfinete vermelho até a Ponte Hercílio Luz.');
+  passo(1, 'Medir no mapa', 'Esta é uma folha de mapa do IBGE, de Florianópolis. As duas marcas mostram a Ponte Hercílio Luz e a Capela do Bom Jesus. Arraste o alfinete vermelho até a marca vermelha.');
+  LUGAR.forEach((nome, k) => { marcarLugar(k); rotulo(nome, alvo(k), 'lugar'); });
   const dicas = [
-    'Aqui não é a ponte. Procure na folha as palavras "Ponte Hercílio Luz", sobre o mar, entre o continente e a ilha.',
-    'Aqui não é a capela. Procure "Capela do Bom Jesus", embaixo à esquerda, perto da Ilha das Conchas.',
+    'Solte o alfinete vermelho dentro da marca vermelha, na ponte.',
+    'Solte o alfinete azul dentro da marca azul, na capela.',
   ];
   const fim = () => {
     arrastaveis = [];
@@ -301,9 +324,9 @@ function etapaMedir() {
       if (d < 0.6) {
         const fim0 = pinos[k].position.clone(), destino = alvo(k).setY(0);
         animar(0.15, (s) => pinos[k].position.lerpVectors(fim0, destino, s));
-        fixo[k] = true; tocar('confirmation_002'); retorno('');
+        fixo[k] = true; tocar('confirmation_002'); retorno(''); apagarMarca(k);
         if (k === 0) {
-          instrucao('Agora arraste o alfinete azul até a Capela do Bom Jesus, no bairro Coqueiros.');
+          instrucao('Agora arraste o alfinete azul até a marca azul, na capela.');
           arrastaveis = [pino(1)];
         } else fim();
       } else retorno(dicas[k], 'aviso');
@@ -333,6 +356,7 @@ function pontoNaFaixa(xcm) {   // um traço da barra, em coordenadas do mundo
 function etapaGrafica() {
   passo(2, 'Escala gráfica', 'Embaixo da folha está a escala gráfica, recortada da mesma folha. Arraste a barra para cima da linha entre os alfinetes.');
   regua.visible = false;
+  limparRotulos();   // os alfinetes já marcam os lugares; os nomes sairiam por cima dos quilômetros
   faixa.visible = true;
   arrastaveis = [{
     obj: faixa, pega: faixaMalha,

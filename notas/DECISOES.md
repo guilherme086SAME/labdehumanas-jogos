@@ -325,3 +325,8 @@ Formato: data · decisão · por quê.
   porcentagens dos potes no EM aparecem só na chuva comum, a que a figura do FISRWG descreve; nas chuvas fortes os
   potes ficam sem número, porque os valores do modelo não são medidos. Modelo de 3,9 MB. Quadros em
   `lab3d/web/experiencias/chuva/quadros`, ainda sem publicar.
+- 20/12/2026 · **Zoom de escalas com os lugares marcados**, pedido do professor: o aluno de fora de Florianópolis
+  não tem como achar a ponte e a capela pelo nome miúdo na folha, e a lógica da atividade é perceber a escala, não
+  procurar lugar. Nos dois segmentos, a Ponte Hercílio Luz e a Capela do Bom Jesus aparecem com um anel pulsando na
+  cor de cada alfinete e o nome ao lado; o aluno arrasta cada alfinete até a sua marca e segue para a régua. Os
+  nomes saem na etapa da escala gráfica, quando os alfinetes já marcam os pontos.
