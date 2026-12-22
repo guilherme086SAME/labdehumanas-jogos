@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atividades Luanti e 3D</title>
+<meta name="claude:search" content="Painel de acompanhamento das atividades de Geografia planejadas para o Luanti e para modelos 3D (Blender e Krita), do 6º ano à 3ª série do Ensino Médio. Cada atividade tem caixa de marcar, ferramenta, tópico, situação e o que falta, agrupada por série, com o avanço geral no topo. Lista de tarefas, checklist, quadro de progresso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#122019,#e8efe9);--mute:light-dark(#4e5f56,#9fb2a7);
+--line:light-dark(#d9e2dc,#26352d);--soft:light-dark(#f1f5f2,#15201b);
+--mata:light-dark(#1f4d3a,#163a2c);--rio:light-dark(#1f6fb0,#5aa7e6);--barro:light-dark(#b8661c,#e39a52);
+--ok:light-dark(#1f7a45,#5fcf8c);--esp:light-dark(#a35d00,#f0b356);--des:light-dark(#1f6fb0,#7ab8ee);--plan:light-dark(#7a8781,#7e8f86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--mata);color:#f2f7f3}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+header p{margin:.6em 0 0;max-width:68ch;color:#cfe0d5}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:end;margin-top:28px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(64px,11vw,128px);line-height:.9}
+.big small{font-size:.32em;font-weight:700;color:#cfe0d5}
+.big+p{margin-top:10px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar b{font-weight:600}
+.trk{height:14px;background:rgba(255,255,255,.14);border-radius:7px;overflow:hidden;display:flex}
+.trk i{display:block;height:100%}
+.bar span{text-align:end;font-variant-numeric:tabular-nums;color:#cfe0d5}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:#cfe0d5}
+.leg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.i-ok{--c:#5fcf8c}.i-esp{--c:#f0b356}.i-des{--c:#7ab8ee}.i-plan{--c:rgba(255,255,255,.35)}
+.trk .i-ok{background:#5fcf8c}.trk .i-esp{background:#f0b356}.trk .i-des{background:#7ab8ee}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.scroll a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--soft)}
+.scroll a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--rio);outline-offset:2px}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.fil{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+section{border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:6px}
+.sh h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.sh p{margin:0;color:var(--mute)}
+h3{font-size:18px;font-weight:700;margin:26px 0 8px;color:var(--mute)}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;padding:12px 0;border-top:1px solid var(--line)}
+li label{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+li input{width:22px;height:22px;accent-color:var(--ok);cursor:pointer}
+.t{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.t strong{font-size:17px}
+.cod{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:600}
+.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.lu{color:var(--barro)}.d3{color:var(--rio)}
+.st{font-size:13px;font-weight:600}
+.s-ok{color:var(--ok)}.s-esp{color:var(--esp)}.s-des{color:var(--des)}.s-plan{color:var(--plan)}
+.d{grid-column:2;color:var(--mute);font-size:15px}
+.d em{font-style:normal;color:var(--ink)}
+li.feito .t strong{text-decoration:line-through;text-decoration-color:var(--ok)}
+.sem{margin-top:14px;font-size:15px;color:var(--mute)}
+.vazio{color:var(--mute);padding:12px 0}
+footer{color:var(--mute);font-size:14px}
+footer p{max-width:80ch;margin:.4em 0}
+p,.d{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.fil{margin-left:0}}
+@media(max-width:420px){.bar{grid-template-columns:6em minmax(0,1fr) 4em;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Atividades no Luanti e em 3D</h1>
+<p>Tudo o que o plano do caderno de Geografia pede para o vale do Luanti e para os modelos 3D (Blender e Krita), por série. As caixas marcadas foram conferidas no código e nos commits em 22/12/2026. Sem datas: o trabalho segue a ordem das atividades.</p>
+<div class="top">
+<div><div class="big" id="pct">–</div><p id="resumo">Carregando…</p></div>
+<div><div class="bars" id="bars"></div>
+<div class="leg"><span class="i-ok">pronta</span><span class="i-esp">construída, esperando aprovação</span><span class="i-des">design aprovado</span><span class="i-plan">só planejada</span></div></div>
+</div>
+</div></header>
+<nav><div class="in">
+<div class="scroll" id="links"></div>
+<div class="fil">
+<select id="ferr" aria-label="Ferramenta"><option value="">Luanti e 3D</option><option value="Luanti">Só Luanti</option><option value="3D">Só 3D</option></select>
+<select id="sit" aria-label="Situação"><option value="">Todas as situações</option><option value="ok">Prontas</option><option value="esp">Esperando aprovação</option><option value="des">Design aprovado</option><option value="plan">Só planejadas</option><option value="aberta">Ainda não prontas</option></select>
+</div>
+</div></nav>
+<main id="lista"></main>
+<footer class="band"><div class="in">
+<p>Base: o pacote do caderno (<code>notas/caderno/PACOTE-SESSAO-MODELOS.md</code>): plano do caderno, mapa curricular e alinhamento com a sessão 3D, de 18/12/2026. Conferência: branch local <code>luanti-atividades-design</code> (Luanti, sem push) e <code>main</code> (lab3d, publicado em jogos.labdehumanas.com.br/lab3d).</p>
+<p>Até agora nenhum trabalho usou o Krita; os modelos 3D prontos saíram do Blender e do three.js. As caixas que você marcar ou desmarcar ficam guardadas só neste navegador.</p>
+<p><button id="zerar" style="min-height:44px;font:15px Inter,sans-serif;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer">Voltar às marcas conferidas</button></p>
+</div></footer>
+<script>
+{
+const SERIES=[
+ {k:"t",n:"Para todas as séries",p:"Mundo base, testes e acesso dos alunos"},
+ {k:"6",n:"6º ano",p:"Araribá; a Unidade I (6.1 a 6.9) é o lançamento"},
+ {k:"e1",n:"1ª série do EM",p:"Tópicos E1 a E13; quase tudo reaproveita o 6º ano em versão EM"},
+ {k:"e2",n:"2ª série do EM",p:"Moderna PLUS, com a geografia física do FTD"},
+ {k:"e3",n:"3ª série do EM",p:"Moderna PLUS"},
+ {k:"7",n:"7º ano",p:"Araribá Conecta 7: Brasil"},
+ {k:"8",n:"8º ano",p:"Araribá Conecta 8: geopolítica, América, polos, África"},
+ {k:"9",n:"9º ano",p:"Araribá Conecta 9: economia mundial, Europa, Ásia, Oceania"}
+];
+const ST={ok:"pronta",esp:"construída, esperando aprovação",des:"design aprovado",plan:"só planejada"};
+const L="Luanti",D="3D";
+// [série, grupo, código, nome, ferramenta, situação, o que falta / nota]
+const A=[
+["t","",  "Etapa A","Vale da aula de paisagens (mundo base com relevo, rio, vila, ponte, mirante e as épocas)",L,"ok","Commit local, sem push."],
+["t","",  "Testes","Os quatro testes do pacote: Sol ao norte, minimapa, ponte até a capela, névoa vista do mirante",L,"ok","Resultados no registro de decisões: inclinação positiva, minimapa sem item, 65 m em linha reta e 107 m a pé, alcance de 300 m."],
+["t","",  "Menu /aula","Guia em todas as atividades (Como jogar, lista, dicas) e menu do professor em cartões",L,"ok","Commit local, sem push."],
+["t","",  "Menu do aluno","Minhas atividades: mapa na barra do aluno com os cartões do que ele já fez, da aberta e da próxima",L,"ok","Fatia 1 aprovada em 19/12/2026. Commit local, sem push."],
+["t","",  "Etapa B","Servidor das aulas no VPS e mod de personagens",L,"plan","Sem data. Precisa do seu ok para começar; sem ele os alunos não entram no vale."],
+["t","",  "Acesso","Tutorial escrito com prints e vídeo de acesso para famílias e alunos",L,"plan","Roteiro começado em notas/design/luanti-acesso-alunos.md; depende da etapa B."],
+["t","",  "Entregas","Pacote de entrega por pedido (LEIA-ME em docs/ambientes-3d/entregas/<código>/) para o caderno",L,"plan","Nenhum pacote escrito ainda; o caderno encaixa a partir deles."],
+
+["6","Lançamento: Unidade I","6.1","Natural ou cultural: bandeira verde ou laranja nos 8 marcos baixos, depois \"o que predomina\"",L,"ok","Revisão aprovada em 19/12/2026: 8 bases de pedra rentes ao chão no lugar de 11 torres."],
+["6","Lançamento: Unidade I","P-6.1-L1","Os planos da paisagem: perto, meio e longe pela distância relativa, do mirante e da clareira",L,"ok","Revisão aprovada em 19/12/2026, com a segunda parada na clareira (/parada 1, 2 e fim)."],
+["6","Lançamento: Unidade I","6.1","Elementos da paisagem: panorama do mirante e da ponte com 9 perguntas",D,"ok","Publicado no lab3d. Feito antes do plano do caderno, que deu o 6.1 ao Luanti: falta o caderno dizer se usa."],
+["6","Lançamento: Unidade I","P-6.2-L2","Linha do tempo do vale: o mesmo vale em 1890, 1925, 1975 e hoje",L,"ok","Revisão aprovada em 19/12/2026: grupos por época e \"o que não muda\" (/epoca 1 a 4 e fim)."],
+["6","Lançamento: Unidade I","P-6.2-W1","Faça chover: mata, terra nua e asfalto na mesma encosta, em corte",D,"esp","Construída em 20/12/2026: encosta em bloco-diagrama com mata fechada, terra nua e asfalto, potes de escoamento e infiltração, rua com bueiro e córrego em corte. Quadros em lab3d/web/experiencias/chuva/quadros."],
+["6","Lançamento: Unidade I","6.1 e 6.3","Trechos 2 a 4 do vale: para onde corre o rio, onde plantar, a mata que segura o solo",L,"des","Aprovados no design do vale, fora da primeira fatia. Parte deles ficou parecida com a L3: rever antes de construir."],
+["6","Lançamento: Unidade I","6.3","A cheia do rio: o aluno corre para onde acha que a água não chega",L,"ok","Saiu do /aula na revisão, porque repetia a L3. Os comandos continuam: /etapa 5, /cheia grande, /baixar."],
+["6","Lançamento: Unidade I","P-6.3-L3","Onde fundar a vila?: a casa construída a pé, depois a chuva forte",L,"ok","Aprovada em 19/12/2026. No 6º ano, só a versão curta; estrada e roça ficam para o EM (/vila_nova)."],
+["6","Lançamento: Unidade I","P-6.5-L4","O terreno vira bairro: cada agente constrói e o painel mostra o preço do m²",L,"ok","Aprovada (capturas vale-110 a vale-121)."],
+["6","Lançamento: Unidade I","P-6.6-L6","Ache o norte no vale, pela inclinação do Sol",L,"ok","Aprovada em 19/12/2026 (capturas vale-130 a vale-141)."],
+["6","Lançamento: Unidade I","P-6.6-W2","O Sol no céu: o caminho do Sol visto da orla e de cima, a sombra e o nascer que anda com os meses",D,"ok","Aprovada em 22/12/2026: um dia na orla do Guaíba, ao lado da Usina do Gasômetro, com vista de cima, linha do caminho do Sol no chão, sombra da chaminé, o Hu de braços abertos e os meses de março, junho e dezembro. Quatro etapas de perguntas. Commit local, sem push."],
+["6","Lançamento: Unidade I","P-6.7-W3","Globo e coordenadas (motor do globo)",D,"plan","O caderno ainda vai escrever o 6.7."],
+["6","Lançamento: Unidade I","P-6.8-L7","Subir sobre o vale: roteiro de câmera do professor",L,"ok","Aprovada em 20/12/2026 (capturas vale-150 a vale-160); frases provisórias até o texto da 6.8 chegar."],
+["6","Lançamento: Unidade I","P-6.8-W4","Da vista do alto ao mapa (motor do mapa)",D,"plan","Começa pela página de design."],
+["6","Lançamento: Unidade I","P-6.9-L8","Cem metros a pé: da ponte à capela",L,"ok","Aprovada em 20/12/2026 (capturas vale-161 a vale-170); frases provisórias até o texto da 6.9 chegar."],
+["6","Lançamento: Unidade I","P-6.9-W5","Zoom de escalas: mapa real do IBGE com régua",D,"esp","Construída em 20/12/2026, em Florianópolis (o IBGE não tem folha 1:50 000 de Porto Alegre): da Ponte Hercílio Luz à Capela do Bom Jesus, 6 cm = 3 km, em folhas de 1:50 000, 1:250 000 e 1:1 000 000, sobre a mesa com régua e alfinetes. Quadros em lab3d/web/experiencias/mapa/quadros."],
+["6","Resto do ano","6.10","Terra em movimento: luz do Sol e inclinação do eixo (motor do globo)",D,"plan",""],
+["6","Resto do ano","6.11","Terra girando: fusos horários (motor do globo)",D,"plan",""],
+["6","Resto do ano","6.12","Camadas do tempo: camadas se depositam, o fóssil fica preso, paredão do Araripe",D,"plan",""],
+["6","Resto do ano","6.13","Por dentro da Terra: Anatomia da Terra, com corte em cunha e sonda",D,"ok","Publicada no lab3d antes do plano. Conferir com o pedido quando o caderno escrever o 6.13."],
+["6","Resto do ano","6.14","Deriva continental e placas: separação, colisão, dorsal",D,"plan",""],
+["6","Resto do ano","6.15","Vulcões, terremotos e tsunamis no bloco-diagrama",D,"plan",""],
+["6","Resto do ano","6.16","Esferas da Terra, da atmosfera ao núcleo",D,"plan",""],
+["6","Resto do ano","6.17","Ilha continental × ilha oceânica",D,"plan",""],
+["6","Resto do ano","6.18","Oceanos: porto, pesca e mancha de óleo na costa",L,"plan",""],
+["6","Resto do ano","6.19","Do mar à montanha: altitude × altura pela coordenada",L,"plan",""],
+["6","Resto do ano","6.20","Corte o relevo: perfil topográfico e curvas de nível",D,"plan",""],
+["6","Resto do ano","6.21","Erosão acelerada no bloco",D,"plan",""],
+["6","Resto do ano","6.21","Marcas da erosão no terreno",L,"plan",""],
+["6","Resto do ano","6.22","Siga o rio, da nascente à foz",L,"plan",""],
+["6","Resto do ano","6.22","Aquífero e lençol em corte",D,"plan",""],
+["6","Resto do ano","6.23","A represa enche e alaga a vila de baixo",L,"plan",""],
+["6","Resto do ano","6.23","Regiões hidrográficas (motor do mapa)",D,"plan",""],
+["6","Resto do ano","6.24 e 6.25","Atmosfera: massas de ar e fatores do clima",D,"plan","O climograma fica no caderno."],
+["6","Resto do ano","6.26","A caminhada dos biomas",L,"plan",""],
+["6","Resto do ano","6.27","Fazenda e roça: familiar × extensiva, terraço, irrigação, queimada",L,"plan",""],
+["6","Resto do ano","6.28","A cidade e os problemas urbanos",L,"plan",""],
+["6","Resto do ano","6.28","Ilha de calor (motor do mapa)",D,"plan",""],
+["6","Resto do ano","6.29","Mina, castanhal e usinas",L,"plan",""],
+["6","Resto do ano","6.29","A usina por dentro",D,"plan",""],
+["6","Resto do ano","6.30","Pasto aberto × confinamento; horta urbana",L,"plan",""],
+["6","Resto do ano","6.31","Da oficina à fábrica",L,"plan",""],
+["6","Resto do ano","6.32","A cidade de serviços",L,"plan",""],
+["6","Resto do ano","6.32","Imagens de satélite (motor do mapa)",D,"plan",""],
+
+["e1","Lançamento","E2","Onde fundar a vila?, versão argumentativa e completa (casa, estrada e roça, com os textos do EM)",L,"ok","Vem com a L3 aprovada: /serie em troca os textos e libera a estrada e a roça."],
+["e1","Lançamento","E3","O terreno vira bairro com promotor, especulador e painel",L,"ok","Aprovada com a L4 (/serie em)."],
+["e1","Lançamento","E4b","Linha do tempo com números e fonte (a L2 em versão EM)",L,"ok","Textos do EM prontos em /serie em."],
+["e1","Lançamento","E4b","Faça chover, versão EM, com medidor de infiltração",D,"esp","Construída em 20/12/2026 com a W1: potes com porcentagem e fonte na chuva comum, hidrograma da água no bueiro, chuva muito forte."],
+["e1","Lançamento","P-E6-L5","Investigue o alagamento: quatro paradas na cidade alagada, uma por princípio (localização, distribuição, extensão, conexão)",L,"ok","Aprovada em 20/12/2026, em quatro paradas (capturas vale-80 a vale-89)."],
+["e1","Lançamento","E7","Da vista do alto ao mapa, versão EM",D,"plan","Sai junto com a W4."],
+["e1","Lançamento","E8","O Sol no céu, versão EM",D,"ok","Aprovada em 22/12/2026 com a W2: altura do Sol em graus, solstício e equinócio, Porto Alegre e Manaus em dezembro. Cinco etapas de perguntas."],
+["e1","Lançamento","E10","Zoom de escalas com a conta montada",D,"esp","Construída em 20/12/2026 com a W5: conta com lacunas, folhas 1:50 000 e 1:250 000 lado a lado, nova escala da cópia (1:25 000)."],
+["e1","Lançamento","E10","Cem metros a pé (o mesmo complemento L8)",L,"ok","Aprovada com a L8 em 20/12/2026 (/serie em; captura vale-168)."],
+["e1","Depois do lançamento","E4","Enchente em várias escalas (motor do mapa)",D,"plan",""],
+["e1","Depois do lançamento","E9","Terra girando: fusos (motor do globo)",D,"plan",""],
+["e1","Depois do lançamento","E11","Projete o globo: projeções",D,"ok","Publicado no lab3d, com versão do 6º ano."],
+["e1","Depois do lançamento","E12 e E13","Cartografia temática e geotecnologias (motor do mapa)",D,"plan",""],
+
+["e2","","M2.1","Tempos da natureza (bloco do tempo geológico)",D,"plan","Reaproveita o 6.12."],
+["e2","","M2.2","Dinâmica do relevo e das águas: modelado e bacia",D,"plan",""],
+["e2","","M2.3","Mudanças climáticas: efeito estufa (atmosfera)",D,"plan",""],
+["e2","","M2.4","Investigue o alagamento, versão M2",L,"plan","Depende da L5."],
+["e2","","M2.6","Economia global: fluxos no globo",D,"plan",""],
+["e2","","M2.7","O mundo em rede: cabos e centros de dados",D,"plan",""],
+["e2","","M2.8","Onde pôr a fábrica",L,"plan",""],
+["e2","","M2.9","Inovação tecnológica no espaço brasileiro (motor do mapa)",D,"plan",""],
+["e2","","M2.10","Fazenda e roça, versão EM",L,"plan","Depende do 6.27."],
+
+["e3","","M3.1","Territórios e fronteiras dos Estados (motor do mapa)",D,"plan",""],
+["e3","","M3.2","Fronteiras estratégicas e disputas (motor do mapa)",D,"plan",""],
+["e3","","M3.3","Migrações (motor do globo)",D,"plan",""],
+["e3","","M3.5","A cidade, versão EM: urbanização e direito à cidade",L,"plan","Depende do 6.28."],
+["e3","","M3.6","IDH e indicadores (motor do mapa)",D,"plan",""],
+["e3","","M3.7","Conflitos regionais (motor do mapa)",D,"plan",""],
+
+["7","","7.1","O Brasil nas zonas térmicas (globo)",D,"plan",""],
+["7","","7.2","Relevo brasileiro em corte; Pantanal na cheia e na seca",D,"plan",""],
+["7","","7.3","Usinas a uma caminhada do vale",L,"plan",""],
+["7","","7.4","A fronteira se move no tempo; três regionalizações (mapa)",D,"plan",""],
+["7","","7.5","Taxas por estado (mapa)",D,"plan","As pirâmides ficam no caderno."],
+["7","","7.6","Fluxos históricos com dados reais (mapa)",D,"plan",""],
+["7","","7.8","A vila vira cidade: chegam o galpão e a vila operária",L,"plan",""],
+["7","","7.9","Fazenda e roça: agronegócio × agricultura familiar",L,"plan",""],
+["7","","7.10","Várzea e terra firme, o rio como estrada",L,"plan",""],
+["7","","7.11","A fronteira avança sobre a mata",L,"plan",""],
+["7","","7.12","Travessia do Cerrado",L,"plan",""],
+["7","","7.13","A soja e a estrada chegam",L,"plan",""],
+["7","","7.14","Pampa e colônia (exemplo do RS)",L,"plan",""],
+["7","","7.16","A mina e o ciclo do ouro",L,"plan",""],
+["7","","7.17","A megalópole vista de cima (mapa)",D,"plan",""],
+["7","","7.18","O semiárido: a umidade do mar não passa do planalto (atmosfera)",D,"plan",""],
+["7","","7.19","Travessia Zona da Mata, Agreste, Sertão e Meio-Norte",L,"plan",""],
+
+["8","","8.1","Geopolítica (mapa)",D,"plan",""],
+["8","","8.2","Blocos ao longo do tempo (mapa)",D,"plan",""],
+["8","","8.3","Anamorfose: países inflam pela população (globo)",D,"plan",""],
+["8","","8.4","Migrações e refugiados: fluxos (globo)",D,"plan",""],
+["8","","8.5","Camadas que regionalizam o mundo (globo)",D,"plan",""],
+["8","","8.6","Os Andes nascem da placa de Nazca (bloco)",D,"plan",""],
+["8","","8.7 a 8.9","América, Estados Unidos, Canadá e México (mapa)",D,"plan",""],
+["8","","8.10","Istmo e arco de ilhas vulcânicas (bloco)",D,"plan",""],
+["8","","8.11","Corte do Pacífico ao Atlântico (bloco)",D,"plan",""],
+["8","","8.12","Integração regional: fluxos de comércio (mapa)",D,"plan",""],
+["8","","8.13","O gelo marinho do Ártico ao longo das décadas (globo)",D,"plan",""],
+["8","","8.14","Antártida: o frio que chega à América do Sul",D,"plan",""],
+["8","","8.15","África: deserto, Sahel e floresta (globo e atmosfera)",D,"plan",""],
+["8","","8.16","Fronteiras traçadas sobre povos (mapa)",D,"plan",""],
+["8","","8.18","Urbanização e economia africanas (mapa)",D,"plan",""],
+
+["9","","9.2 e 9.3","Economia global: fluxos, rotas de navios e cabos (globo)",D,"plan",""],
+["9","","9.4","A fábrica e o rio: a água na indústria",L,"plan",""],
+["9","","9.5","Alpes (bloco) e corrente do Golfo (atmosfera)",D,"plan",""],
+["9","","9.6 a 9.8","Europa, União Europeia, Leste Europeu (mapa)",D,"plan",""],
+["9","","9.9","Rússia: 11 fusos (globo) e o mar de Aral encolhendo (satélite)",D,"plan",""],
+["9","","9.10 e 9.14","Monções (atmosfera) e Himalaia (bloco)",D,"plan",""],
+["9","","9.12","China no século XXI (mapa)",D,"plan",""],
+["9","","9.13","Arco de ilhas, terremoto e tsunami no Japão (bloco)",D,"plan",""],
+["9","","9.15","Oriente Médio: petróleo, água e fronteiras (mapa)",D,"plan",""],
+["9","","9.16","Ilha de coral × ilha vulcânica (globo e bloco)",D,"plan",""],
+["9","","9.17","Austrália e Nova Zelândia (mapa)",D,"plan",""],
+["e1","Lançamento","E8","Globo e coordenadas, versão EM",D,"plan","Sai junto com a W3."]
+];
+const SEM={"6":"6.4 (O lugar)","e1":"E1 e E5","e2":"M2.5","e3":"M3.4 e M3.8 (revisão para o ENEM)","7":"7.7 e 7.15","8":"8.17","9":"9.1 e 9.11"};
+const items=A.map((r,i)=>({id:"a"+i,s:r[0],g:r[1],c:r[2],n:r[3],f:r[4],st:r[5],d:r[6]}));
+const CH="painel-atividades-v1";
+let marcas={};
+try{marcas=JSON.parse(localStorage.getItem(CH)||"{}")||{}}catch(e){marcas={}}
+const feito=it=>it.id in marcas?marcas[it.id]:it.st==="ok";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+function topo(){
+ const tot=items.length,ok=items.filter(feito).length;
+ $("pct").innerHTML=ok+'<small> de '+tot+'</small>';
+ const lu=items.filter(i=>i.f===L),d3=items.filter(i=>i.f===D);
+ const esp=items.filter(i=>i.st==="esp"&&!feito(i)).length,des=items.filter(i=>i.st==="des"&&!feito(i)).length;
+ $("resumo").textContent=`atividades prontas (${pct(ok,tot)} %). Luanti: ${lu.filter(feito).length} de ${lu.length}. 3D: ${d3.filter(feito).length} de ${d3.length}. Esperando aprovação: ${esp}. Com design aprovado: ${des}.`;
+ $("bars").innerHTML=SERIES.map(S=>{
+  const g=items.filter(i=>i.s===S.k),n=g.length;
+  const a=g.filter(feito).length,e=g.filter(i=>!feito(i)&&i.st==="esp").length,d=g.filter(i=>!feito(i)&&i.st==="des").length;
+  const w=x=>(x/n*100).toFixed(1)+"%";
+  return `<div class="bar"><b>${esc(S.n.replace(" do EM"," EM").replace("Para todas as séries","Todas"))}</b><div class="trk" role="img" aria-label="${a} prontas de ${n}"><i class="i-ok" style="width:${w(a)}"></i><i class="i-esp" style="width:${w(e)}"></i><i class="i-des" style="width:${w(d)}"></i></div><span>${a} / ${n}</span></div>`;
+ }).join("");
+}
+
+function lista(){
+ const ff=$("ferr").value,fs=$("sit").value;
+ const passa=i=>(!ff||i.f===ff)&&(!fs||(fs==="ok"?feito(i):fs==="aberta"?!feito(i):(!feito(i)&&i.st===fs)));
+ $("lista").innerHTML=SERIES.map(S=>{
+  const g=items.filter(i=>i.s===S.k);
+  const lu=g.filter(i=>i.f===L).length,d3=g.length-lu;
+  const vis=g.filter(passa);
+  const grupos=[...new Set(vis.map(i=>i.g))];
+  const corpo=vis.length?grupos.map(gr=>(gr?`<h3>${esc(gr)}</h3>`:"")+"<ul>"+vis.filter(i=>i.g===gr).map(li).join("")+"</ul>").join(""):'<p class="vazio">Nada com esse filtro.</p>';
+  const sem=SEM[S.k]?`<p class="sem">Sem modelo (fica com foto, mapa ou gráfico reais): ${esc(SEM[S.k])}.</p>`:"";
+  return `<section class="band" id="s-${S.k}"><div class="in"><div class="sh"><h2>${esc(S.n)}</h2><p>${esc(S.p)} · ${lu} no Luanti, ${d3} em 3D</p></div>${corpo}${sem}</div></section>`;
+ }).join("");
+}
+function li(i){
+ const f=feito(i),stk=f?"ok":i.st,stx=f&&i.st!=="ok"?"marcada por você":ST[i.st];
+ return `<li class="${f?"feito":""}"><label><input type="checkbox" id="${i.id}" ${f?"checked":""} aria-label="${esc(i.c+" "+i.n)}"></label><div><div class="t"><span class="cod">${esc(i.c)}</span><strong>${esc(i.n)}</strong><span class="tag ${i.f===L?"lu":"d3"}">${i.f===L?"Luanti":"Blender + Krita"}</span><span class="st s-${stk}">${esc(stx)}</span></div>${i.d?`<div class="d">${esc(i.d)}</div>`:""}</div></li>`;
+}
+function salvar(){try{localStorage.setItem(CH,JSON.stringify(marcas))}catch(e){}}
+
+$("links").innerHTML=SERIES.map(S=>`<a href="#s-${S.k}">${esc(S.n.replace("Para todas as séries","Todas"))}</a>`).join("");
+$("lista").addEventListener("change",e=>{
+ const t=e.target;if(t.type!=="checkbox")return;
+ const it=items.find(i=>i.id===t.id);if(!it)return;
+ if(t.checked===(it.st==="ok"))delete marcas[it.id];else marcas[it.id]=t.checked;
+ salvar();topo();lista();
+ const n=$(it.id);if(n)n.focus();
+});
+$("ferr").addEventListener("change",lista);
+$("sit").addEventListener("change",lista);
+$("zerar").addEventListener("click",()=>{marcas={};salvar();topo();lista()});
+addEventListener("claude:export",e=>e.detail.setRows("#lista",items.map(i=>({"Série":SERIES.find(S=>S.k===i.s).n,"Código":i.c,"Atividade":i.n,"Ferramenta":i.f===L?"Luanti":"Blender + Krita","Situação":feito(i)?"pronta":ST[i.st],"O que falta":i.d}))));
+topo();lista();
+}
+</script>
+</body>
+</html>

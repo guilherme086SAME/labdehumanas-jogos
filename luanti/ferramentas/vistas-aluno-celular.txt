@@ -1,0 +1,4 @@
+﻿vale-75-celular-roteiro 102,40,12 -30,16,40 0.37 hud espera=40 cmd=/teste_como sim|/zerar_atividades|/teste_atividades feitas 1|/parada 1
+vale-75-celular-roteiro 102,40,12 -30,16,40 0.37 hud espera=4 cmd=/teste_fechar|/teste_atividades
+vale-76-celular-vila 5102,40,12 4970,16,40 0.37 hud espera=8 cmd=/teste_fechar|/teste_atividades feitas 1,10,20|/vila_nova
+vale-76-celular-vila 5102,40,12 4970,16,40 0.37 hud espera=4 cmd=/teste_fechar|/teste_vila_peca casa terraco|/teste_atividades

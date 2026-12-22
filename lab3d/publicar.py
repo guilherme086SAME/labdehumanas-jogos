@@ -15,6 +15,10 @@ DESTINO = Path(__file__).resolve().parents[1] / "docs" / "lab3d"
 
 ARQUIVOS = [
     "componentes/visualizador.js",
+    "componentes/painel.js",
+    "componentes/termos.js",
+    "componentes/carrossel.js",
+    "componentes/enquadrar.js",
     "modelos/anatomia-da-terra.glb",
     "modelos/paisagem-moveis.glb",
     "experiencias/anatomia-da-terra/index.html",
@@ -31,11 +35,33 @@ ARQUIVOS = [
     "experiencias/paisagem/dados/movimento.json",
     "experiencias/paisagem/panorama/*",
     "experiencias/paisagem/sons/*",
+    "modelos/escala-mesa.glb",
+    "experiencias/mapa/index.html",
+    "experiencias/mapa/escala.js",
+    "experiencias/mapa/dados/*",
+    "experiencias/mapa/media/**/*",
+    "modelos/chuva-encosta.glb",
+    "experiencias/chuva/index.html",
+    "experiencias/chuva/chuva.js",
+    "experiencias/chuva/media/**/*",
+    "modelos/hu-parado.glb",
+    "modelos/hu-rosto-*.webp",
+    "modelos/gasometro.glb",
+    "experiencias/sol/index.html",
+    "experiencias/sol/sol.js",
+    "experiencias/sol/etapas.js",
+    "experiencias/sol/hu.js",
+    "experiencias/sol/terra.js",
+    "experiencias/sol/dados/*",
+    "experiencias/sol/media/**/*",
     "vendor/three-0.170.0/LICENSE",
     "vendor/three-0.170.0/build/three.module.js",
+    "vendor/three-0.170.0/addons/libs/draco/gltf/draco_decoder.wasm",
+    "vendor/three-0.170.0/addons/libs/draco/gltf/draco_wasm_wrapper.js",
+    "vendor/three-0.170.0/addons/libs/draco/gltf/draco_decoder.js",
 ]
 # módulos do three.js importados pelas experiências; as dependências deles entram sozinhas
-ADDONS = ["controls/OrbitControls.js", "loaders/GLTFLoader.js", "objects/Sky.js"]
+ADDONS = ["controls/OrbitControls.js", "loaders/GLTFLoader.js", "loaders/RGBELoader.js", "objects/Sky.js", "loaders/DRACOLoader.js"]
 
 
 def addons_com_dependencias():

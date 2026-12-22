@@ -1,0 +1,14 @@
+vale-6-pinheiral-do-mirante 102,40,12 -92,34,104 0.37
+vale-7-pinheiral-perto -40,55,80 -95,32,104 0.37
+vale-8-clareira-do-mirante 102,40,12 -105,28,-10 0.37
+vale-9-margem-sem-mata 34,40,24 -2,11,50 0.37
+vale-10-trecho1-bandeiras 102,40,12 -30,16,40 0.37 hud espera=35 cmd=/etapa 1|/teste_bandeira RIO verde|/teste_bandeira PINHEIRAL verde|/teste_bandeira LAVOURA laranja|/teste_bandeira MATA CILIAR verde|/teste_bandeira VILA laranja|/teste_bandeira CLAREIRA verde|/teste_bandeira PONTE laranja|/teste_bandeira PASTO verde
+vale-11-bandeiras-de-perto -30,62,60 -85,30,100 0.37 hud espera=20
+vale-12-trecho1-pergunta 102,40,12 -30,16,40 0.37 hud espera=8 cmd=/perguntar
+vale-13-trecho1-vila -50,20.5,22 -50,19,60 0.37 hud espera=6 cmd=/teste_voto m|/ir vila|/perguntar|/teste_voto c
+vale-14-trecho1-em 102,40,12 -30,16,40 0.37 hud espera=10 cmd=/ir mirante|/serie em|/teste_bandeira ENCOSTA verde|/perguntar|/teste_voto n
+vale-15-trecho5-ponte 2,36,-4 1,13,18 0.37 hud espera=12 cmd=/serie 6|/etapa 5|/reunir
+vale-16-trecho5-cheia 60,50,-40 -20,12,30 0.37 hud espera=42 cmd=/cheia grande
+vale-17-painel 60,50,-40 -20,12,30 0.37 hud espera=6 cmd=/painel
+vale-18-trecho5-baixou 60,50,-40 -20,12,30 0.37 hud espera=16 cmd=/baixar
+vale-19-restaurado 102,40,12 -30,16,40 0.37 espera=20 cmd=/restaurar|/etapa 3|/cheia pequena

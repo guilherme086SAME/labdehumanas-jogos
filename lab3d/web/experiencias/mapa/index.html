@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zoom de escalas</title>
+<style>
+  :root { --painel: #0d121b; --borda: #26324a; --texto: #eef2f8; --suave: #a9b6cc; --ciano: #7fe0ff; --verde: #7ee2a0; --vermelho: #ff9b8a; --amarelo: #ffd27a; }
+  html, body { height: 100%; margin: 0; overflow: hidden; color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #1b1512; }
+  #palco { position: absolute; inset: 0; touch-action: none; }
+  #palco canvas { display: block; width: 100%; height: 100%; }
+  /* vinheta de lente: a luz da luminária cai nas bordas da mesa */
+  #palco::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 38% 45%, transparent 50%, rgba(8,5,3,.55) 100%); }
+  #rotulos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .rotulo { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; font-weight: 700; color: #10151f; background: #ffd27a;
+    padding: 3px 8px; border-radius: 7px; transform: translate(-50%, -130%); transition: opacity .25s; }
+  .rotulo.acima { transform: translate(-50%, calc(-100% - 34px)); } .rotulo.abaixo { transform: translate(-50%, 30px); }
+  .rotulo.verde { background: #7ee2a0; }
+  .rotulo.lugar { background: #fff3d6; font-size: 13px; }
+  .rotulo.amarelo { background: #ffd75a; font-size: 12px; }
+  .rotulo.regiao { background: rgba(16,21,31,.72); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+  .rotulo[hidden] { display: none; }
+  .lado button#terreno, .lado button#cima { font-size: 14px; font-weight: 600; }
+  .topo { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); pointer-events: none; max-width: calc(100% - 140px); }
+  .topo small { display: block; font-size: 11px; letter-spacing: .12em; color: #d9c9b8; }
+  .topo h1 { margin: 2px 0 8px; font-size: 24px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; }
+  .selo { display: inline-block; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #1a2333; color: var(--amarelo); border: 1px solid #3b4660; }
+  .lado { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); display: flex; gap: 8px; z-index: 3; }
+  .lado button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto);
+    font: 700 18px system-ui, sans-serif; cursor: pointer; padding: 0 12px; }
+  .lado button#som { font-size: 14px; font-weight: 600; }
+
+  #painel { position: absolute; right: calc(16px + env(safe-area-inset-right)); top: 68px; width: 370px; max-height: calc(100% - 84px); overflow: auto;
+    background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 12px 16px 14px; box-sizing: border-box; }
+  .cab { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--suave); }
+  #recolher { background: none; border: 0; color: var(--ciano); font: inherit; cursor: pointer; padding: 6px 0 6px 10px; min-height: 44px; }
+  .trilho { height: 5px; background: #1c2536; border-radius: 3px; margin: 2px 0 12px; overflow: hidden; }
+  #barra { height: 100%; width: 0; background: var(--ciano); transition: width .4s; }
+  #passo-t { margin: 0 0 4px; font-size: 19px; }
+  #passo-i { margin: 0 0 10px; font-size: 15px; line-height: 1.45; }
+  .retorno { font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
+  .retorno:empty { display: none; }
+  .retorno.certo { color: var(--verde); } .retorno.errado { color: var(--vermelho); } .retorno.aviso { color: var(--amarelo); }
+  .conta { font: 700 16px ui-monospace, Consolas, monospace; color: var(--ciano); margin: 4px 0 10px; }
+  .conta:empty { display: none; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+  [hidden] { display: none !important; }
+  button.bt { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto); font: 600 15px system-ui, sans-serif; cursor: pointer; }
+  button.bt.prim { background: #2c7da0; border-color: #49a3c8; color: #fff; }
+  button.bt.errado { border-color: #a5493f; background: #3a1d1b; }
+  button.bt.certo { border-color: #3f9d63; background: #173726; }
+  button.bt:disabled { opacity: .45; cursor: default; }
+  button.bt.chama { animation: pulsa 1.2s infinite; }
+  @keyframes pulsa { 50% { box-shadow: 0 0 0 6px rgba(127, 224, 255, .25); } }
+  .troca { display: flex; align-items: center; gap: 12px; font-size: 22px; padding: 8px 12px; border-radius: 10px; background: #0b1422; }
+  .troca s { color: #ff9b8a; text-decoration-thickness: 3px; } .troca i { font-style: normal; color: var(--ciano); }
+  .frase { font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--amarelo); margin: 6px 0 10px; }
+  .frase:empty { display: none; }
+  .creditos { font-size: 11px; color: var(--suave); margin: 12px 0 0; line-height: 1.4; }
+  body.recolhido #painel .corpo { display: none; }
+  @media (max-width: 899px) {
+    #painel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 44%; border-radius: 14px 14px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .topo h1 { font-size: 20px; margin-bottom: 6px; }
+    #passo-t { font-size: 17px; }
+    .topo { max-width: calc(100% - 200px); }
+    .topo small { display: none; }
+    .topo h1 { font-size: 18px; }
+    .lado { gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 210px; }
+    .lado button { padding: 0 10px; }
+  }
+</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three-0.170.0/build/three.module.js","three/addons/":"../../vendor/three-0.170.0/addons/"}}</script>
+</head>
+<body>
+<div id="palco"></div>
+<div id="rotulos"></div>
+<div class="topo">
+  <small>GEOGRAFIA · CARTOGRAFIA</small>
+  <h1>Zoom de escalas</h1>
+  <span class="selo" id="selo">Mapa 1:50 000</span>
+</div>
+<div class="lado">
+  <button id="mais" type="button" aria-label="Aproximar">+</button>
+  <button id="menos" type="button" aria-label="Afastar a vista">−</button>
+  <button id="cima" type="button">De cima</button>
+  <button id="terreno" type="button" aria-pressed="false" hidden>Terreno</button>
+  <button id="som" type="button" aria-pressed="true">Som ligado</button>
+</div>
+
+<section id="painel" aria-live="polite">
+  <div class="cab"><span>Etapa <b id="passo-n">1 de 5</b></span><button id="recolher" type="button">Recolher ▾</button></div>
+  <div class="corpo">
+    <div class="trilho"><div id="barra"></div></div>
+    <h2 id="passo-t"></h2>
+    <p id="passo-i"></p>
+    <p id="conta" class="conta"></p>
+    <p id="retorno" class="retorno"></p>
+    <p id="frase" class="frase"></p>
+    <div class="botoes" id="opcoes"></div>
+    <div class="botoes">
+      <button class="bt" id="bt-acao" type="button" hidden></button>
+    </div>
+    <p class="creditos">Mapas: folhas topográficas do IBGE (Florianópolis 1:50 000, 1981; Florianópolis 1:250 000; Curitiba 1:1 000 000,
+      2004), recortadas sem retoque. Terreno: imagem Sentinel-2 cloudless 2016, EOX IT Services (CC BY 4.0, dados Copernicus modificados); relevo SRTM, NASA. Mesa: madeira Fine Grained Wood, bússola Seadogs Compass e luminária Desk Lamp Arm 01, Poly Haven (CC0). Sons: Kenney (CC0).</p>
+  </div>
+</section>
+<script type="module" src="./escala.js"></script>
+</body>
+</html>

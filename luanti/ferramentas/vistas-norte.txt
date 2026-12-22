@@ -1,0 +1,13 @@
+# L6 Ache o norte no vale (rosa em -80,1, ao lado da clareira)
+vale-130-norte-manha -80,23,1 100,40,20 0.3125 hud espera=40 cmd=/serie 6|/norte 1
+vale-131-norte-olhou-o-sol -80,23,1 100,40,20 0.3125 hud espera=6 cmd=/teste_fechar|/teste_norte 90
+vale-132-norte-rosa -80,26,-6 -80,18,6 0.3125 hud espera=8 cmd=/teste_norte 0
+vale-133-norte-nordeste -80,23,1 -51,19,38 0.3125 hud espera=6 cmd=/norte 2|/teste_norte 45
+vale-134-norte-meia-volta -76,25,5 -86,17,-6 0.3125 hud espera=6 cmd=/teste_norte 225
+vale-135-norte-tarde-erro -80,23,1 -80,22,-60 0.7083 hud espera=6 cmd=/norte 3|/teste_norte 180
+vale-136-norte-tarde -80,26,-6 -80,18,6 0.7083 hud espera=6 cmd=/teste_norte 0
+vale-137-norte-meio-dia -80,23,1 -80,55,25 0.7396 hud espera=8 cmd=/norte 4|/teste_norte 180
+vale-138-norte-pergunta -80,23,1 60,30,20 0.5 hud espera=6 cmd=/norte fim
+vale-139-norte-resposta -80,23,1 60,30,20 0.5 hud espera=6 cmd=/teste_norte_resposta a
+vale-140-norte-aula -80,23,1 60,30,20 0.5 hud espera=6 cmd=/aula
+vale-141-norte-restaurar -80,60,1 -80,17,1.2 0.5 hud espera=10 cmd=/restaurar

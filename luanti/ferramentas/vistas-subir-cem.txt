@@ -1,0 +1,23 @@
+﻿# L7 Subir sobre o vale (rua x=-51.5; capela em -43,58)
+vale-150-subir-rua -51.5,19.6,44 -43,20,58 0.45 hud espera=40 cmd=/serie 6|/subir 1
+vale-151-subir-rua-capela -51.5,19.6,44 -43,20,58 0.45 hud espera=6 cmd=/teste_subir capela
+vale-152-subir-30m -51.5,48.6,28 -43,18,58 0.45 hud espera=10 cmd=/subir 2|/teste_subir capela
+vale-153-subir-120m-erro -60.5,138.6,50 -60.5,17,50.01 0.45 hud espera=12 cmd=/subir 3|/teste_subir casa
+vale-154-subir-120m -60.5,138.6,50 -60.5,17,50.01 0.45 hud espera=6 cmd=/teste_subir capela
+vale-155-subir-mapa -60.5,138.6,50 0,17,16 0.45 hud mapa espera=8 cmd=/subir 4
+vale-156-subir-ponte 4,21.6,16 -6,13,18 0.45 hud mapa espera=10 cmd=/teste_subir ponte
+vale-157-subir-pergunta 4,21.6,16 -6,13,18 0.45 hud espera=6 cmd=/subir fim
+vale-158-subir-resposta 4,21.6,16 -6,13,18 0.45 hud espera=6 cmd=/teste_subir_resposta a
+vale-159-subir-aula 4,21.6,16 -6,13,18 0.45 hud espera=6 cmd=/aula
+vale-160-subir-restaurar -51.5,19.6,44 -43,20,58 0.45 hud espera=10 cmd=/restaurar
+# L8 Cem metros a pé (ponte -> porta da capela)
+vale-161-cem-palpite -2,16.1,15 -50,19,40 0.45 hud espera=10 cmd=/cem 1
+vale-162-cem-contador -2,16.1,15 -50,19,40 0.45 hud espera=6 cmd=/teste_cem_palpite 2
+vale-163-cem-chegou -43,19.6,63 1,18,16 0.45 hud espera=8 cmd=/teste_cem_andar estrada
+vale-164-cem-fio -30,19.6,66 -22,31,40 0.45 hud espera=10 cmd=/cem 2
+vale-165-cem-fio-alto -20,75,0 -22,17,42 0.45 espera=10
+vale-166-cem-pergunta -42,19.6,62 1,38,16 0.45 hud espera=6 cmd=/cem fim
+vale-167-cem-resposta -42,19.6,62 1,38,16 0.45 hud espera=6 cmd=/teste_cem_resposta a
+vale-168-cem-pergunta-em -42,19.6,62 1,38,16 0.45 hud espera=6 cmd=/serie em|/cem fim
+vale-169-cem-aula -42,19.6,62 1,38,16 0.45 hud espera=6 cmd=/serie 6|/aula
+vale-170-cem-restaurar -20,75,0 -22,17,42 0.45 espera=12 cmd=/restaurar

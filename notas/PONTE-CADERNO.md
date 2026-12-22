@@ -24,7 +24,8 @@ Regra: a ficha muda no mesmo commit em que mudar uma pergunta, um termo, um núm
 - **Versão e última mudança:** 22/12/2026. A hora também se digita. A câmera gira na etapa dos braços. O aluno troca o mês e vê
   onde o Sol nasce antes de responder. A Terra vista do espaço mostra o motivo. O pé da janela se retrai.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `sol/index.html?etapa=sol`; EM,
-  `sol/index.html?etapa=sol-m`. Link público: não tem. O código está no branch `luanti-atividades-design`, ainda fora do GitHub.
+  `sol/index.html?etapa=sol-m`. Link público: não tem. O código está na `main`, mas ainda não
+  foi para o site.
 - **Duração:** a definir, nas duas séries. Falta medir com um aluno.
 
 ### O que a aula precisa ensinar antes

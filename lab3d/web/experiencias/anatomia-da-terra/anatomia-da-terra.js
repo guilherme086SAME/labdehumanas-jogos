@@ -1,9 +1,18 @@
 // Anatomia da Terra: o aluno abre a Terra, desce com a sonda e encontra a camada líquida.
 import * as THREE from 'three';
 import { criarPalco, carregarModelo, CELULAR } from '../../componentes/visualizador.js';
+import { painelMovel } from '../../componentes/painel.js';
+import { carrossel } from '../../componentes/carrossel.js';
+import { termos } from '../../componentes/termos.js';
 import { CAMADAS, RAIO_KM, KOLA_KM, dadosEm, tabelaTemperatura } from './camadas.js';
 
 const etapaURL = new URLSearchParams(location.search).get('etapa') || 'anatomia';
+const params = new URLSearchParams(location.search);
+if (params.has('cena')) {   // erros visíveis para a ferramenta de quadros
+  window.__erros = '';
+  addEventListener('error', (e) => { window.__erros += e.message + ' | '; });
+  addEventListener('unhandledrejection', (e) => { window.__erros += String(e.reason) + ' | '; });
+}
 const EM = etapaURL.endsWith('-m');
 document.body.classList.toggle('cel', CELULAR);
 document.body.classList.toggle('em', EM);
@@ -223,7 +232,7 @@ palco.aoQuadro.push((dt) => {
 function abrir(sim) {
   alvoAbertura = sim ? ABERTA : 0;
   $('bt-abrir').textContent = sim ? 'Fechar a Terra' : 'Abrir a Terra';
-  if (sim && estado.passo === 0) setTimeout(() => concluir(), 700);
+  if (sim) setTimeout(() => cumprir('abriu'), 700);
 }
 
 const raio = new THREE.Raycaster();
@@ -330,17 +339,6 @@ function sondar(h) {
 }
 
 // ---------- missão ----------
-const PASSOS = EM ? [
-  { t: 'Abra a Terra', i: 'Arraste o pedaço que brilha para fora (ou toque em "Abrir a Terra").' },
-  { t: 'Desça com a sonda', i: 'Toque no corte em duas camadas diferentes e compare temperatura, pressão e densidade.' },
-  { t: 'O que as ondas S não atravessam', i: 'As ondas sísmicas S não passam por líquidos. Toque na camada que as barra.' },
-  { t: 'A espessura da crosta', i: 'Toque em "Ver a crosta em escala real".' },
-] : [
-  { t: 'Abra a Terra', i: 'Arraste para fora o pedaço que brilha.' },
-  { t: 'Desça com a sonda', i: 'Toque no corte em duas camadas diferentes.' },
-  { t: 'Onde a Terra é líquida?', i: 'Só uma camada é líquida. Toque nela.' },
-  { t: 'A crosta de verdade', i: 'Toque em "Ver a crosta em escala real".' },
-];
 const ERROS = EM ? {
   crosta: 'A crosta é sólida e rígida: faz parte da litosfera.',
   manto_superior: 'A astenosfera tem fusão parcial pequena, mas as ondas S a atravessam: o manto é sólido.',
@@ -353,59 +351,128 @@ const ERROS = EM ? {
   nucleo_interno: 'É o lugar mais quente, mas é sólido: a pressão não deixa o ferro derreter.',
 };
 const estado = { passo: 0, sondadas: new Set() };
+const feitas = new Map();   // ações que a etapa espera: nome → quem avisar
+const esperar = (nome) => new Promise((fim) => feitas.set(nome, fim));
+function cumprir(nome) { const f = feitas.get(nome); feitas.delete(nome); f?.(); }
 
 function retorno(txt, tipo = '') {
   const el = $('retorno');
   el.textContent = txt;
   el.className = 'retorno ' + tipo;
 }
-function mostrarPasso() {
-  const p = PASSOS[estado.passo];
-  $('passo-n').textContent = `${estado.passo + 1} de ${PASSOS.length}`;
-  $('passo-t').textContent = p.t;
-  $('passo-i').textContent = p.i;
-  $('barra').style.width = `${(estado.passo / PASSOS.length) * 100}%`;
-  $('bt-proxima').hidden = true;
+let certas = 0, total = 0;
+const erros = [];
+const marcar = termos({
+  crosta: { nome: 'Crosta', cor: '#e0b48a', formas: ['crosta'], texto: 'A camada de fora, de rocha fria e dura. É onde vivemos. Tem de 5 a 70 km.' },
+  manto: { nome: 'Manto', cor: '#ff9b6a', formas: ['manto'], texto: 'A camada mais grossa. É de rocha sólida e muito quente, que se move bem devagar.' },
+  nucleo: { nome: 'Núcleo', cor: '#ffe08a', formas: ['núcleo'], texto: 'O centro da Terra, de ferro e níquel. A parte externa é líquida, e a interna é sólida.' },
+  ...(EM ? { ondas: { nome: 'Ondas S', cor: '#9fd3ff', formas: ['ondas S'], texto: 'Ondas de terremoto que só atravessam material sólido. Num líquido, elas param.' } } : {}),
+});
+const perguntar = carrossel($('opcoes'), {
+  marcar,
+  aoResponder: (certa, { primeira, erro }) => {
+    if (primeira) total++;
+    if (certa && primeira) { certas++; avisaPai({ evento: 'acerto', passo: estado.passo + 1 }); }
+    if (!certa && erro && !erros.includes(erro)) erros.push(erro);
+  },
+});
+const TOTAL = 4;
+function mostrarPasso(n, titulo, texto) {
+  estado.passo = n;
+  $('passo-n').textContent = `${n + 1} de ${TOTAL}`;
+  $('passo-t').textContent = titulo;
+  $('passo-i').innerHTML = marcar(texto);
+  $('barra').style.width = `${(n / TOTAL) * 100}%`;
   $('bt-abrir').hidden = false;
-  $('bt-escala').hidden = estado.passo < 3;
-  $('ctl-nomes').hidden = estado.passo < 1;
+  $('bt-escala').hidden = n < 3;
+  $('ctl-nomes').hidden = n < 1;
   retorno('');
 }
-function concluir(msg) {
-  if (msg) retorno(msg, 'certo');
-  avisaPai({ evento: 'acerto', passo: estado.passo + 1 });
-  if (estado.passo === PASSOS.length - 1) {
-    $('barra').style.width = '100%';
-    avisaPai({ evento: 'fim', certas: PASSOS.length, total: PASSOS.length });
-    $('passo-n').textContent = 'Fim';
-    return;
-  }
-  $('bt-proxima').hidden = false;
+const RELER = 'Se precisar, toque de novo no corte e leia os números.';
+const pressaoNucleo = { t: 'O núcleo interno é o mais quente. Por que ele é sólido?', nota: 'Toque no centro e veja a pressão.', opcoes: [
+  { t: 'A pressão não deixa o ferro derreter', certa: true, explica: 'Isso. Todo o peso da Terra aperta o ferro ali.' },
+  { t: 'Ele já esfriou', erro: 'nucleo-frio', explica: 'Não. Toque no centro: a temperatura é a maior de todas.' },
+  { t: 'Ele é feito de rocha', erro: 'nucleo-rocha', explica: 'Não. Ele é de ferro e níquel. Toque no centro e leia do que ele é feito.' }] };
+
+async function missao() {
+  mostrarPasso(0, 'A Terra por dentro', 'Você vai abrir a Terra e ver as camadas.');
+  $('bt-abrir').classList.add('chama');
+  await perguntar([
+    { t: 'Abra a Terra.', nota: 'Arraste para fora o pedaço que brilha, ou toque em "Abrir a Terra".', aguarda: () => esperar('abriu').then(() => $('bt-abrir').classList.remove('chama')), feito: 'Pronto. Agora dá para ver as camadas.' },
+    { t: 'Em que camada nós pisamos?', nota: 'Leia os nomes no corte, de fora para dentro.', opcoes: [
+      { t: 'Crosta', certa: true, explica: 'Isso. A crosta é a camada de fora.' },
+      { t: 'Manto superior', erro: 'pisa-manto', explica: 'Não. O manto fica embaixo da crosta.' },
+      { t: 'Núcleo externo', erro: 'pisa-nucleo', explica: 'Não. O núcleo externo fica muito fundo, a 2.900 km.' }] },
+    { t: 'Que camada fica bem no centro?', opcoes: [
+      { t: 'Núcleo interno', certa: true, explica: 'Isso. O centro fica a 6.371 km de profundidade.' },
+      { t: 'Manto inferior', erro: 'centro-manto', explica: 'Não. O manto inferior fica em volta do núcleo.' },
+      { t: 'Núcleo externo', erro: 'centro-externo', explica: 'Quase. O núcleo externo fica em volta do núcleo interno.' }] },
+  ]);
+
+  mostrarPasso(1, 'Desça com a sonda', 'A sonda mede cada camada.');
+  await perguntar([
+    { t: 'Toque em duas camadas do corte.', nota: 'Leia os números que aparecem. Compare a temperatura e a pressão.', aguarda: () => esperar('sondou'), feito: 'Pronto. Você mediu duas camadas.' },
+    { t: 'O que acontece com a temperatura quando a sonda desce?', nota: RELER, opcoes: [
+      { t: 'Aumenta', certa: true, explica: 'Isso. Quanto mais fundo, mais quente.' },
+      { t: 'Diminui', erro: 'esfria-fundo', explica: 'Não. Toque perto da superfície e depois perto do centro. Compare.' },
+      { t: 'Fica igual', erro: 'temperatura-igual', explica: 'Não. Toque em duas camadas e compare os números.' }] },
+    { t: 'E com a pressão?', nota: RELER, opcoes: [
+      { t: 'Aumenta', certa: true, explica: 'Isso. Quanto mais fundo, mais material pesa em cima.' },
+      { t: 'Diminui', erro: 'pressao-diminui', explica: 'Não. No fundo há mais material pesando em cima.' },
+      { t: 'Fica igual', erro: 'pressao-igual', explica: 'Não. Toque em duas camadas e compare os números.' }] },
+    ...(EM ? [{ t: 'Por que o núcleo é mais denso que o manto?', nota: 'Toque nas duas camadas e leia do que cada uma é feita.', opcoes: [
+      { t: 'É feito de ferro e níquel', certa: true, explica: 'Isso. O metal é mais denso que a rocha do manto e se concentrou no centro.' },
+      { t: 'É mais quente', erro: 'densidade-calor', explica: 'Não. O calor sozinho deixaria o material menos denso.' },
+      { t: 'É mais antigo', erro: 'densidade-idade', explica: 'Não. A densidade depende do material e da pressão.' }] }] : []),
+  ]);
+
+  mostrarPasso(2, 'A camada líquida', 'Só uma camada da Terra é líquida.');
+  await perguntar([
+    { t: EM ? 'As ondas S não atravessam líquidos. Toque na camada que barra essas ondas.' : 'Toque na camada líquida.', nota: 'Toque nas camadas e leia o estado de cada uma: sólido ou líquido.', aguarda: () => esperar('liquida'),
+      feito: EM ? 'Isso. O núcleo externo é líquido: as ondas S param ali.' : 'Isso. O núcleo externo é de ferro e níquel derretidos.' },
+    { t: 'O manto é feito de quê?', nota: 'Toque no manto e leia.', opcoes: [
+      { t: 'Rocha sólida e muito quente', certa: true, explica: 'Isso. A rocha é apertada demais para derreter.' },
+      { t: 'Lava líquida', erro: 'manto-lava', explica: 'Não. Muita gente pensa isso. Toque no manto: o estado dele é sólido.' },
+      { t: 'Metal derretido', erro: 'manto-metal', explica: 'Não. O metal derretido está no núcleo externo.' }] },
+    pressaoNucleo,
+  ]);
+
+  mostrarPasso(3, 'A crosta de verdade', 'Até aqui, a crosta estava 10 vezes mais grossa, para aparecer.');
+  $('bt-escala').classList.add('chama');
+  await perguntar([
+    { t: 'Veja o tamanho real.', nota: 'Toque em "Ver a crosta em escala real".', aguarda: () => esperar('escala').then(() => $('bt-escala').classList.remove('chama')), feito: 'A crosta quase some. Se a Terra fosse um ovo, ela seria mais fina que a casca.' },
+    { t: `O furo mais fundo já feito tem ${fmt(KOLA_KM, 1)} km. Até onde ele chegou?`, nota: 'A crosta dos continentes tem cerca de 35 km.', opcoes: [
+      { t: 'Ainda está na crosta', certa: true, explica: `Isso. O furo de Kola, na Rússia, passou só de ${Math.round((KOLA_KM / 35) * 100)}% da crosta.` },
+      { t: 'Chegou ao manto', erro: 'furo-manto', explica: `Não. ${fmt(KOLA_KM, 1)} km é menos que 35 km.` },
+      { t: 'Chegou ao núcleo', erro: 'furo-nucleo', explica: 'Não. O núcleo começa a 2.900 km.' }], segue: EM ? undefined : 'Terminar ›' },
+    ...(EM ? [{ t: 'Ninguém foi até o núcleo. Como sabemos que ele existe?', nota: 'Lembre o que barrou as ondas S.', segue: 'Terminar ›', opcoes: [
+      { t: 'Pelas ondas dos terremotos', certa: true, explica: 'Isso. Elas mudam de velocidade e de caminho em cada camada.' },
+      { t: 'Por furos até o centro', erro: 'como-furos', explica: 'Não. O furo mais fundo nem saiu da crosta.' },
+      { t: 'Por fotos de satélite', erro: 'como-satelite', explica: 'Não. O satélite fotografa a superfície.' }] }] : []),
+  ]);
+
+  mostrarPasso(3, 'Você terminou', 'Agora explore: toque nas camadas e mude a escala da crosta.');
+  $('opcoes').replaceChildren();
+  $('barra').style.width = '100%';
+  $('frase').innerHTML = marcar(EM ? 'A Terra tem crosta, manto e núcleo. Só o núcleo externo é líquido, e sabemos disso pelas ondas sísmicas.' : 'A Terra tem crosta, manto e núcleo. Quanto mais fundo, mais quente. Só o núcleo externo é líquido.');
+  avisaPai({ evento: 'fim', certas, total, erros });
 }
-$('bt-proxima').addEventListener('click', () => { estado.passo++; mostrarPasso(); });
 
 function aoSondar(d) {
-  if (estado.passo === 1) {
-    estado.sondadas.add(d.camada.id);
-    if (estado.sondadas.size >= 2) concluir('Quanto mais fundo, mais quente, mais apertado e mais pesado.');
-    else retorno('Agora toque em outra camada.');
-  } else if (estado.passo === 2) {
-    if (d.camada.id === 'nucleo_externo') {
-      concluir(EM ? 'Isso. O núcleo externo é líquido: por isso há a zona de sombra das ondas S.' : 'Isso. É ferro e níquel derretidos. O movimento desse metal faz a bússola funcionar.');
-    } else retorno(ERROS[d.camada.id], 'errado');
-  }
+  estado.sondadas.add(d.camada.id);
+  if (feitas.has('sondou')) { if (estado.sondadas.size >= 2) cumprir('sondou'); else retorno('Agora toque em outra camada.', 'aviso'); }
+  else if (feitas.has('liquida')) {
+    if (d.camada.id === 'nucleo_externo') { retorno(''); cumprir('liquida'); } else retorno(ERROS[d.camada.id], 'errado');
+  } else retorno('');
+  if (!feitas.has('sondou') && estado.passo === 1) retorno('');
 }
 
 $('bt-abrir').addEventListener('click', () => abrir(alvoAbertura === 0));
 $('bt-escala').addEventListener('click', () => {
   mostrarEscala(escala === 'real' ? 'ampliada' : 'real');
-  if (estado.passo === 3 && escala === 'real') {
-    const fracao = Math.round((KOLA_KM / 35) * 100);
-    concluir(`A crosta quase some. Se a Terra fosse um ovo, ela seria mais fina que a casca. O furo mais fundo já feito (Kola, Rússia, 1989) chegou a ${fmt(KOLA_KM, 1)} km: ${fracao}% da crosta.`);
-  }
+  if (escala === 'real') cumprir('escala');
 });
-$('recolher').addEventListener('click', () => document.body.classList.toggle('recolhido'));
-controles.addEventListener('start', () => { if (CELULAR && estado.passo !== 1 && estado.passo !== 2) document.body.classList.add('recolhido'); });
+$('recolher').addEventListener('click', () => { const r = document.body.classList.toggle('recolhido'); $('recolher').textContent = r ? 'Abrir ▴' : 'Recolher ▾'; });
 addEventListener('resize', () => enquadrar(false));
 
 // régua de profundidade
@@ -417,6 +484,10 @@ CAMADAS.forEach((c) => {
   $('regua-faixas').appendChild(s);
 });
 
-mostrarPasso();
+painelMovel({
+  pc: '<b>Girar:</b> arraste. <b>Medir:</b> clique no corte. <b>Aproximar:</b> roda do mouse.',
+  celular: '<b>Girar:</b> arraste com um dedo. <b>Medir:</b> toque no corte. <b>Aproximar:</b> dois dedos.',
+});
+missao();
 window.pronto = true;
 window.lab = { abrir, mostrarEscala, estado, dadosEm, cam, controles, cena, terra, sondarProf: (p) => { const d = dadosEm(p); mostrarDados(d); aoSondar(d); } };

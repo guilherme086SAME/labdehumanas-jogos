@@ -1,0 +1,26 @@
+﻿[vale-80-alaga-chuva] /teste_como nao -> ok: Janela Como jogar desligada.
+[vale-80-alaga-chuva] /serie em -> ok: Textos de EM.
+[vale-81-alaga-como] /teste_como sim -> ok: Janela Como jogar ligada.
+[vale-81-alaga-como] /alagamento -> ok: Chuva forte na cidade de hoje; o rio enche entre os muros. Todos no centro antigo.
+[vale-81-alaga-como] /teste_alaga medir -> ok: borda leste em z=0: x=6074 (71 m do rio); 10 prédios na várzea; prédio da parada 1 z=34..39
+[vale-82-alaga-p1] /teste_fechar -> ok: Janelas fechadas.
+[vale-82-alaga-p1] /teste_como nao -> ok: Janela Como jogar desligada.
+[vale-82-alaga-p1] /alagamento 1 -> ok: Parada 1 de 4. A pé; use /alagamento levar (Levar todos) se faltar tempo.
+[vale-83-alaga-p1-clique] /teste_alaga clicar predio_plano -> ok: clique em predio_plano (mcl_core:glass): errado
+[vale-83-alaga-p1-clique] /teste_alaga clicar predio_varzea -> ok: clique em predio_varzea (mcl_core:glass): certo
+[vale-84-alaga-p2] /alagamento 2 -> ok: Parada 2 de 4. A pé; use /alagamento levar (Levar todos) se faltar tempo.
+[vale-85-alaga-p2-resposta] /teste_alaga responder c -> ok: parada 2, resposta c: errada
+[vale-85-alaga-p2-resposta] /teste_alaga responder a -> ok: parada 2, resposta a: certa
+[vale-86-alaga-p3] /alagamento 3 -> ok: Parada 3 de 4. A pé; use /alagamento levar (Levar todos) se faltar tempo.
+[vale-86-alaga-p3] /teste_alaga estaca agua -> ok: estaca (agua) em (6070,16,-3): agua
+[vale-86-alaga-p3] /teste_alaga estaca seco -> ok: estaca (seco) em (6081,27,-3): seco
+[vale-86-alaga-p3] /teste_alaga estaca borda -> ok: estaca (borda) em (6073,16,-3): borda, 72 m do rio
+[vale-87-alaga-p4] /alagamento 4 -> ok: Parada 4 de 4. A pé; use /alagamento levar (Levar todos) se faltar tempo.
+[vale-87-alaga-p4] /teste_alaga clicar rio -> ok: clique em rio (mclx_core:river_water_source): rio
+[vale-87-alaga-p4] /teste_alaga clicar asfalto -> ok: clique em asfalto (mcl_colorblocks:concrete_black): asfalto
+[vale-87-alaga-p4] /teste_alaga clicar encosta -> ok: clique em encosta (mcl_core:stone): encosta
+[vale-88-alaga-aula] /aula -> ok: 
+[vale-89-alaga-painel] /teste_fechar -> ok: Janelas fechadas.
+[vale-89-alaga-painel] /alagamento fim -> ok: Frase final do caderno na tela de todos.
+[vale-89-alaga-painel] /parar -> ok: A água baixou (50141 blocos).
+[vale-89-alaga-painel] /painel -> ok: (painel completo)

@@ -1,0 +1,10 @@
+vale-80-alaga-chuva 6102,40,12 5970,16,40 0.45 hud espera=70 cmd=/teste_como nao|/serie em
+vale-81-alaga-como 6102,40,12 5970,16,40 0.45 hud espera=25 cmd=/teste_como sim|/alagamento|/teste_alaga medir
+vale-82-alaga-p1 6022,22,47 6010,14,35 0.45 hud espera=30 cmd=/teste_fechar|/teste_como nao|/alagamento 1
+vale-83-alaga-p1-clique 6022,22,47 6010,14,35 0.45 hud espera=5 cmd=/teste_alaga clicar predio_plano|/teste_alaga clicar predio_varzea
+vale-84-alaga-p2 6070,75,-90 6000,10,20 0.45 hud espera=45 cmd=/alagamento 2
+vale-85-alaga-p2-resposta 6070,75,-90 6000,10,20 0.45 hud espera=5 cmd=/teste_alaga responder c|/teste_alaga responder a
+vale-86-alaga-p3 6084,30,4 6068,15,-4 0.45 hud espera=10 cmd=/alagamento 3|/teste_alaga estaca agua|/teste_alaga estaca seco|/teste_alaga estaca borda
+vale-87-alaga-p4 5982,26,-10 5900,30,-10 0.45 hud espera=6 cmd=/alagamento 4|/teste_alaga clicar rio|/teste_alaga clicar asfalto|/teste_alaga clicar encosta
+vale-88-alaga-aula 6102,40,12 5970,16,40 0.45 hud espera=4 cmd=/aula
+vale-89-alaga-painel 6102,40,12 5970,16,40 0.45 hud espera=30 cmd=/teste_fechar|/alagamento fim|/parar|/painel

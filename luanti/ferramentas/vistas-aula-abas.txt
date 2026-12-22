@@ -1,0 +1,6 @@
+﻿vale-171-aula-paisagem -51.5,19.6,44 -43,20,58 0.45 hud espera=40 cmd=/subir 1|/teste_aula_aba 1
+vale-172-aula-espaco -51.5,19.6,44 -43,20,58 0.45 hud espera=6 cmd=/teste_aula_aba 2
+vale-173-aula-cartografia -51.5,19.6,44 -43,20,58 0.45 hud espera=6 cmd=/aula
+vale-174-aula-em -51.5,19.6,44 -43,20,58 0.45 hud espera=6 cmd=/teste_aula_aba 4
+vale-175-aluno-temas -51.5,19.6,44 -43,20,58 0.45 hud espera=6 cmd=/teste_fechar|/teste_atividades feitas 1,10,20,50,60|/teste_atividades
+vale-176-aula-restaurar -51.5,19.6,44 -43,20,58 0.45 hud espera=8 cmd=/teste_fechar|/restaurar

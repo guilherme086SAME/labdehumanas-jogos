@@ -19,7 +19,7 @@
   #painel { position: absolute; right: calc(16px + env(safe-area-inset-right)); top: 16px; width: 380px; max-height: calc(100% - 32px); overflow: auto;
     background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 14px 16px 16px; box-sizing: border-box; }
   .cab { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--suave); }
-  #recolher { background: none; border: 0; color: var(--ciano); font: inherit; cursor: pointer; padding: 6px 0 6px 10px; min-height: 32px; }
+  #recolher { background: none; border: 0; color: var(--ciano); font: inherit; cursor: pointer; padding: 6px 0 6px 10px; min-height: 44px; }
   .trilho { height: 5px; background: #1c2536; border-radius: 3px; margin: 8px 0 12px; overflow: hidden; }
   #barra { height: 100%; width: 0; background: var(--ciano); transition: width .4s; }
   #passo-t { margin: 0 0 4px; font-size: 19px; }
@@ -30,7 +30,10 @@
   .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
   button.bt { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto); font: 600 15px system-ui, sans-serif; cursor: pointer; }
   button.bt.prim { background: #2c7da0; border-color: #49a3c8; color: #fff; }
-  #bt-proxima { animation: pulsa 1.2s infinite; }
+  button.bt.chama { animation: pulsa 1.2s infinite; }
+  [hidden] { display: none !important; }
+  .frase { font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--amarelo); margin: 6px 0 10px; }
+  .frase:empty { display: none; }
   @keyframes pulsa { 50% { box-shadow: 0 0 0 6px rgba(127, 224, 255, .25); } }
   label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--suave); min-height: 44px; }
 
@@ -71,9 +74,10 @@
     <div class="trilho"><div id="barra"></div></div>
     <h2 id="passo-t"></h2>
     <p id="passo-i"></p>
+    <p id="frase" class="frase"></p>
+    <div class="botoes" id="opcoes"></div>
     <p id="retorno" class="retorno"></p>
     <div class="botoes">
-      <button class="bt prim" id="bt-proxima" type="button" hidden>Próxima etapa</button>
       <button class="bt" id="bt-abrir" type="button" hidden>Abrir a Terra</button>
       <button class="bt" id="bt-escala" type="button" hidden>Ver a crosta em escala real</button>
       <label class="chk" id="ctl-nomes" hidden><input type="checkbox" id="nomes" checked> Nomes das camadas</label>

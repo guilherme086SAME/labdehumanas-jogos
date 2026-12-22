@@ -1,0 +1,20 @@
+[vale-35-lista-1890] /teste_lista -> ok: 1890 Trilha: (948,17,16) | 1925 Estrada de terra: (1952,17,15) | 1925 Ponte de madeira: (1995,15,14) | 1925 Capela: (1958,18,51) | 1925 Primeiras casas: (1943,18,21) | 1925 Roça: (2034,15,0) | 1925 Mata derrubada: (2022,37,-230) | 1925 Pasto: (2080,27,-6) | 1975 Estrada asfaltada: (2948,17,15) | 1975 Casas novas e biblioteca: (2945,18,6) | 1975 Horta: (2954,18,6) | 1975 Lavoura: (3021,37,-230) | 1975 Pinheiral: (2894,43,84) | 1975 Criação de animais: (2910,20,-46) | 1975 Postes de luz: (2951,21,19) | 1975 Deslizamento: (2876,62,-26) | hoje capela: (3951,21,55) | hoje ponte_velha: (3995,15,14) | hoje estrada_asfalto: (3948,17,15) | hoje rua: (3948,17,6) | hoje pasto: (4078,24,-6)
+[vale-35-lista-1890] /epoca 1 -> ok: Época 1 (1890): todos no mirante, com a luneta.
+[vale-35-lista-1890] /teste_luneta 1070,?,16 -> ok: (1070,15,16) -> trilha, 1, certo
+[vale-36-lista-1925] /epoca 2 -> ok: Época 2 (1925): todos no mirante, com a luneta.
+[vale-36-lista-1925] /teste_luneta 2001,?,16 -> ok: (2001,13,16) -> ponte_velha, 2, certo
+[vale-36-lista-1925] /teste_luneta 1957,?,58 -> ok: (1957,23,58) -> capela, 2, certo
+[vale-36-lista-1925] /teste_dicas -> ok: Dicas abertas.
+[vale-37-lista-1975] /epoca 3 -> ok: Época 3 (1975): todos no mirante, com a luneta.
+[vale-37-lista-1975] /teste_luneta 2957,?,58 -> ok: (2957,23,58) -> capela, 2, outro
+[vale-37-lista-1975] /teste_luneta 2951,21,19 -> ok: (2951,21,19) -> poste, 3, certo
+[vale-37-lista-1975] /teste_luneta 2894,?,84 -> ok: (2894,43,84) -> pinheiral, 3, certo
+[vale-38-lista-hoje] /epoca 4 -> ok: Época 4 (hoje): todos no mirante, com a luneta.
+[vale-38-lista-hoje] /teste_luneta 4060,?,30 -> ok: (4060,29,30) -> predio, 4, outro
+[vale-38-lista-hoje] /teste_luneta 3957,?,58 -> ok: (3957,23,58) -> capela, 2, certo
+[vale-38-lista-hoje] /teste_luneta 4001,?,16 -> ok: (4001,13,16) -> ponte_velha, 2, certo
+[vale-38-lista-hoje] /teste_dicas -> ok: Dicas abertas.
+[vale-39-voo] /voo nao -> ok: Voo dos alunos proibido.
+[vale-39-voo] /voo sim -> ok: Voo dos alunos liberado.
+[vale-39-voo] /voo -> ok: O voo dos alunos está liberado. Use /voo sim ou /voo nao.
+[vale-39-voo] /painel -> ok: Etapa aberta: linha do tempo, época 4   Série: 6º ano | BANDEIRAS (certas / erradas) |   nenhuma ainda |   alunos que já fincaram: 0; passaram pelos 11 marcos: 0 | O QUE PREDOMINA (naturais / culturais / misturados) |   nenhuma pergunta feita | ROTEIRO DO MIRANTE (no plano / fora; no plano: naturais / culturais) |   nenhuma parada feita | LINHA DO TEMPO (achou algo desta época / outro) |   1890: 1 / 0, alunos com a lista completa 1 |   1925: 2 / 0, alunos com a lista completa 0 |   1975: 2 / 1, alunos com a lista completa 0 |   hoje: cliques em marcas de 1925 2, outros cliques 1, alunos que acharam duas 1 | CHEIA |   ainda não houve cheia | Nenhum nome de aluno é guardado.

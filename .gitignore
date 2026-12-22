@@ -5,3 +5,7 @@ Thumbs.db
 _pacote-lab/
 _pacotes/
 projetos/maquete-teste/assets/
+__pycache__/
+
+# textos de aula com gabarito: só no computador do professor (o repositório é público)
+notas/caderno/

@@ -1,0 +1,6 @@
+# Linha do tempo (P-6.2-L2): as quatro épocas vistas do mirante, com a luneta
+vale-30-epoca1 1102,40,12 970,16,40 0.37 hud espera=40 cmd=/epoca 1|/teste_luneta 1070,?,16|/teste_luneta 1001,?,40
+vale-31-epoca2 2102,40,12 1970,16,40 0.37 hud espera=20 cmd=/epoca 2|/teste_luneta 2001,?,16|/teste_luneta 1957,?,58
+vale-32-epoca3 3102,40,12 2970,16,40 0.37 hud espera=20 cmd=/epoca 3|/teste_luneta 2957,?,58|/teste_luneta 2895,?,-10
+vale-33-epoca4 4102,40,12 3970,16,40 0.37 hud espera=20 cmd=/epoca 4|/teste_luneta 4060,?,30|/teste_luneta 3957,?,58|/teste_luneta 4001,?,16
+vale-34-fim 4102,40,12 3970,16,40 0.37 hud espera=10 cmd=/epoca fim|/teste_tempo v|/painel

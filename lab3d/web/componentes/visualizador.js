@@ -57,10 +57,11 @@ export function criarPalco(container, { fundo = 0x1d2430, camera = [12, 9, 14], 
     misturadores.forEach((m) => m.update(dt));
     aoQuadro.forEach((f) => f(dt));
     controles.update();
-    renderer.render(cena, cam);
+    renderer.render(palco.outraCena || cena, cam);   // outraCena: mostra outra cena com a mesma câmera
   });
 
-  return { renderer, cena, cam, controles, sol, misturadores, aoQuadro };
+  const palco = { renderer, cena, cam, controles, sol, misturadores, aoQuadro, outraCena: null };
+  return palco;
 }
 
 const carregador = new GLTFLoader();
