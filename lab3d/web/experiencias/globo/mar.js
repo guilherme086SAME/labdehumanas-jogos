@@ -19,7 +19,7 @@ const RUIDO = `float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p
 
 export function criarMar({ modelo, celular }) {
   const cena = new THREE.Scene();
-  const U = { uT: { value: 0 }, uSol: { value: V(0.55, 0.5, -0.67).normalize() }, uO: { value: ONDAS.map((o) => new THREE.Vector4(o.x, o.z, o.k, o.a)) }, uW: { value: ONDAS.map((o) => o.w) } };
+  const U = { uT: { value: 0 }, uLonge: { value: 3600 }, uSol: { value: V(0.55, 0.5, -0.67).normalize() }, uO: { value: ONDAS.map((o) => new THREE.Vector4(o.x, o.z, o.k, o.a)) }, uW: { value: ONDAS.map((o) => o.w) } };
   const luz = new THREE.DirectionalLight(0xfff1d8, 3.2); luz.position.copy(U.uSol.value).multiplyScalar(100);
   cena.add(luz, new THREE.HemisphereLight(0xcfe6ff, 0x2a5a78, 1.7));
 
@@ -45,23 +45,24 @@ export function criarMar({ modelo, celular }) {
     vertexShader: `uniform float uT; uniform vec4 uO[4]; uniform float uW[4]; varying vec3 vP; varying float vA;
       void main(){ vec3 p = position; float perto = 1.0 - smoothstep(120.0, 700.0, length(p.xz)), h = 0.0;
         for (int i = 0; i < 4; i++) h += uO[i].w * sin(dot(uO[i].xy, position.xz) * uO[i].z - uT * uW[i]);
-        p.y = h * perto; vA = h; vP = p; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
-    fragmentShader: `uniform float uT; uniform vec4 uO[4]; uniform float uW[4]; uniform vec3 uSol; varying vec3 vP; varying float vA; ${CEU} ${RUIDO}
+        p.y = h * perto; vA = h * perto; vP = p; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
+    fragmentShader: `uniform float uT; uniform vec4 uO[4]; uniform float uW[4]; uniform vec3 uSol; uniform float uLonge; varying vec3 vP; varying float vA; ${CEU} ${RUIDO}
       void main(){ vec3 paraOlho = cameraPosition - vP; float dist = length(paraOlho); vec3 v = paraOlho / dist; vec2 s = vec2(0.0);
         for (int i = 0; i < 4; i++) s += uO[i].xy * uO[i].z * uO[i].w * cos(dot(uO[i].xy, vP.xz) * uO[i].z - uT * uW[i]);
+        s *= 1.0 - 0.92 * smoothstep(500.0, 1900.0, dist);
         float f = 1.0 / (1.0 + dist * 0.006); vec2 e = vec2(0.25, 0.0);
         vec2 a = vP.xz * 0.16 + uT * vec2(0.28, -0.16), b = vP.xz * vec2(0.55, 0.62) - uT * vec2(0.5, -0.36), c = vP.xz * 1.9 + uT * vec2(-0.9, 1.1);
-        s += vec2(n2(a + e) - n2(a - e), n2(a + e.yx) - n2(a - e.yx)) * 0.55 * mix(0.45, 1.0, f);
+        s += vec2(n2(a + e) - n2(a - e), n2(a + e.yx) - n2(a - e.yx)) * 0.55 * mix(0.45, 1.0, f) * (1.0 - 0.8 * smoothstep(600.0, 2200.0, dist));
         s += vec2(n2(b + e) - n2(b - e), n2(b + e.yx) - n2(b - e.yx)) * 0.5 * f;
         s += vec2(n2(c + e) - n2(c - e), n2(c + e.yx) - n2(c - e.yx)) * 0.32 * f * f;
         vec3 n = normalize(vec3(-s.x, 1.0, -s.y)), r = reflect(-v, n); r.y = abs(r.y);
         float fr = 0.02 + 0.98 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
-        vec3 fundo = mix(vec3(0.004, 0.055, 0.12), vec3(0.01, 0.20, 0.27), smoothstep(-0.9, 1.7, vA) * 0.75 + 0.1 * n2(vP.xz * 0.02));
+        vec3 fundo = mix(vec3(0.004, 0.055, 0.12), vec3(0.01, 0.20, 0.27), smoothstep(-0.9, 1.7, vA * (1.0 - smoothstep(500.0, 1500.0, dist))) * 0.75 + 0.1 * n2(vP.xz * 0.02));
         vec3 cor = mix(fundo, ceu(r), clamp(fr, 0.0, 0.85));
         float esp = pow(max(dot(n, normalize(v + uSol)), 0.0), 340.0); cor += vec3(1.0, 0.9, 0.7) * esp * 2.4;
         float es = smoothstep(0.75, 1.45, vA + 0.6 * (fbm(vP.xz * 0.35 + uT * 0.12) - 0.5)) * smoothstep(0.46, 0.66, fbm(vP.xz * 1.7 - uT * 0.25)) * f;
         cor = mix(cor, vec3(0.86, 0.93, 0.95), es * 0.8);
-        cor = mix(cor, ceu(vec3(-v.x, 0.0, -v.z)), 1.0 - exp(-pow(dist / 3600.0, 1.6)));
+        cor = mix(cor, ceu(vec3(-v.x, 0.0, -v.z)), 1.0 - exp(-pow(dist / uLonge, 1.6)));
         gl_FragColor = vec4(cor, 1.0);
         #include <colorspace_fragment>
       }` }));
@@ -90,6 +91,10 @@ export function criarMar({ modelo, celular }) {
       }` }));
   fumaca.frustumCulled = false; cena.add(fumaca);
 
+  // quadrado de busca: quatro barras amarelas boiando em volta do barco
+  const busca = new THREE.Group(), barra = new THREE.MeshBasicMaterial({ color: 0xffd23f, toneMapped: false }); busca.visible = false; cena.add(busca);
+  for (let i = 0; i < 4; i++) busca.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), barra));
+
   let t = 0, voo = 0, comBarco = false;
   const frente = V(1, 0, 0), cima = V(0, 1, 0), lado = V(0, 0, 0), m = new THREE.Matrix4();
   // chega do oeste em linha reta, descendo, e depois dá voltas em torno do ponto marcado
@@ -108,7 +113,11 @@ export function criarMar({ modelo, celular }) {
   const olho = V(0, 0, 0), mira = V(0, 0, 0);
   return {
     cena, aviao, U,
-    preparar(temBarco) { voo = 0; comBarco = temBarco; casco.visible = fumaca.visible = temBarco; fumaca.material.uniforms.uAcesa.value = 1; pousar(0); },
+    cercar(lado) {   // em metros; 0 tira o quadrado
+      busca.visible = lado > 0; U.uLonge.value = lado > 100 ? 11000 : 3600; const g = Math.max(0.45, lado * 0.007);
+      busca.children.forEach((b, i) => { const s = i < 2 ? -1 : 1; if (i % 2) { b.position.set(s * lado / 2, 1.6, 0); b.scale.set(g, g, lado + g); } else { b.position.set(0, 1.6, s * lado / 2); b.scale.set(lado + g, g, g); } });
+    },
+    preparar(temBarco, jaChegou = false) { voo = jaChegou ? 12 : 0; busca.visible = false; U.uLonge.value = 3600; comBarco = temBarco; casco.visible = fumaca.visible = temBarco; fumaca.material.uniforms.uAcesa.value = 1; pousar(0); },
     // câmera da chegada: atrás do avião e, no fim, parada perto do barco. Devolve true quando a chegada acabou
     chegada(cam, alvo, estreita) {
       const k = smoothstep(voo, 3.0, 8.4), fim = comBarco ? (estreita ? V(34, 13, 44) : V(30, 10, 34)) : V(60, 22, 90);

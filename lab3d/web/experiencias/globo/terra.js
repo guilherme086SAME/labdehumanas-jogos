@@ -25,7 +25,7 @@ export async function criarGlobo({ tl, modelo }) {
         vec3 c = texture2D(uMapa, vU).rgb; float mar = texture2D(uNuvens, vU).g;
         c = mix(c * 1.35, c * 1.25 + vec3(0.0, 0.012, 0.03), mar);
         c *= mix(0.42, 1.12, smoothstep(-0.25, 0.75, d)) * (1.0 - 0.42 * texture2D(uNuvens, vU + vec2(0.0015, 0.0015) - vec2(uT * 0.00006, 0.0)).r);
-        float b = pow(max(dot(n, normalize(v + uSol)), 0.0), 220.0); c += vec3(1.0, 0.88, 0.66) * b * mar * (1.0 - texture2D(uNuvens, vU).r) * 0.4;
+        float b = pow(max(dot(n, normalize(v + uSol)), 0.0), 500.0) * smoothstep(150.0, 260.0, length(cameraPosition)); c += vec3(1.0, 0.88, 0.66) * b * mar * (1.0 - texture2D(uNuvens, vU).r) * 0.4;
         float f = pow(1.0 - max(dot(n, v), 0.0), 3.0); c = mix(c, vec3(0.35, 0.62, 1.0), f * 0.55);
         gl_FragColor = vec4(c, 1.0);
         #include <colorspace_fragment>
@@ -65,16 +65,19 @@ export async function criarGlobo({ tl, modelo }) {
   // o anel do aluno é um círculo de raio 1, encolhido conforme a latitude; a espessura não muda porque o tubo é refeito
   const matAluno = tinta(CORES.aluno);
   const linhaLat = new THREE.Mesh(new THREE.BufferGeometry(), matAluno), linhaLon = new THREE.Mesh(new THREE.BufferGeometry(), matAluno);
-  const conta = new THREE.Mesh(new THREE.BufferGeometry(), tinta(0xffffff));   // contagem de graus, a partir da linha de referência
-  const tracos = new THREE.InstancedMesh(new THREE.SphereGeometry(1.15, 12, 8), tinta(0xffffff), 20); tracos.frustumCulled = false; tracos.count = 0;
+  // contagem de graus, a partir da linha de referência: uma para a latitude, outra para a longitude
+  const contas = Object.fromEntries(['lat', 'lon'].map((l) => {
+    const tubo = new THREE.Mesh(new THREE.BufferGeometry(), tinta(0xffffff)), bolas = new THREE.InstancedMesh(new THREE.SphereGeometry(1.15, 12, 8), tinta(0xffffff), 20), g = new THREE.Group();
+    bolas.frustumCulled = false; bolas.count = 0; g.add(tubo, bolas); cena.add(g); return [l, { g, tubo, bolas }];
+  }));
   const pegaLat = new THREE.Mesh(new THREE.SphereGeometry(3, 24, 16), matAluno), pegaLon = pegaLat.clone();
   const cruz = new THREE.Mesh(new THREE.SphereGeometry(2.6, 24, 16), tinta(0xffffff));
-  cena.add(equador, greenwich, linhaLat, linhaLon, conta, tracos, pegaLat, pegaLon, cruz);
+  cena.add(equador, greenwich, linhaLat, linhaLon, pegaLat, pegaLon, cruz);
   linhaLon.visible = pegaLon.visible = cruz.visible = false;
 
   const m = new THREE.Matrix4(); let feito = '';
   const marca = { lat: 12, lon: 25 };
-  // conta: 'lat' ou 'lon'; ondeLat e ondeLon são os lugares das bolinhas de arrastar, de frente para a câmera
+  // qual: 'lat', 'lon', 'ambas' ou '' (sem contagem); ondeLat e ondeLon são os lugares das bolinhas de arrastar, de frente para a câmera
   function desenhar(qual, ondeLat, ondeLon) {
     const chave = [marca.lat, marca.lon, qual, Math.round(ondeLat), Math.round(ondeLon)].join();
     if (chave === feito) return; feito = chave;
@@ -83,12 +86,28 @@ export async function criarGlobo({ tl, modelo }) {
     if (linhaLon.userData.v !== marca.lon) { linhaLon.userData.v = marca.lon; troca(linhaLon, arco(meridiano(marca.lon, R * 1.014), 0.8)); }
     pegaLat.position.copy(naBola(marca.lat, ondeLat, R * 1.016)); pegaLon.position.copy(naBola(ondeLon, marca.lon, R * 1.016));
     cruz.position.copy(naBola(marca.lat, marca.lon, R * 1.016));
-    const v = qual === 'lat' ? marca.lat : marca.lon, s = Math.sign(v), n = Math.floor(Math.abs(v) / 10);
-    const lonConta = ondeLat + 9, pt = (g) => (qual === 'lat' ? naBola(g, lonConta, R * 1.015) : naBola(0, g, R * 1.02));
-    conta.visible = tracos.visible = v !== 0;
-    if (v) { troca(conta, arco(Array.from({ length: 25 }, (_, i) => pt(v * i / 24)), 0.45)); tracos.count = n; for (let i = 1; i <= n; i++) tracos.setMatrixAt(i - 1, m.setPosition(pt(s * i * 10))); tracos.instanceMatrix.needsUpdate = true; }
-    marca.rotulo = pt(v);
+    for (const l of ['lat', 'lon']) {
+      const v = marca[l], s = Math.sign(v), n = Math.floor(Math.abs(v) / 10), { tubo, bolas } = contas[l]; contas[l].vale = v !== 0 && (qual === l || qual === 'ambas');
+      if (!contas[l].vale) continue;
+      const pt = (g) => (l === 'lat' ? naBola(g, qual === 'ambas' ? marca.lon : ondeLat + 9, R * 1.018) : naBola(0, g, R * 1.02));
+      troca(tubo, arco(Array.from({ length: 25 }, (_, i) => pt(v * i / 24)), 0.45)); const e = qual === 'ambas' ? 1.7 : 1;
+      bolas.count = n; for (let i = 1; i <= n; i++) bolas.setMatrixAt(i - 1, m.makeScale(e, e, e).setPosition(pt(s * i * 10))); bolas.instanceMatrix.needsUpdate = true;
+    }
+    if (malha.visible) troca(largura, arco(Array.from({ length: 9 }, (_, i) => naBola(marca.lat, FINOS + 10 * i / 8, R * 1.02)), 1.1));
   }
+
+  // ---------- etapa 5: meridianos de 10 em 10 graus, a largura entre dois deles e o quadrado de 1 grau ----------
+  const FINOS = -40, malha = new THREE.Group(), fino = tinta(0xd3b8ff), largura = new THREE.Mesh(new THREE.BufferGeometry(), tinta(0xffffff));
+  for (let l = 0; l < 360; l += 10) malha.add(new THREE.Mesh(arco(meridiano(l, R * 1.006), l === 320 || l === 330 ? 0.55 : 0.22), fino));
+  malha.add(largura); malha.visible = false; cena.add(malha);
+  const quadrado = new THREE.Mesh(new THREE.BufferGeometry(), tinta(0xffd23f)); quadrado.visible = false; cena.add(quadrado);
+  function cercar(lat, lon) {   // 1 grau de lado, com o lugar no centro
+    const c = [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]], pts = [];
+    for (let i = 0; i < 4; i++) for (let k = 0; k < 8; k++) pts.push(naBola(lat + (c[i][0] + (c[i + 1][0] - c[i][0]) * k / 8) / 2, lon + (c[i][1] + (c[i + 1][1] - c[i][1]) * k / 8) / 2, R * 1.001));
+    pts.push(pts[0].clone()); quadrado.geometry.dispose(); quadrado.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0), 256, 0.1, 6);
+  }
+  const pontos = new THREE.Group(); cena.add(pontos);
+  const pinos = (l) => { pontos.clear(); for (const [la, lo] of l) { const o = new THREE.Mesh(new THREE.SphereGeometry(1.9, 20, 14), tinta(0x7ee2a0)); o.position.copy(naBola(la, lo, R * 1.016)); pontos.add(o); } };
 
   // ---------- por dentro: raios reais das camadas; o ângulo da latitude sai do centro da Terra ----------
   const RAIOS = { ni: 1221 / 6371, ne: 3480 / 6371 };
@@ -140,7 +159,7 @@ export async function criarGlobo({ tl, modelo }) {
 
   const dir = V(0, 0, 0);
   return {
-    cena, marca, desenhar, equador, greenwich, linhaLat, linhaLon, pegaLat, pegaLon, cruz, conta, tracos, ehMar, partir, voar, abrirEm,
+    cena, marca, desenhar, equador, greenwich, linhaLat, linhaLon, pegaLat, pegaLon, cruz, contas, malha, quadrado, cercar, pinos, pontos, ehMar, partir, voar, abrirEm,
     semAviao: () => { aviao.visible = rastro.visible = false; },
     fatia(g) { U.uAbre.value = g; dentro.visible = g > 0.5; faceB.rotation.y = rad(FATIA_DE + g); },
     pontoDentro: (lat, r) => desenho.localToWorld(plano(lat, r)),

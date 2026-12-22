@@ -16,6 +16,10 @@
   .rotulo.mar.aceso { background: #0d3a5c; color: #fff; font-size: 16px; font-style: normal; text-shadow: none; }
   .rotulo.equador { background: #ffd23f; color: #10151f; } .rotulo.greenwich { background: #4fd8ff; color: #10151f; }
   .rotulo.marca { background: #c4201a; color: #fff; font-size: 21px; font-weight: 800; padding: 3px 11px; }
+  .rotulo.pino { background: #12331f; color: #b9f5cc; border: 1px solid #7ee2a0; } .rotulo.pino.toca { pointer-events: auto; cursor: pointer; font-size: 16px; padding: 9px 14px; background: #7ee2a0; color: #10151f; }
+  .rotulo.largura { background: #fff; color: #10151f; font-size: 19px; font-weight: 800; }
+  .marca-caixa .linha button.letra[aria-pressed="true"] { background: #c4201a; border-color: #ff9b8a; color: #fff; }
+  #precisao button[aria-pressed="true"] { border-color: var(--amarelo); color: var(--amarelo); }
   .rotulo.angulo { background: #fff; color: #10151f; font-size: 24px; font-weight: 800; }
   .rotulo.eu { background: #10151f; color: #fff; } .rotulo.barco { background: #ff7a1a; color: #10151f; }
   #palco, #rotulos { transition: opacity .3s; } #palco.some, #rotulos.some { opacity: 0; }
@@ -100,14 +104,17 @@
     <h2 id="passo-t"></h2>
     <p id="passo-i"></p>
     <div class="marca-caixa">
+      <div id="numeros">
       <div class="linha"><span>Latitude</span><button type="button" data-anda="lat -1" aria-label="Um grau para o sul">S</button><b id="lat-txt" tabindex="0" role="button" title="Clique duas vezes para digitar"></b><input id="lat-dig" type="text" maxlength="12" autocomplete="off" aria-label="Digite a latitude" hidden><button type="button" data-anda="lat 1" aria-label="Um grau para o norte">N</button></div>
       <div class="linha" id="linha-lon" hidden><span>Longitude</span><button type="button" data-anda="lon -1" aria-label="Um grau para o oeste">O</button><b id="lon-txt" tabindex="0" role="button" title="Clique duas vezes para digitar"></b><input id="lon-dig" type="text" maxlength="12" autocomplete="off" aria-label="Digite a longitude" hidden><button type="button" data-anda="lon 1" aria-label="Um grau para o leste">L</button></div>
+      </div>
+      <div class="botoes" id="precisao" hidden><button class="bt" type="button" data-busca="grau" aria-pressed="false">1 grau</button><button class="bt" type="button" data-busca="minuto" aria-pressed="false">1 minuto</button><button class="bt" type="button" data-busca="segundo" aria-pressed="false">1 segundo</button></div>
       <div class="botoes"><button class="bt prim" id="seguir" type="button" hidden>Seguir a linha</button><button class="bt prim" id="enviar" type="button" hidden>Mandar o avião</button><button class="bt prim" id="dentro" type="button" hidden>Ver por dentro</button><button class="bt prim" id="voltar" type="button" hidden>Voltar ao globo</button><button class="bt" id="veloz" type="button" aria-pressed="false" aria-label="Velocidade da animação">Acelerar 1×</button></div>
       <p id="recado" class="retorno" role="status"></p>
     </div>
     <p id="frase" class="frase"></p>
     <div class="botoes" id="opcoes"></div>
-    <p class="fonte">O barco é inventado. O Brasil responde de verdade pelo resgate nessa parte do Atlântico, até 10° O (Marinha do Brasil, SALVAMAR). Avião e barco aparecem muito maiores do que são no globo.</p>
+    <p class="fonte">Os dois barcos são inventados. O Brasil responde de verdade pelo resgate nessa parte do Atlântico, até 10° O (Marinha do Brasil, SALVAMAR). Avião e barco aparecem muito maiores do que são no globo.</p>
     <p class="creditos">Terra: Blue Marble Next Generation, NASA. Nuvens de 21/03/2024: VIIRS/Suomi NPP, NASA GIBS. Raios do núcleo e do manto em escala.
       Barco: Watercraft Pack, Kenney (CC0). Avião feito para esta atividade com as medidas do C-295. Mar e avião: BigSoundBank, Joseph Sardin (CC0). Rádio: OpenGameArt (CC0).</p>
   </div>

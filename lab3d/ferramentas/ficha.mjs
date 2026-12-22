@@ -29,7 +29,7 @@ const LABS = {
   } },
   coordenadas: { arquivo: 'globo/etapas.js', async rodar(src, EM, G) {
     const f = new Function('document', 'carrossel', 'termos', src.replace(/^import .*$/gm, '').replace('export function etapas', 'return function etapas'))({ getElementById: G.$ }, () => G.cartoes, G.guardarTermos);
-    await f({ EM, tocar: nada, avisar: nada, ate: vazio, aviso: nada, falaLat: String, falaLon: String, BARCO: { lat: -20, lon: -30 }, cena: cena3d() });
+    await f({ EM, tocar: nada, avisar: nada, ate: vazio, aviso: nada, falaLat: String, falaLon: String, textoLat: String, textoLon: String, BARCO: { lat: -20, lon: -30 }, cena: cena3d() });
   } },
   chuva: { arquivo: 'chuva/chuva.js', async rodar(src, EM, G) {
     const corpo = trecho(src, 'const marcar = termos({', '\n});') + trecho(src, 'const FRACAO =', 'const CENTROS', false) + trecho(src, 'const pct =', '\n')

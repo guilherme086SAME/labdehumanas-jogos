@@ -15,7 +15,7 @@ Duração marcada como estimada vale até alguém medir com um aluno.
 | Anatomia da Terra | 3D | pronta |
 | Projete o globo | 3D | pronta |
 | Elementos da paisagem | 3D | pronta |
-| Chamado no mar | 3D | parcial: etapas 1 e 2 |
+| Chamado no mar | 3D | pronta |
 | Natural ou cultural | Luanti | pronta |
 | Os planos da paisagem | Luanti | pronta |
 | Linha do tempo do vale | Luanti | pronta |
@@ -1806,21 +1806,24 @@ Valem para as nove fichas abaixo:
 - **Chave e lab:** 6.7 / E8 · `coordenadas`
 - **Série e matéria do caderno:** 6º ano, Latitude, longitude e coordenadas geográficas; EM, Orientação e localização
 - **Ferramenta:** 3D no navegador
-- **Situação:** em construção. O professor aprovou o design e a programação das etapas 1 e 2 em 22/12/2026. As etapas 3, 4 e 5 (letras,
-  marcação sozinho e precisão no EM) esperam a avaliação dele. Não publicada.
-- **Versão e última mudança:** 22/12/2026. Primeira versão, com duas etapas.
+- **Situação:** em construção. Todas as etapas estão programadas, com autorização do professor em 22/12/2026: quatro no 6º ano e cinco no
+  EM. Falta ele testar e aprovar. Não publicada.
+- **Versão e última mudança:** 22/12/2026. Entraram as etapas 3 (as letras), 4 (sozinho) e 5 (precisão, só no EM).
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `globo/index.html?etapa=coordenadas`; EM,
   `globo/index.html?etapa=coordenadas-m`. Link público: não tem.
-- **Duração (estimada, ainda sem medir com um aluno):** cerca de 6 minutos nas duas séries, só com as etapas 1 e 2.
+- **Duração (estimada, ainda sem medir com um aluno):** 9 a 11 minutos no 6º ano; 14 a 17 minutos no EM.
 
 ### O que a aula precisa ensinar antes
 
 Palavras da tela, nas duas séries: Equador, Greenwich, norte, sul, leste, oeste, grau, oceanos Atlântico, Índico e Pacífico, polo norte e
 polo sul. Latitude e longitude aparecem depois que o aluno faz a marca. A letra do oeste é O.
 
-Só no EM: paralelo, hemisfério, ocidental e oriental, ângulo, plano do Equador.
+Só no EM: paralelo, meridiano, hemisfério, ocidental e oriental, ângulo, plano do Equador, minuto e segundo de grau.
 
-A aula não deve contar antes: que uma latitude sozinha é uma linha que dá a volta no mundo; que o grau é um ângulo no centro da Terra.
+O EM também usa divisão por 60 e multiplicação por 111. A tela mostra as contas.
+
+A aula não deve contar antes: que uma latitude sozinha é uma linha que dá a volta no mundo; que o grau é um ângulo no centro da Terra; que os
+mesmos números com outras letras levam a outro lugar; no EM, que 1° de longitude encolhe até os polos.
 
 Termos com janela de explicação na atividade:
 <!-- coordenadas:termos -->
@@ -1840,13 +1843,20 @@ Termos com janela de explicação na atividade:
 2. **O segundo número.** Ele arrasta a linha da longitude e manda o avião. O avião voa para onde a marca estiver. Se ela estiver errada,
    ele chega a um mar vazio ou a terra firme, e o aluno tenta de novo. Com 20° S e 30° O, acha o barco. Depois, o globo se abre e
    mostra o ângulo de 20° no centro da Terra.
+3. **As letras.** O 20 e o 30 ficam parados, e o aluno troca N, S, L e O. A marca passa por quatro lugares: o barco, o Atlântico Norte,
+   o Saara e o Zimbábue. Ele descobre que a letra errada manda o avião para outro lugar.
+4. **Sozinho.** Outro barco chama, perto do Arquipélago de São Pedro e São Paulo (1° N, 29° O). O aluno marca sem dica; se errar, a tela
+   diz o que ele trocou. Depois ele faz o contrário: lê a posição de Porto Alegre contando de 10 em 10 graus.
+5. **Precisão (só EM).** O aluno compara a busca com 1 grau, 1 minuto e 1 segundo e vê o quadrado encolher de 111 km para 31 m.
+   Depois leva uma linha do Equador ao polo e vê 1° de longitude cair de 111 km a zero. No fim, calcula a distância norte-sul entre
+   Porto Alegre e Manaus.
 
 ### Perguntas
 
 Copiadas de `lab3d/web/experiencias/globo/etapas.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de
 novo.
 <!-- coordenadas:totais -->
-6º ano: 5 perguntas. EM: 6 perguntas.
+6º ano: 8 perguntas. EM: 13 perguntas.
 <!-- /coordenadas:totais -->
 <!-- coordenadas:perguntas -->
 #### Etapa 1 · Um número só
@@ -1935,6 +1945,99 @@ Só EM · **O que os 20° medem?**
 - [errada] A distância até o Equador, em quilômetros · `grau-distancia`<br>Tela: Não. São 20 graus, e não 20 km. Do barco até o Equador há mais de 2.200 km.
 - [errada] A profundidade do mar · `grau-profundidade`<br>Tela: Não. O mar é uma camada fina demais para aparecer aqui. A parte branca vai até o centro da Terra.
 - Ordem embaralhada na tela.
+
+#### Etapa 3 · As letras
+
+Abertura: Cada número vem com uma letra: N, S, L ou O. Veja o que acontece quando ela muda.
+
+6º ano e EM · **Troque só as letras.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em S, N, O e L, ao lado dos números. O 20 e o 30 não mudam. Passe por quatro lugares.
+- Quando faz: Com os mesmos números, você passou por quatro lugares.
+
+6º ano e EM · **O avião foi parar no Sudão. O que estava errado?**
+
+- Recado na tela: O barco está em 20° S, 30° O. Compare com o lugar do avião.
+- **[certa]** As duas letras<br>Tela: Isso. O avião recebeu 20° N, 30° L. As duas letras estavam trocadas.
+- [errada] Só a letra da latitude · `norte-sul`<br>Tela: Não. Com 20° N, 30° O, ele estaria no Atlântico Norte. Veja a marca no globo.
+- [errada] Só a letra da longitude · `leste-oeste`<br>Tela: Não. Com 20° S, 30° L, ele estaria no Zimbábue. Veja a marca no globo.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **Qual letra serve para o Brasil inteiro?**
+
+- Recado na tela: Olhe o Brasil, a linha amarela e a linha azul.
+- **[certa]** O, de oeste<br>Tela: Isso. O Brasil todo fica a oeste de Greenwich.
+- [errada] S, de sul · `brasil-sul`<br>Tela: Não. O Equador corta o norte do Brasil. Uma parte de Roraima, do Amapá, do Amazonas e do Pará fica acima dele.
+- [errada] N, de norte · `norte-sul`<br>Tela: Não. A maior parte do Brasil fica abaixo do Equador.
+- Ordem embaralhada na tela.
+
+#### Etapa 4 · Sozinho
+
+Abertura: Outro barco chama. Agora não há dica: confira a letra e o número antes de mandar o avião.
+
+6º ano e EM · **Marque e mande o avião.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Arraste as duas linhas ou digite os números.
+- Rádio: "Posição: 1 grau norte, 29 graus oeste."
+- Quando faz: Você achou o barco sozinho. Ele estava perto do Arquipélago de São Pedro e São Paulo, ilhas do Brasil a cerca de mil quilômetros de Natal.
+
+6º ano e EM · **Agora leia uma posição.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em Porto Alegre, no globo.
+- Quando faz: As linhas brancas mostram a contagem. Cada bolinha vale 10 graus.
+
+6º ano e EM · **Qual é a posição de Porto Alegre?**
+
+- Recado na tela: Conte as bolinhas a partir da linha amarela e a partir da linha azul.
+- **[certa]** 30° S, 51° O<br>Tela: Isso. São 30° ao sul do Equador e 51° a oeste de Greenwich.
+- [errada] 51° S, 30° O · `lat-long`<br>Tela: Não. Você trocou as duas. Do Equador até a cidade há três bolinhas: 30°.
+- [errada] 30° S, 51° L · `leste-oeste`<br>Tela: Não. Os números estão certos. A cidade fica à esquerda da linha azul, a oeste.
+- Ordem embaralhada na tela.
+
+#### Etapa 5 · Precisão (só EM)
+
+Abertura: Um grau é grande demais para achar um barco. Por isso ele se divide em minutos e segundos.
+
+Só EM · **Veja o tamanho da busca.** *(ação; não conta como pergunta)*
+
+- Recado na tela: 1 grau tem 60 minutos. 1 minuto tem 60 segundos. Toque em 1 grau, 1 minuto e 1 segundo.
+- Quando faz: De 111 km para 31 m. Com segundos, o avião chega direto ao barco.
+
+Só EM · **O rádio diz 0° 55′ N. O que são os 55 minutos?**
+
+- **[certa]** 55 partes de um grau dividido em 60<br>Tela: Isso. Falta pouco para 1 grau, que tem 60 minutos.
+- [errada] O tempo de voo até o barco · `minuto-tempo`<br>Tela: Não. Aqui o minuto mede ângulo. O nome é igual porque a hora também se divide em 60.
+- [errada] 55 quilômetros · `minuto-km`<br>Tela: Não. Cada minuto de latitude vale 1,85 km. São 55 × 1,85, cerca de 102 km.
+- Ordem embaralhada na tela.
+
+Só EM · **Quanto é 0° 30′ em graus com vírgula?**
+
+- Recado na tela: Divida os minutos por 60.
+- **[certa]** 0,5°<br>Tela: Isso. 30 ÷ 60 = 0,5. Trinta minutos são meio grau.
+- [errada] 0,3° · `minuto-decimal`<br>Tela: Não. O grau se divide em 60, e não em 100. Faça 30 ÷ 60.
+- [errada] 30° · `minuto-grau`<br>Tela: Não. Trinta minutos são menos que 1 grau. Faça 30 ÷ 60.
+- Ordem embaralhada na tela.
+
+Só EM · **Leve a linha do Equador até um polo.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Os meridianos lilás estão a 10 graus um do outro. Veja o que acontece com 1 grau de longitude.
+- Quando faz: No Equador, 1° de longitude tem 111 km. No polo, os meridianos se encontram, e sobra zero.
+
+Só EM · **Quanto vale 1° de longitude em Porto Alegre, a 30° S?**
+
+- Recado na tela: Leve a linha até 30° S e leia.
+- **[certa]** Cerca de 96 km<br>Tela: Isso. Quanto mais longe do Equador, mais perto um meridiano fica do outro.
+- [errada] 111 km, como no Equador · `grau-longitude-fixo`<br>Tela: Não. Os meridianos se aproximam até os polos. Leve a linha até 30° S e leia o número.
+- [errada] Cerca de 30 km · `latitude-km`<br>Tela: Não. 30 é a latitude, em graus. Leve a linha até 30° S e leia o número.
+- Ordem embaralhada na tela.
+
+Só EM · **Qual é a distância norte-sul entre Porto Alegre e Manaus?**
+
+- Recado na tela: Entre dois paralelos, 1° de latitude vale cerca de 111 km em qualquer lugar. Primeiro ache a diferença em graus. Depois multiplique.
+- **[certa]** Cerca de 3.000 km<br>Tela: Isso. 30° − 3° = 27°, e 27 × 111 dá quase 3.000 km.
+- [errada] Cerca de 3.700 km · `soma-latitudes`<br>Tela: Não. Você somou: 30 + 3. As duas cidades estão ao sul do Equador, então é preciso diminuir: 30 − 3.
+- [errada] 27 km · `grau-distancia`<br>Tela: Não. 27 é a diferença em graus. Falta multiplicar por 111 km.
+- Ordem embaralhada na tela.
 <!-- /coordenadas:perguntas -->
 
 ### Frase final
@@ -1946,7 +2049,16 @@ Só EM · **O que os 20° medem?**
 
 | Dado | Valor na atividade | Fonte |
 |---|---|---|
-| Posição do barco | 20° S, 30° O | inventada, em alto-mar |
+| Posição do primeiro barco | 20° S, 30° O | inventada, em alto-mar |
+| Posição do segundo barco | 1° N, 29° O | inventada, perto do arquipélago |
+| Arquipélago de São Pedro e São Paulo | 0°53' a 0°58' N, 29°16' a 29°24' O | PROARQUIPÉLAGO, CNPq |
+| De Natal ao arquipélago | cerca de mil quilômetros | calculado pelas coordenadas |
+| Porto Alegre | 30° S, 51° O | coordenada da cidade, arredondada |
+| Manaus | 3° S, 60° O | coordenada da cidade, arredondada |
+| 1° de latitude | 111 km | circunferência da Terra ÷ 360 |
+| 1 minuto e 1 segundo de latitude | 1,85 km e 31 m | calculado: 111 km ÷ 60 ÷ 60 |
+| 1° de longitude a 30° | 96 km | calculado: 111 × cosseno de 30° |
+| Porto Alegre a Manaus, norte-sul | quase 3.000 km | calculado: 27 × 111 km |
 | Área de busca e salvamento do Brasil no Atlântico | até 10° O | Marinha do Brasil, SALVAMAR |
 | Saída do avião | Natal, 5,8° S e 35,2° O | coordenada da cidade |
 | Do Brasil à África pela linha de 20° S | mais de 5 mil km | calculado: 53° de longitude × 104 km |
@@ -1959,8 +2071,9 @@ Ilustrativos: o barco, o tamanho do avião no globo, as ondas e a fumaça.
 
 ### Diferenças entre 6º ano e EM
 
-- **Etapas:** as mesmas duas.
-- **Perguntas:** o EM tem a mais a do paralelo e, no lugar de "Qual linha separa o leste do oeste?", a dos hemisférios.
+- **Etapas:** quatro no 6º ano; o EM tem a mais a etapa Precisão. O 6º ano usa só graus inteiros.
+- **Perguntas:** o EM tem a mais a do paralelo e, no lugar de "Qual linha separa o leste do oeste?", a dos hemisférios. As quatro perguntas da
+  etapa 5 são só dele.
 - **Termos:** paralelo, meridiano e hemisfério só têm janela no EM.
 - **Frase final:** a mesma.
 
@@ -1968,6 +2081,7 @@ Ilustrativos: o barco, o tamanho do avião no globo, as ondas e a fumaça.
 
 A atividade envia por `postMessage`. `acerto` sai só quando o aluno acerta na primeira tentativa. `erros` traz também o voo para o
 lugar errado: `leste-oeste` (30° leste), `sem-longitude` (em cima de Greenwich) e `longitude-errada` (outro lugar).
+No segundo resgate, também `lat-long`, `norte-sul`, `duas-letras`, `latitude-errada` e `posicao-errada`.
 
 Exemplos reais, de um teste automático no EM que errou de propósito:
 
@@ -1976,7 +2090,7 @@ Exemplos reais, de um teste automático no EM que errou de propósito:
 ```
 
 ```json
-{"lab":"coordenadas","evento":"fim","certas":3,"total":6,"erros":["linha-curta","norte-sul","numero-maior","linha-ponto","grau-profundidade"]}
+{"lab":"coordenadas","evento":"fim","certas":3,"total":13,"erros":["lat-long","latitude-clima","linha-ponto","leste-oeste","grau-distancia","grau-profundidade","brasil-sul","norte-sul","minuto-km","minuto-tempo","minuto-decimal","minuto-grau","soma-latitudes"]}
 ```
 
 ### Capturas

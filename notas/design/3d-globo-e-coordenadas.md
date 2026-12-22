@@ -1,8 +1,8 @@
 # Chamado no mar · página de design
 
 Pedido P-6.7-W3 e parte de localização do E8. Matéria: Latitude, longitude e coordenadas geográficas (6º ano) e
-Orientação e localização (EM). Escrita em 22/12/2026. **Aprovada pelo professor em 22/12/2026.** Etapas 1 e 2
-programadas; as etapas 3, 4 e 5 esperam a avaliação dele.
+Orientação e localização (EM). Escrita em 22/12/2026. **Aprovada pelo professor em 22/12/2026.** As cinco
+etapas estão programadas e esperam o teste dele.
 
 ## Em cinco frases
 
@@ -45,7 +45,7 @@ Nenhuma resposta sai por sorte: os números do rádio ficam na tela, e a marca p
 1. **Um número só.** Arrasta o anel da latitude. Pergunta: já dá para mandar o avião?
 2. **O segundo número.** Arrasta a longitude, faz o primeiro resgate e vê a fatia por dentro. O resgate veio antes para o aluno poder
    mandar o avião ao lugar errado e ver o que acontece.
-3. **As letras.** Troca N, S, L e O e vê os quatro lugares. Pergunta: qual letra mudou?
+3. **As letras.** Troca N, S, L e O e vê os quatro lugares. Pergunta: o que estava errado quando o avião foi parar no Sudão?
 4. **Sozinho.** Um chamado perto do Arquipélago de São Pedro e São Paulo (1° N, 29° O), a parte do Brasil que fica no hemisfério
    norte, longe da costa. Depois, a leitura de Porto Alegre.
 5. **Só no EM: precisão.** Grau, minuto e segundo; o tamanho de 1° de longitude; a diferença de latitude entre Porto
@@ -68,9 +68,9 @@ O 6º ano usa só graus inteiros, em 4 etapas. O EM recebe 5 etapas, com as conv
 
 ## 6. Técnica
 
-Formato de `notas/PADRAO-ATIVIDADES.md`, celular e computador, de 6 a 8 minutos. Pasta `lab3d/web/experiencias/globo/`,
+Formato de `notas/PADRAO-ATIVIDADES.md`, celular e computador, de 9 a 17 minutos (estimativa). Pasta `lab3d/web/experiencias/globo/`,
 etapas `coordenadas` e `coordenadas-m`. O mesmo globo serve depois para fusos horários e para as estações do ano.
-Peso previsto: até 6 MB. A primeira fatia são as etapas 1 e 2 completas, para o professor ver aparência e clareza.
+Peso previsto: até 6 MB.
 
 ## 7. Decisões do professor
 
