@@ -2,7 +2,8 @@
 
 Situação (22/12/2026): cena da orla aceita pelo professor, com duas alterações pedidas e feitas: o botão "Ver de cima",
 para alternar com a orla e mostrar o caminho do Sol por fora, e o aviso "fora de escala" só na janela de explicação.
-As perguntas estão programadas: 4 etapas no 6º ano e 5 no EM. Falta a avaliação do professor.
+As perguntas estão programadas: 4 etapas no 6º ano e 5 no EM. **Aprovado pelo professor em 22/12/2026**, com a linha vermelha
+no chão e o botão de acelerar.
 
 O observador fica parado na orla, ao sul da Usina, e a vista gira com o Sol: nascer a leste, atrás do Centro; meio-dia
 ao norte, bem alto; pôr a oeste, no Guaíba. Na vista de cima, um ponto laranja no chão marca o lugar que fica embaixo

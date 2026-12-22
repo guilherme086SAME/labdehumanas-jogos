@@ -512,7 +512,7 @@ function porManaus(sim) { LAT = sim ? MANAUS : POA; novoRastro(); if (sim) trilh
 const selo = () => { $('selo').textContent = LAT === POA ? `Porto Alegre, em ${MESES[mesAtual].nome}` : `Manaus, em ${MESES[mesAtual].nome}`; };
 
 // ---------- o dia passando ----------
-let passando = false, ida = 0;
+let passando = false, ida = 0, veloz = 1;   // veloz: 1, 2 ou 4 vezes
 function passar(sim) {
   passando = sim; ida++;
   const m = meioDia();
@@ -529,7 +529,7 @@ function levarHora(t, seg = clamp(Math.abs(t - hora) * 0.45, 0.4, 2.6)) {
   let k = 0;
   return new Promise((fim) => {
     const f = (dt) => {
-      if (eu === ida) { k = Math.min(1, k + dt / seg); porHora(lerp(h, t, k * k * (3 - 2 * k))); if (k < 1) return; }
+      if (eu === ida) { k = Math.min(1, k + dt * veloz / seg); porHora(lerp(h, t, k * k * (3 - 2 * k))); if (k < 1) return; }
       queueMicrotask(() => aoQuadro.splice(aoQuadro.indexOf(f), 1)); setTimeout(fim, 350);
     };
     aoQuadro.push(f);
@@ -600,6 +600,11 @@ painelMovel({
 });
 $('hora').addEventListener('input', (e) => { passar(false); seguindo = true; porHora(+e.target.value); $('dica').hidden = true; });
 $('por').addEventListener('click', () => passar(!passando));
+$('veloz').addEventListener('click', () => {
+  veloz = veloz === 4 ? 1 : veloz * 2;
+  $('veloz').textContent = `Acelerar ${veloz}×`; $('veloz').setAttribute('aria-pressed', veloz > 1);
+  $('veloz').setAttribute('aria-label', `Velocidade da animação: ${veloz === 1 ? 'normal' : veloz + ' vezes'}`);
+});
 $('vista').addEventListener('click', () => { if (vista === 'orla') { seguindo = true; zoom = 1; } else if (porFora()) enquadrarFora(); else verVista('orla'); });
 $('cima').addEventListener('click', () => verVista(vista === 'cima' ? 'orla' : 'cima'));
 document.querySelectorAll('#meses button').forEach((b) => b.addEventListener('click', () => { porMes(b.dataset.mes); $('dica').hidden = true; }));
@@ -618,7 +623,7 @@ $('som').addEventListener('click', () => {
 
 aoQuadro.push((dt) => {
   tempo += dt; U.uT.value = tempo;
-  if (passando) { porHora(hora + passo(hora) * dt); if (hora > Math.min(H1, 12 + meioDia() + 0.65) - 0.01) passar(false); }
+  if (passando) { porHora(hora + passo(hora) * dt * veloz); if (hora > Math.min(H1, 12 + meioDia() + 0.65) - 0.01) passar(false); }
   if (mudou) { mudou = false; acertar(); }
   if (vista === 'orla') { if (pega) virarNaBorda(dt); else if (seguindo) virar(1 - Math.exp(-dt * 2.6)); porOlhar(); }
   else if (vista === 'hu') {

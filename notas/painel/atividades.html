@@ -75,7 +75,7 @@ p,.d{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 <body>
 <header class="band"><div class="in">
 <h1>Atividades no Luanti e em 3D</h1>
-<p>Tudo o que o plano do caderno de Geografia pede para o vale do Luanti e para os modelos 3D (Blender e Krita), por série. As caixas marcadas foram conferidas no código e nos commits em 19/12/2026. Sem datas: o trabalho segue a ordem das atividades.</p>
+<p>Tudo o que o plano do caderno de Geografia pede para o vale do Luanti e para os modelos 3D (Blender e Krita), por série. As caixas marcadas foram conferidas no código e nos commits em 22/12/2026. Sem datas: o trabalho segue a ordem das atividades.</p>
 <div class="top">
 <div><div class="big" id="pct">–</div><p id="resumo">Carregando…</p></div>
 <div><div class="bars" id="bars"></div>
@@ -129,7 +129,7 @@ const A=[
 ["6","Lançamento: Unidade I","P-6.3-L3","Onde fundar a vila?: a casa construída a pé, depois a chuva forte",L,"ok","Aprovada em 19/12/2026. No 6º ano, só a versão curta; estrada e roça ficam para o EM (/vila_nova)."],
 ["6","Lançamento: Unidade I","P-6.5-L4","O terreno vira bairro: cada agente constrói e o painel mostra o preço do m²",L,"ok","Aprovada (capturas vale-110 a vale-121)."],
 ["6","Lançamento: Unidade I","P-6.6-L6","Ache o norte no vale, pela inclinação do Sol",L,"ok","Aprovada em 19/12/2026 (capturas vale-130 a vale-141)."],
-["6","Lançamento: Unidade I","P-6.6-W2","O Sol no céu: a sombra gira com as horas e o nascer anda com os meses",D,"esp","Construída em 21/12/2026 na Orla do Guaíba: estaca de 1 m com o rastro da sombra, o Hu abrindo o braço direito para o nascente, março, junho e dezembro, horizonte de verdade (relevo SRTM e imagem Sentinel-2) e posição do Sol calculada para Porto Alegre."],
+["6","Lançamento: Unidade I","P-6.6-W2","O Sol no céu: o caminho do Sol visto da orla e de cima, a sombra e o nascer que anda com os meses",D,"ok","Aprovada em 22/12/2026: um dia na orla do Guaíba, ao lado da Usina do Gasômetro, com vista de cima, linha do caminho do Sol no chão, sombra da chaminé, o Hu de braços abertos e os meses de março, junho e dezembro. Quatro etapas de perguntas. Commit local, sem push."],
 ["6","Lançamento: Unidade I","P-6.7-W3","Globo e coordenadas (motor do globo)",D,"plan","O caderno ainda vai escrever o 6.7."],
 ["6","Lançamento: Unidade I","P-6.8-L7","Subir sobre o vale: roteiro de câmera do professor",L,"ok","Aprovada em 20/12/2026 (capturas vale-150 a vale-160); frases provisórias até o texto da 6.8 chegar."],
 ["6","Lançamento: Unidade I","P-6.8-W4","Da vista do alto ao mapa (motor do mapa)",D,"plan","Começa pela página de design."],
@@ -170,7 +170,7 @@ const A=[
 ["e1","Lançamento","E4b","Faça chover, versão EM, com medidor de infiltração",D,"esp","Construída em 20/12/2026 com a W1: potes com porcentagem e fonte na chuva comum, hidrograma da água no bueiro, chuva muito forte."],
 ["e1","Lançamento","P-E6-L5","Investigue o alagamento: quatro paradas na cidade alagada, uma por princípio (localização, distribuição, extensão, conexão)",L,"ok","Aprovada em 20/12/2026, em quatro paradas (capturas vale-80 a vale-89)."],
 ["e1","Lançamento","E7","Da vista do alto ao mapa, versão EM",D,"plan","Sai junto com a W4."],
-["e1","Lançamento","E8","O Sol no céu e o globo, versões EM",D,"plan","O Sol no céu EM está construído (21/12/2026), esperando aprovação: altura do Sol e sombra em graus, Porto Alegre e Manaus em 21 de dezembro. O globo sai com a W3."],
+["e1","Lançamento","E8","O Sol no céu, versão EM",D,"ok","Aprovada em 22/12/2026 com a W2: altura do Sol em graus, solstício e equinócio, Porto Alegre e Manaus em dezembro. Cinco etapas de perguntas."],
 ["e1","Lançamento","E10","Zoom de escalas com a conta montada",D,"esp","Construída em 20/12/2026 com a W5: conta com lacunas, folhas 1:50 000 e 1:250 000 lado a lado, nova escala da cópia (1:25 000)."],
 ["e1","Lançamento","E10","Cem metros a pé (o mesmo complemento L8)",L,"ok","Aprovada com a L8 em 20/12/2026 (/serie em; captura vale-168)."],
 ["e1","Depois do lançamento","E4","Enchente em várias escalas (motor do mapa)",D,"plan",""],
@@ -239,7 +239,8 @@ const A=[
 ["9","","9.13","Arco de ilhas, terremoto e tsunami no Japão (bloco)",D,"plan",""],
 ["9","","9.15","Oriente Médio: petróleo, água e fronteiras (mapa)",D,"plan",""],
 ["9","","9.16","Ilha de coral × ilha vulcânica (globo e bloco)",D,"plan",""],
-["9","","9.17","Austrália e Nova Zelândia (mapa)",D,"plan",""]
+["9","","9.17","Austrália e Nova Zelândia (mapa)",D,"plan",""],
+["e1","Lançamento","E8","Globo e coordenadas, versão EM",D,"plan","Sai junto com a W3."]
 ];
 const SEM={"6":"6.4 (O lugar)","e1":"E1 e E5","e2":"M2.5","e3":"M3.4 e M3.8 (revisão para o ENEM)","7":"7.7 e 7.15","8":"8.17","9":"9.1 e 9.11"};
 const items=A.map((r,i)=>({id:"a"+i,s:r[0],g:r[1],c:r[2],n:r[3],f:r[4],st:r[5],d:r[6]}));

@@ -405,3 +405,5 @@ Formato: data · decisão · por quê.
 - 22/12/2026 · **O Sol no céu: rastro no chão.** Pedido do professor: na vista de cima, o ponto embaixo do Sol deixa uma
   linha vermelha no solo, do nascer até a hora mais tarde alcançada. A linha recomeça quando muda o mês ou a cidade. O
   caminho de dezembro passou de vermelho para roxo, para não se confundir com ela.
+- 22/12/2026 · **O Sol no céu aprovado** (W2 e a versão EM do E8), com um último pedido atendido: botão "Acelerar", que
+  passa a animação para 2 e 4 vezes a velocidade. Painel atualizado; o globo do E8 virou item à parte, junto da W3.
