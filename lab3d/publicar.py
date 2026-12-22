@@ -46,6 +46,7 @@ ARQUIVOS = [
     "experiencias/chuva/media/**/*",
     "modelos/hu-parado.glb",
     "modelos/hu-rosto-*.webp",
+    "modelos/gasometro.glb",
     "experiencias/sol/index.html",
     "experiencias/sol/sol.js",
     "experiencias/sol/dados/*",

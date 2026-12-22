@@ -388,3 +388,10 @@ Formato: data · decisão · por quê.
     uma troca por cartão (corte dois zeros, corte três zeros), e os blocos passam a valer 500 m. O EM tem lembretes e
     a mesma escada, no lugar da conta com lacunas.
 - 22/12/2026 · **O Sol no céu: reprovado, refazer do zero.** Sol minúsculo, lugar irreconhecível, Hu maior que o Sol.
+- 22/12/2026 · **O Sol no céu: primeira cena aprovada para construir** (Usina do Gasômetro, Sol e pôr do sol no Guaíba), só
+  para avaliar a aparência; as perguntas vêm depois.
+  - Bloco de 485 m por 400 m com a planta real do OpenStreetMap; a Usina e a chaminé de 117 m saem de fotos do Wikimedia
+    Commons. O bloco é pequeno de propósito, para a Usina aparecer.
+  - O Sol tem quase o comprimento da Usina e anda por um arco inclinado para o norte. O aluno arrasta o próprio Sol; o
+    rótulo avisa que ele está fora de escala, no bloco e na orla.
+  - O pôr do sol começa do alto, com a chaminé no quadro, e termina na orla, entre duas palmeiras.

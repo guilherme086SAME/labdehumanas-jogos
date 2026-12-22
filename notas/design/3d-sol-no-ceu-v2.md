@@ -1,6 +1,7 @@
 # O Sol no céu, do zero · página de design
 
-Situação (22/12/2026): **proposta, esperando o professor**. Nada programado. A versão anterior foi reprovada: Sol
+Situação (22/12/2026): **aprovado para a primeira cena**, já construída e à espera da avaliação
+da aparência. As perguntas (etapas 1 a 5) ainda não foram programadas. A versão anterior foi reprovada: Sol
 minúsculo num eixo, orla irreconhecível, Hu maior que o Sol. O conteúdo da aula, os números e os erros típicos
 continuam os de `3d-sol-no-ceu.md`; muda toda a cena.
 

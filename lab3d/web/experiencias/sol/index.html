@@ -6,20 +6,22 @@
 <title>O Sol no céu</title>
 <style>
   :root { --painel: #0d121b; --borda: #26324a; --texto: #eef2f8; --suave: #a9b6cc; --ciano: #7fe0ff; --verde: #7ee2a0; --vermelho: #ff9b8a; --amarelo: #ffd27a; }
-  html, body { height: 100%; margin: 0; overflow: hidden; color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #6f8db0; }
+  html, body { height: 100%; margin: 0; overflow: hidden; color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #2a3340; }
   #palco { position: absolute; inset: 0; touch-action: none; }
   #palco canvas { display: block; width: 100%; height: 100%; }
   #rotulos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .rotulo { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; font-weight: 700; color: #10151f; background: #ffd27a;
     padding: 3px 8px; border-radius: 7px; transform: translate(-50%, -130%); transition: opacity .25s; }
-  .rotulo.letra { background: #f4f2ec; font-size: 16px; padding: 2px 7px; transform: translate(-50%, -50%); }
-  .rotulo.letra.norte { background: #e0453a; color: #fff; }
-  .rotulo.letra.grau { font-size: 12px; background: #dfe6f2; transform: translate(-50%, 60%); }
-  .rotulo.aposta { background: #e0453a; color: #fff; }
-  .rotulo.junho { background: #9fd3ff; } .rotulo.dezembro { background: #ffb38a; } .rotulo.poente { background: #ffc6a0; }
-  .rotulo.apagado { opacity: 0; }
+  .rotulo { font-size: 13px; transform: none; will-change: transform; }
+  .rotulo.lugar { background: #fff3d6; } .rotulo.agua { background: #bfe6f5; } .rotulo.sol { background: #10151f; color: #ffd27a; font-weight: 600; }
+  .rotulo.hora { background: #ffb23e; font-size: 14px; }
+  #dica { position: absolute; left: 0; top: 0; pointer-events: none; padding: 8px 14px; border-radius: 10px; background: #10151f; color: #fff; font-size: 15px; font-weight: 700; white-space: nowrap; border: 2px solid #ffb23e; }
+  #carga { position: absolute; inset: 0; display: grid; place-items: center; background: #1d2838; color: #eef2f8; font-size: 16px; z-index: 5; }
+  .relogio .linha { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--suave); }
+  .relogio b { font: 800 30px system-ui, sans-serif; color: var(--amarelo); font-variant-numeric: tabular-nums; }
+  .relogio input { width: 100%; height: 36px; margin: 2px 0 4px; accent-color: #ffb23e; cursor: pointer; }
   .topo { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); pointer-events: none; max-width: calc(100% - 140px); }
-  .topo small { display: block; font-size: 11px; letter-spacing: .12em; color: #fff; text-shadow: 0 1px 3px #000; }
+  .topo small { display: block; font-size: 11px; letter-spacing: .12em; color: #d9c9b8; }
   .topo h1 { margin: 2px 0 8px; font-size: 24px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; }
   .selo { display: inline-block; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #1a2333; color: var(--amarelo); border: 1px solid #3b4660; }
   .lado { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); display: flex; gap: 8px; z-index: 3; }
@@ -38,7 +40,7 @@
   .retorno { font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
   .retorno:empty { display: none; }
   .retorno.certo { color: var(--verde); } .retorno.errado { color: var(--vermelho); } .retorno.aviso { color: var(--amarelo); }
-  .conta { font: 700 15px ui-monospace, Consolas, monospace; color: var(--ciano); margin: 4px 0 10px; line-height: 1.5; }
+  .conta { font-size: 15px; line-height: 1.45; color: var(--ciano); margin: 4px 0 10px; min-height: 2.9em; }
   .conta:empty { display: none; }
   .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
   [hidden] { display: none !important; }
@@ -46,31 +48,24 @@
   button.bt.prim { background: #2c7da0; border-color: #49a3c8; color: #fff; }
   button.bt.errado { border-color: #a5493f; background: #3a1d1b; }
   button.bt.certo { border-color: #3f9d63; background: #173726; }
-  button.bt.marcado { border-color: var(--amarelo); color: var(--amarelo); }
   button.bt:disabled { opacity: .45; cursor: default; }
   button.bt.chama { animation: pulsa 1.2s infinite; }
   @keyframes pulsa { 50% { box-shadow: 0 0 0 6px rgba(127, 224, 255, .25); } }
-  .relogio { background: #0b1422; border: 1px solid var(--borda); border-radius: 10px; padding: 8px 12px 6px; margin: 0 0 10px; }
-  .relogio .linha { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--suave); }
-  .relogio .linha b { font: 700 20px ui-monospace, Consolas, monospace; color: var(--amarelo); }
-  #hora { width: 100%; height: 44px; margin: 0; accent-color: #ffd27a; cursor: pointer; touch-action: none; }
-  #hora::-webkit-slider-thumb { width: 28px; height: 28px; }
-  #girar { display: flex; gap: 8px; margin: 0 0 8px; }
+  .fonte { font-size: 12px; line-height: 1.4; color: var(--suave); margin: 0 0 8px; }
+  .fonte:empty { display: none; }
   .frase { font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--amarelo); margin: 6px 0 10px; }
   .frase:empty { display: none; }
   .creditos { font-size: 11px; color: var(--suave); margin: 12px 0 0; line-height: 1.4; }
   body.recolhido #painel .corpo { display: none; }
   @media (max-width: 899px) {
-    #painel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 46%; border-radius: 14px 14px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    #painel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 44%; border-radius: 14px 14px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .topo h1 { font-size: 20px; margin-bottom: 6px; }
     #passo-t { font-size: 17px; }
-    #passo-i { font-size: 14px; }
-    .topo { max-width: calc(100% - 170px); }
+    .topo { max-width: calc(100% - 200px); }
     .topo small { display: none; }
-    .topo h1 { font-size: 18px; margin-bottom: 6px; }
-    .selo { font-size: 12px; }
+    .topo h1 { font-size: 18px; }
     .lado { gap: 6px; }
     .lado button { padding: 0 10px; }
-    .rotulo { font-size: 12px; padding: 2px 6px; }
   }
 </style>
 <script type="importmap">{"imports":{"three":"../../vendor/three-0.170.0/build/three.module.js","three/addons/":"../../vendor/three-0.170.0/addons/"}}</script>
@@ -78,52 +73,33 @@
 <body>
 <div id="palco"></div>
 <div id="rotulos"></div>
+<div id="dica">Arraste o Sol</div>
 <div class="topo">
   <small>GEOGRAFIA · ORIENTAÇÃO</small>
   <h1>O Sol no céu</h1>
-  <span class="selo" id="selo">Orla do Guaíba, Porto Alegre · março</span>
+  <span class="selo">Porto Alegre, em março</span>
 </div>
 <div class="lado">
-  <button id="vista" type="button">Vista</button>
+  <button id="vista" type="button">Ver tudo</button>
   <button id="som" type="button" aria-pressed="true">Som ligado</button>
 </div>
 
-<section id="painel" aria-live="polite">
-  <div class="cab"><span>Etapa <b id="passo-n">1 de 4</b></span><button id="recolher" type="button">Recolher ▾</button></div>
+<section id="painel">
+  <div class="cab"><span>Um dia no Gasômetro</span><button id="recolher" type="button">Recolher ▾</button></div>
   <div class="corpo">
-    <div class="trilho"><div id="barra"></div></div>
-    <h2 id="passo-t"></h2>
-    <p id="passo-i"></p>
-    <div class="relogio" id="relogio">
-      <div class="linha"><span id="hora-rotulo">Hora do dia</span><b id="hora-txt">6h00</b></div>
-      <input id="hora" type="range" min="5" max="19" step="0.05" value="6" aria-label="Hora do dia">
-    </div>
-    <div class="botoes" id="girar" hidden>
-      <button class="bt" id="gira-esq" type="button" aria-label="Girar o Hu para a esquerda">↺ Girar</button>
-      <button class="bt" id="gira-dir" type="button" aria-label="Girar o Hu para a direita">Girar ↻</button>
-    </div>
-    <div class="botoes" id="meses" hidden>
-      <button class="bt" type="button" data-mes="marco">Março</button>
-      <button class="bt" type="button" data-mes="junho">Junho</button>
-      <button class="bt" type="button" data-mes="dezembro">Dezembro</button>
-    </div>
-    <div class="botoes" id="lugares" hidden>
-      <button class="bt" type="button" data-lugar="poa">Porto Alegre</button>
-      <button class="bt" type="button" data-lugar="manaus">Manaus</button>
+    <p id="passo-i">Arraste o Sol pelo arco, do nascer ao pôr. Repare na sombra da chaminé e na cor do céu.</p>
+    <div class="relogio">
+      <div class="linha"><span>Hora solar</span><b id="hora-txt">8h30</b></div>
+      <input id="hora" type="range" min="5" max="19" step="0.05" value="8.5" aria-label="Hora do dia">
     </div>
     <p id="conta" class="conta"></p>
-    <p id="retorno" class="retorno"></p>
-    <p id="frase" class="frase"></p>
-    <div class="botoes" id="opcoes"></div>
-    <div class="botoes">
-      <button class="bt" id="bt-acao" type="button" hidden></button>
-      <button class="bt prim chama" id="bt-proxima" type="button" hidden>Próxima etapa</button>
-    </div>
-    <p class="creditos">Horizonte: imagem Sentinel-2 cloudless 2016, EOX IT Services (CC BY 4.0, dados Copernicus modificados); relevo SRTM, NASA.
-      Posição do Sol calculada para 30,0° S e 51,2° O. Grama: ambientCG; calçada e estaca: Poly Haven (CC0). O Hu: mascote do lab.
-      Vento e água: BigSoundBank, Joseph Sardin (CC0). Sons de interface: Kenney (CC0).</p>
+    <div class="botoes"><button class="bt prim" id="por" type="button">Ver o pôr do sol da orla</button></div>
+    <p class="creditos">Ruas, prédios e margem: © colaboradores do OpenStreetMap (ODbL). Prédio sem altura no mapa recebeu de 2 a 4 andares.
+      Horizonte: Sentinel-2 cloudless 2016, EOX IT Services (CC BY 4.0, dados Copernicus modificados); relevo SRTM, NASA.
+      Posição do Sol calculada para 30,0° S. Texturas e árvores: Poly Haven e ambientCG (CC0). Vento e água: BigSoundBank, Joseph Sardin (CC0).</p>
   </div>
 </section>
+<div id="carga">Montando a Ponta do Gasômetro…</div>
 <script type="module" src="./sol.js"></script>
 </body>
 </html>
