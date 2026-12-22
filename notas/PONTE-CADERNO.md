@@ -2113,7 +2113,8 @@ Crédito da capa: "Cena 3D do Lab de Humanas. Barco: Kenney (CC0)."
 - **Ferramenta:** 3D no navegador
 - **Situação:** desenho aprovado pelo professor em 22/12/2026. Etapas 1 e 2 prontas, esperando o teste dele. Faltam as etapas 3 e 4 e, no
   EM, a 5. Não publicada.
-- **Versão e última mudança:** 22/12/2026, primeira versão, com as etapas 1 e 2.
+- **Versão e última mudança:** 22/12/2026. A etapa 2 foi reorganizada a pedido do professor: primeiro o aluno manda o Hu com o
+  mapa cheio, depois conserta uma coisa por vez.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `mapear/index.html?etapa=mapear`; EM,
   `mapear/index.html?etapa=mapear-m`. Link público: não tem.
 - **Duração (estimada, ainda sem medir com um aluno):** as duas etapas, 6 a 8 minutos no 6º ano e 7 a 9 no EM. A atividade inteira: a definir.
@@ -2139,8 +2140,8 @@ Termos com janela de explicação na atividade:
 
 1. **De frente e de cima.** O aluno acha a chaminé da Usina do Gasômetro da calçada, de cima e de lado, e olhando reto para baixo. A coisa
    mais alta da orla vira um círculo pequeno.
-2. **O que entra no mapa.** A vista vira mapa com tudo dentro. O aluno tira ou deixa oito coisas e manda o Hu, que anda com o mapa
-   recebido. O Hu se perde se faltarem ruas, Usina ou lago, e também se ficarem carros, sombras ou árvores. Praças e prédios não
+2. **O que entra no mapa.** A vista vira mapa com tudo dentro. O aluno manda o Hu e vê que ele não chega. Depois conserta o mapa, tirando ou
+   pondo de volta oito coisas, e manda de novo até ele chegar. A tela diz o que deu errado em cada parada. O Hu se perde se faltarem ruas, Usina ou lago, e também se ficarem carros, sombras ou árvores. Praças e prédios não
    atrapalham nem são obrigatórios.
 
 Ainda não programadas: símbolos e legenda; o norte e o título; no EM, um lugar e três mapas.
@@ -2204,16 +2205,21 @@ Só EM · **Que vista o mapa usa?**
 
 #### Etapa 2 · O que entra no mapa
 
-Abertura: Agora a vista vai virar mapa. O Hu vai andar só com o que você deixar nele.
+Abertura: Você vai fazer o mapa e testar se o Hu consegue andar com ele.
 
 6º ano e EM · **Transforme a vista num mapa.** *(ação; não conta como pergunta)*
 
 - Recado na tela: Toque em "Virar mapa".
-- Quando faz: As cores ficaram lisas e as alturas sumiram. Mas o mapa ainda tem tudo o que estava na vista.
+- Quando faz: As cores ficaram lisas e as alturas sumiram. O mapa ainda tem tudo o que estava na vista.
 
-6º ano e EM · **Escolha o que fica no mapa. Depois mande o Hu.** *(ação; não conta como pergunta)*
+6º ano e EM · **O Hu está no ponto vermelho. Você espera por ele na estrela.** *(ação; não conta como pergunta)*
 
-- Recado na tela: Ele sai do ponto vermelho e precisa chegar à estrela. Toque num nome para tirar ou pôr de volta.
+- Recado na tela: Toque em "Mandar o Hu" e veja se ele chega com este mapa.
+- Quando faz: Ele não chegou. O mapa precisa de conserto.
+
+6º ano e EM · **Conserte o mapa até o Hu chegar à estrela.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Ele pode parar mais de uma vez. A cada parada, conserte uma coisa e mande de novo.
 - Quando faz: Seu mapa tinha o que ele precisava.
 
 6º ano e EM · **Por que os carros não servem para o mapa?**

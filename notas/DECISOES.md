@@ -437,3 +437,5 @@ Formato: data · decisão · por quê.
   seção 7, esperando o professor. Nada programado.
 - 22/12/2026 · **Um mapa para o Hu aprovado para programar**, com a história do Hu, a orla do Gasômetro e esse nome. As etapas 1 e 2 estão
   prontas em `lab3d/web/experiencias/mapear/` e esperam o teste do professor. As etapas 3 a 5 vêm depois da avaliação dele.
+- 22/12/2026 · **Um mapa para o Hu, etapa 2 reorganizada**: o professor não entendeu o que fazer. Agora há um objetivo por cartão (virar
+  mapa, mandar o Hu, consertar), uma linha amarela com o próximo passo e botões sem cores soltas. Espera nova avaliação.

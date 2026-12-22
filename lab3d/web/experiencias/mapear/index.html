@@ -16,10 +16,12 @@
   .rotulo.via { color: #10151f; background: rgba(255, 255, 255, .9); font-size: 12px; }
   .rotulo.eu { background: #c4201a; color: #fff; font-size: 15px; } .rotulo.meta { background: #7a1fa2; color: #fff; font-size: 15px; } .rotulo.chamine { background: #ffd23f; color: #10151f; font-size: 15px; }
   .rotulo.pino { background: #fff; color: #10151f; font-size: 17px; font-weight: 800; padding: 6px 12px; border-radius: 12px; }
-  .bt.coisa { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; padding: 0 11px; } .bt.coisa i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid #fff6; }
-  .bt.coisa[aria-pressed="false"] { opacity: .75; text-decoration: line-through; border-style: dashed; background: none; } .bt.coisa[aria-pressed="false"] i { background: none !important; }
-  .bt.coisa[aria-pressed="true"] { border-color: #7fe0ff; }
-  @media (max-width: 899px) { #coisas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; } #coisas[hidden] { display: none; } .bt.coisa { min-width: 0; font-size: 12.5px; padding: 0 1px; gap: 4px; justify-content: center; } .bt.coisa i { flex: none; width: 8px; height: 14px; } }
+  .bt.coisa { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; padding: 0 11px; }
+  .bt.coisa i { flex: none; width: 16px; height: 16px; border-radius: 4px; border: 2px solid #8fa3c4; display: grid; place-items: center; font: 800 13px/1 system-ui, sans-serif; color: #0b1422; }
+  .bt.coisa[aria-pressed="true"] i { background: #7fe0ff; border-color: #7fe0ff; } .bt.coisa[aria-pressed="true"] i::before { content: '✓'; }
+  .bt.coisa[aria-pressed="false"] { color: #b9c6d8; border-style: dashed; background: none; }
+  #agora { margin: 0 0 10px; font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--amarelo); } #coisas-t { margin: 0 0 8px; font-size: 14px; color: #cfd9ea; } #agora[hidden], #coisas-t[hidden] { display: none; }
+  @media (max-width: 899px) { #coisas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; } #coisas[hidden] { display: none; } .bt.coisa { min-width: 0; font-size: 12.5px; padding: 0 1px; gap: 4px; justify-content: center; } .bt.coisa i { width: 12px; height: 12px; border-width: 1px; font-size: 11px; } }
   [data-vista][aria-pressed="true"] { border-color: var(--amarelo); color: var(--amarelo); }
   #palco, #rotulos { transition: opacity .3s; } #palco.some, #rotulos.some { opacity: 0; }
   .marca-caixa { background: #0b1422; border: 1px solid var(--borda); border-radius: 10px; padding: 8px 10px; margin: 0 0 10px; }
@@ -97,6 +99,8 @@
     <p id="passo-i"></p>
     <div class="marca-caixa">
       <div class="botoes" id="vistas" hidden><button class="bt" type="button" data-vista="rua">Da calçada</button><button class="bt" type="button" data-vista="lado">De lado</button><button class="bt" type="button" data-vista="alto">De cima</button></div>
+      <p id="agora" hidden></p>
+      <p id="coisas-t" hidden>O que aparece no mapa. Toque para tirar ou pôr de volta:</p>
       <div class="botoes" id="coisas" role="group" aria-label="O que entra no mapa" hidden></div>
       <div class="botoes"><button class="bt prim" id="subir" type="button" hidden>Subir</button><button class="bt prim" id="virar" type="button" hidden>Virar mapa</button><button class="bt prim" id="mandar" type="button" hidden>Mandar o Hu</button><button class="bt prim" id="arrumar" type="button" hidden>Voltar ao mapa</button><button class="bt" id="veloz" type="button" aria-pressed="false" aria-label="Velocidade da animação">Acelerar 1×</button></div>
       <p id="recado" class="retorno" role="status"></p>

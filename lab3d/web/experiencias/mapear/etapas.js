@@ -67,14 +67,17 @@ export function etapas({ EM, tocar, avisar, ate, aviso, cena, de = 1 }) {
 
   // ---------- 2: o que entra no mapa ----------
   async function oQueEntra() {
-    passo(2, 'O que entra no mapa', 'Agora a vista vai virar mapa. O Hu vai andar só com o que você deixar nele.');
-    cena.aoTocar(() => {}); cena.podeUsar({ subir: false, vistas: true, virar: true });
+    passo(2, 'O que entra no mapa', 'Você vai fazer o mapa e testar se o Hu consegue andar com ele.');
+    cena.aoTocar(() => {}); cena.podeUsar({ subir: false, vistas: false, virar: true });
     await perguntar([
       { t: 'Transforme a vista num mapa.', nota: 'Toque em "Virar mapa".',
         aguarda: async () => { await ate(() => cena.mapa() && cena.pronta()); cena.podeUsar({ virar: false }); },
-        feito: 'As cores ficaram lisas e as alturas sumiram. Mas o mapa ainda tem tudo o que estava na vista.' },
-      { t: 'Escolha o que fica no mapa. Depois mande o Hu.', nota: 'Ele sai do ponto vermelho e precisa chegar à estrela. Toque num nome para tirar ou pôr de volta.',
-        aoEntrar: () => { cena.aoTocar(null); cena.aoErrar(anotar); cena.podeUsar({ coisas: true, mandar: true, vistas: false }); },
+        feito: 'As cores ficaram lisas e as alturas sumiram. O mapa ainda tem tudo o que estava na vista.' },
+      { t: 'O Hu está no ponto vermelho. Você espera por ele na estrela.', nota: 'Toque em "Mandar o Hu" e veja se ele chega com este mapa.',
+        aoEntrar: () => { cena.aoErrar(anotar); cena.podeUsar({ mandar: true }); },
+        aguarda: async () => { await ate(() => cena.tentou() && cena.pronta()); cena.podeUsar({ mandar: false }); }, feito: 'Ele não chegou. O mapa precisa de conserto.', segue: 'Consertar o mapa ›' },
+      { t: 'Conserte o mapa até o Hu chegar à estrela.', nota: 'Ele pode parar mais de uma vez. A cada parada, conserte uma coisa e mande de novo.',
+        aoEntrar: async () => { cena.podeUsar({ coisas: true, mandar: true }); if (!cena.mapa()) await cena.voltarAoMapa(); },
         aguarda: async () => { await ate(() => cena.chegou() && cena.pronta()); cena.podeUsar({ coisas: false, mandar: false }); }, feito: 'Seu mapa tinha o que ele precisava.' },
       { t: 'Por que os carros não servem para o mapa?', opcoes: [
         { t: 'Eles saem do lugar', certa: true, explica: 'Isso. O mapa guarda o que continua no mesmo lugar quando alguém vai usá-lo.' },
