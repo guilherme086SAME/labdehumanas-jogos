@@ -427,3 +427,5 @@ Formato: data · decisão · por quê.
   copiadas do código por `node lab3d/ferramentas/ficha.mjs` e `node luanti/ferramentas/ficha.mjs`. Rodar os dois a cada mudança de texto
   (com `--conferir`, só comparam). Durações estimadas até medir com um aluno.
 - 22/12/2026 · Faça chover: frase final do 6º ano trocada a pedido do caderno, já aprovada pelo professor.
+- 22/12/2026 · **Chamado no mar aprovado para programar**, só as etapas 1 e 2: história do resgate, esse nome e a letra O para oeste. As
+  duas estão prontas em `lab3d/web/experiencias/globo/` e esperam a avaliação do professor. As etapas 3 a 5 vêm depois.

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chamado no mar</title>
+<style>
+  :root { --painel: #0d121b; --borda: #26324a; --texto: #eef2f8; --suave: #a9b6cc; --ciano: #7fe0ff; --verde: #7ee2a0; --vermelho: #ff9b8a; --amarelo: #ffd27a; }
+  html, body { height: 100%; margin: 0; overflow: hidden; color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #04070f; }
+  #palco { position: absolute; inset: 0; touch-action: none; }
+  #palco canvas { display: block; width: 100%; height: 100%; }
+  #rotulos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .rotulo { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 7px; will-change: transform; transition: opacity .2s; }
+  .rotulo.lugar { color: #fff; font-size: 14px; text-shadow: 0 0 4px #000, 0 1px 3px #000; }
+  .rotulo.mar { color: #d6efff; font-size: 14px; font-style: italic; text-shadow: 0 0 4px #001a30, 0 1px 3px #001a30; }
+  .rotulo.mar.aceso { background: #0d3a5c; color: #fff; font-size: 16px; font-style: normal; text-shadow: none; }
+  .rotulo.equador { background: #ffd23f; color: #10151f; } .rotulo.greenwich { background: #4fd8ff; color: #10151f; }
+  .rotulo.marca { background: #c4201a; color: #fff; font-size: 21px; font-weight: 800; padding: 3px 11px; }
+  .rotulo.angulo { background: #fff; color: #10151f; font-size: 24px; font-weight: 800; }
+  .rotulo.eu { background: #10151f; color: #fff; } .rotulo.barco { background: #ff7a1a; color: #10151f; }
+  #palco, #rotulos { transition: opacity .3s; } #palco.some, #rotulos.some { opacity: 0; }
+  body.arrastando-linha, body.arrastando-linha canvas { cursor: grabbing !important; }
+  .marca-caixa { background: #0b1422; border: 1px solid var(--borda); border-radius: 10px; padding: 8px 10px; margin: 0 0 10px; }
+  .marca-caixa .linha { display: grid; grid-template-columns: 1fr 44px 92px 44px; align-items: center; gap: 6px; font-size: 14px; color: var(--suave); min-height: 48px; }
+  .marca-caixa .linha b { font: 800 24px system-ui, sans-serif; color: #ff9b8a; text-align: center; cursor: text; touch-action: manipulation; border-bottom: 2px dotted #7a4a44; white-space: nowrap; }
+  .marca-caixa .linha input { width: 92px; height: 42px; margin: 0; padding: 0 4px; box-sizing: border-box; text-align: center; font: 800 20px system-ui, sans-serif; color: #ff9b8a; background: #18233a; border: 2px solid var(--ciano); border-radius: 8px; }
+  .marca-caixa .linha button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto); font: 800 16px system-ui, sans-serif; cursor: pointer; touch-action: manipulation; user-select: none; }
+  .marca-caixa .linha button:disabled { opacity: .35; cursor: default; }
+  .marca-caixa .botoes { gap: 6px; } .marca-caixa .bt { font-size: 14px; padding: 0 12px; }
+  #veloz[aria-pressed="true"] { border-color: var(--amarelo); color: var(--amarelo); }
+  .marca-caixa .retorno { margin: 6px 0 0; }
+  .carrossel .radio { margin: 0; padding: 8px 12px; border-left: 4px solid #ffb23e; border-radius: 6px; background: #0b1422; font-size: 15px; line-height: 1.4; } .carrossel .radio b { color: #ffd27a; margin-right: 4px; }
+  #dica { position: absolute; left: 0; top: 0; pointer-events: none; padding: 7px 12px; border-radius: 10px; background: #10151f; color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; border: 2px solid #ff5a4a; }
+  #carga { position: absolute; inset: 0; display: grid; place-items: center; background: #04070f; color: #eef2f8; font-size: 16px; z-index: 5; }
+  .topo { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); pointer-events: none; max-width: calc(100% - 140px); }
+  .topo small { display: block; font-size: 11px; letter-spacing: .12em; color: #fff; text-shadow: 0 0 3px #000, 0 1px 3px #000; }
+  .topo h1 { margin: 2px 0 8px; font-size: 24px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; }
+  .selo { display: inline-block; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #1a2333; color: var(--amarelo); border: 1px solid #3b4660; }
+  .lado { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); display: flex; gap: 8px; z-index: 3; }
+  .lado button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto);
+    font: 700 18px system-ui, sans-serif; cursor: pointer; padding: 0 12px; }
+  .lado button#som, .lado button#vista { font-size: 14px; font-weight: 600; }
+
+  #painel { position: absolute; right: calc(16px + env(safe-area-inset-right)); top: 68px; width: 370px; max-height: calc(100% - 84px); overflow: auto;
+    background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 12px 16px 14px; box-sizing: border-box; }
+  .cab { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--suave); }
+  #recolher { background: none; border: 0; color: var(--ciano); font: inherit; cursor: pointer; padding: 6px 0 6px 10px; min-height: 44px; }
+  .trilho { height: 5px; background: #1c2536; border-radius: 3px; margin: 2px 0 12px; overflow: hidden; }
+  #barra { height: 100%; width: 0; background: var(--ciano); transition: width .4s; }
+  #passo-t { margin: 0 0 4px; font-size: 19px; }
+  #passo-i { margin: 0 0 10px; font-size: 15px; line-height: 1.45; }
+  .retorno { font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
+  .retorno:empty { display: none; }
+  .retorno.certo { color: var(--verde); } .retorno.errado { color: var(--vermelho); } .retorno.aviso { color: var(--amarelo); }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+  [hidden] { display: none !important; }
+  button.bt { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto); font: 600 15px system-ui, sans-serif; cursor: pointer; }
+  button.bt.prim { background: #2c7da0; border-color: #49a3c8; color: #fff; }
+  button.bt.errado { border-color: #a5493f; background: #3a1d1b; }
+  button.bt.certo { border-color: #3f9d63; background: #173726; }
+  button.bt:disabled { opacity: .45; cursor: default; }
+  button.bt.chama { animation: pulsa 1.2s infinite; }
+  @keyframes pulsa { 50% { box-shadow: 0 0 0 6px rgba(127, 224, 255, .25); } }
+  .fonte { font-size: 12px; line-height: 1.4; color: var(--suave); margin: 0 0 8px; }
+  .fonte:empty { display: none; }
+  .frase { font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--amarelo); margin: 6px 0 10px; }
+  .frase:empty { display: none; }
+  .creditos { font-size: 11px; color: var(--suave); margin: 12px 0 0; line-height: 1.4; }
+  body.recolhido #painel .corpo { display: none; }
+  @media (max-width: 899px) {
+    #painel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 44%; border-radius: 14px 14px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .topo h1 { font-size: 20px; margin-bottom: 6px; }
+    #passo-t { font-size: 17px; }
+    .topo { max-width: calc(100% - 200px); }
+    .topo small { display: none; }
+    .topo h1 { font-size: 18px; }
+    .lado { gap: 6px; }
+    .lado button { padding: 0 10px; }
+  }
+</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three-0.170.0/build/three.module.js","three/addons/":"../../vendor/three-0.170.0/addons/"}}</script>
+</head>
+<body>
+<div id="palco"></div>
+<div id="rotulos"></div>
+<div id="dica">Arraste a linha</div>
+<div class="topo">
+  <small>GEOGRAFIA · LATITUDE E LONGITUDE</small>
+  <h1>Chamado no mar</h1>
+  <span class="selo" id="selo"></span>
+</div>
+<div class="lado">
+  <button id="som" type="button" aria-pressed="true">Som ligado</button>
+</div>
+
+<section id="painel">
+  <div class="cab"><span>Etapa <b id="passo-n">1 de 2</b></span><button id="recolher" type="button">Recolher ▾</button></div>
+  <div class="corpo">
+    <div class="trilho"><div id="barra"></div></div>
+    <h2 id="passo-t"></h2>
+    <p id="passo-i"></p>
+    <div class="marca-caixa">
+      <div class="linha"><span>Latitude</span><button type="button" data-anda="lat -1" aria-label="Um grau para o sul">S</button><b id="lat-txt" tabindex="0" role="button" title="Clique duas vezes para digitar"></b><input id="lat-dig" type="text" maxlength="12" autocomplete="off" aria-label="Digite a latitude" hidden><button type="button" data-anda="lat 1" aria-label="Um grau para o norte">N</button></div>
+      <div class="linha" id="linha-lon" hidden><span>Longitude</span><button type="button" data-anda="lon -1" aria-label="Um grau para o oeste">O</button><b id="lon-txt" tabindex="0" role="button" title="Clique duas vezes para digitar"></b><input id="lon-dig" type="text" maxlength="12" autocomplete="off" aria-label="Digite a longitude" hidden><button type="button" data-anda="lon 1" aria-label="Um grau para o leste">L</button></div>
+      <div class="botoes"><button class="bt prim" id="seguir" type="button" hidden>Seguir a linha</button><button class="bt prim" id="enviar" type="button" hidden>Mandar o avião</button><button class="bt prim" id="dentro" type="button" hidden>Ver por dentro</button><button class="bt prim" id="voltar" type="button" hidden>Voltar ao globo</button><button class="bt" id="veloz" type="button" aria-pressed="false" aria-label="Velocidade da animação">Acelerar 1×</button></div>
+      <p id="recado" class="retorno" role="status"></p>
+    </div>
+    <p id="frase" class="frase"></p>
+    <div class="botoes" id="opcoes"></div>
+    <p class="fonte">O barco é inventado. O Brasil responde de verdade pelo resgate nessa parte do Atlântico, até 10° O (Marinha do Brasil, SALVAMAR). Avião e barco aparecem muito maiores do que são no globo.</p>
+    <p class="creditos">Terra: Blue Marble Next Generation, NASA. Nuvens de 21/03/2024: VIIRS/Suomi NPP, NASA GIBS. Raios do núcleo e do manto em escala.
+      Barco: Watercraft Pack, Kenney (CC0). Avião feito para esta atividade com as medidas do C-295. Mar e avião: BigSoundBank, Joseph Sardin (CC0). Rádio: OpenGameArt (CC0).</p>
+  </div>
+</section>
+<div id="carga">Ligando o rádio…</div>
+<script type="module" src="./globo.js"></script>
+</body>
+</html>

@@ -27,6 +27,10 @@ const LABS = {
     const f = new Function('document', 'carrossel', 'termos', src.replace(/^import .*$/gm, '').replace('export function etapas', 'return function etapas'))({ getElementById: G.$ }, () => G.cartoes, G.guardarTermos);
     await f({ EM, tocar: nada, avisar: nada, vista: nada, hora: nada, mes: nada, manaus: nada, hu: { virar: nada, letras: nada }, trilhas: nada, meses: nada, ate: nada, ve: {}, livre: nada });
   } },
+  coordenadas: { arquivo: 'globo/etapas.js', async rodar(src, EM, G) {
+    const f = new Function('document', 'carrossel', 'termos', src.replace(/^import .*$/gm, '').replace('export function etapas', 'return function etapas'))({ getElementById: G.$ }, () => G.cartoes, G.guardarTermos);
+    await f({ EM, tocar: nada, avisar: nada, ate: vazio, aviso: nada, falaLat: String, falaLon: String, BARCO: { lat: -20, lon: -30 }, cena: cena3d() });
+  } },
   chuva: { arquivo: 'chuva/chuva.js', async rodar(src, EM, G) {
     const corpo = trecho(src, 'const marcar = termos({', '\n});') + trecho(src, 'const FRACAO =', 'const CENTROS', false) + trecho(src, 'const pct =', '\n')
       + trecho(src, '// ---------- etapa 1: apostar', '\netapaPrever();', false)
@@ -88,7 +92,7 @@ function cartao(c) {
   const l = [`**${c.t}**${tipo}`, ''];
   if (c.id) l.push(`- Pergunta \`${c.id}\`; ${c.como}.`);
   if (c.nota) l.push(`- Recado na tela: ${c.nota}`);
-  if (c.visual) l.push(`- Exemplo na tela: ${c.visual}`);
+  if (c.visual) l.push(`- ${/class="radio"/.test(c.visual) ? 'Rádio' : 'Exemplo na tela'}: ${c.visual.replace(/^<p class="radio"><b>Rádio<\/b> (.*)<\/p>$/, '$1')}`);
   if (c.feito) l.push(`- Quando faz: ${c.feito}`);
   for (const o of c.opcoes || []) l.push(`- ${c.livre ? '' : o.certa ? '**[certa]** ' : '[errada] '}${o.t}${o.erro ? ` · \`${o.erro}\`` : ''}${o.explica ? `<br>Tela: ${o.explica}` : ''}`);
   if (c.falta) l.push(`- Se faltar uma certa: ${c.falta}`);

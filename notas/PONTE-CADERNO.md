@@ -15,6 +15,7 @@ Duração marcada como estimada vale até alguém medir com um aluno.
 | Anatomia da Terra | 3D | pronta |
 | Projete o globo | 3D | pronta |
 | Elementos da paisagem | 3D | pronta |
+| Chamado no mar | 3D | parcial: etapas 1 e 2 |
 | Natural ou cultural | Luanti | pronta |
 | Os planos da paisagem | Luanti | pronta |
 | Linha do tempo do vale | Luanti | pronta |
@@ -1799,6 +1800,197 @@ Valem para as nove fichas abaixo:
 - **Capturas:** a definir. Os pedidos de imagem do caderno ainda não foram feitos.
 - **Textos:** copiados de `luanti/mods/vale_paisagem/` por `node luanti/ferramentas/ficha.mjs`. "[nome]" e "[número]" são preenchidos
   na hora. Quando só há um texto, ele vale para as duas séries.
+
+## Chamado no mar
+
+- **Chave e lab:** 6.7 / E8 · `coordenadas`
+- **Série e matéria do caderno:** 6º ano, Latitude, longitude e coordenadas geográficas; EM, Orientação e localização
+- **Ferramenta:** 3D no navegador
+- **Situação:** em construção. O professor aprovou o design e a programação das etapas 1 e 2 em 22/12/2026. As etapas 3, 4 e 5 (letras,
+  marcação sozinho e precisão no EM) esperam a avaliação dele. Não publicada.
+- **Versão e última mudança:** 22/12/2026. Primeira versão, com duas etapas.
+- **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `globo/index.html?etapa=coordenadas`; EM,
+  `globo/index.html?etapa=coordenadas-m`. Link público: não tem.
+- **Duração (estimada, ainda sem medir com um aluno):** cerca de 6 minutos nas duas séries, só com as etapas 1 e 2.
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela, nas duas séries: Equador, Greenwich, norte, sul, leste, oeste, grau, oceanos Atlântico, Índico e Pacífico, polo norte e
+polo sul. Latitude e longitude aparecem depois que o aluno faz a marca. A letra do oeste é O.
+
+Só no EM: paralelo, hemisfério, ocidental e oriental, ângulo, plano do Equador.
+
+A aula não deve contar antes: que uma latitude sozinha é uma linha que dá a volta no mundo; que o grau é um ângulo no centro da Terra.
+
+Termos com janela de explicação na atividade:
+<!-- coordenadas:termos -->
+- **Latitude** (6º ano e EM): Quantos graus um lugar está ao norte ou ao sul do Equador. Vai de 0°, no Equador, a 90°, nos polos.
+- **Longitude** (6º ano e EM): Quantos graus um lugar está a leste ou a oeste de Greenwich. Vai de 0° a 180° para cada lado.
+- **Equador** (6º ano e EM): A linha que fica à mesma distância dos dois polos. Separa o norte do sul. A latitude começa nela.
+- **Greenwich** (6º ano e EM): A linha que vai de polo a polo e passa por Greenwich, em Londres. Separa o leste do oeste. A longitude começa nela.
+- **Paralelo** (só EM): Círculo que dá a volta na Terra na mesma direção do Equador. Todos os pontos dele têm a mesma latitude.
+- **Meridiano** (só EM): Meia volta que liga o polo norte ao polo sul. Todos os pontos dele têm a mesma longitude.
+- **Hemisfério** (só EM): Metade da Terra. O Equador separa o norte do sul. Greenwich e a linha de 180° separam o ocidental, a oeste, do oriental, a leste.
+<!-- /coordenadas:termos -->
+
+### Etapas
+
+1. **Um número só.** O aluno ouve "20 graus ao sul do Equador" e arrasta uma linha vermelha até lá. Depois segue a linha em volta do
+   globo. Ele descobre que ela passa por três oceanos e que um número só não diz onde está o barco.
+2. **O segundo número.** Ele arrasta a linha da longitude e manda o avião. O avião voa para onde a marca estiver. Se ela estiver errada,
+   ele chega a um mar vazio ou a terra firme, e o aluno tenta de novo. Com 20° S e 30° O, acha o barco. Depois, o globo se abre e
+   mostra o ângulo de 20° no centro da Terra.
+
+### Perguntas
+
+Copiadas de `lab3d/web/experiencias/globo/etapas.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de
+novo.
+<!-- coordenadas:totais -->
+6º ano: 5 perguntas. EM: 6 perguntas.
+<!-- /coordenadas:totais -->
+<!-- coordenadas:perguntas -->
+#### Etapa 1 · Um número só
+
+Abertura: Você está no centro de resgate. Um barco pede socorro no meio do mar, onde não há rua nem placa.
+
+6º ano e EM · **Marque onde o barco disse que está.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Arraste a linha vermelha até 20° S. A contagem começa na linha amarela, o Equador.
+- Rádio: "Estamos a 20 graus ao sul do Equador."
+- Quando faz: Isso. Sua linha está 20° ao sul do Equador. Essa medida se chama latitude.
+
+6º ano e EM · **Veja por onde essa linha passa.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em "Seguir a linha", ou gire você o globo até dar a volta.
+- Quando faz: A linha deu a volta no mundo.
+
+6º ano e EM · **Por quais oceanos ela passa?**
+
+- **[certa]** Atlântico, Índico e Pacífico<br>Tela: Isso. A mesma linha cruza os três.
+- [errada] Só o Atlântico · `linha-curta`<br>Tela: Não. Ela continua do outro lado da África e do outro lado da América. Siga a linha de novo.
+- [errada] Atlântico e Ártico · `norte-sul`<br>Tela: Não. O Ártico fica em volta do polo norte. Sua linha está ao sul do Equador.
+- Ordem embaralhada na tela.
+
+Só EM · **O que todos os pontos desse paralelo têm em comum?**
+
+- **[certa]** A latitude<br>Tela: Isso. Todos estão a 20° S. O que muda de um para outro é a longitude.
+- [errada] A longitude · `lat-long`<br>Tela: Não. A longitude muda ao longo da linha: ela passa a leste e a oeste de Greenwich.
+- [errada] O clima · `latitude-clima`<br>Tela: Não. A linha passa por deserto na Namíbia e por floresta em Madagascar. A latitude influencia o clima, mas não o decide sozinha.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **Já dá para mandar o avião?**
+
+- **[certa]** Não. O barco pode estar em qualquer ponto da linha<br>Tela: Isso. Um número só dá uma linha inteira. Falta outro.
+- [errada] Sim. O rádio já disse 20° sul · `linha-ponto`<br>Tela: Não. 20° sul é a linha toda, e ela dá a volta no mundo.
+- [errada] Sim. É só procurar no Atlântico · `linha-ponto`<br>Tela: Não. Entre o Brasil e a África, essa linha tem mais de 5 mil km. É mar demais para procurar.
+- Ordem embaralhada na tela.
+
+#### Etapa 2 · O segundo número
+
+Abertura: O barco volta a chamar. Agora ele diz também quanto está para o lado.
+
+6º ano e EM · **Marque o lugar e mande o avião.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Arraste a linha vermelha de pé. A contagem começa na linha azul, Greenwich. O avião vai aonde você marcar.
+- Rádio: "20 graus ao sul do Equador, 30 graus a oeste de Greenwich."
+- Quando faz: Você achou o barco: 20° S, 30° O. A segunda medida se chama longitude.
+
+6º ano e EM · **O que resolveu o resgate?**
+
+- Recado na tela: Olhe as duas linhas vermelhas no globo.
+- **[certa]** As duas linhas se cruzam num ponto só<br>Tela: Isso. Uma linha dá a volta no mundo. A outra vai de polo a polo. O barco estava no cruzamento.
+- [errada] A linha de pé já mostra o lugar sozinha · `linha-ponto`<br>Tela: Não. Ela vai do polo norte ao polo sul. Sozinha, também é uma linha inteira.
+- [errada] O número 30 é maior que o 20 · `numero-maior`<br>Tela: Não. O tamanho do número não importa. Importa ter os dois.
+- Ordem embaralhada na tela.
+
+Só 6º ano · **Qual linha separa o leste do oeste?**
+
+- **[certa]** Greenwich, a azul<br>Tela: Isso. O barco está do lado oeste dela.
+- [errada] O Equador, a amarela · `greenwich-equador`<br>Tela: Não. O Equador separa o norte do sul.
+- [errada] A linha vermelha do barco · `greenwich-equador`<br>Tela: Não. Ela só passa pelo barco. A contagem começa em Greenwich.
+- Ordem embaralhada na tela.
+
+Só EM · **Em quais hemisférios está o ponto 20° S, 30° O?**
+
+- **[certa]** Sul e ocidental<br>Tela: Isso. Ao sul do Equador e a oeste de Greenwich.
+- [errada] Sul e oriental · `leste-oeste`<br>Tela: Não. Oriental é o lado leste de Greenwich. O barco está a oeste.
+- [errada] Norte e ocidental · `norte-sul`<br>Tela: Não. Quem separa o norte do sul é o Equador, e o barco está abaixo dele.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **E o que é um grau?** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em "Ver por dentro". O globo abre até o centro da Terra.
+- Quando faz: Olhe a parte branca, entre a linha amarela e a vermelha.
+
+Só 6º ano · **O que os 20° medem?**
+
+- **[certa]** A abertura entre as duas linhas, no centro da Terra<br>Tela: Isso. O grau mede uma abertura, chamada ângulo. Por isso serve para qualquer lugar do globo.
+- [errada] A distância até o Equador, em quilômetros · `grau-distancia`<br>Tela: Não. São 20 graus, e não 20 km. Do barco até o Equador há mais de 2.200 km.
+- [errada] A profundidade do mar · `grau-profundidade`<br>Tela: Não. O mar é uma camada fina demais para aparecer aqui. A parte branca vai até o centro da Terra.
+- Ordem embaralhada na tela.
+
+Só EM · **O que os 20° medem?**
+
+- **[certa]** A abertura entre as duas linhas, no centro da Terra<br>Tela: Isso. A latitude é um ângulo com vértice no centro da Terra, entre o plano do Equador e o lugar.
+- [errada] A distância até o Equador, em quilômetros · `grau-distancia`<br>Tela: Não. São 20 graus, e não 20 km. Do barco até o Equador há mais de 2.200 km.
+- [errada] A profundidade do mar · `grau-profundidade`<br>Tela: Não. O mar é uma camada fina demais para aparecer aqui. A parte branca vai até o centro da Terra.
+- Ordem embaralhada na tela.
+<!-- /coordenadas:perguntas -->
+
+### Frase final
+<!-- coordenadas:frase -->
+6º ano e EM: "A latitude diz quanto ao norte ou ao sul do Equador. A longitude diz quanto a leste ou a oeste de Greenwich. Só as duas juntas marcam um ponto."
+<!-- /coordenadas:frase -->
+
+### Dados usados
+
+| Dado | Valor na atividade | Fonte |
+|---|---|---|
+| Posição do barco | 20° S, 30° O | inventada, em alto-mar |
+| Área de busca e salvamento do Brasil no Atlântico | até 10° O | Marinha do Brasil, SALVAMAR |
+| Saída do avião | Natal, 5,8° S e 35,2° O | coordenada da cidade |
+| Do Brasil à África pela linha de 20° S | mais de 5 mil km | calculado: 53° de longitude × 104 km |
+| Do barco ao Equador | mais de 2.200 km | calculado: 20 × 111 km |
+| Imagem da Terra | dezembro de 2004 | Blue Marble Next Generation, NASA |
+| Nuvens | 21/03/2024 | VIIRS/Suomi NPP, NASA GIBS |
+| Camadas da Terra na fatia | raios de 6.371, 3.480 e 1.221 km, em escala | os mesmos da Anatomia da Terra |
+
+Ilustrativos: o barco, o tamanho do avião no globo, as ondas e a fumaça.
+
+### Diferenças entre 6º ano e EM
+
+- **Etapas:** as mesmas duas.
+- **Perguntas:** o EM tem a mais a do paralelo e, no lugar de "Qual linha separa o leste do oeste?", a dos hemisférios.
+- **Termos:** paralelo, meridiano e hemisfério só têm janela no EM.
+- **Frase final:** a mesma.
+
+### Mensagens para o caderno
+
+A atividade envia por `postMessage`. `acerto` sai só quando o aluno acerta na primeira tentativa. `erros` traz também o voo para o
+lugar errado: `leste-oeste` (30° leste), `sem-longitude` (em cima de Greenwich) e `longitude-errada` (outro lugar).
+
+Exemplos reais, de um teste automático no EM que errou de propósito:
+
+```json
+{"lab":"coordenadas","evento":"acerto"}
+```
+
+```json
+{"lab":"coordenadas","evento":"fim","certas":3,"total":6,"erros":["linha-curta","norte-sul","numero-maior","linha-ponto","grau-profundidade"]}
+```
+
+### Capturas
+
+| Arquivo | O que mostra | Uso |
+|---|---|---|
+| `notas/ponte/coordenadas/resgate.webp` | o barco no mar com a fumaça laranja | capa do cartão |
+
+Crédito da capa: "Cena 3D do Lab de Humanas. Barco: Kenney (CC0)."
+
+### Dúvidas para o caderno
+
+1. O 6º ano vai usar "paralelo" e "meridiano"? Hoje a tela dele diz "linha" e "linha de pé".
+2. O texto do 6º ano vai chamar o grau de ângulo antes da atividade ou prefere que a palavra apareça só aqui?
 
 ## Natural ou cultural
 

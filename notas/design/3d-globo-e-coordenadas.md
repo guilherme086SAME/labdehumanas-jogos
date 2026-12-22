@@ -1,7 +1,8 @@
 # Chamado no mar · página de design
 
 Pedido P-6.7-W3 e parte de localização do E8. Matéria: Latitude, longitude e coordenadas geográficas (6º ano) e
-Orientação e localização (EM). Escrita em 22/12/2026. **Espera a aprovação do professor; nada programado.**
+Orientação e localização (EM). Escrita em 22/12/2026. **Aprovada pelo professor em 22/12/2026.** Etapas 1 e 2
+programadas; as etapas 3, 4 e 5 esperam a avaliação dele.
 
 ## Em cinco frases
 
@@ -42,7 +43,8 @@ Nenhuma resposta sai por sorte: os números do rádio ficam na tela, e a marca p
 ## 3. Etapas
 
 1. **Um número só.** Arrasta o anel da latitude. Pergunta: já dá para mandar o avião?
-2. **O segundo número.** Arrasta a longitude, vê a fatia por dentro e faz o primeiro resgate.
+2. **O segundo número.** Arrasta a longitude, faz o primeiro resgate e vê a fatia por dentro. O resgate veio antes para o aluno poder
+   mandar o avião ao lugar errado e ver o que acontece.
 3. **As letras.** Troca N, S, L e O e vê os quatro lugares. Pergunta: qual letra mudou?
 4. **Sozinho.** Um chamado perto do Arquipélago de São Pedro e São Paulo (1° N, 29° O), a parte do Brasil que fica no hemisfério
    norte, longe da costa. Depois, a leitura de Porto Alegre.
@@ -57,7 +59,7 @@ Greenwich. Só as duas juntas marcam um ponto."
 - Terra com imagem real da NASA em alta resolução, nuvens, brilho do Sol no mar e atmosfera na borda.
 - Equador em amarelo, Greenwich em ciano, linhas do aluno em vermelho. Números grandes, sempre de frente.
 - No resgate, a câmera desce com o avião até o mar em 3D, com ondas, e o barco solta fumaça laranja de sinalização.
-- Avião e barco de pacote CC0 (Kenney ou Quaternius). Tamanho fora de escala, avisado no pé da janela.
+- Barco de pacote CC0 (Kenney). Avião modelado no Blender com as medidas do C-295, porque os aviões prontos não eram CC0. Tamanho fora de escala, avisado no pé da janela.
 - Rádio com chiado, motor do avião e mar.
 
 ## 5. 6º ano e EM
@@ -71,6 +73,8 @@ etapas `coordenadas` e `coordenadas-m`. O mesmo globo serve depois para fusos ho
 Peso previsto: até 6 MB. A primeira fatia são as etapas 1 e 2 completas, para o professor ver aparência e clareza.
 
 ## 7. Decisões do professor
+
+Em 22/12/2026 ele escolheu a história do resgate, o nome "Chamado no mar" e a letra O. As opções eram:
 
 1. História do resgate (recomendada) ou exploração livre do globo.
 2. Nome: "Chamado no mar" (recomendado) ou "Globo e coordenadas".
