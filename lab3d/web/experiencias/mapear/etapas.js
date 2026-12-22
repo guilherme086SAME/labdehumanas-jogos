@@ -57,14 +57,14 @@ export function etapas({ EM, tocar, avisar, ate, aviso, cena, de = 1 }) {
         { t: 'Porque a vista é vertical, e nela só aparece o topo das coisas', certa: true, explica: 'Isso. Olhando reto para baixo, a altura some e fica só o contorno.' },
         { t: 'Porque a vista é oblíqua, e nela as coisas altas perdem a altura', erro: 'obliqua-vertical', explica: 'Não. Na oblíqua, você ainda via a chaminé de pé.' },
         { t: 'Porque você está mais longe, e a distância esconde a altura', erro: 'distancia', explica: 'Não. A distância diminui o tamanho. O que escondeu a altura foi olhar reto para baixo.' }] },
-      ...(EM ? [{ t: 'Por que o mapa usa a vista vertical, e não a oblíqua?', opcoes: [
+      ...(EM ? [{ t: 'Por que o mapa usa a vista vertical, e não a oblíqua?', segue: 'Ir para a etapa 2 ›', opcoes: [
         { t: 'Porque nela a escala é a mesma em toda a folha, e uma coisa não esconde a outra', certa: true, explica: 'Isso. Por isso dá para medir distâncias e achar a posição de cada coisa.' },
         { t: 'Porque nela dá para comparar a altura dos prédios', erro: 'altura-de-cima', explica: 'Não. Na vertical, a altura não aparece.' },
         { t: 'Porque na oblíqua as ruas não aparecem', erro: 'obliqua-ruas', explica: 'Não. Elas aparecem, mas as mais distantes ficam menores e podem ficar escondidas.' }] }] : []),
-      { t: 'O que a vista de cima mostra melhor que a vista da calçada?', segue: 'Ir para a etapa 2 ›', opcoes: [
+      ...(EM ? [] : [{ t: 'O que a vista de cima mostra melhor que a vista da calçada?', segue: 'Ir para a etapa 2 ›', opcoes: [
         { t: 'A posição de um lugar em relação aos outros', certa: true, explica: 'Isso. É disso que o Hu precisa para achar o caminho.' },
         { t: 'A altura e a largura dos prédios', erro: 'altura-largura', explica: 'Não. A largura aparece. A altura, não.' },
-        { t: 'As subidas e as descidas do terreno', erro: 'relevo-de-cima', explica: 'Não. De cima, o terreno parece plano. O mapa precisa de cores ou curvas para mostrar o relevo.' }] },
+        { t: 'As subidas e as descidas do terreno', erro: 'relevo-de-cima', explica: 'Não. De cima, o terreno parece plano. O mapa precisa de cores ou curvas para mostrar o relevo.' }] }]),
     ]);
   }
 
@@ -82,14 +82,10 @@ export function etapas({ EM, tocar, avisar, ate, aviso, cena, de = 1 }) {
       { t: 'Deixe no mapa só o que ajuda o Hu a chegar.', nota: 'Desmarque o que atrapalha. Depois, mande o Hu de novo.',
         aoEntrar: async () => { cena.podeUsar({ coisas: true, mandar: true }); if (!cena.mapa()) await cena.voltarAoMapa(); },
         aguarda: async () => { await ate(() => cena.chegou() && cena.pronta()); cena.podeUsar({ coisas: false, mandar: false }); }, feito: 'O Hu chegou! O mapa mostrou o que ele precisava saber.' },
-      { t: 'Por que os carros ficaram fora do mapa do Hu?', opcoes: [
-        { t: 'Porque mudam de lugar, e o mapa precisa servir também depois', certa: true, explica: 'Isso. Quando o Hu chegou, o carro já não estava lá.' },
-        { t: 'Porque são pequenos demais para aparecer no mapa', erro: 'tamanho', explica: 'Não. A chaminé também é pequena vista de cima e entrou, porque ajuda o Hu.' },
-        { t: 'Porque o mapa mostra a natureza, e não o que as pessoas fizeram', erro: 'mapa-natureza', explica: 'Não. As ruas e a Usina foram feitas por pessoas e estão no mapa.' }] },
-      { t: 'Outra pessoa vai chegar de barco. Qual mapa ajuda mais?', segue: EM ? undefined : 'Ir para a etapa 3 ›', opcoes: [
+      ...(EM ? [] : [{ t: 'Outra pessoa vai chegar de barco. Qual mapa ajuda mais?', segue: 'Ir para a etapa 3 ›', opcoes: [
         { t: 'Um que destaque a margem e os lugares para parar o barco', certa: true, explica: 'Isso. Cada mapa mostra o que a pessoa precisa.' },
         { t: 'O mesmo do Hu, porque o lugar é o mesmo', erro: 'mesmo-mapa', explica: 'Não. O lugar é o mesmo, mas o uso mudou.' },
-        { t: 'Um com todas as ruas e prédios, porque é mais completo', erro: 'mapa-completo', explica: 'Não. Mais coisas não deixam o mapa mais útil. Falta destacar a margem.' }] },
+        { t: 'Um com todas as ruas e prédios, porque é mais completo', erro: 'mapa-completo', explica: 'Não. Mais coisas não deixam o mapa mais útil. Falta destacar a margem.' }] }]),
       ...(EM ? [{ t: 'Num mapa de escala menor, as ruas pequenas somem e a margem do lago fica mais simples. Como se chama esse processo?', segue: 'Ir para a etapa 3 ›', opcoes: [
         { t: 'Generalização cartográfica', certa: true, explica: 'Isso. Ela depende da escala e do uso do mapa.' },
         { t: 'Projeção cartográfica', erro: 'generalizacao-projecao', explica: 'Não. A projeção passa a superfície curva da Terra para o plano.' },
@@ -124,9 +120,9 @@ export function etapas({ EM, tocar, avisar, ate, aviso, cena, de = 1 }) {
         { t: 'Uma estrela roxa', certa: true, ao: () => { cena.desenhar('encontro', 'estrela'); cena.estado({ simbolo: 'estrela' }); }, explica: 'Isso. A forma e a cor são diferentes das outras.' },
         { t: 'Um ponto preto maior', erro: 'simbolo-tamanho', ao: () => cena.desenhar('encontro', 'maior'), explica: 'Não. A forma e a cor são as mesmas. O tamanho só faz parecer mais importante.' },
         { t: 'Um ponto azul', erro: 'simbolo-cor', ao: () => cena.desenhar('encontro', 'azul'), explica: 'Não. A forma é a mesma da chaminé, e o azul já indica o lago.' }] },
-      { t: 'Agora monte a legenda.', nota: 'Toque em cada símbolo no mapa. O nome dele entra na legenda.',
+      { t: 'Agora monte a legenda.', nota: 'Toque em cada símbolo no mapa. O nome dele entra na legenda. No fim, o Hu sai com o mapa.',
         aoEntrar: () => { cena.legenda(sabidos); cena.podeUsar({}); },
-        aguarda: () => new Promise((pronto) => {
+        aguarda: async () => { await new Promise((pronto) => {
           cena.aoTocar((c) => {
             if (!cena.SIMBOLOS[c]) { aviso('Aqui não há símbolo. Procure os que estão com "?" na legenda.'); return; }
             if (!sabidos.includes(c)) { sabidos.push(c); tocar('select_001'); }
@@ -134,10 +130,9 @@ export function etapas({ EM, tocar, avisar, ate, aviso, cena, de = 1 }) {
             aviso(`${cena.SIMBOLOS[c][0]}. ${falta ? `Faltam ${falta}.` : ''}`.replace('Faltam 1.', 'Falta 1.'), 'certo');
             if (!falta) { cena.aoTocar(() => {}); aviso(); pronto(); }
           });
-        }), feito: 'Pronto. Agora dá para saber o que é cada símbolo.' },
-      { t: 'Mande o Hu com a legenda.', nota: 'Toque em "Mandar o Hu".',
-        aoEntrar: () => { cena.novoTeste(); cena.estado({ sabe: true }); cena.podeUsar({ mandar: true }); },
-        aguarda: async () => { await ate(() => cena.chegou() && cena.pronta()); cena.podeUsar({ mandar: false }); }, feito: 'O Hu leu a legenda e achou a estrela.' },
+        });
+        cena.novoTeste(); cena.estado({ sabe: true }); cena.podeUsar({ mandar: true }); cena.mandar();   // com a legenda pronta, o Hu sai sozinho
+        await ate(() => cena.chegou() && cena.pronta()); cena.podeUsar({ mandar: false }); }, feito: 'O Hu leu a legenda e achou a estrela.' },
       { t: 'Para que serve a legenda?', segue: EM ? undefined : 'Ir para a etapa 4 ›', opcoes: [
         { t: 'Para explicar o que os símbolos e as cores representam', certa: true, explica: 'Isso. Sem ela, cada pessoa pode entender o símbolo de um jeito.' },
         { t: 'Para informar o lugar e o assunto do mapa', erro: 'legenda-titulo', explica: 'Não. Isso é o título.' },

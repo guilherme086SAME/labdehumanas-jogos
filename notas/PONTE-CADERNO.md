@@ -2114,10 +2114,11 @@ Crédito da capa: "Cena 3D do Lab de Humanas. Barco: Kenney (CC0)."
 - **Situação:** desenho aprovado pelo professor em 22/12/2026. Todas as etapas estão prontas, quatro no 6º ano e cinco no EM, e
   esperam o teste dele. Não publicada.
 - **Versão e última mudança:** 22/12/2026. Entraram as etapas 3 (símbolos e legenda), 4 (norte e título) e 5 (três mapas, só no EM). A
-  etapa 2 tem a redação aprovada pelo professor. As perguntas foram refeitas com alternativas no nível de prova, também aprovadas.
+  etapa 2 tem a redação aprovada pelo professor. As perguntas foram refeitas com alternativas no nível de prova, também aprovadas. O professor
+  pediu para cortar o que era extra: saíram uma pergunta do 6º ano e três do EM, além de um cartão de ação nas duas séries.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `mapear/index.html?etapa=mapear`; EM,
   `mapear/index.html?etapa=mapear-m`. Link público: não tem.
-- **Duração (estimada, ainda sem medir com um aluno):** 13 a 16 minutos no 6º ano e 18 a 22 no EM.
+- **Duração (estimada, ainda sem medir com um aluno):** 12 a 14 minutos no 6º ano e 15 a 18 no EM.
 
 ### O que a aula precisa ensinar antes
 
@@ -2149,7 +2150,8 @@ Termos com janela de explicação na atividade:
    atrapalham nem são obrigatórios.
 
 3. **Símbolos e legenda.** O aluno escolhe ponto, linha ou área para as ruas, o lago e a chaminé, e vê o resultado no mapa. Com dois
-   pontos iguais, o Hu vai ao lugar errado. O aluno troca o símbolo e monta a legenda tocando em cada símbolo.
+   pontos iguais, o Hu vai ao lugar errado. O aluno troca o símbolo e monta a legenda tocando em cada símbolo. Com ela pronta, o Hu sai
+   sozinho e chega.
 4. **O norte e o título.** O mapa está aberto no chão da orla, virado. O aluno gira a folha até a Usina do mapa ficar do lado da Usina de
    verdade. Depois localiza o leste e dá o título. O mapa fica completo, com legenda, escala e fonte.
 5. **Um lugar, três mapas (só EM).** O aluno faz o mapa do motorista do ônibus e o da equipe da enchente, e compara os dois com o do Hu.
@@ -2159,7 +2161,7 @@ Termos com janela de explicação na atividade:
 Copiadas de `lab3d/web/experiencias/mapear/etapas.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de
 novo.
 <!-- mapear:totais -->
-6º ano: 11 perguntas. EM: 17 perguntas.
+6º ano: 10 perguntas. EM: 14 perguntas.
 <!-- /mapear:totais -->
 <!-- mapear:perguntas -->
 #### Etapa 1 · De frente e de cima
@@ -2189,18 +2191,18 @@ Abertura: O Hu chega hoje a Porto Alegre e vai encontrar você na orla do Gasôm
 - [errada] Porque você está mais longe, e a distância esconde a altura · `distancia`<br>Tela: Não. A distância diminui o tamanho. O que escondeu a altura foi olhar reto para baixo.
 - Ordem embaralhada na tela.
 
+Só 6º ano · **O que a vista de cima mostra melhor que a vista da calçada?**
+
+- **[certa]** A posição de um lugar em relação aos outros<br>Tela: Isso. É disso que o Hu precisa para achar o caminho.
+- [errada] A altura e a largura dos prédios · `altura-largura`<br>Tela: Não. A largura aparece. A altura, não.
+- [errada] As subidas e as descidas do terreno · `relevo-de-cima`<br>Tela: Não. De cima, o terreno parece plano. O mapa precisa de cores ou curvas para mostrar o relevo.
+- Ordem embaralhada na tela.
+
 Só EM · **Por que o mapa usa a vista vertical, e não a oblíqua?**
 
 - **[certa]** Porque nela a escala é a mesma em toda a folha, e uma coisa não esconde a outra<br>Tela: Isso. Por isso dá para medir distâncias e achar a posição de cada coisa.
 - [errada] Porque nela dá para comparar a altura dos prédios · `altura-de-cima`<br>Tela: Não. Na vertical, a altura não aparece.
 - [errada] Porque na oblíqua as ruas não aparecem · `obliqua-ruas`<br>Tela: Não. Elas aparecem, mas as mais distantes ficam menores e podem ficar escondidas.
-- Ordem embaralhada na tela.
-
-6º ano e EM · **O que a vista de cima mostra melhor que a vista da calçada?**
-
-- **[certa]** A posição de um lugar em relação aos outros<br>Tela: Isso. É disso que o Hu precisa para achar o caminho.
-- [errada] A altura e a largura dos prédios · `altura-largura`<br>Tela: Não. A largura aparece. A altura, não.
-- [errada] As subidas e as descidas do terreno · `relevo-de-cima`<br>Tela: Não. De cima, o terreno parece plano. O mapa precisa de cores ou curvas para mostrar o relevo.
 - Ordem embaralhada na tela.
 
 #### Etapa 2 · Faça um mapa para o Hu
@@ -2222,14 +2224,7 @@ Abertura: Um mapa mostra só o que a pessoa precisa saber do lugar. Faça um map
 - Recado na tela: Desmarque o que atrapalha. Depois, mande o Hu de novo.
 - Quando faz: O Hu chegou! O mapa mostrou o que ele precisava saber.
 
-6º ano e EM · **Por que os carros ficaram fora do mapa do Hu?**
-
-- **[certa]** Porque mudam de lugar, e o mapa precisa servir também depois<br>Tela: Isso. Quando o Hu chegou, o carro já não estava lá.
-- [errada] Porque são pequenos demais para aparecer no mapa · `tamanho`<br>Tela: Não. A chaminé também é pequena vista de cima e entrou, porque ajuda o Hu.
-- [errada] Porque o mapa mostra a natureza, e não o que as pessoas fizeram · `mapa-natureza`<br>Tela: Não. As ruas e a Usina foram feitas por pessoas e estão no mapa.
-- Ordem embaralhada na tela.
-
-6º ano e EM · **Outra pessoa vai chegar de barco. Qual mapa ajuda mais?**
+Só 6º ano · **Outra pessoa vai chegar de barco. Qual mapa ajuda mais?**
 
 - **[certa]** Um que destaque a margem e os lugares para parar o barco<br>Tela: Isso. Cada mapa mostra o que a pessoa precisa.
 - [errada] O mesmo do Hu, porque o lugar é o mesmo · `mesmo-mapa`<br>Tela: Não. O lugar é o mesmo, mas o uso mudou.
@@ -2294,12 +2289,7 @@ Só EM · **E a chaminé, como mostrar?**
 
 6º ano e EM · **Agora monte a legenda.** *(ação; não conta como pergunta)*
 
-- Recado na tela: Toque em cada símbolo no mapa. O nome dele entra na legenda.
-- Quando faz: Pronto. Agora dá para saber o que é cada símbolo.
-
-6º ano e EM · **Mande o Hu com a legenda.** *(ação; não conta como pergunta)*
-
-- Recado na tela: Toque em "Mandar o Hu".
+- Recado na tela: Toque em cada símbolo no mapa. O nome dele entra na legenda. No fim, o Hu sai com o mapa.
 - Quando faz: O Hu leu a legenda e achou a estrela.
 
 6º ano e EM · **Para que serve a legenda?**
@@ -2401,7 +2391,7 @@ carros aparecem cerca de três vezes maiores do que são.
 ### Diferenças entre 6º ano e EM
 
 - **Etapas:** quatro no 6º ano; o EM tem a mais a etapa dos três mapas.
-- **Perguntas:** o EM tem a mais a da vista que o mapa usa, a da generalização, a do modo de implantação e as três da etapa 5.
+- **Perguntas:** o EM tem a mais a da vista que o mapa usa, a da generalização, a do modo de implantação e as três da etapa 5. O 6º ano tem a mais a da vista de cima e a de quem chega de barco.
 - **Alternativas erradas:** partem de confusões comuns, como título com legenda e projeção com generalização. A explicação diz qual foi a confusão.
 - **Termos:** generalização cartográfica, modos de implantação e mapa temático só têm janela no EM.
 - **Frase final:** a do 6º ano fala do que entra no mapa, dos símbolos e da legenda; a do EM, da seleção e da finalidade.
@@ -2421,7 +2411,7 @@ Exemplos reais, de um teste automático no 6º ano que errou de propósito:
 ```
 
 ```json
-{"lab":"mapear","evento":"fim","certas":3,"total":11,"erros":["chamine-de-cima","relevo-de-cima","carro-no-mapa","sem-usina","sombra-no-mapa","arvores-no-mapa","tamanho","mapa-natureza","rua-ponto","lago-linha","chamine-linha","chamine-area","simbolo-cor","legenda-escala","legenda-titulo","mapa-virado","leste-sul"]}
+{"lab":"mapear","evento":"fim","certas":3,"total":10,"erros":["chamine-de-cima","obliqua-vertical","distancia","carro-no-mapa","sem-usina","sombra-no-mapa","arvores-no-mapa","mesmo-mapa","rua-area","rua-ponto","lago-ponto","legenda-escala","mapa-virado","leste-oeste","titulo-amplo"]}
 ```
 
 ### Capturas

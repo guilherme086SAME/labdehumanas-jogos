@@ -444,3 +444,5 @@ Formato: data · decisão · por quê.
   2: a missão primeiro e uma instrução por tela. A atividade espera o teste e a aprovação; o painel só muda depois.
 - 22/12/2026 · **Alternativas erradas no nível de prova**: o professor achou bobas as de Um mapa para o Hu. A aula particular treina pontos
   fracos e prepara para provas, então cada erro parte de uma confusão real. Ele aprovou as 17 perguntas refeitas. Vale para as próximas atividades.
+- 22/12/2026 · **Um mapa para o Hu, corte do que era extra**, a pedido do professor. Saiu a pergunta dos carros, que a tela já explicava. No EM
+  saíram também a do barco, que a etapa 5 repete, e a da vista de cima. O Hu sai sozinho quando a legenda fica pronta.

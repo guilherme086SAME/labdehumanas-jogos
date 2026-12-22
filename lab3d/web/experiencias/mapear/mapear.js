@@ -263,7 +263,7 @@ etapas({
   EM, de: params.has('depurar') ? +(params.get('de') || 1) : 1, tocar: som, avisar, ate, aviso,
   cena: {
     podeUsar: (x) => { Object.assign(pode, x); botoes(); }, pronta: () => !ocupado, vista: () => vista, mapa: () => mapa, irPara, virarMapa, voltarAoMapa,
-    aoTocar: (f) => { aoTocar = f; }, marcar: (s) => { marcou = s; }, chegou: () => chegou, tentou: () => tentou, novoTeste: () => { chegou = tentou = false; }, aoErrar: (f) => { aoErrar = f; }, abrirMapa, estado: (x) => Object.assign(est, x), chamine: orla.chamine, desenhar: fl.desenhar, margem: fl.margem, legenda: fl.legenda, SIMBOLOS,
+    aoTocar: (f) => { aoTocar = f; }, marcar: (s) => { marcou = s; }, chegou: () => chegou, tentou: () => tentou, mandar, novoTeste: () => { chegou = tentou = false; }, aoErrar: (f) => { aoErrar = f; }, abrirMapa, estado: (x) => Object.assign(est, x), chamine: orla.chamine, desenhar: fl.desenhar, margem: fl.margem, legenda: fl.legenda, SIMBOLOS,
     abrirFolha, combinou: () => combinou, seta: (g) => { fl.seta.visible = true; fl.seta.rotation.y = rad(g); }, entregue: () => entregue,
     tirarFoto: (n) => { fotos[n] = fl.foto(undefined, 360, [meta]).toDataURL('image/webp', 0.8); }, foto: (n) => fotos[n],
   },
