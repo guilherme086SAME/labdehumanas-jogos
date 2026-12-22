@@ -433,3 +433,5 @@ Formato: data · decisão · por quê.
   se marcam arrastando ou digitando, como ele pediu. A atividade espera o teste e a aprovação dele; o painel só muda depois.
 - 22/12/2026 · **Chamado no mar aprovado** (W3 e a versão EM do E8), depois do teste do professor. Painel e ficha atualizados. A próxima é
   Da vista do alto ao mapa (P-6.8-W4 e E7), que começa pela página de design.
+- 22/12/2026 · **Um mapa para o Hu (P-6.8-W4 e E7): página de design** em `notas/design/3d-da-vista-ao-mapa.md`, com três decisões na
+  seção 7, esperando o professor. Nada programado.
