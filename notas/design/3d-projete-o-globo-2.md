@@ -73,7 +73,7 @@ nela e segue sempre a mesma direção na bússola.
    *Recado:* O navio passou mais de 250 km ao sul da Terra Nova.
 3. **Pergunta:** O capitão seguiu o rumo da carta. O que deu errado?
    - A carta esticou os lugares para os lados e mudou os ângulos. → Isso. A direção medida na carta não é a mesma do globo.
-   - Ele não seguiu a rota mais curta. → Rumo constante não é mesmo a rota mais curta, mas chega ao destino se o ângulo estiver certo.
+   - Ele não seguiu a rota mais curta. → É verdade: rumo constante dá uma volta maior. Mesmo assim, com o ângulo certo, ele chega.
    - O norte da carta não era o do globo. → Não. As linhas de norte a sul estão certas. O que mudou foi a inclinação da reta.
 4. **Ação:** A Islândia ficou larga demais. Estique o mapa para cima até ela ficar com a mesma forma que tem no globo.
    *Recado:* O português Pedro Nunes estudou os erros dessas cartas em 1537. Em 1569, Gerardo Mercator achou esta saída: onde o mapa
