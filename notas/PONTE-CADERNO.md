@@ -16,7 +16,7 @@ Duração marcada como estimada vale até alguém medir com um aluno.
 | Projete o globo | 3D | pronta |
 | Elementos da paisagem | 3D | pronta |
 | Chamado no mar | 3D | pronta |
-| Um mapa para o Hu | 3D | etapas 1 e 2 |
+| Um mapa para o Hu | 3D | pronta |
 | Natural ou cultural | Luanti | pronta |
 | Os planos da paisagem | Luanti | pronta |
 | Linha do tempo do vale | Luanti | pronta |
@@ -2111,28 +2111,32 @@ Crédito da capa: "Cena 3D do Lab de Humanas. Barco: Kenney (CC0)."
 - **Chave e lab:** P-6.8-W4 / E7 · `mapear`
 - **Série e matéria do caderno:** 6º ano, Representações do espaço geográfico; EM, Fundamentos da cartografia
 - **Ferramenta:** 3D no navegador
-- **Situação:** desenho aprovado pelo professor em 22/12/2026. Etapas 1 e 2 prontas, esperando o teste dele. Faltam as etapas 3 e 4 e, no
-  EM, a 5. Não publicada.
-- **Versão e última mudança:** 22/12/2026. A etapa 2 foi reorganizada e reescrita a pedido do professor, que aprovou a redação nova. A
-  missão aparece antes da ação.
+- **Situação:** desenho aprovado pelo professor em 22/12/2026. Todas as etapas estão prontas, quatro no 6º ano e cinco no EM, e
+  esperam o teste dele. Não publicada.
+- **Versão e última mudança:** 22/12/2026. Entraram as etapas 3 (símbolos e legenda), 4 (norte e título) e 5 (três mapas, só no EM). A
+  etapa 2 tem a redação aprovada pelo professor.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `mapear/index.html?etapa=mapear`; EM,
   `mapear/index.html?etapa=mapear-m`. Link público: não tem.
-- **Duração (estimada, ainda sem medir com um aluno):** as duas etapas, 6 a 8 minutos no 6º ano e 7 a 9 no EM. A atividade inteira: a definir.
+- **Duração (estimada, ainda sem medir com um aluno):** 13 a 16 minutos no 6º ano e 18 a 22 no EM.
 
 ### O que a aula precisa ensinar antes
 
 Palavras da tela, nas duas séries: mapa, paisagem, vista, orla, lago, praça, topo, contorno. "Oblíqua" aparece quando o aluno sobe, com explicação.
-"Vertical" aparece depois da pergunta da chaminé.
+"Vertical" aparece depois da pergunta da chaminé. Também: símbolo, legenda, ponto, linha, área, norte, oeste, leste, título.
 
-Só no EM: frontal, escala, projeção, uso do mapa, generalização cartográfica.
+Só no EM: frontal, escala, projeção, uso do mapa, generalização cartográfica, modos de implantação (pontual, linear e zonal), mapa temático,
+mapa de base e mapa físico.
 
 A aula não deve contar antes: que a chaminé vista de cima vira um círculo; o que tirar do mapa; que carros e sombras atrapalham quem usa o
-mapa depois.
+mapa depois; que dois símbolos iguais confundem; no EM, que o mesmo lugar pede mapas diferentes.
 
 Termos com janela de explicação na atividade:
 <!-- mapear:termos -->
 - **Vista oblíqua** (6º ano e EM): Vista de cima e de lado, como a de uma janela alta. Aparecem o topo e uma parte da frente das coisas.
 - **Vista vertical** (6º ano e EM): Vista de cima, olhando reto para baixo. Só o topo das coisas aparece. É a vista que o mapa usa.
+- **Legenda** (6º ano e EM): Quadro que diz o que cada símbolo do mapa representa.
+- **Modos de implantação** (só EM): O jeito de pôr uma informação no mapa: pontual (ponto), linear (linha) ou zonal (área).
+- **Mapa temático** (só EM): Mapa que trata de um assunto, como clima, população ou transporte.
 - **Generalização cartográfica** (só EM): Escolher o que entra no mapa e simplificar o desenho, conforme a escala e a finalidade do mapa.
 <!-- /mapear:termos -->
 
@@ -2144,14 +2148,18 @@ Termos com janela de explicação na atividade:
    pondo de volta oito coisas, e manda de novo até ele chegar. A tela diz o que deu errado em cada parada. O Hu se perde se faltarem ruas, Usina ou lago, e também se ficarem carros, sombras ou árvores. Praças e prédios não
    atrapalham nem são obrigatórios.
 
-Ainda não programadas: símbolos e legenda; o norte e o título; no EM, um lugar e três mapas.
+3. **Símbolos e legenda.** O aluno escolhe ponto, linha ou área para as ruas, o lago e a chaminé, e vê o resultado no mapa. Com dois
+   pontos iguais, o Hu vai ao lugar errado. O aluno troca o símbolo e monta a legenda tocando em cada símbolo.
+4. **O norte e o título.** O mapa está aberto no chão da orla, virado. O aluno gira a folha até a Usina do mapa ficar do lado da Usina de
+   verdade. Depois aponta a seta do norte e dá o título. O mapa fica completo, com legenda, escala e fonte.
+5. **Um lugar, três mapas (só EM).** O aluno faz o mapa do motorista do ônibus e o da equipe da enchente, e compara os dois com o do Hu.
 
 ### Perguntas
 
 Copiadas de `lab3d/web/experiencias/mapear/etapas.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de
 novo.
 <!-- mapear:totais -->
-6º ano: 4 perguntas. EM: 6 perguntas.
+6º ano: 11 perguntas. EM: 17 perguntas.
 <!-- /mapear:totais -->
 <!-- mapear:perguntas -->
 #### Etapa 1 · De frente e de cima
@@ -2242,15 +2250,148 @@ Só EM · **Que nome tem a escolha do que entra no mapa e a simplificação do d
 - [errada] Projeção cartográfica · `generalizacao-projecao`<br>Tela: Não. A projeção passa a superfície curva da Terra para o plano.
 - [errada] Escala cartográfica · `generalizacao-escala`<br>Tela: Não. A escala diz quantas vezes o lugar foi reduzido.
 - Ordem embaralhada na tela.
+
+#### Etapa 3 · Símbolos e legenda
+
+Abertura: No mapa, cada coisa vira um símbolo. A legenda diz o que cada símbolo é. Faça os dois.
+
+6º ano e EM · **Como mostrar as ruas no mapa?**
+
+- Recado na tela: As ruas saíram do mapa. Toque numa opção e veja como fica.
+- **[certa]** Com linhas<br>Tela: Isso. A rua é comprida e estreita. A linha mostra por onde ela passa.
+- [errada] Com pontos · `rua-ponto`<br>Tela: Não. Os pontos não mostram por onde a rua continua.
+- [errada] Com uma área pintada · `rua-area`<br>Tela: Não. A área pintada juntou todas as ruas. Não dá para ver nenhuma.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **Como mostrar o lago?**
+
+- Recado na tela: O lago também saiu do mapa.
+- **[certa]** Com uma área pintada<br>Tela: Isso. A área mostra o tamanho do lago e onde fica a beira.
+- [errada] Com um ponto · `lago-ponto`<br>Tela: Não. O ponto não mostra até onde vai a água.
+- [errada] Com uma linha · `lago-linha`<br>Tela: Não. Assim o lago parece uma rua.
+- Ordem embaralhada na tela.
+
+Só 6º ano · **E a chaminé, como mostrar?**
+
+- Recado na tela: Vista de cima, ela é bem pequena.
+- **[certa]** Com um ponto<br>Tela: Isso. O ponto marca o lugar de uma coisa pequena.
+- [errada] Com uma linha · `chamine-linha`<br>Tela: Não. De cima, a chaminé não é comprida. Assim ela parece uma rua.
+- [errada] Com uma área pintada · `chamine-area`<br>Tela: Não. A área cobriu a avenida e parte da Usina. A chaminé é bem menor.
+- Ordem embaralhada na tela.
+
+Só EM · **E a chaminé, como mostrar?**
+
+- Recado na tela: Vista de cima, ela é bem pequena.
+- **[certa]** Com um ponto<br>Tela: Isso. O ponto marca o lugar de uma coisa pequena. Ponto, linha e área são os três modos de implantação: pontual, linear e zonal.
+- [errada] Com uma linha · `chamine-linha`<br>Tela: Não. De cima, a chaminé não é comprida. Assim ela parece uma rua.
+- [errada] Com uma área pintada · `chamine-area`<br>Tela: Não. A área cobriu a avenida e parte da Usina. A chaminé é bem menor.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **O Hu consegue achar você com este mapa?** *(ação; não conta como pergunta)*
+
+- Recado na tela: Um ponto preto é a chaminé. O outro é você. Toque em "Mandar o Hu".
+- Quando faz: O Hu foi até a chaminé. O mapa não diz o que é cada ponto.
+
+6º ano e EM · **Troque o símbolo do lugar onde você espera.**
+
+- Recado na tela: Ele não pode ser confundido com a chaminé.
+- **[certa]** Uma estrela roxa<br>Tela: Isso. A forma e a cor são diferentes das outras.
+- [errada] Um ponto preto maior · `simbolo-parecido`<br>Tela: Não. Ele ainda parece o ponto da chaminé.
+- [errada] Uma linha azul · `simbolo-linha`<br>Tela: Não. Uma linha azul parece um rio.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **Agora monte a legenda.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em cada símbolo no mapa. O nome dele entra na legenda.
+- Quando faz: Pronto. Agora dá para saber o que é cada símbolo.
+
+6º ano e EM · **Mande o Hu com a legenda.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em "Mandar o Hu".
+- Quando faz: O Hu leu a legenda e achou a estrela.
+
+6º ano e EM · **Para que serve a legenda?**
+
+- **[certa]** Para dizer o que cada símbolo é<br>Tela: Isso. Sem ela, cada pessoa pode entender o símbolo de um jeito.
+- [errada] Para dizer onde fica o norte · `legenda-norte`<br>Tela: Não. Quem mostra o norte é a seta. Você vai usar a seta na próxima etapa.
+- [errada] Para contar a história do lugar · `legenda-historia`<br>Tela: Não. A legenda só explica os símbolos.
+- Ordem embaralhada na tela.
+
+Só EM · **Um rio estreito aparece como linha. Que modo de implantação é esse?**
+
+- **[certa]** Linear<br>Tela: Isso. Serve para o que é comprido e estreito, como rios, ruas e limites.
+- [errada] Pontual · `implantacao-pontual`<br>Tela: Não. O modo pontual marca um lugar só, como a chaminé.
+- [errada] Zonal · `implantacao-zonal`<br>Tela: Não. O modo zonal pinta uma área, como o lago.
+- Ordem embaralhada na tela.
+
+#### Etapa 4 · O norte e o título
+
+Abertura: O Hu quer ir da orla até a Usina. Para o mapa ajudar, ele precisa ficar virado como o lugar.
+
+6º ano e EM · **Gire o mapa até ele ficar como o lugar.** *(ação; não conta como pergunta)*
+
+- Recado na tela: A Usina do mapa tem de ficar do lado da Usina de verdade. Arraste o mapa ou use os botões. Depois, toque em "Mandar o Hu".
+- Quando faz: Agora o mapa e o lugar combinam. A Usina está na frente, e o lago, à esquerda.
+
+6º ano e EM · **A Usina fica ao norte daqui. Para onde aponta a seta do norte?**
+
+- Recado na tela: Toque numa opção e veja a seta no mapa.
+- **[certa]** Para a Usina<br>Tela: Isso. A seta mostra para que lado fica o norte. Com ela, qualquer pessoa vira o mapa do jeito certo.
+- [errada] Para o lago · `norte-lago`<br>Tela: Não. O lago fica a oeste daqui.
+- [errada] Para a avenida · `norte-avenida`<br>Tela: Não. A avenida fica a leste daqui.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **Falta o título. Qual ajuda mais?**
+
+- Recado na tela: O Hu tem outros mapas na mochila. Ele precisa saber qual é este.
+- **[certa]** Caminho até a orla do Gasômetro<br>Tela: Isso. O título diz o lugar e para que serve o mapa.
+- [errada] Mapa · `titulo-vago`<br>Tela: Não. Todos os outros também são mapas.
+- [errada] O passeio do Hu · `titulo-sem-lugar`<br>Tela: Não. Ele não diz qual é o lugar.
+- Ordem embaralhada na tela.
+
+#### Etapa 5 · Um lugar, três mapas (só EM)
+
+Abertura: O mapa do Hu serve para quem anda a pé. Outras pessoas precisam de outros mapas do mesmo lugar.
+
+Só EM · **Faça o mapa do motorista do ônibus.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Ele precisa saber por onde andar e onde parar. Marque ou desmarque. Depois, toque em "Entregar o mapa".
+- Quando faz: O motorista sabe por onde andar e onde parar.
+
+Só EM · **Faça o mapa da equipe que cuida da enchente.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Ela precisa saber de onde vem a água, onde há pessoas e por onde sair. Depois, toque em "Entregar o mapa".
+- Quando faz: A equipe vê a água, os prédios e as ruas de saída.
+
+Só EM · **Qual destes três mapas é o certo?**
+
+- Na tela: miniaturas dos mapas feitos pelo aluno (Quem anda a pé, Motorista do ônibus, Equipe da enchente).
+- **[certa]** Os três, cada um para um uso<br>Tela: Isso. O lugar é o mesmo. O que muda é a finalidade do mapa.
+- [errada] O que mostra mais coisas · `mapa-completo`<br>Tela: Não. Mais coisas podem atrapalhar. O Hu se perdeu com o mapa cheio.
+- [errada] O do Hu, que foi o primeiro · `mapa-unico`<br>Tela: Não. O mapa do Hu não mostra as paradas de que o motorista precisa.
+- Ordem embaralhada na tela.
+
+Só EM · **O mapa das paradas trata de um assunto só. Que tipo de mapa é esse?**
+
+- **[certa]** Mapa temático<br>Tela: Isso. O mapa temático mostra um assunto sobre um mapa de base.
+- [errada] Mapa de base · `tematico-base`<br>Tela: Não. O mapa de base traz o que serve de apoio, como ruas e margem do lago. As paradas foram postas por cima.
+- [errada] Mapa físico · `tematico-fisico`<br>Tela: Não. O mapa físico mostra a natureza do lugar, como relevo e rios.
+- Ordem embaralhada na tela.
+
+Só EM · **Quem decide o que aparece num mapa?**
+
+- **[certa]** Quem faz o mapa<br>Tela: Isso. Por isso, ao ler um mapa, pergunte quem fez e para quê.
+- [errada] O próprio lugar · `mapa-neutro`<br>Tela: Não. O lugar era o mesmo, e você fez três mapas diferentes.
+- [errada] A foto tirada de cima · `mapa-foto`<br>Tela: Não. A foto mostra tudo o que está ali. Escolher é trabalho de quem faz o mapa.
+- Ordem embaralhada na tela.
 <!-- /mapear:perguntas -->
 
 ### Frase final
 
-Provisória, enquanto a atividade tem duas etapas.
 <!-- mapear:frase -->
-6º ano: "O mapa mostra o lugar visto de cima, só com o que a pessoa precisa saber."
+6º ano: "O mapa mostra o lugar visto de cima, só com o que a pessoa precisa saber. Os símbolos ficam no lugar das coisas, e a legenda explica cada um."
 
-EM: "O mapa mostra o lugar na vista vertical. Quem faz o mapa escolhe o que mostrar, conforme o uso."
+EM: "Todo mapa seleciona e simplifica. O que entra nele depende de para que ele serve e de quem o faz."
 <!-- /mapear:frase -->
 
 ### Dados usados
@@ -2260,6 +2401,7 @@ EM: "O mapa mostra o lugar na vista vertical. Quem faz o mapa escolhe o que most
 | Altura da chaminé | 117 m | a mesma de O Sol no céu |
 | Ruas, prédios, praças e margem | posição real | colaboradores do OpenStreetMap (ODbL) |
 | Caminho do Hu | da Rua dos Andradas à orla, pela Rua General Salustiano, Praça Júlio Mesquita e Avenida Presidente João Goulart | OpenStreetMap |
+| Paradas de ônibus | cinco, na posição real | OpenStreetMap, 22/12/2026 |
 | Horizonte | relevo e cor reais | SRTM, NASA; Sentinel-2 cloudless 2016, EOX |
 
 Ilustrativos: os carros, a maior parte das árvores, a hora do Sol e o ponto de encontro. O Centro aparece plano, sem a subida de verdade. No mapa, os
@@ -2267,16 +2409,18 @@ carros aparecem cerca de três vezes maiores do que são.
 
 ### Diferenças entre 6º ano e EM
 
-- **Etapas:** as mesmas duas, por enquanto.
-- **Perguntas:** o EM tem a mais a da vista que o mapa usa e a da generalização cartográfica.
-- **Termos:** generalização cartográfica só tem janela no EM.
-- **Frase final:** a do EM cita a vista vertical e diz que quem faz o mapa escolhe o que mostrar, conforme o uso.
+- **Etapas:** quatro no 6º ano; o EM tem a mais a etapa dos três mapas.
+- **Perguntas:** o EM tem a mais a da vista que o mapa usa, a da generalização, a do modo de implantação e as três da etapa 5.
+- **Termos:** generalização cartográfica, modos de implantação e mapa temático só têm janela no EM.
+- **Frase final:** a do 6º ano fala do que entra no mapa, dos símbolos e da legenda; a do EM, da seleção e da finalidade.
 
 ### Mensagens para o caderno
 
 A atividade envia por `postMessage`. `acerto` sai só quando o aluno acerta na primeira tentativa. `erros` traz também a procura da chaminé
 no lugar errado, vista de cima (`chamine-de-cima`), e o motivo de cada vez que o Hu se perdeu: `sem-ruas`, `carro-no-mapa`, `sem-usina`,
-`sombra-no-mapa`, `sem-lago` e `arvores-no-mapa`.
+`sombra-no-mapa`, `sem-lago` e `arvores-no-mapa`. A parada da etapa 3, com os dois pontos iguais, não entra em `erros`, porque
+faz parte do roteiro. Na 4, `mapa-virado`. Na 5, `onibus-sem-ruas`, `onibus-sem-paradas`, `onibus-arvores`, `enchente-sem-lago`, `enchente-sem-predios`,
+`enchente-sem-ruas` e `enchente-arvores`.
 
 Exemplos reais, de um teste automático no 6º ano que errou de propósito:
 
@@ -2285,7 +2429,7 @@ Exemplos reais, de um teste automático no 6º ano que errou de propósito:
 ```
 
 ```json
-{"lab":"mapear","evento":"fim","certas":1,"total":4,"erros":["chamine-de-cima","distancia","altura-mudou","altura-de-cima","fachada-de-cima","carro-no-mapa","sem-usina","sombra-no-mapa","arvores-no-mapa","nao-aparece","tamanho"]}
+{"lab":"mapear","evento":"fim","certas":5,"total":11,"erros":["chamine-de-cima","altura-mudou","fachada-de-cima","altura-de-cima","carro-no-mapa","sem-usina","sombra-no-mapa","arvores-no-mapa","tamanho","rua-area","rua-ponto","simbolo-linha","simbolo-parecido","mapa-virado","titulo-vago","titulo-sem-lugar"]}
 ```
 
 ### Capturas

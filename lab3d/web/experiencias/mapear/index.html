@@ -16,6 +16,17 @@
   .rotulo.via { color: #10151f; background: rgba(255, 255, 255, .9); font-size: 12px; }
   .rotulo.eu { background: #c4201a; color: #fff; font-size: 15px; } .rotulo.meta { background: #7a1fa2; color: #fff; font-size: 15px; } .rotulo.chamine { background: #ffd23f; color: #10151f; font-size: 15px; }
   .rotulo.pino { background: #fff; color: #10151f; font-size: 17px; font-weight: 800; padding: 6px 12px; border-radius: 12px; }
+  #folha { position: absolute; pointer-events: none; opacity: 0; transition: opacity .3s; color: #10151f; font-size: 13px; line-height: 1.3; }
+  #folha > div { position: absolute; background: rgba(255, 255, 255, .92); border-radius: 6px; padding: 5px 9px; } #folha > [hidden] { display: none; }
+  #f-titulo { top: 10px; left: 50%; transform: translateX(-50%); font-size: 17px; font-weight: 800; text-align: center; width: max-content; max-width: 70%; }
+  #f-norte { top: 10px; right: 10px; text-align: center; font-weight: 800; } #f-escala { left: 10px; bottom: 10px; font-size: 12px; } #f-barra { height: 5px; background: #10151f; margin-bottom: 3px; }
+  #f-legenda { right: 10px; bottom: 10px; display: grid; gap: 3px; } #f-legenda span { display: flex; align-items: center; gap: 7px; } #f-legenda i { flex: none; width: 20px; display: grid; place-items: center; font-style: normal; }
+  #f-legenda .p::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: #14181f; } #f-legenda .e { color: #7a1fa2; font-size: 17px; line-height: 1; } #f-legenda .l { height: 4px; background: #737a88; } #f-legenda .a { height: 13px; border-radius: 3px; }
+  #f-legenda .azul::before { background: #2f7fd0; }
+  @media (max-width: 899px) { #folha { font-size: 11.5px; } #f-titulo { font-size: 14px; } #f-legenda { right: 6px; bottom: 6px; gap: 1px; } #f-escala { left: 0; bottom: auto; top: calc(100% + 4px); font-size: 10.5px; padding: 3px 8px; } .bt.coisa[data-coisa="paradas"] { grid-column: span 2; } }
+  .rotulo.nomapa { background: #fff; color: #10151f; font-size: 13px; padding: 2px 8px; border: 2px solid #b5482f; }
+  .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 12px; line-height: 1.25; } .tres img { width: 100%; border-radius: 6px; display: block; margin-bottom: 4px; }
+  .bt.coisa[hidden] { display: none !important; }
   .bt.coisa { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; padding: 0 11px; }
   .bt.coisa i { flex: none; width: 16px; height: 16px; border-radius: 4px; border: 2px solid #8fa3c4; display: grid; place-items: center; font: 800 13px/1 system-ui, sans-serif; color: #0b1422; }
   .bt.coisa[aria-pressed="true"] i { background: #7fe0ff; border-color: #7fe0ff; } .bt.coisa[aria-pressed="true"] i::before { content: '✓'; }
@@ -81,6 +92,7 @@
 <body>
 <div id="palco"></div>
 <div id="rotulos"></div>
+<div id="folha" aria-hidden="true"><div id="f-titulo" hidden></div><div id="f-norte" hidden>N<br>▲</div><div id="f-legenda" hidden></div><div id="f-escala" hidden><div id="f-barra"></div>100 metros<br>Fonte: OpenStreetMap</div></div>
 <div id="dica"></div>
 <div class="topo">
   <small>GEOGRAFIA · DA VISTA AO MAPA</small>
@@ -102,13 +114,13 @@
       <p id="agora" hidden></p>
       <p id="coisas-t" hidden>O que está no mapa:</p>
       <div class="botoes" id="coisas" role="group" aria-label="O que entra no mapa" hidden></div>
-      <div class="botoes"><button class="bt prim" id="subir" type="button" hidden>Subir</button><button class="bt prim" id="virar" type="button" hidden>Virar mapa</button><button class="bt prim" id="mandar" type="button" hidden>Mandar o Hu</button><button class="bt prim" id="arrumar" type="button" hidden>Voltar ao mapa</button><button class="bt" id="veloz" type="button" aria-pressed="false" aria-label="Velocidade da animação">Acelerar 1×</button></div>
+      <div class="botoes"><button class="bt prim" id="subir" type="button" hidden>Subir</button><button class="bt prim" id="virar" type="button" hidden>Virar mapa</button><button class="bt prim" id="mandar" type="button" hidden>Mandar o Hu</button><button class="bt" id="girar-e" type="button" hidden>↺ Girar</button><button class="bt" id="girar-d" type="button" hidden>Girar ↻</button><button class="bt prim" id="entregar" type="button" hidden>Entregar o mapa</button><button class="bt prim" id="arrumar" type="button" hidden>Voltar ao mapa</button><button class="bt" id="veloz" type="button" aria-pressed="false" aria-label="Velocidade da animação">Acelerar 1×</button></div>
       <p id="recado" class="retorno" role="status"></p>
     </div>
     <p id="frase" class="frase"></p>
     <div class="botoes" id="opcoes"></div>
     <p class="fonte">O lugar é real: ruas, prédios e margem vêm do mapa. O terreno do Centro é plano aqui, sem a subida de verdade. A maior parte das árvores e todos os carros foram postos para compor. No mapa, os carros aparecem maiores do que são.</p>
-    <p class="creditos">Ruas, prédios e margem: © colaboradores do OpenStreetMap (ODbL). Horizonte: Sentinel-2 cloudless 2016, EOX (CC BY 4.0), e relevo SRTM, NASA. Árvores: Quaternius e Poly Haven (CC0). Carros: Car Kit, Kenney (CC0).
+    <p class="creditos">Ruas, prédios e margem: © colaboradores do OpenStreetMap (ODbL). Horizonte: Sentinel-2 cloudless 2016, EOX (CC BY 4.0), e relevo SRTM, NASA. Paradas de ônibus: OpenStreetMap. Árvores: Quaternius e Poly Haven (CC0). Carros: Car Kit, Kenney (CC0).
       Texturas: ambientCG e Poly Haven (CC0). Usina feita para o lab a partir de fotos da PMPA. O Hu é o mascote do lab.</p>
   </div>
 </section>

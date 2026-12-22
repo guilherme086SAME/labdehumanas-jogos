@@ -2,7 +2,7 @@
 
 Pedido P-6.8-W4 e E7, "Da vista do alto ao mapa". Matéria: Representações do espaço geográfico (6º ano) e Fundamentos da
 cartografia (EM). Escrita em 22/12/2026. **Aprovada pelo professor em 22/12/2026, com as três
-recomendações da seção 7.** As etapas 1 e 2 estão prontas em `lab3d/web/experiencias/mapear/` e esperam o teste dele. As etapas 3 a 5 vêm depois.
+recomendações da seção 7.** As cinco etapas estão em `lab3d/web/experiencias/mapear/` e esperam o teste dele.
 
 ## Em cinco frases
 

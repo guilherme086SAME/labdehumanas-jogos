@@ -7,6 +7,7 @@ import { painelMovel, AJUDA_GIRAR } from '../../componentes/painel.js';
 import { enquadrar } from '../../componentes/enquadrar.js';
 import { criarOrla, FOLHA } from './orla.js';
 import { criarHu } from './hu.js';
+import { criarFolha, SIMBOLOS } from './folha.js';
 import { etapas } from './etapas.js';
 
 const params = new URLSearchParams(location.search), EM = (params.get('etapa') || 'mapear').endsWith('-m');
@@ -36,12 +37,15 @@ const avisar = (evento, x = {}) => parent !== window && parent.postMessage({ lab
 const CHAMINE = [V(0, 1, 0), V(0, 116, 0)];
 let vista = 'rua', visitadas = new Set(['rua']), ocupado = false, perto = false;
 const caixaMapa = new THREE.Box3(V(FOLHA.x0, 0, FOLHA.z0), V(FOLHA.x1, 1, FOLHA.z1));
+// o que cada etapa liga e desliga
+const est = { nomes: true, encontro: false, simbolo: 'estrela', inteiro: false, folha: false, regra: null, sabe: true, lista: ['lago', 'ruas', 'usina', 'pracas', 'predios', 'arvores', 'carros', 'sombras'] };
 const caixaRota = new THREE.Box3(V(-125, 0, -165), V(205, 1, 150));
 function lugar(v) {
   const e = estreita();
   if (v === 'rua') return { pos: V(-104, 3.2, 128), alvo: V(-22, 52, -6), fov: e ? 82 : 56 };
+  if (v === 'folha') return vistaFolha();
   const antes = cam.fov, fov = v === 'lado' ? 38 : 7; cam.fov = fov;
-  const w = v === 'lado' ? quadro.vista(V(-0.42, 0.62, 0.72), new THREE.Box3(V(-95, 0, -75), V(75, 70, 70)), 1) : quadro.vista(V(0, 1, 0.0006), e ? caixaRota : caixaMapa, 1);
+  const w = v === 'lado' ? quadro.vista(V(-0.42, 0.62, 0.72), new THREE.Box3(V(-95, 0, -75), V(75, 70, 70)), 1) : quadro.vista(V(0, 1, 0.0006), e && !est.inteiro ? caixaRota : caixaMapa, 1);
   cam.fov = antes; return { pos: w.pos, alvo: w.alvo, fov };
 }
 const alturaDe = (l) => l.pos.distanceTo(l.alvo) * 2 * Math.tan(rad(l.fov) / 2);
@@ -65,7 +69,7 @@ const irPara = (v) => ocupar(async () => { aviso(); vista = v; visitadas.add(v);
 
 // ---------- vira mapa ----------
 let mapa = false, mudou = false, falha = null;   // falha: o último tropeço do Hu; mudou: se o mapa já foi mexido depois dele
-const NOMES = { lago: 'Lago', ruas: 'Ruas', usina: 'Usina', pracas: 'Praças', predios: 'Prédios', arvores: 'Árvores', carros: 'Carros', sombras: 'Sombras' };
+const NOMES = { lago: 'Lago', ruas: 'Ruas', usina: 'Usina', pracas: 'Praças', predios: 'Prédios', arvores: 'Árvores', carros: 'Carros', sombras: 'Sombras', paradas: 'Paradas de ônibus' };
 const virarMapa = () => ocupar(async () => { aviso(); if (vista !== 'alto') { vista = 'alto'; await mover(lugar('alto'), 1.6); } som('open_002'); await animar(2.4, (k) => orla.virar(suave(k))); mapa = true; });
 for (const [k, n] of Object.entries(NOMES)) {
   const b = Object.assign(document.createElement('button'), { type: 'button', className: 'bt coisa' }); b.dataset.coisa = k; b.setAttribute('aria-pressed', 'true');
@@ -73,13 +77,14 @@ for (const [k, n] of Object.entries(NOMES)) {
 }
 function trocar(k) {
   if (ocupado || !mapa || !pode.coisas) return;
-  const s = !orla.noMapa[k]; orla.ligar(k, s); mudou = true; som('select_001'); apagarTrilha(); aviso(); botoes();
+  const s = !orla.noMapa[k]; orla.ligar(k, s); mudou = true; if (k === 'paradas') fl.desenhar('paradas', s && 'ponto'); if (est.auto) fl.legendaDe(orla.noMapa); som('select_001'); apagarTrilha(); aviso(); botoes();
 }
 
 // ---------- o caminho do Hu, por ruas e calçadas reais (OpenStreetMap) ----------
 const P = (l) => l.map(([x, y]) => V(x, 0, -y));
 const ROTA = P([[190, 142], [140, 121], [93, 101], [88, 82], [101, 50], [114, 15], [112, -1], [83, -11], [24, -31], [-9, -41], [-41, -51], [-74, -63], [-79, -92], [-80, -120]]);
 const DESVIO = P([[-41, -51], [-56, -28], [-66, -17], [-90, -17]]);   // atrás da sombra, até a beira do lago
+const SEM_LEGENDA = { erro: 'sem-legenda', rota: [...ROTA.slice(0, 9), V(5, 0, 14)], ver: [0, 0], texto: 'O Hu escolheu o ponto errado. Os dois pontos são iguais.', pino: 'Cadê você?' };
 const parte = (i) => ROTA.slice(0, i + 1);
 // o que faz o Hu se perder, na ordem em que ele encontra
 const TROPECOS = [
@@ -114,8 +119,8 @@ function dePerto(p, dir, ver) {   // a câmera acha um lado sem parede nem árvo
   return { y, l: { pos, alvo, fov: estreita() ? 66 : 46 } };
 }
 const mandar = () => ocupar(async () => {
-  aviso(); $('dica').hidden = true; apagarTrilha(); hu.g.visible = false; chegou = false;
-  const t = TROPECOS.find((x) => x.se(orla.noMapa)), rota = t ? t.rota : ROTA;
+  aviso(); $('dica').hidden = true; apagarTrilha(); hu.g.visible = false; chegou = tentou = false;
+  const t = est.folha ? (est.sabe ? null : SEM_LEGENDA) : TROPECOS.find((x) => x.se(orla.noMapa)), rota = t ? t.rota : ROTA;
   // do mapa para o lugar de verdade, um pouco mais tarde: os carros já saíram e o Sol andou
   orla.porSol('tarde'); orla.carros.forEach((m, i) => { m.userData.fora = i % 3 === 0; });
   await animar(1.6, (k) => { orla.virar(1 - suave(k)); orla.carros.forEach((m) => { if (m.userData.fora) m.visible = false; }); }); mapa = false; orla.porSol('tarde'); botoes();
@@ -130,8 +135,8 @@ const mandar = () => ocupar(async () => {
   await hu.andar(dir, 2.6);
   if (t) { const s = V(-dir.z, 0, dir.x); for (const q of [1, -1]) { await hu.virar(hu.g.position.x + s.x * q + dir.x * 0.5, hu.g.position.z + s.z * q + dir.z * 0.5); await pausa(0.4); } }
   await hu.virar(cam.position.x, cam.position.z);
-  resultado = t ? t.erro : 'chegou'; falha = t || null; mudou = false; tentou = true;
-  if (t) { som('error_006'); aviso(t.texto, 'errado'); aoErrar(t.erro); } else { som('confirmation_002'); aviso('O Hu chegou à estrela.', 'certo'); chegou = true; }
+  resultado = t ? t.erro : 'chegou'; falha = (!est.folha && t) || null; mudou = false; tentou = true;
+  if (t) { som('error_006'); aviso(t.texto, 'errado'); if (!est.folha) aoErrar(t.erro); } else { som('confirmation_002'); aviso('O Hu chegou à estrela.', 'certo'); chegou = true; }
 });
 function sombraPerto(p) {
   const c = palco.sol.shadow.camera, L = p ? 40 : 330, A = p ? 40 : 300, alvo = p || V(50, 0, 0), d = palco.sol.position.clone().sub(palco.sol.target.position);
@@ -140,29 +145,29 @@ function sombraPerto(p) {
 }
 aoQuadro.push(() => { if (perto && ocupado) renderer.shadowMap.needsUpdate = true; });
 const voltarAoMapa = () => ocupar(async () => {
-  aviso();
+  aviso(); if (est.folha) apagarTrilha();
   await apagarEAcender(() => {
-    perto = false; hu.g.visible = false; ficouEm = null; sombraPerto(null); orla.porSol('manha'); orla.carros.forEach((m) => { m.userData.fora = false; }); orla.virar(0);
-    trilha.visible = ponto.visible = borda.visible = meta.visible = true; vista = 'alto'; porCam(lugar('alto'));
+    perto = false; hu.g.visible = false; ficouEm = null; fl.papel.visible = false; sombraPerto(null); orla.porSol('manha'); orla.carros.forEach((m) => { m.userData.fora = false; }); orla.virar(0);
+    vista = 'alto'; porCam(lugar('alto'));
   });
   await new Promise((r) => setTimeout(r, 120)); await animar(1, (k) => orla.virar(suave(k))); mapa = true;
 });
 
 // ---------- botões ----------
-const pode = { subir: false, vistas: false, virar: false, coisas: false, mandar: false };
+const pode = { subir: false, vistas: false, virar: false, coisas: false, mandar: false, entregar: false, girar: false };
 const ORDEM = ['rua', 'lado', 'alto'];
 function botoes() {
   const b = (id, mostra, trava = false) => { $(id).hidden = !mostra; $(id).disabled = ocupado || trava; };
-  b('subir', pode.subir && vista !== 'alto' && !mapa); b('virar', pode.virar && !mapa && vista !== 'perto'); b('mandar', pode.mandar && mapa, !!falha && !mudou); b('arrumar', vista === 'perto' && pode.mandar);
+  b('subir', pode.subir && vista !== 'alto' && !mapa); b('virar', pode.virar && !mapa && vista !== 'perto'); b('mandar', pode.mandar && (mapa || vista === 'folha'), !!falha && !mudou); b('entregar', pode.entregar && mapa, !!falha && !mudou); b('girar-e', pode.girar && vista === 'folha'); b('girar-d', pode.girar && vista === 'folha'); b('arrumar', vista === 'perto' && pode.mandar);
   $('vistas').hidden = !(pode.vistas && !mapa && vista !== 'perto'); document.querySelectorAll('[data-vista]').forEach((x) => { x.disabled = ocupado || !visitadas.has(x.dataset.vista); x.setAttribute('aria-pressed', x.dataset.vista === vista); });
   $('coisas').hidden = $('coisas-t').hidden = !(pode.coisas && mapa);
-  const agora = !pode.mandar || ocupado || !pode.coisas ? '' : vista === 'perto' ? (falha ? 'Toque em "Voltar ao mapa".' : '') : mapa && falha && !mudou ? falha.conserto : mapa ? 'Agora toque em "Mandar o Hu".' : '';
-  $('agora').textContent = agora; $('agora').hidden = !agora; document.querySelectorAll('[data-coisa]').forEach((x) => { x.disabled = ocupado; x.setAttribute('aria-pressed', orla.noMapa[x.dataset.coisa]); });
-  $('selo').textContent = vista === 'perto' ? 'No lugar de verdade' : mapa ? 'Seu mapa' : { rua: 'Da calçada', lado: 'De cima e de lado', alto: 'Reto para baixo' }[vista]; 
+  const agora = pode.entregar && !ocupado && mapa ? (mudou ? 'Pronto? Toque em "Entregar o mapa".' : falha?.conserto || '') : !pode.mandar || ocupado || !pode.coisas ? '' : vista === 'perto' ? (falha ? 'Toque em "Voltar ao mapa".' : '') : mapa && falha && !mudou ? falha.conserto : mapa ? 'Agora toque em "Mandar o Hu".' : '';
+  $('agora').textContent = agora; $('agora').hidden = !agora; document.querySelectorAll('[data-coisa]').forEach((x) => { x.hidden = !est.lista.includes(x.dataset.coisa); x.disabled = ocupado; x.setAttribute('aria-pressed', orla.noMapa[x.dataset.coisa]); });
+  $('selo').textContent = vista === 'perto' || vista === 'folha' ? 'No lugar de verdade' : mapa ? 'Seu mapa' : { rua: 'Da calçada', lado: 'De cima e de lado', alto: 'Reto para baixo' }[vista]; 
 }
 $('subir').onclick = () => irPara(ORDEM[ORDEM.indexOf(vista) + 1]);
 document.querySelectorAll('[data-vista]').forEach((x) => { x.onclick = () => irPara(x.dataset.vista); });
-$('virar').onclick = virarMapa; $('mandar').onclick = mandar; $('arrumar').onclick = voltarAoMapa;
+$('virar').onclick = virarMapa; $('mandar').onclick = () => (vista === 'folha' ? mandarFolha() : mandar()); $('entregar').onclick = entregar; $('girar-e').onclick = () => girar(30); $('girar-d').onclick = () => girar(-30); $('arrumar').onclick = voltarAoMapa;
 
 // ---------- tocar na cena: achar a chaminé ----------
 let aoTocar = null, baixo = null;
@@ -176,8 +181,10 @@ tela.addEventListener('pointerup', (e) => {
   if (!baixo || Math.hypot(e.clientX - baixo[0], e.clientY - baixo[1]) > 7 || ocupado) return;
   const r = tela.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
   const o = orla.apontar(new THREE.Vector2(x / r.width * 2 - 1, 1 - y / r.height * 2));
-  if (aoTocar) aoTocar(naChamine(x, y) ? 'chamine' : o?.coisa);
+  if (aoTocar) aoTocar(est.encontro && Math.hypot(...naTela(meta.position).slice(0, 2).map((v, i) => v - [x, y][i])) < 26 ? 'encontro' : naChamine(x, y) ? 'chamine' : o?.coisa);
 });
+
+const fl = criarFolha({ palco, orla, naTela, estreita });
 
 // ---------- rótulos ----------
 const rotulos = [];
@@ -185,14 +192,18 @@ function rotulo(texto, classe, pos, vale) { const el = document.createElement('d
 let marcou = false;
 const deLonge = () => vista === 'alto' || vista === 'lado', noAlto = () => vista === 'alto';
 rotulo('Chaminé', 'chamine', () => (noAlto() ? V(0, 2, 0) : V(0, 118, 0)), () => marcou && vista !== 'perto' && !mapa);
-rotulo('Usina', 'lugar', () => V(-26, noAlto() ? 5 : 40, -26), () => deLonge() && (!mapa || orla.noMapa.usina));
-rotulo('Guaíba', 'agua', () => (estreita() && noAlto() ? V(-88, 0, 42) : V(-135, 0, 20)), () => deLonge() && (!mapa || orla.noMapa.lago));
-rotulo('Rua dos Andradas', 'via', () => V(238, 1, -166), () => noAlto() && pode.mandar && !estreita() && (!mapa || orla.noMapa.ruas));
+rotulo('Usina', 'lugar', () => V(-26, noAlto() ? 5 : 40, -26), () => deLonge() && est.nomes && (!mapa || orla.noMapa.usina));
+rotulo('Guaíba', 'agua', () => (estreita() && noAlto() ? V(-88, 0, 42) : V(-135, 0, 20)), () => deLonge() && est.nomes && (!mapa || orla.noMapa.lago));
+rotulo('Rua dos Andradas', 'via', () => V(238, 1, -166), () => noAlto() && est.nomes && pode.mandar && !estreita() && (!mapa || orla.noMapa.ruas));
 rotulo('Hu', 'eu', () => ponto.position, () => noAlto() && pode.mandar);
-rotulo('Você', 'meta', () => meta.position, () => noAlto() && pode.mandar);
+rotulo('Você', 'meta', () => meta.position, () => noAlto() && est.nomes && pode.mandar);
+rotulo('Usina', 'lugar', () => V(-30, 14, -6), () => vista === 'folha');
+rotulo('Usina no mapa', 'nomapa', () => fl.papel.localToWorld(fl.noPapel(-30, -26)), () => vista === 'folha');
+rotulo('N', 'nomapa', () => fl.seta.localToWorld(V(0, 0, -1.1)), () => vista === 'folha' && fl.seta.visible);
 const elPino = rotulo('', 'pino', () => ficouEm.em.clone().add(V(0, 0.62, 0)), () => vista === 'perto' && !!ficouEm);
 aoQuadro.push(() => {
-  meta.visible = ponto.visible = borda.visible = vista !== 'perto' && pode.mandar && noAlto(); if (trilha) trilha.visible = vista !== 'perto';
+  ponto.visible = borda.visible = pode.mandar && noAlto(); meta.visible = (pode.mandar || est.encontro) && noAlto() && est.simbolo === 'estrela'; if (trilha) trilha.visible = noAlto();
+  fl.desenhos.visible = noAlto() && (mapa || est.folha); fl.arrumar(noAlto() && mapa);
   if (ficouEm) elPino.textContent = ficouEm.pino;
   cam.updateMatrixWorld();
   for (const r of rotulos) {
@@ -201,6 +212,47 @@ aoQuadro.push(() => {
     r.el.style.opacity = fora ? 0 : 1; r.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, ${cima ? -170 : -50}%)`;
   }
 });
+
+// ---------- a folha no chão: girar até combinar com o lugar ----------
+const AQUI = V(-40, 0, 110);
+let giro = 150, pegou = null, combinou = false;
+const vistaFolha = () => ({ pos: V(AQUI.x, AQUI.y + 5.6, AQUI.z + 11), alvo: V(AQUI.x, AQUI.y + 3.1, AQUI.z), fov: estreita() ? 82 : 50 })   // cabem a folha inteira e a Usina de verdade;
+function porGiro(g) { giro = ((g + 540) % 360) - 180; fl.papel.rotation.y = rad(giro); }
+const girar = (g) => ocupar(async () => { aviso(); som('select_001'); const de = giro; await animar(0.3, (k) => porGiro(de + g * suave(k))); porGiro(Math.round((de + g) / 5) * 5); });
+const anguloEm = (e) => { const r = tela.getBoundingClientRect(), c = new THREE.Raycaster(), p = V(0, 0, 0); c.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam); if (!c.ray.intersectPlane(new THREE.Plane(V(0, 1, 0), -fl.papel.position.y), p)) return null; const d = p.sub(fl.papel.position); return d.length() < 3.8 ? Math.atan2(-d.z, d.x) * 180 / Math.PI : null; };
+tela.addEventListener('pointerdown', (e) => { if (vista !== 'folha' || !pode.girar || ocupado) return; const a = anguloEm(e); if (a === null) return; pegou = { a, g: giro }; controles.enabled = false; aviso(); }, true);
+addEventListener('pointermove', (e) => { if (!pegou) return; const a = anguloEm(e); if (a !== null) porGiro(pegou.g + a - pegou.a); });
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { if (pegou) { pegou = null; controles.enabled = true; } });
+const porHu = () => { hu.g.position.set(AQUI.x, orla.alturaDoChao(AQUI.x, AQUI.z - 3.4), AQUI.z - 3.4); hu.g.rotation.y = 0; };
+const abrirFolha = () => ocupar(async () => {
+  aviso(); apagarTrilha(); ponto.visible = borda.visible = false; fl.imprimir();
+  await apagarEAcender(() => {
+    orla.virar(0); mapa = false; perto = true; vista = 'folha'; AQUI.y = orla.alturaDoChao(AQUI.x, AQUI.z); fl.papel.position.set(AQUI.x, AQUI.y + 0.12, AQUI.z); fl.papel.visible = true; porGiro(150);
+    hu.cara(0); porHu(); hu.g.visible = true; ficouEm = null; porCam(vistaFolha()); sombraPerto(AQUI); Object.assign(controles, { minDistance: 4, maxDistance: 20, maxPolarAngle: 1.5, enabled: true });
+  });
+});
+const mandarFolha = () => ocupar(async () => {   // o Hu anda para onde a Usina do mapa aponta
+  aviso(); const certo = Math.abs(giro) <= 20, a = rad(certo ? 0 : giro), d = V(-Math.sin(a), 0, -Math.cos(a));
+  await hu.virar(hu.g.position.x + d.x, hu.g.position.z + d.z); await hu.andar(d, 3.4, 1.4);
+  if (certo) { porGiro(0); combinou = true; som('confirmation_002'); aviso('O Hu foi para o lado da Usina.', 'certo'); return; }
+  hu.cara(1); som('error_006'); aviso('O Hu foi para o lado errado. O mapa não estava virado como o lugar.', 'errado'); aoErrar('mapa-virado'); await pausa(1.6); hu.cara(0); porHu();
+});
+
+// ---------- mapas para outras pessoas ----------
+const fotos = {};
+let entregue = false;
+function entregar() {
+  const t = est.regra.find((x) => x.se(orla.noMapa)); mudou = false; falha = t || null;
+  if (t) { som('error_006'); aviso(t.texto, 'errado'); aoErrar(t.erro); } else { som('confirmation_002'); aviso(); entregue = true; }
+  botoes();
+}
+async function abrirMapa(ligadas, x = {}) {   // deixa o mapa na tela, só com o que a etapa pede
+  await ate(() => !ocupado);
+  if (vista === 'perto' || vista === 'folha') await voltarAoMapa(); else if (!mapa) { visitadas.add('alto'); await virarMapa(); }
+  Object.assign(est, x); falha = null; mudou = entregue = false; apagarTrilha();
+  for (const k of Object.keys(orla.noMapa)) if (orla.noMapa[k] !== ligadas.includes(k)) orla.ligar(k, ligadas.includes(k));
+  fl.desenhar('paradas', orla.noMapa.paradas && 'ponto'); if (est.auto) fl.legendaDe(orla.noMapa); if (noAlto()) await ocupar(() => mover(lugar('alto'), 0.6)); botoes();
+}
 addEventListener('resize', () => { if (!ocupado && vista !== 'perto') setTimeout(() => porCam(lugar(vista)), 60); });
 
 // ---------- começo ----------
@@ -211,8 +263,10 @@ etapas({
   EM, de: params.has('depurar') ? +(params.get('de') || 1) : 1, tocar: som, avisar, ate, aviso,
   cena: {
     podeUsar: (x) => { Object.assign(pode, x); botoes(); }, pronta: () => !ocupado, vista: () => vista, mapa: () => mapa, irPara, virarMapa, voltarAoMapa,
-    aoTocar: (f) => { aoTocar = f; }, marcar: (s) => { marcou = s; }, chegou: () => chegou, tentou: () => tentou, aoErrar: (f) => { aoErrar = f; }, visitou: (l) => l.forEach((v) => visitadas.add(v)),
+    aoTocar: (f) => { aoTocar = f; }, marcar: (s) => { marcou = s; }, chegou: () => chegou, tentou: () => tentou, novoTeste: () => { chegou = tentou = false; }, aoErrar: (f) => { aoErrar = f; }, abrirMapa, estado: (x) => Object.assign(est, x), chamine: orla.chamine, desenhar: fl.desenhar, margem: fl.margem, legenda: fl.legenda, SIMBOLOS,
+    abrirFolha, combinou: () => combinou, seta: (g) => { fl.seta.visible = true; fl.seta.rotation.y = rad(g); }, entregue: () => entregue,
+    tirarFoto: (n) => { fotos[n] = fl.foto(undefined, 360, [meta]).toDataURL('image/webp', 0.8); }, foto: (n) => fotos[n],
   },
 });
-if (params.has('depurar')) window.__m = { orla, cam, controles, hu, irPara, virarMapa, mandar, voltarAoMapa, trocar, naTela, get vista() { return vista; }, get ocupado() { return ocupado; }, get resultado() { return resultado; }, rapido: (v) => { rapido = v; }, lugar, renderer };
+if (params.has('depurar')) window.__m = { fl, est, girar, get giro() { return giro; }, meta, orla, cam, controles, hu, irPara, virarMapa, mandar, voltarAoMapa, trocar, naTela, get vista() { return vista; }, get ocupado() { return ocupado; }, get resultado() { return resultado; }, rapido: (v) => { rapido = v; }, lugar, renderer };
 window.pronto = true;

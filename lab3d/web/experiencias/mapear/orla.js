@@ -167,7 +167,7 @@ MATERIAL.Muro.color.set(0xc2bbae);
 const gl = new GLTFLoader();
 gl.setDRACOLoader(new DRACOLoader().setDecoderPath('../../vendor/three-0.170.0/addons/libs/draco/gltf/'));
 const [glb, rua, plantas] = await Promise.all([gl.loadAsync('../../modelos/gasometro.glb'), gl.loadAsync('media/rua.glb'), fetch('../sol/dados/arvores.json').then((r) => r.json())]);
-const pecas = {}, coisas = { lago: [agua], ruas: [], usina: [], pracas: [], predios: [], arvores: [], carros: [], sombras: [] }, deitar = [];
+const pecas = {}, coisas = { lago: [agua], ruas: [], usina: [], pracas: [], predios: [], arvores: [], carros: [], sombras: [], paradas: [] }, deitar = [];
 glb.scene.traverse((o) => {
   if (!o.isMesh) return;
   const nome = o.material.name, m = MATERIAL[nome], coisa = COISA[nome];
@@ -202,7 +202,7 @@ const eixoY = V(0, 1, 0), mtx = new THREE.Matrix4(), giroQ = new THREE.Quaternio
 const RUAS_LIVRES = [[190, 142], [140, 121], [93, 101], [88, 82], [114, 15], [112, -1], [83, -11], [24, -31], [-76, -62], [-74, -122]];
 const noCaminho = (x, y) => RUAS_LIVRES.some(([a, b], i) => { const n = RUAS_LIVRES[i + 1]; if (!n) return false; const k = clamp(((x - a) * (n[0] - a) + (y - b) * (n[1] - b)) / ((n[0] - a) ** 2 + (n[1] - b) ** 2), 0, 1); return Math.hypot(x - a - k * (n[0] - a), y - b - k * (n[1] - b)) < 5; });
 const da = (g, nome) => { let r; g.scene.traverse((o) => { if (o.isMesh && (o.name === nome || o.material.name === nome || o.parent?.name === nome)) r ??= o; }); return r; };
-const lista = plantas.filter(([x, y], i) => !noCaminho(x, y) && Math.hypot(x + 100, y + 125) > 30 && !(CELULAR && i % 2)).map(([x, y]) => ({ x, z: -y, e: 0.72 + sorte() * 0.5, g: sorte() * 6.28, s: 0.8 + sorte() * 0.35 }));
+const lista = plantas.filter(([x, y], i) => !noCaminho(x, y) && Math.hypot(x + 100, y + 125) > 30 && !(Math.abs(x + 37) < 9 && y > -122 && y < -20) && !(CELULAR && i % 2)).map(([x, y]) => ({ x, z: -y, e: 0.72 + sorte() * 0.5, g: sorte() * 6.28, s: 0.8 + sorte() * 0.35 }));
 for (const nome of ['tronco', 'folhas']) {
   const o = da(rua, nome), mt = nome === 'folhas' ? new THREE.MeshLambertMaterial({ map: o.material.map, alphaTest: 0.45, side: THREE.DoubleSide }) : new THREE.MeshLambertMaterial({ map: o.material.map });
   if (nome === 'folhas') { mt.alphaTest = 0.3; mt.map.generateMipmaps = false; mt.map.minFilter = THREE.LinearFilter; mt.map.needsUpdate = true; }
@@ -252,7 +252,8 @@ const longe = new THREE.Group(); cena.add(longe);
 await Promise.all(espera); porSol('manha');
 
 // ---------- de vista a mapa ----------
-const noMapa = Object.fromEntries(Object.keys(coisas).map((k) => [k, true]));
+const noMapa = Object.fromEntries(Object.keys(coisas).map((k) => [k, k !== 'paradas']));
+let comChamine = true;   // sai do mapa quando o aluno vai escolher o símbolo dela
 function acertar() {
   const k = M.uMapa.value, chato = lerp(1, 0.0006, k), papel = srgb(PAPEL);
   for (const [o, y] of deitar) { o.scale.y = chato; o.position.y = k * y; }
@@ -260,6 +261,7 @@ function acertar() {
   for (const o of soNaVista) o.visible = k < 0.5;
   for (const p of Object.values(planos)) p.u.value.copy(p.chave === 'papel' || noMapa[p.chave] ? p.cheia : papel);
   for (const c of ['usina', 'predios', 'arvores', 'carros']) coisas[c].forEach((o) => { o.visible = noMapa[c] || k < 0.5; });
+  if (!comChamine && k >= 0.5) pecas.Chamine.visible = false;
   M.uComSombra.value = noMapa.sombras ? 1 : 0;
 }
 acertar();
@@ -272,5 +274,5 @@ function apontar(ndc) {   // o que está debaixo do dedo
   raio.setFromCamera(ndc, cam); const h = raio.intersectObjects([...glb.scene.children.flatMap((o) => { const l = []; o.traverse((q) => { if (q.isMesh && q.visible) l.push(q); }); return l; }), ...coisas.arvores, ...coisas.carros, agua].filter((o) => o.visible), false)[0];
   return h ? { coisa: h.object.userData.coisa, ponto: h.point } : null;
 }
-return { gl, tl, pecas, coisas, carros, noMapa, plantas: lista, porSol, alturaDoChao, livre, apontar, virar: (k) => { M.uMapa.value = k; acertar(); }, ligar: (c, s) => { noMapa[c] = s; acertar(); }, quanto: () => M.uMapa.value };
+return { gl, tl, pecas, coisas, carros, noMapa, plantas: lista, porSol, alturaDoChao, livre, apontar, virar: (k) => { M.uMapa.value = k; acertar(); }, ligar: (c, s) => { noMapa[c] = s; acertar(); }, chamine: (s) => { comChamine = s; acertar(); }, quanto: () => M.uMapa.value };
 }

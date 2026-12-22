@@ -96,7 +96,8 @@ function cartao(c) {
   const l = [`**${c.t}**${tipo}`, ''];
   if (c.id) l.push(`- Pergunta \`${c.id}\`; ${c.como}.`);
   if (c.nota) l.push(`- Recado na tela: ${c.nota}`);
-  if (c.visual) l.push(`- ${/class="radio"/.test(c.visual) ? 'Rádio' : 'Exemplo na tela'}: ${c.visual.replace(/^<p class="radio"><b>Rádio<\/b> (.*)<\/p>$/, '$1')}`);
+  if (/<img/.test(c.visual)) l.push(`- Na tela: miniaturas dos mapas feitos pelo aluno (${[...c.visual.matchAll(/alt="">([^<]+)</g)].map((m) => m[1]).join(', ')}).`);
+  else if (c.visual) l.push(`- ${/class="radio"/.test(c.visual) ? 'Rádio' : 'Exemplo na tela'}: ${c.visual.replace(/^<p class="radio"><b>Rádio<\/b> (.*)<\/p>$/, '$1')}`);
   if (c.feito) l.push(`- Quando faz: ${c.feito}`);
   for (const o of c.opcoes || []) l.push(`- ${c.livre ? '' : o.certa ? '**[certa]** ' : '[errada] '}${o.t}${o.erro ? ` · \`${o.erro}\`` : ''}${o.explica ? `<br>Tela: ${o.explica}` : ''}`);
   if (c.falta) l.push(`- Se faltar uma certa: ${c.falta}`);

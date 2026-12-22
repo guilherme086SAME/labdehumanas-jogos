@@ -440,3 +440,5 @@ Formato: data · decisão · por quê.
 - 22/12/2026 · **Um mapa para o Hu, etapa 2 reorganizada**: o professor não entendeu o que fazer. Agora há um objetivo por cartão (virar
   mapa, mandar o Hu, consertar), uma linha amarela com o próximo passo e botões sem cores soltas. O professor aprovou
   depois a redação nova, com a missão antes da ação: um mapa mostra só o que a pessoa precisa saber do lugar.
+- 22/12/2026 · **Um mapa para o Hu: etapas 3, 4 e 5 programadas**, com autorização do professor. Textos no formato que ele aprovou na etapa
+  2: a missão primeiro e uma instrução por tela. A atividade espera o teste e a aprovação; o painel só muda depois.
