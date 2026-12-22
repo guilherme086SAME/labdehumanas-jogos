@@ -6,7 +6,8 @@ Uso, fora do Blender aberto:
 Monta a cena do zero, salva em blender/cenas/chuva-encosta.blend e exporta web/modelos/chuva-encosta.glb.
 Medidas em metros (Blender: Norte = +Y, alto = +Z). A encosta sobe para o norte: 18 m de comprimento, 25% de
 declive (4,5 m de desnível). O corte fica na borda de baixo (Y = 0) e mostra o solo até 3 m de profundidade.
-Na frente do corte ficam a calçada, a rua e, mais ao sul, o córrego.
+Na frente do corte ficam a calçada, a rua e, mais ao sul, o córrego. As muretas entre as parcelas seguem até a borda
+sul: são três parcelas de teste, e cada faixa tem o seu trecho de rua, o seu bueiro e o seu córrego.
 
 Peças, para o three.js:
 - Bloco, Muretas, Chao, Laterita, Rocha, Rua: fixos. Juntos formam um bloco-diagrama de 26,4 m x 35,6 m,
@@ -16,7 +17,9 @@ Peças, para o three.js:
   superfície e as camadas de cima do corte (0,5 m), com as plantas como filhas. Cob_terra tem a forma-chave
   "Sulcos" (os sulcos da erosão), que o three.js anima.
 - Medidor: os dois potes de vidro, a calha e os canos de uma parcela, na mesma origem das coberturas.
-- Bueiro, Saida: a grelha na sarjeta e a boca do cano no barranco do córrego.
+- Divisas: as muretas entre as faixas, da calçada da encosta até a borda sul, atravessando a rua e o córrego.
+- Bueiro, Saida: as três grelhas na sarjeta (uma por faixa, na ponta oeste dela) e as bocas dos canos no barranco
+  do córrego.
 
 Arte só de pacotes CC0: texturas da Poly Haven (forrest_ground_01, bark_brown_02, boulder_01, brown_mud_02, asphalt_02, gravel_floor_02,
 red_laterite_soil_stones, rock_face_03, white_plaster_rough_01), a grama Grass001 da ambientCG
@@ -416,7 +419,7 @@ def assar_sombra_dos_cantos():
     if cena.world is None:
         cena.world = bpy.data.worlds.new("Mundo")
     cena.world.light_settings.distance = 1.2
-    alvos = ["Rua", "Chao", "Muretas", "Bloco", "Saida", "Cob_mata", "Cob_terra", "Cob_asfalto", "Cob_parque"]
+    alvos = ["Rua", "Chao", "Muretas", "Divisas", "Bloco", "Saida", "Cob_mata", "Cob_terra", "Cob_asfalto", "Cob_parque"]
     for nome in alvos:
         ob = bpy.data.objects[nome]
         if not ob.data.shape_keys:
@@ -525,6 +528,8 @@ ROCHA = -5.5                           # topo da rocha alterada, embaixo da late
 CORREGO = (-14.5, -10.5)               # margens (Y) do córrego; fundo 1,6 m abaixo do chão
 RUA = (-8.8, 0.0)                      # da calçada de lá à calçada da encosta
 BASE_RUA = FUNDO - 0.4                 # fundo da brita sob a rua
+DIVISAS = (CENTROS[0] + LARG / 2, CENTROS[1] + LARG / 2)   # x de onde começa cada mureta de dentro (0,6 m)
+BUEIROS_X = (-12.9, -3.7, 4.9)         # ponta oeste da grelha de cada faixa
 
 
 def chao_z(y):
@@ -573,9 +578,10 @@ def base(M):
     topo_por_normal(ob, M["barro"], lambda c: CORREGO[0] + 0.7 < c.y < CORREGO[1] - 0.7)
     for f in ob.data.polygons:
         f.use_smooth = f.normal.z > 0.5
-    # boca do cano do bueiro, no barranco norte do córrego
+    # bocas dos canos dos bueiros, no barranco norte do córrego
     bm = bmesh.new()
-    cano(bm, (-12.4, -9.4, FUNDO - 0.75), (-12.4, -10.9, FUNDO - 0.95), 0.3, 0)
+    for x in BUEIROS_X:
+        cano(bm, (x + 0.5, -9.4, FUNDO - 0.75), (x + 0.5, -10.9, FUNDO - 0.95), 0.3, 0)
     uv_caixa(bm)
     objeto("Saida", bm, [M["concreto"]])
 
@@ -589,16 +595,31 @@ def rua(M):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     uv_caixa(bm)
     ob = objeto("Rua", bm, [M["concreto"], M["asfalto"], M["brita"]])
-    # bueiro na sarjeta, na ponta oeste (a leste fica o painel, no computador)
+    # um bueiro por faixa, na sarjeta, na ponta oeste da faixa
     grelha = mat_cor("Grelha", (0.08, 0.08, 0.09), rugosidade=0.5, metal=0.7)
     bm = bmesh.new()
-    caixa(bm, -12.9, -11.9, -1.95, -1.45, FUNDO + 0.022, FUNDO + 0.03, mat=1)
-    for k in range(9):
-        x = -12.85 + k * 0.11
-        caixa(bm, x, x + 0.04, -1.93, -1.47, FUNDO + 0.03, FUNDO + 0.045)
+    for x0 in BUEIROS_X:
+        caixa(bm, x0, x0 + 1.0, -1.95, -1.45, FUNDO + 0.022, FUNDO + 0.03, mat=1)
+        for k in range(9):
+            x = x0 + 0.05 + k * 0.11
+            caixa(bm, x, x + 0.04, -1.93, -1.47, FUNDO + 0.03, FUNDO + 0.045)
     uv_caixa(bm)
     objeto("Bueiro", bm, [grelha, mat_cor("Fundo", (0.01, 0.01, 0.01), 1.0)])
     return ob
+
+
+def divisas(M):
+    """As muretas de dentro seguem até a borda sul, enterradas meio metro, 35 cm acima da rua e das margens."""
+    topo = FUNDO + 0.35
+    ys = [0.0, RUA[1] - 0.01, RUA[0] + 0.01] + [CORREGO[1] - k * 0.25 for k in range(17)] + [YS]
+    fundo = [(y, (BASE_RUA - 0.1) if RUA[0] <= y <= RUA[1] else chao_z(y) - 0.5) for y in ys]
+    perfil = [(0.0, topo), (YS, topo)] + list(reversed(fundo))
+    bm = bmesh.new()
+    for x in DIVISAS:
+        prisma(bm, perfil, x, x + 0.6)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    uv_caixa(bm)
+    return objeto("Divisas", bm, [M["concreto"]])
 
 
 def montar():
@@ -606,6 +627,7 @@ def montar():
     M = MATS()
     bloco(M)
     muretas(M)
+    divisas(M)
     coberturas(M)
     medidor(M)
     rua(M)

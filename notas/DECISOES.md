@@ -366,3 +366,14 @@ Formato: data · decisão · por quê.
   moldura amarela nas bordas, preenchimento amarelo que pulsa e o nome com contorno; a aposta fica marcada com "sua
   aposta" até o fim. O bueiro, pequeno e na beira do bloco, ganha também uma seta amarela por cima. Com o mouse,
   passar por cima de uma parcela já acende um preenchimento fraco.
+- 21/12/2026 · **Faça chover: três parcelas de teste (caminho 1).** O professor notou que as três faixas pareciam
+  áreas separadas e que não fazia sentido toda a água chegar ao mesmo ponto. Aprovado: as muretas de dentro descem
+  até a borda sul, cortando a rua e o córrego, e cada parcela fica com o seu trecho de rua, o seu bueiro e o seu
+  córrego. O texto de abertura diz que são parcelas de teste iguais em tudo menos na cobertura. Cada bueiro engole
+  0,8 (o largo, 1,6): na chuva forte só a rua do asfalto alaga; o córrego da terra nua fica barrento e ganha lodo no
+  fundo (assoreamento, acumula de uma chuva para outra); o do asfalto sobe primeiro e mais; o da mata quase não muda.
+  Na etapa 4 o conserto certo é trocar o asfalto por mata ou parque. Erros novos: asfalto trocado por terra nua (a
+  rua seca, mas o córrego enche de lama), bueiro alargado em outro trecho, terra nua trocada (o córrego limpa, mas a
+  rua do asfalto continua alagada). Bueiro maior no asfalto: a rua seca e o córrego dele sai da margem. Hidrograma
+  do EM com uma curva por córrego, na cor da cobertura, e a chuva anterior tracejada. O caminho 2 (terreno real com
+  coberturas misturadas e corte) fica em página de design, para o professor avaliar depois.

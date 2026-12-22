@@ -63,8 +63,7 @@
   @media (max-width: 600px) { .rotulo.pote { font-size: 10px; padding: 1px 4px; } }
   .rotulo.pote.esq { transform: translate(calc(-100% + 6px), 4px); }
   .rotulo.pote.dir { transform: translate(-6px, 4px); }
-  .rotulo.bueiro { transform: translate(calc(-100% - 4px), -50%); }
-  @media (max-width: 600px) { .rotulo.bueiro { transform: translate(-70%, 16px); } }
+  .rotulo.bueiro { transform: translate(-50%, 4px); }
   .rotulo.apagado { opacity: 0; }
   .frase { font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--amarelo); margin: 6px 0 10px; }
   .frase:empty { display: none; }
@@ -111,7 +110,7 @@
       <button class="bt" id="bt-acao" type="button" hidden></button>
       <button class="bt prim chama" id="bt-proxima" type="button" hidden>Próxima etapa</button>
     </div>
-    <canvas id="hidro" width="640" height="300" hidden aria-label="Hidrograma: água que chega ao bueiro ao longo da chuva"></canvas>
+    <canvas id="hidro" width="640" height="300" hidden aria-label="Hidrograma: água que chega a cada córrego ao longo da chuva"></canvas>
     <p id="fonte" class="fonte"></p>
     <p class="creditos">Texturas e plantas: Poly Haven (CC0). Grama: ambientCG (CC0). Chuva: BigSoundBank, Joseph Sardin (CC0).
       Sons de interface: Kenney (CC0).</p>

@@ -64,8 +64,9 @@ const FRACAO = {
 };
 const INTENSIDADE = { fraca: 1.0, forte: 1.6, muito: 2.2 };
 const DEMORA = { asfalto: 0.6, terra: 1.0, parque: 1.4, mata: 1.8 };   // quanto a água demora a chegar à rua
-const BUEIRO = { normal: 1.6, largo: 3.2 };                             // o que o bueiro engole
+const BUEIRO = { normal: 0.8, largo: 1.6 };                             // o que cada bueiro engole
 const NOME = { mata: 'Mata', terra: 'Terra nua', asfalto: 'Asfalto', parque: 'Parque gramado' };
+const DE = { mata: 'da mata', terra: 'da terra nua', asfalto: 'do asfalto', parque: 'do parque gramado' };
 const CENTROS = [-8.6, 0, 8.6];
 const POTE = { r: 0.39, h: 1.15, base: -2.85 + 0.04, z: 0.5, dx: [-1.5, 1.5], bica: -1.53 };
 
@@ -143,7 +144,7 @@ glb.scene.traverse((o) => {
     }
   }
 });
-['Medidor', 'Bueiro', 'Chao', 'Rua', 'Bloco', 'Muretas', 'Laterita', 'Rocha'].forEach((n) => { if (pecas[n]) pecas[n].receiveShadow = true; });
+['Medidor', 'Bueiro', 'Chao', 'Rua', 'Bloco', 'Muretas', 'Divisas', 'Laterita', 'Rocha'].forEach((n) => { if (pecas[n]) pecas[n].receiveShadow = true; });
 
 // ---------- parcelas: coberturas clonadas, potes, água ----------
 const PROTO = { mata: pecas.Cob_mata, terra: pecas.Cob_terra, asfalto: pecas.Cob_asfalto, parque: pecas.Cob_parque };
@@ -279,19 +280,13 @@ function materialAgua(cor) {   // água parada ou correndo: cor, transparência 
   });
 }
 const XB = 13.2;   // meia largura do bloco-diagrama
-const aguaRua = new THREE.Mesh(new THREE.PlaneGeometry(2 * XB, 8.76).rotateX(-Math.PI / 2).translate(0, 0, 4.4), materialAgua(0x6f97ab));
-aguaRua.position.y = -2.975;
-aguaRua.renderOrder = 1;
-cena.add(aguaRua);
-const corrego = new THREE.Mesh(new THREE.PlaneGeometry(2 * XB, 8.2).rotateX(-Math.PI / 2).translate(0, 0, 12.9), materialAgua(0x4f7e86));
-corrego.material.uniforms.uA.value = 0.85;
-// a água do córrego vista no corte, nas duas pontas do bloco: preenche o leito até o nível da água
+// as três parcelas de teste são iguais em tudo menos na cobertura: cada uma tem o seu trecho de rua, o seu bueiro
+// e o seu córrego, separados pelas muretas que descem até a borda do bloco
+const FAIXAS = [[-XB, -4.3], [-4.3, 4.3], [4.3, XB]];
+const BUEIRO_X = [-12.4, -3.2, 5.4];   // meio da grelha de cada faixa
+const FUNDO_CORREGO = -4.6;
 const chaoZ = (z) => (z > 10.5 && z < 14.5 ? -3 - 1.6 * Math.sin(Math.PI * (14.5 - z) / 4) ** 0.7 : -3);
-const cortesCorrego = [-XB - 0.01, XB + 0.01].map((x) => {
-  const m = new THREE.Mesh(new THREE.BufferGeometry(), materialAgua(0x4f7e86));
-  m.position.x = x; m.renderOrder = 1; cena.add(m); return m;
-});
-function perfilCorrego(nivel) {
+function perfilLeito(nivel) {   // o leito visto no corte, preenchido do fundo até o nível
   const p = [];
   for (let z = 8.8; z < 17; z += 0.1) {
     const a = chaoZ(z), b = chaoZ(z + 0.1);
@@ -302,21 +297,60 @@ function perfilCorrego(nivel) {
   g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
   return g;
 }
-const FUNDO_CORREGO = -4.6;
-corrego.renderOrder = 1;
-cena.add(corrego);
-const estado = { rua: 0.0, corrego: 0.3, barro: 0 };   // lâmina na rua (m), altura do córrego sobre o fundo (m)
+// o lodo que a enxurrada da terra nua deposita no fundo do córrego (assoreamento), com a textura do leito
+const matLodo = (() => {
+  let base = null;
+  pecas.Chao?.traverse((o) => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (m.name === 'TerraNua') base = m; }); });
+  const m = base ? base.clone() : new THREE.MeshStandardMaterial({ roughness: 0.9 });
+  m.color.setRGB(1.3, 1.05, 0.72);   // o lodo novo é mais claro que o leito: silte e areia fina
+  return m;
+})();
+const matLodoCorte = new THREE.MeshStandardMaterial({ color: 0x9a7450, roughness: 1, side: THREE.DoubleSide });
+const trechos = FAIXAS.map(([x0, x1], k) => {
+  const w = x1 - x0, cx = (x0 + x1) / 2;
+  const plano = (larg, z, mat) => {
+    const g = new THREE.PlaneGeometry(w, larg).rotateX(-Math.PI / 2).translate(cx, 0, z);
+    const m = new THREE.Mesh(g, mat);
+    m.renderOrder = 1; cena.add(m); return m;
+  };
+  const rua = plano(8.76, 4.4, materialAgua(0x6f97ab));
+  const corr = plano(8.2, 12.9, materialAgua(0x4f7e86));
+  corr.material.uniforms.uA.value = 0.85;
+  const lodo = plano(8.2, 12.9, matLodo);
+  lodo.renderOrder = 0; lodo.visible = false;
+  const uv = lodo.geometry.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 2, uv.getY(i) * 4.1);
+  // nas pontas do bloco, o corte mostra a água e o lodo dentro do leito
+  let corte = null, corteLodo = null;
+  if (k !== 1) {
+    const lado = k === 0 ? -1 : 1;
+    const mat = materialAgua(0x4f7e86);
+    mat.uniforms.uA.value = 0.9; mat.side = THREE.DoubleSide;
+    corte = new THREE.Mesh(new THREE.BufferGeometry(), mat);
+    corte.position.x = lado * (XB + 0.01); corte.renderOrder = 1; cena.add(corte);
+    corteLodo = new THREE.Mesh(new THREE.BufferGeometry(), matLodoCorte);
+    corteLodo.position.x = lado * (XB + 0.02); cena.add(corteLodo);
+  }
+  return { k, rua, corr, lodo, corte, corteLodo, largo: false, agua: { rua: 0, corrego: 0.3, barro: 0, lodo: 0 } };
+});
 function aplicarAguas() {
-  aguaRua.position.y = -2.98 + Math.max(0.004, estado.rua);
-  aguaRua.material.uniforms.uA.value = Math.min(0.85, estado.rua * 5);
-  corrego.position.y = FUNDO_CORREGO + estado.corrego;
-  cortesCorrego.forEach((m) => {
-    m.geometry.dispose(); m.geometry = perfilCorrego(FUNDO_CORREGO + estado.corrego);
-    m.material.uniforms.uCor.value.copy(corrego.material.uniforms.uCor.value).multiplyScalar(0.8);
-    m.material.uniforms.uA.value = 0.9; m.material.side = THREE.DoubleSide;
-  });
-  corrego.material.uniforms.uCor.value.copy(new THREE.Color(0x4f7e86).lerp(corBarro, estado.barro));
-  aguaRua.material.uniforms.uCor.value.copy(new THREE.Color(0x6f97ab).lerp(corBarro, estado.barro * 0.7));
+  for (const t of trechos) {
+    const a = t.agua, nivel = FUNDO_CORREGO + a.corrego;
+    const cor = new THREE.Color(0x4f7e86).lerp(corBarro, a.barro);
+    t.rua.position.y = -2.98 + Math.max(0.004, a.rua);
+    t.rua.material.uniforms.uA.value = Math.min(0.85, a.rua * 5);
+    t.rua.material.uniforms.uCor.value.copy(new THREE.Color(0x6f97ab).lerp(corBarro, a.barro * 0.7));
+    t.corr.position.y = nivel;
+    t.corr.material.uniforms.uCor.value.copy(cor);
+    t.lodo.visible = a.lodo > 0.01;
+    t.lodo.position.y = FUNDO_CORREGO + a.lodo;
+    if (t.corte) {
+      t.corte.geometry.dispose(); t.corte.geometry = perfilLeito(nivel);
+      t.corte.material.uniforms.uCor.value.copy(cor).multiplyScalar(0.8);
+      t.corteLodo.geometry.dispose(); t.corteLodo.geometry = perfilLeito(FUNDO_CORREGO + a.lodo);
+      t.corteLodo.visible = t.lodo.visible;
+    }
+  }
 }
 aplicarAguas();
 
@@ -337,8 +371,7 @@ let forcaChuva = 0, tempo = 0;
 palco.aoQuadro.push((dt) => {
   tempo += dt;
   parcelas.forEach((p) => { p.lamina.material.uniforms.uT.value = tempo; });
-  aguaRua.material.uniforms.uT.value = corrego.material.uniforms.uT.value = tempo;
-  cortesCorrego.forEach((m) => { m.material.uniforms.uT.value = tempo; });
+  trechos.forEach((t) => { for (const m of [t.rua, t.corr, t.corte]) if (m) m.material.uniforms.uT.value = tempo; });
   if (!chuva.visible) return;
   const n = Math.floor(GOTAS * Math.min(1, forcaChuva / 2.2));
   const vel = 14 + 4 * forcaChuva, compr = 0.25 + 0.12 * forcaChuva;
@@ -378,7 +411,9 @@ const rotPotes = parcelas.map((p) => (p.rotPotes = POTE.dx.map((dx, i) =>
     new THREE.Vector3(p.cx + dx, POTE.base, POTE.z + POTE.r), 'pote' + (i === 0 ? ' esq' : ' dir')))));
 // cada parcela tem a sua cor: o nome dela e os dois potes da frente
 parcelas.forEach((p) => { for (const r of [p.rotulo, ...p.rotPotes]) r.el.dataset.cob = p.tipo; });
-const rotBueiro = rotulo('bueiro', new THREE.Vector3(-12.9, -2.85, 1.7), 'apagado bueiro');   // à esquerda da grelha, longe dos potes
+// um rótulo por bueiro, logo abaixo da grelha, na rua, longe dos potes
+const rotBueiros = BUEIRO_X.map((x) => rotulo('bueiro', new THREE.Vector3(x, -2.9, 2.6), 'apagado bueiro'));
+const acenderBueiros = () => rotBueiros.forEach((r) => r.el.classList.remove('apagado'));
 
 // ---------- som ----------
 const sons = {};
@@ -428,39 +463,35 @@ $('mais').onclick = () => dolly(0.8);
 $('menos').onclick = () => dolly(1.25);
 
 // ---------- a chuva ----------
-let bueiroLargo = false;
-const historico = [];   // curvas do hidrograma (EM)
+const historico = [];   // curvas do hidrograma (EM), uma por córrego em cada chuva
 function resultado(tipo) {
   const I = INTENSIDADE[tipo];
-  let S = 0;
-  const porParcela = parcelas.map((p) => {
+  const porParcela = parcelas.map((p, k) => {
     const [e, i] = FRACAO[tipo][p.tipo];
-    S += e * I;
-    return { e, i, escoa: e * I, infiltra: i * I };
+    const escoa = e * I, C = trechos[k].largo ? BUEIRO.largo : BUEIRO.normal;
+    const excesso = Math.max(0, escoa - C), saida = Math.min(escoa, C);
+    const lama = tipo !== 'fraca' && p.tipo === 'terra';
+    return {
+      e, i, escoa, infiltra: i * I, excesso,
+      rua: Math.min(0.42, 0.03 + excesso * 0.6),
+      // o córrego recebe o que o bueiro engole e, mais tarde, o que transbordou da rua; acima de 1,6 m sai da margem
+      corrego: Math.min(1.75, 0.3 + 1.2 * saida + 0.3 * excesso),
+      barro: lama ? 0.85 : 0,
+      lodo: lama ? 0.12 : 0,
+      alaga: excesso > 0.1,
+    };
   });
-  const C = bueiroLargo ? BUEIRO.largo : BUEIRO.normal;
-  const excesso = Math.max(0, S - C), saida = Math.min(S, C);
-  const terraForte = tipo !== 'fraca' && parcelas.some((p) => p.tipo === 'terra');
-  return {
-    tipo, I, porParcela, S, excesso,
-    rua: Math.min(0.42, 0.03 + excesso * 0.35),
-    corrego: 0.3 + 0.68 * saida,
-    barro: terraForte ? 0.85 : 0,
-    alaga: excesso > 0.2,
-  };
+  return { tipo, I, porParcela, alaga: porParcela.some((r) => r.alaga) };
 }
-function curva(tipo) {   // água chegando ao bueiro ao longo do tempo, pela soma das três parcelas
-  const I = INTENSIDADE[tipo], pts = [];
-  for (let t = 0; t <= 12; t += 0.1) {
-    let q = 0;
-    parcelas.forEach((p) => {
-      const th = DEMORA[p.tipo], e = FRACAO[tipo][p.tipo][0] * I;
-      q += e * t * t * Math.exp(-t / th) / (2 * th * th * th);
-    });
-    pts.push([t, q]);
-  }
-  return pts;
+function curvas(tipo) {   // água chegando a cada córrego ao longo do tempo (modelo simplificado)
+  const I = INTENSIDADE[tipo];
+  return parcelas.map((p) => {
+    const th = DEMORA[p.tipo], e = FRACAO[tipo][p.tipo][0] * I, pts = [];
+    for (let t = 0; t <= 12; t += 0.1) pts.push([t, e * t * t * Math.exp(-t / th) / (2 * th * th * th)]);
+    return { tipo: p.tipo, pts };
+  });
 }
+const COR_COB = { mata: '#8fdc9a', terra: '#f0bf86', asfalto: '#c9ced6', parque: '#d6f29a' };
 function desenharHidrograma() {
   const c = $('hidro'), g = c.getContext('2d'), W = c.width, H = c.height;
   const m = { e: 64, d: 14, c: 18, b: 52 };
@@ -469,24 +500,31 @@ function desenharHidrograma() {
   g.beginPath(); g.moveTo(m.e, m.c); g.lineTo(m.e, H - m.b); g.lineTo(W - m.d, H - m.b); g.stroke();
   g.fillStyle = '#a9b6cc'; g.font = '26px system-ui, sans-serif';
   g.fillText('tempo desde o começo da chuva →', m.e + 8, H - 16);
-  g.save(); g.translate(28, H - m.b - 4); g.rotate(-Math.PI / 2); g.fillText('água no bueiro →', 0, 0); g.restore();
-  const qmax = 1.1 * Math.max(0.3, ...historico.slice(-2).flatMap((h) => h.pts.map((p) => p[1])));   // a curva mais alta cabe inteira
+  g.save(); g.translate(28, H - m.b - 4); g.rotate(-Math.PI / 2); g.fillText('água no córrego →', 0, 0); g.restore();
+  const ultimas = historico.slice(-2);
+  const qmax = 1.1 * Math.max(0.15, ...ultimas.flatMap((h) => h.curvas.flatMap((cv) => cv.pts.map((p) => p[1]))));
   const xy = ([t, q]) => [m.e + t / 12 * (W - m.e - m.d), H - m.b - Math.min(q, qmax) / qmax * (H - m.b - m.c)];
-  historico.slice(-2).forEach((h, i, arr) => {
+  ultimas.forEach((h, i, arr) => {
     const atual = i === arr.length - 1;
-    g.strokeStyle = atual ? '#7fe0ff' : '#6b7890'; g.lineWidth = atual ? 4 : 3;
+    g.globalAlpha = atual ? 1 : 0.5;
+    g.lineWidth = atual ? 4 : 2.5;
     g.setLineDash(atual ? [] : [8, 6]);
-    g.beginPath();
-    h.pts.forEach((p, j) => { const [x, y] = xy(p); if (j) g.lineTo(x, y); else g.moveTo(x, y); });
-    g.stroke();
-    const pico = h.pts.reduce((a, b) => (b[1] > a[1] ? b : a));
-    const [x, y] = xy(pico);
-    g.setLineDash([]); g.fillStyle = atual ? '#7fe0ff' : '#8f9bb0';
-    g.textAlign = 'right';
-    g.fillText(h.nome, W - m.d - 6, m.c + 28 + i * 32);   // legenda no canto, uma linha por curva
-    g.textAlign = 'left';
+    h.curvas.forEach((cv) => {
+      g.strokeStyle = COR_COB[cv.tipo];
+      g.beginPath();
+      cv.pts.forEach((p, j) => { const [x, y] = xy(p); if (j) g.lineTo(x, y); else g.moveTo(x, y); });
+      g.stroke();
+    });
   });
-  g.setLineDash([]);
+  g.globalAlpha = 1; g.setLineDash([]);
+  // legenda no canto: a chuva atual, uma linha por córrego, e a chuva anterior tracejada
+  const atual = ultimas.at(-1);
+  g.textAlign = 'right';
+  let y = m.c + 28;
+  g.fillStyle = '#e6edf7'; g.fillText(atual.nome, W - m.d - 6, y);
+  atual.curvas.forEach((cv) => { y += 30; g.fillStyle = COR_COB[cv.tipo]; g.fillText(`córrego ${DE[cv.tipo]}`, W - m.d - 6, y); });
+  if (ultimas.length > 1) { y += 30; g.fillStyle = '#8f9bb0'; g.fillText(`tracejado: ${ultimas[0].nome}`, W - m.d - 6, y); }
+  g.textAlign = 'left';
 }
 
 let chovendo = false;
@@ -505,15 +543,16 @@ async function chover(tipo, nomeCurva) {
   const som = tipo === 'fraca' ? 'fraca' : 'forte';
   somChuva(som, tipo === 'fraca' ? 0.55 : 0.8);
   await animar(1.2, (s) => { forcaChuva = R.I * s; });
-  const rua0 = estado.rua, cor0 = estado.corrego, barro0 = estado.barro;
+  const ini = trechos.map((t) => ({ ...t.agua }));
   const D = 6.0;
   parcelas.forEach((p, k) => {
     const r = R.porParcela[k], atraso = DEMORA[p.tipo] / 1.8;
-    const cor = R.barro && (p.tipo === 'terra') ? corBarro : corLimpa;
+    const lama = R.porParcela[k].barro > 0;
+    const cor = lama ? corBarro : corLimpa;
     p.potes[0].m.material.color.copy(cor);
     p.potes[1].m.material.color.copy(corLimpa);
-    p.lamina.material.uniforms.uCor.value.copy(p.tipo === 'terra' && R.barro ? new THREE.Color(0xb08a5e) : new THREE.Color(0xa9dcf2));
-    const malhas = p.tipo === 'terra' && R.barro ? malhasSulcos(p) : [];
+    p.lamina.material.uniforms.uCor.value.copy(lama ? new THREE.Color(0xb08a5e) : new THREE.Color(0xa9dcf2));
+    const malhas = lama ? malhasSulcos(p) : [];
     const s0 = p.sulcos;
     animar(D, (s) => {
       const t = Math.max(0, (s - atraso * 0.35) / (1 - atraso * 0.35));
@@ -528,41 +567,53 @@ async function chover(tipo, nomeCurva) {
       if (malhas.length) { p.sulcos = Math.max(s0, s); malhas.forEach((m) => { m.morphTargetInfluences[0] = p.sulcos; }); }
     });
   });
+  // cada córrego sobe no seu tempo: o do asfalto primeiro, o da mata por último
   await animar(D, (s) => {
-    const t = Math.max(0, (s - 0.25) / 0.75);
-    estado.rua = rua0 + (R.rua - rua0) * t;
-    estado.corrego = cor0 + (R.corrego - cor0) * t;
-    estado.barro = barro0 + (R.barro - barro0) * t;
+    trechos.forEach((t, k) => {
+      const r = R.porParcela[k], a0 = ini[k];
+      const atraso = 0.12 + 0.3 * DEMORA[parcelas[k].tipo] / 1.8;
+      const u = Math.max(0, (s - atraso) / (1 - atraso));
+      t.agua.rua = a0.rua + (r.rua - a0.rua) * u;
+      t.agua.corrego = a0.corrego + (r.corrego - a0.corrego) * u;
+      t.agua.barro = a0.barro + (r.barro - a0.barro) * u;
+      t.agua.lodo = Math.min(0.5, a0.lodo + r.lodo * u);
+    });
     aplicarAguas();
   });
   parcelas.forEach((p) => { p.potes.forEach((q) => { q.fio.visible = false; }); p.lamina.material.uniforms.uA.value = 0; });
   await animar(1.0, (s) => { forcaChuva = R.I * (1 - s); });
   somChuva(som, 0);
   chuva.visible = false;
-  if (EM && tipo !== 'fraca') { historico.push({ nome: nomeCurva, pts: curva(tipo) }); $('hidro').hidden = false; desenharHidrograma(); }
+  if (EM && tipo !== 'fraca') { historico.push({ nome: nomeCurva, curvas: curvas(tipo) }); $('hidro').hidden = false; desenharHidrograma(); }
   chovendo = false;
   return R;
 }
 // a rua seca e o córrego baixa devagar, entre uma chuva e outra
 function secar() {
-  const r0 = estado.rua, c0 = estado.corrego;
-  return animar(1.2, (s) => { estado.rua = r0 * (1 - s); estado.corrego = c0 + (0.3 - c0) * s; aplicarAguas(); });
+  const ini = trechos.map((t) => ({ ...t.agua }));
+  return animar(1.2, (s) => {
+    trechos.forEach((t, k) => { t.agua.rua = ini[k].rua * (1 - s); t.agua.corrego = ini[k].corrego + (0.3 - ini[k].corrego) * s; });
+    aplicarAguas();
+  });
 }
 
 // ---------- tocar no mundo ----------
 const ray = new THREE.Raycaster(), ponteiro = new THREE.Vector2();
-const pegaBueiro = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.6, 1.6), new THREE.MeshBasicMaterial({ visible: false }));
-pegaBueiro.position.set(-12.4, -2.8, 1.7);
-cena.add(pegaBueiro);
-let aoTocar = null;   // (o que foi tocado: {parcela} ou {bueiro})
+const pegaBueiros = BUEIRO_X.map((x, k) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.6, 1.6), new THREE.MeshBasicMaterial({ visible: false }));
+  m.position.set(x, -2.8, 1.7); m.userData.k = k;
+  cena.add(m); return m;
+});
+let aoTocar = null;   // (o que foi tocado: {parcela} ou {bueiro: a parcela dona do bueiro})
+const chave = (a) => (a ? (a.bueiro ? 'bueiro' + a.bueiro.k : a.parcela) : null);
 function alvoEm(ev) {
   const r = renderer.domElement.getBoundingClientRect();
   ponteiro.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ponteiro, cam);
-  const objs = [...parcelas.map((p) => p.cob), pegaBueiro];
+  const objs = [...parcelas.map((p) => p.cob), ...pegaBueiros];
   const hit = ray.intersectObjects(objs, true)[0];
   if (!hit) return null;
-  if (hit.object === pegaBueiro) return { bueiro: true };
+  if (pegaBueiros.includes(hit.object)) return { bueiro: parcelas[hit.object.userData.k] };
   const p = parcelas.find((q) => { let o = hit.object; while (o) { if (o === q.cob) return true; o = o.parent; } return false; });
   return p ? { parcela: p } : null;
 }
@@ -580,7 +631,7 @@ renderer.domElement.addEventListener('pointermove', (ev) => {
   if (!aoTocar || ev.buttons) { if (!aoTocar) realce(null); return; }
   const a = alvoEm(ev);
   renderer.domElement.style.cursor = a ? 'pointer' : '';
-  realce(a ? (a.bueiro ? 'bueiro' : a.parcela) : null);
+  realce(chave(a));
 });
 
 // ---------- destaque do que o aluno escolheu ----------
@@ -615,20 +666,20 @@ parcelas.forEach((p) => {
   p.grupo.add(g);
   destaques.set(p, { g, mol, ench, rot: () => p.rotulo });
 });
-{
+BUEIRO_X.forEach((bx, k) => {
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const g = new THREE.Group();
-  const mol = moldura([V(-13.5, -2.7, 0.9), V(-11.3, -2.7, 0.9), V(-11.3, -2.7, 2.5), V(-13.5, -2.7, 2.5)], 0.18);
-  const ench = preenchimento(new THREE.PlaneGeometry(2.2, 1.6).rotateX(-Math.PI / 2).translate(-12.4, -2.74, 1.7));
-  // a grelha é pequena e fica na beira do bloco: uma seta amarela aponta para ela de cima
+  const mol = moldura([V(bx - 1.1, -2.7, 0.9), V(bx + 1.1, -2.7, 0.9), V(bx + 1.1, -2.7, 2.5), V(bx - 1.1, -2.7, 2.5)], 0.18);
+  const ench = preenchimento(new THREE.PlaneGeometry(2.2, 1.6).rotateX(-Math.PI / 2).translate(bx, -2.74, 1.7));
+  // a grelha é pequena: uma seta amarela aponta para ela de cima
   const seta = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.1, 20).rotateX(Math.PI), matMoldura);
-  seta.position.set(-12.4, -1.5, 1.7);
+  seta.position.set(bx, -1.5, 1.7);
   mol.add(seta);
   g.add(mol, ench);
   g.visible = false;
   cena.add(g);
-  destaques.set('bueiro', { g, mol, ench, rot: () => rotBueiro });
-}
+  destaques.set('bueiro' + k, { g, mol, ench, rot: () => rotBueiros[k] });
+});
 let escolhido = null, sobre = null;
 function atualizarDestaques() {
   for (const [alvo, d] of destaques) {
@@ -646,8 +697,7 @@ palco.aoQuadro.push((dt) => {
   relogioDestaque += dt;
   const pulso = 0.4 + 0.15 * Math.sin(relogioDestaque * 4);
   for (const d of destaques.values()) if (d.g.visible) d.ench.material.opacity = pulso * (d.ench.userData.alvo || 0);
-  const s = destaques.get('bueiro').mol.children.at(-1);
-  s.position.y = -1.5 + 0.18 * Math.sin(relogioDestaque * 4);
+  for (let k = 0; k < 3; k++) destaques.get('bueiro' + k).mol.children.at(-1).position.y = -1.5 + 0.18 * Math.sin(relogioDestaque * 4);
 });
 
 // ---------- painel ----------
@@ -711,7 +761,7 @@ const pct = (x) => `${Math.round(x * 100)}%`;
 // ---------- etapa 1: prever ----------
 let aposta = null;
 function etapaPrever() {
-  passo(1, 'Prever', 'Vai chover nesta encosta. A água que não entra no chão desce para a rua. Toque na parcela que, para você, vai mandar mais água para a rua.');
+  passo(1, 'Prever', 'Estas são três parcelas de teste, iguais em tudo menos na cobertura do chão. Cada uma tem o seu trecho de rua, o seu bueiro e o seu córrego. A água que não entra no chão desce para a rua. Toque na parcela que, para você, vai mandar mais água para a rua.');
   aoTocar = (a) => {
     if (!a.parcela) return;
     aposta = a.parcela.tipo;
@@ -733,7 +783,7 @@ function etapaChover() {
     destacar(null);
     $('selo').textContent = 'Chuva fraca';
     await chover('fraca');
-    retorno('Na mata, o solo absorveu quase toda a água: o corte escureceu fundo e o pote da esquerda quase não encheu. No asfalto foi o contrário: a água escorreu e foi para a rua. A terra nua ficou no meio. A água que o solo absorve é a infiltração; a que corre por cima é o escoamento.', 'certo');
+    retorno('Na mata, o solo absorveu quase toda a água: o corte escureceu fundo e o pote da esquerda quase não encheu. No asfalto foi o contrário: a água escorreu, desceu para o trecho de rua dele e fez o córrego dele subir mais. A terra nua ficou no meio. A água que o solo absorve é a infiltração; a que corre por cima é o escoamento.', 'certo');
     if (EM) {
       const fr = FRACAO.fraca;
       rotPotes[0][0].el.textContent = `escorreu ${pct(fr.mata[0])}`; rotPotes[0][1].el.textContent = `absorveu ${pct(fr.mata[1])}`;
@@ -752,11 +802,11 @@ function etapaForte() {
     $('selo').textContent = 'Chuva forte';
     await irPara(CELULAR ? new THREE.Vector3(-40, 68, 80) : new THREE.Vector3(-20, 11, 33), CELULAR ? new THREE.Vector3(-7, -14, 12) : new THREE.Vector3(2, -2.5, 1.5));
     const R = await chover('forte', 'chuva forte');
-    rotBueiro.el.classList.remove('apagado');
-    retorno('Na terra nua a enxurrada abriu sulcos e levou terra: a água do pote saiu marrom e o córrego ficou barrento. É a erosão, e a terra que chega ao córrego vai enchendo o fundo dele (assoreamento). A água do asfalto e da terra nua desceu junta para a rua, mais do que o bueiro dá conta, e a rua alagou.', 'aviso');
+    acenderBueiros();
+    retorno('Na terra nua a enxurrada abriu sulcos e levou terra: a água do pote saiu marrom, e o córrego dessa parcela ficou barrento, com lama no fundo. É a erosão, e a terra que chega ao córrego vai enchendo o fundo dele (assoreamento). No asfalto a água desceu de uma vez, mais do que o bueiro dá conta: aquele trecho de rua alagou e o córrego dele subiu primeiro. O córrego da mata quase não mudou.', 'aviso');
     if (EM) {
       fonte('Perda de solo medida em talhões de pesquisa no estado de São Paulo, por ano: mata, 0,004 t/ha; lavoura de algodão, com o solo descoberto entre as fileiras, 26,6 t/ha. Fonte: Bertoni e Lombardi Neto, Conservação do solo.');
-      instrucao('O gráfico mostra a água chegando ao bueiro ao longo da chuva (modelo simplificado). Agora toque em "Chuva muito forte".');
+      instrucao('O gráfico mostra a água chegando a cada córrego ao longo da chuva, uma linha por parcela (modelo simplificado). Agora toque em "Chuva muito forte".');
       acao('Chuva muito forte', async () => {
         $('selo').textContent = 'Chuva muito forte';
         await secar();
@@ -774,28 +824,33 @@ function etapaForte() {
 
 // ---------- etapa 4: consertar a rua ----------
 const MOTIVO = {
-  'asfaltou-terra': 'Sumiu o barro, mas agora são duas parcelas de asfalto: ainda mais água escorre de uma vez, e a rua alaga mais. Asfaltar tira a lama e também tira a infiltração.',
-  'trocou-mata': 'A mata era a parcela que mais segurava a chuva. Tirar a mata manda mais água para a rua.',
-  'bueiro': 'A rua secou, mas toda aquela água foi de uma vez para o córrego, que subiu depressa e saiu da margem. O bueiro maior só mandou o problema mais depressa para outro lugar, rio abaixo.',
-  'pouco': 'Mudou pouco: a rua ainda passa da sarjeta. Procure a troca que faz mais água entrar no chão.',
+  'asfaltou-terra': 'Sumiu o barro, mas agora são duas parcelas de asfalto e dois trechos de rua alagados. Asfaltar tira a lama e também tira a infiltração.',
+  'trocou-mata': 'A mata era a parcela que mais segurava a chuva. Sem ela, mais água desce para o trecho de rua dela, e a rua do asfalto continua alagada.',
+  'asfalto-terra': 'A rua desse trecho secou, mas agora a enxurrada leva terra: o córrego ficou barrento e o fundo dele começou a encher de lama. Troque por uma cobertura que segure o solo.',
+  'bueiro': 'A rua do asfalto secou, mas toda aquela água foi de uma vez para o córrego daquele trecho, que subiu depressa e saiu da margem. O bueiro maior só mandou o problema mais depressa para outro lugar, rio abaixo.',
+  'bueiro-outro': 'Esse trecho de rua não alagava, e a rua do asfalto continua cheia de água. O bueiro maior só manda mais água de uma vez para o córrego.',
+  'terra-limpa': 'O córrego da terra nua parou de receber lama, mas a rua do asfalto continua alagada: a água dela vem da parcela de asfalto, encosta acima.',
+  'pouco': 'Mudou pouco: a rua do asfalto ainda passa da sarjeta. Procure a troca que faz mais água entrar no chão.',
 };
 let tentativas = 0;
 function etapaConsertar() {
-  passo(4, 'Consertar a rua', 'A rua alaga na chuva forte. Toque numa parcela para trocar a cobertura, ou toque no bueiro, na ponta esquerda da rua. Depois faça chover forte de novo.');
+  passo(4, 'Consertar a rua', 'O trecho de rua do asfalto alaga na chuva forte. Toque numa parcela para trocar a cobertura, ou toque num bueiro, na beira da rua. Depois faça chover forte de novo.');
   $('selo').textContent = 'Chuva forte';
-  if (EM) instrucao('A rua alaga na chuva forte. Mude uma coisa: toque numa parcela para trocar a cobertura, ou toque no bueiro. Depois faça chover forte de novo e compare o gráfico.');
-  rotBueiro.el.classList.remove('apagado');
-  const original = () => parcelas.every((p, k) => p.tipo === ORIGINAL[k]) && !bueiroLargo;
+  if (EM) instrucao('O trecho de rua do asfalto alaga na chuva forte. Mude uma coisa: toque numa parcela para trocar a cobertura, ou toque num bueiro. Depois faça chover forte de novo e compare o gráfico.');
+  acenderBueiros();
+  const original = () => parcelas.every((p, k) => p.tipo === ORIGINAL[k]) && trechos.every((t) => !t.largo);
   const testar = () => acao('Chover forte', async () => {
     aoTocar = null; $('opcoes').innerHTML = '';
     tentativas++;
     const mudou = parcelas.find((p, k) => p.tipo !== ORIGINAL[k]);
-    const R = await chover('forte', bueiroLargo ? 'bueiro maior' : mudou ? `${NOME[mudou.tipo].toLowerCase()} no lugar de ${NOME[ORIGINAL[mudou.k]].toLowerCase()}` : 'chuva forte');
+    const largo = trechos.find((t) => t.largo);
+    const R = await chover('forte', largo ? `bueiro maior na rua ${DE[ORIGINAL[largo.k]]}` : mudou ? `${NOME[mudou.tipo].toLowerCase()} no lugar de ${NOME[ORIGINAL[mudou.k]].toLowerCase()}` : 'chuva forte');
     let erro = null;
-    if (bueiroLargo) erro = 'bueiro';
+    if (largo) erro = ORIGINAL[largo.k] === 'asfalto' ? 'bueiro' : 'bueiro-outro';
     else if (mudou && mudou.tipo === 'asfalto' && ORIGINAL[mudou.k] === 'terra') erro = 'asfaltou-terra';
     else if (mudou && ORIGINAL[mudou.k] === 'mata') erro = 'trocou-mata';
-    else if (R.alaga) erro = 'pouco';
+    else if (mudou && ORIGINAL[mudou.k] === 'asfalto' && mudou.tipo === 'terra') erro = 'asfalto-terra';
+    else if (R.alaga) erro = mudou && ORIGINAL[mudou.k] === 'terra' ? 'terra-limpa' : 'pouco';
     if (erro) {
       tocar('error_006');
       if (!erros.includes(erro)) erros.push(erro);
@@ -803,7 +858,7 @@ function etapaConsertar() {
       acao('Desfazer e tentar outra', async () => {
         $('opcoes').innerHTML = '';
         destacar(null);
-        bueiroLargo = false;
+        trechos.forEach((t) => { t.largo = false; });
         parcelas.forEach((p, k) => { if (p.tipo !== ORIGINAL[k]) cobrir(p, ORIGINAL[k]); });
         await secar();
         etapaConsertar();
@@ -815,17 +870,17 @@ function etapaConsertar() {
     total++;
     avisar('acerto');
     const qual = `${NOME[mudou.tipo].toLowerCase()} no lugar de ${NOME[ORIGINAL[mudou.k]].toLowerCase()}`;
-    retorno(`Com ${qual}, o solo absorveu mais água e a que escorreu chegou mais devagar: a rua ficou na sarjeta${ORIGINAL[mudou.k] === 'terra' ? ', e o córrego voltou a ficar limpo' : ''}. A solução não estava na rua, mas na encosta, de onde a água vem.`, 'certo');
+    retorno(`Com ${qual}, o solo absorveu mais água e a que escorreu chegou mais devagar: a rua desse trecho ficou na sarjeta e o córrego dele quase não subiu. A solução não estava na rua, mas na encosta, de onde a água vem.`, 'certo');
     if (EM) fonte('Parques e matas na cidade são chamados de soluções baseadas na natureza: aumentam a infiltração e baixam o pico da cheia.');
     proxima(etapaPergunta);
   });
   aoTocar = (a) => {
     if (chovendo || !original()) return;
     tocar('select_001');
-    destacar(a.bueiro ? 'bueiro' : a.parcela);
+    destacar(chave(a));
     if (a.bueiro) {
-      instrucao('O bueiro engole a água da rua. Quer trocar por um bueiro maior?');
-      botoes([{ t: 'Alargar o bueiro', f: () => { bueiroLargo = true; aoTocar = null; $('opcoes').innerHTML = ''; retorno('Bueiro alargado. Agora faça chover forte.', 'aviso'); testar(); } }]);
+      instrucao(`Bueiro da rua ${DE[a.bueiro.tipo]}. Ele engole a água desse trecho de rua. Quer trocar por um bueiro maior?`);
+      botoes([{ t: 'Alargar o bueiro', f: () => { trechos[a.bueiro.k].largo = true; aoTocar = null; $('opcoes').innerHTML = ''; retorno('Bueiro alargado. Agora faça chover forte.', 'aviso'); testar(); } }]);
       return;
     }
     const p = a.parcela;
@@ -864,7 +919,7 @@ function etapaPergunta() {
 
 function terminar() {
   $('barra').style.width = '100%';
-  const ap = aposta ? `Você tinha apostado na ${NOME[aposta].toLowerCase()}${aposta === 'asfalto' ? ', e acertou' : '; quem mandou mais água para a rua foi o asfalto'}. ` : '';
+  const ap = aposta ? `Você tinha apostado na parcela ${DE[aposta]}${aposta === 'asfalto' ? ', e acertou' : '; quem mandou mais água para a rua foi o asfalto'}. ` : '';
   $('frase').innerHTML = marcar(ap + (EM
     ? 'A retirada da vegetação e a impermeabilização reduzem a infiltração, aumentam o escoamento superficial e antecipam o pico da cheia. Quando a mata sai, a chuva não entra no chão.'
     : 'Quando a mata sai, a chuva não entra no chão: a terra vai embora com a enxurrada, e a água desce toda de uma vez para a rua e para o rio.'));
@@ -886,8 +941,8 @@ async function simular(ate) {
     ['forte-fim', async () => { await fim(); }],
     ...(EM ? [['muito', async () => { acaoBt(); await fim(); }]] : []),
     ['asfaltar', async () => { prox(); aoTocar({ parcela: parcelas[1] }); clicar('Asfalto'); acaoBt(); await fim(); }],
-    ['bueiro', async () => { acaoBt(); await fim(); aoTocar({ bueiro: true }); clicar('Alargar o bueiro'); acaoBt(); await fim(); }],
-    ['consertado', async () => { acaoBt(); await fim(); aoTocar({ parcela: parcelas[1] }); clicar('Mata'); acaoBt(); await fim(); }],
+    ['bueiro', async () => { acaoBt(); await fim(); aoTocar({ bueiro: parcelas[2] }); clicar('Alargar o bueiro'); acaoBt(); await fim(); }],
+    ['consertado', async () => { acaoBt(); await fim(); aoTocar({ parcela: parcelas[2] }); clicar('Parque gramado'); acaoBt(); await fim(); }],
     ['fim', async () => { prox(); clicar(EM ? 'O asfalto' : 'A água da chuva não entra no solo e escorre toda de uma vez para os rios'); await esperar(0.3); }],
   ];
   const ordem = passos.map((p) => p[0]);
