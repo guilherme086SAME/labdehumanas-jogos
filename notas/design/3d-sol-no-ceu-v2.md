@@ -31,7 +31,7 @@ bloco, pequeno, na hora de abrir os braços.
 4. **O ano.** Junho e dezembro acendem outros dois arcos. O pôr do sol anda no horizonte do Guaíba.
 5. **EM: outra cidade.** A mesma chaminé em Manaus: ao meio-dia a sombra quase some em março.
 
-Sombra da chaminé ao meio-dia, em Porto Alegre: 14 m em dezembro, 68 m em março, 157 m em junho.
+Sombra da chaminé ao meio-dia, em Porto Alegre: 14 m em dezembro, 68 m em março, 158 m em junho.
 
 ## Construção em duas fatias
 
