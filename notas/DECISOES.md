@@ -413,3 +413,6 @@ Formato: data · decisão · por quê.
 - 22/12/2026 · **O Sol no céu, correções:** a hora também se digita (dois cliques); na etapa dos braços a câmera gira e o
   Hu pisa no terreno sem entrar nele; no ano todo, o aluno troca o mês e vê onde o Sol nasce antes de responder, e a
   Terra vista do espaço mostra por que o ponto muda. Manaus (EM) segue a mesma regra.
+- 22/12/2026 · **Ponte entre o caderno e as atividades.** A aula teórica é dividida por conteúdo e tem um espaço de integração
+  que abre a atividade; depois dela, o texto retoma o que o aluno viu. Nomes de matéria no lugar dos números; questões
+  reais e inéditas no EM. Instruções em `notas/caderno/PROMPT-INTEGRACAO-2026-12-22.md`.
