@@ -3,7 +3,8 @@
 Matéria: Representações do espaço geográfico (6º ano) e Projeções cartográficas (EM). Escrita em 22/12/2026, depois do retorno do
 professor: a primeira versão estava confusa, não explicava o que as projeções fazem nem por quê, não contava como surgiram, e a parte
 dos círculos ficou incompreensível. Revista no mesmo dia, com as observações que ele mandou
-repassar. **Espera a aprovação dele. Nada foi programado.**
+repassar. **Aprovada por ele em 22/12/2026, com a troca de uma
+alternativa da etapa 3. Etapas 1 e 2 programadas em `lab3d/web/experiencias/projecoes/oficina.html`, esperando o teste dele.**
 
 ## Em cinco frases
 
@@ -98,7 +99,7 @@ nela e segue sempre a mesma direção na bússola.
 4. **[6º] Pergunta:** Este mapa acertou os tamanhos. O que ele estragou?
    - As formas dos lugares. → Isso. Compare a África do mapa com a do globo: ela ficou comprida.
    - O tamanho dos lugares perto do polo. → Não. A Groenlândia agora está na proporção certa.
-   - O lugar do Equador, que saiu do meio. → Não. O Equador continua no meio do mapa.
+   - Os paralelos, que deixaram de ser linhas retas. → Não. Eles continuam retos. Só o espaço entre eles mudou.
 5. **[EM] Pergunta:** Por que a escolha entre Mercator e Peters também é uma discussão política?
    - O tamanho no mapa influencia a importância que damos a cada lugar. → Isso. Era o argumento de Peters. Muitos cartógrafos
      responderam que já havia outros mapas com áreas certas.

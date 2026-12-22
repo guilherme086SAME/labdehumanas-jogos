@@ -981,7 +981,9 @@ modificados). Relevo: SRTM, NASA."
 - **Chave e lab:** 6.13 · `anatomia-da-terra`
 - **Série e matéria do caderno:** 6º ano, Estrutura interna da Terra; EM, a definir
 - **Ferramenta:** 3D no navegador
-- **Situação:** a versão nova, com perguntas em cartões, está em teste e falta a aprovação do professor. A versão anterior está publicada.
+- **Situação:** o professor pediu para refazer esta atividade: estava confusa, não explicava o que as projeções fazem nem por quê. O desenho
+  novo, aprovado em 22/12/2026, está em `notas/design/3d-projete-o-globo-2.md`. As etapas 1 e 2 estão prontas e em teste. As perguntas
+  desta ficha ainda são as da versão antiga: não escrever o texto do caderno por elas. A versão publicada também é antiga.
 - **Versão e última mudança:** 22/12/2026. Quatro etapas com perguntas em cartões. O pé da janela se retrai.
   Alternativas erradas refeitas no nível de prova. Temperatura e pressão viraram uma pergunta só.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `anatomia-da-terra/index.html?etapa=anatomia`; EM,
@@ -1207,7 +1209,9 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA."
 - **Chave e lab:** E11 · `projecoes`
 - **Série e matéria do caderno:** 6º ano, a definir; EM, Projeções
 - **Ferramenta:** 3D no navegador
-- **Situação:** a versão nova, com perguntas em cartões, está em teste e falta a aprovação do professor. A versão anterior está publicada.
+- **Situação:** o professor pediu para refazer esta atividade: estava confusa, não explicava o que as projeções fazem nem por quê. O desenho
+  novo, aprovado em 22/12/2026, está em `notas/design/3d-projete-o-globo-2.md`. As etapas 1 e 2 estão prontas e em teste. As perguntas
+  desta ficha ainda são as da versão antiga: não escrever o texto do caderno por elas. A versão publicada também é antiga.
 - **Versão e última mudança:** 22/12/2026. Cinco etapas com perguntas em cartões. O pé da janela se retrai.
   Alternativas erradas refeitas no nível de prova.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `projecoes/index.html?etapa=projecoes`; EM,

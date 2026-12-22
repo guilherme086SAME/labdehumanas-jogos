@@ -448,3 +448,6 @@ Formato: data · decisão · por quê.
   saíram também a do barco, que a etapa 5 repete, e a da vista de cima. O Hu sai sozinho quando a legenda fica pronta.
 - 22/12/2026 · **35 perguntas revistas em nove atividades** (sete em 3D e duas do Luanti), aprovadas pelo professor. Duas perguntas do Zoom
   viraram uma, e duas da Anatomia também. O site não mudou.
+- 22/12/2026 · **Projete o globo, segunda versão**, aprovada pelo professor: cada mapa nasce de um pedido e de um problema que o aluno
+  conserta. Etapas 1 e 2 prontas em `lab3d/web/experiencias/projecoes/oficina.html`; a versão antiga fica no endereço até a nova terminar.
+  Os círculos de Tissot ficam só no EM. Desenho: `notas/design/3d-projete-o-globo-2.md`.
