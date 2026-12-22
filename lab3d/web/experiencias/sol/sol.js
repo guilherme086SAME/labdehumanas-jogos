@@ -28,7 +28,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const MESES = {
   marco: { nome: 'março', dec: 0, cor: 0xffd23f },
   junho: { nome: 'junho', dec: rad(23.44), cor: 0x5fb4ff },
-  dezembro: { nome: 'dezembro', dec: rad(-23.44), cor: 0xff6b4f },
+  dezembro: { nome: 'dezembro', dec: rad(-23.44), cor: 0xb98cff },
 };
 const POA = rad(-30.03), MANAUS = rad(-3.1), H0 = 4.5, H1 = 19.5;
 let mesAtual = 'marco', LAT = POA, DEC = 0;
@@ -348,6 +348,35 @@ function porPrumo() {
   prumo.position.set(p.x, alto / 2, p.z); prumo.scale.y = alto; pe.position.set(p.x, 1.2, p.z);
   raioPe.position.set((p.x + OLHO.x) / 2, 1.1, (p.z + OLHO.z) / 2); raioPe.scale.z = Math.max(d, 0.1); raioPe.rotation.y = Math.atan2(p.x - OLHO.x, p.z - OLHO.z);
 }
+// rastro: a linha vermelha que o ponto embaixo do Sol deixa no chão, do nascer até a hora mais tarde a que o Sol chegou
+const RASTRO_N = 600, rastroGeo = new THREE.BufferGeometry();
+rastroGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((RASTRO_N + 1) * 6), 3));
+{
+  const ix = [];
+  for (let i = 0; i < RASTRO_N; i++) { const a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  rastroGeo.setIndex(ix);
+}
+const rastro = new THREE.Mesh(rastroGeo, linhaMat(0xff2a1f, 1));
+rastro.position.set(OLHO.x, 1.15, OLHO.z); rastro.renderOrder = 2.5; rastro.frustumCulled = false; mapaCeu.add(rastro);
+let ateHora = 0;
+function novoRastro() {   // outro dia, outro mês ou outra cidade: apaga a linha e recalcula o caminho
+  ateHora = 0;
+  const m = meioDia(), p = rastroGeo.attributes.position, a = V(0, 0, 0), b = V(0, 0, 0), L = 3.2;
+  for (let i = 0; i <= RASTRO_N; i++) {
+    const h = lerp(12 - m, 12 + m, i / RASTRO_N);
+    direcao(h, a).multiplyScalar(RAIO_CIMA); direcao(h - 0.01, b); direcao(h + 0.01, dirRastro).sub(b);
+    const c = Math.hypot(dirRastro.x, dirRastro.z) || 1, x = -dirRastro.z / c * L, z = dirRastro.x / c * L;
+    p.setXYZ(i * 2, a.x + x, 0, a.z + z); p.setXYZ(i * 2 + 1, a.x - x, 0, a.z - z);
+  }
+  p.needsUpdate = true;
+}
+const dirRastro = V(0, 0, 0);
+function porRastro() {
+  ateHora = Math.max(ateHora, hora);
+  const m = meioDia();
+  rastroGeo.setDrawRange(0, Math.round(clamp((ateHora - 12 + m) / (2 * m), 0, 1) * RASTRO_N) * 6);
+}
+novoRastro();
 const trilha = {};
 function criarTrilha(chave, cor, dec, lat) {
   const m = meioDia(dec, lat);
@@ -397,7 +426,7 @@ function acertar() {
   direcao(hora, dir); alturaSol = grau(Math.asin(dir.y));
   climaEm(alturaSol);
   lugarDoSol(hora, bola.position); halo.position.copy(bola.position);
-  if (vista === 'cima') porPrumo();
+  porRastro(); if (vista === 'cima') porPrumo();
   bola.scale.setScalar(raioSol()); halo.scale.setScalar(raioSol() * 5.2);
   bola.visible = alturaSol > -12;
   halo.material.uniforms.uForca.value = smoothstep(alturaSol, -7, 2) * lerp(0.75, 1, smoothstep(alturaSol, 4, 25));
@@ -412,7 +441,7 @@ function acertar() {
   $('hora-txt').textContent = relogio(hora); $('hora').value = hora;
   renderer.shadowMap.needsUpdate = true;
 }
-const porHora = (t) => { hora = clamp(t, H0, H1); mudou = true; };
+const porHora = (t) => { hora = clamp(t, H0, H1); ateHora = Math.max(ateHora, hora); mudou = true; };
 
 // ---------- o olhar: gira no lugar e acompanha o Sol ----------
 const olhar = { az: 90, alt: 6, fov: 40 };   // graus; azimute a partir do norte, para leste
@@ -443,7 +472,7 @@ const area = () => {   // a parte da tela que o painel não cobre
 };
 
 const nota = { orla: 'O Sol está fora de escala: aqui ele aparece maior do que no céu de verdade.',
-  cima: 'O Sol está fora de escala: nesta vista ele aparece muito maior e muito mais perto do que é. O caminho e a direção são os reais.' };
+  cima: 'O Sol está fora de escala: nesta vista ele aparece muito maior e muito mais perto do que é. O caminho e a direção são os reais. A linha vermelha no chão mostra por onde passou o ponto que fica embaixo dele.' };
 const pausa = (ms) => new Promise((f) => setTimeout(f, ms));
 let troca = 0;
 async function verVista(v) {
@@ -475,11 +504,11 @@ function enquadrarFora() {
   cam.position.copy(w.pos); controles.target.copy(w.alvo); cam.lookAt(w.alvo);
 }
 function porMes(k) {
-  mesAtual = k; DEC = MESES[k].dec; trilha[k].g.visible = true; mudou = true;
+  mesAtual = k; DEC = MESES[k].dec; novoRastro(); trilha[k].g.visible = true; mudou = true;
   document.querySelectorAll('#meses button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mes === k));
   selo();
 }
-function porManaus(sim) { LAT = sim ? MANAUS : POA; if (sim) trilha.manaus.g.visible = true; mudou = true; selo(); }
+function porManaus(sim) { LAT = sim ? MANAUS : POA; novoRastro(); if (sim) trilha.manaus.g.visible = true; mudou = true; selo(); }
 const selo = () => { $('selo').textContent = LAT === POA ? `Porto Alegre, em ${MESES[mesAtual].nome}` : `Manaus, em ${MESES[mesAtual].nome}`; };
 
 // ---------- o dia passando ----------
@@ -487,7 +516,7 @@ let passando = false, ida = 0;
 function passar(sim) {
   passando = sim; ida++;
   const m = meioDia();
-  if (sim) { seguindo = true; $('dica').hidden = true; if (hora > 12 + m + 0.5) porHora(12 - m - 0.6); }
+  if (sim) { seguindo = true; $('dica').hidden = true; if (hora > 12 + m + 0.5) { novoRastro(); porHora(12 - m - 0.6); } }
   $('por').textContent = sim ? 'Parar' : 'Ver o dia passar';
 }
 // mais devagar no nascer e no pôr, que é quando a cena mais muda
@@ -496,7 +525,7 @@ const passo = (t) => (Math.abs(Math.abs(t - 12) - meioDia()) < 0.8 ? 0.13 : 0.42
 function levarHora(t, seg = clamp(Math.abs(t - hora) * 0.45, 0.4, 2.6)) {
   passar(false); $('dica').hidden = true; seguindo = true;
   const eu = ida, h = hora;
-  if (!seg) { porHora(t); if (!porFora()) virar(1); return Promise.resolve(); }
+  if (!seg) { novoRastro(); porHora(t); if (!porFora()) virar(1); return Promise.resolve(); }
   let k = 0;
   return new Promise((fim) => {
     const f = (dt) => {

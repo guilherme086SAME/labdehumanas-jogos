@@ -402,3 +402,6 @@ Formato: data · decisão · por quê.
 - 22/12/2026 · **O Sol no céu: vista de cima como alternativa e perguntas.** Pedido do professor: um botão alterna entre a
   orla (principal) e a vista de cima, em que o Sol pode parecer uma lâmpada; o aviso de escala saiu de cima do Sol e foi
   para o painel. Perguntas em carrossel: o dia, o meio-dia e a sombra, os braços, o ano; no EM, também Manaus em dezembro.
+- 22/12/2026 · **O Sol no céu: rastro no chão.** Pedido do professor: na vista de cima, o ponto embaixo do Sol deixa uma
+  linha vermelha no solo, do nascer até a hora mais tarde alcançada. A linha recomeça quando muda o mês ou a cidade. O
+  caminho de dezembro passou de vermelho para roxo, para não se confundir com ela.

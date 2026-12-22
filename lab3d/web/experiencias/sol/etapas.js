@@ -65,11 +65,11 @@ export function etapas({ EM, tocar, avisar, vista, hora, mes, manaus, hu, trilha
     const verNorte = { espera: 'Olhe o ponto no chão, embaixo do Sol…', ao: async () => { await vista('cima'); await hora(12); } };
     const sombra = { espera: 'Olhe a sombra…', ao: async () => { await vista('chamine'); await hora(12); } };
     await perguntar([
-      { t: 'Ao meio-dia, de que lado está o Sol?', nota: 'Dica: toque em "Ver de cima". O ponto laranja no chão fica embaixo do Sol.',
+      { t: 'Ao meio-dia, de que lado está o Sol?', nota: 'Dica: toque em "Ver de cima". O ponto laranja no chão fica embaixo do Sol e deixa uma linha vermelha por onde passa.',
         aoEntrar: async () => { await vista('orla'); hora(12); }, opcoes: [
           { t: 'Do lado norte', certa: true, ...verNorte, explica: 'Isso. Em Porto Alegre, ao meio-dia, o Sol fica do lado norte.' },
           { t: 'Do lado sul', erro: 'meiodia-sul', ...verNorte, explica: 'Não. O ponto embaixo do Sol está do lado da letra N.' },
-          { t: 'Bem em cima da cabeça', erro: 'a-pino', ...verNorte, explica: 'Não. Ele está alto, mas inclinado para um lado. Em Porto Alegre ele nunca chega bem em cima da cabeça.' }] },
+          { t: 'Bem em cima da cabeça', erro: 'a-pino', ...verNorte, explica: 'Não. A linha vermelha no chão não passa por você: ela fica do lado norte. Em Porto Alegre, o Sol nunca chega bem em cima da cabeça.' }] },
       { t: 'Para onde aponta a sombra da chaminé?', nota: 'É meio-dia. O Sol está do lado norte.', aoEntrar: sombra.ao, opcoes: [
         { t: 'Para o sul', certa: true, ...sombra, explica: 'Isso. A sombra fica do lado oposto ao Sol.' },
         { t: 'Para o norte', erro: 'sombra-para-o-sol', ...sombra, explica: 'Não. O norte é o lado do Sol. A sombra fica do lado oposto.' },
@@ -120,8 +120,8 @@ export function etapas({ EM, tocar, avisar, vista, hora, mes, manaus, hu, trilha
           { t: 'Bem no leste, como em março', erro: 'mesmo-ponto', ...ver('junho'), explica: 'Não. A linha azul é junho. O ponto do nascer mudou.' },
           { t: 'Entre o leste e o sul', erro: 'estacao-invertida', ...ver('junho'), explica: 'Não. Olhe a linha azul: ela começa do outro lado, mais perto do norte.' }] },
       { t: EM ? 'E no solstício de dezembro?' : 'E em dezembro?', opcoes: [
-        { t: 'Entre o leste e o sul', certa: true, ...ver('dezembro'), explica: 'Isso. A linha vermelha é dezembro: o Sol nasce mais para o sul.' },
-        { t: 'Bem no leste, como em março', erro: 'mesmo-ponto', ...ver('dezembro'), explica: 'Não. A linha vermelha é dezembro. O ponto do nascer mudou de novo.' },
+        { t: 'Entre o leste e o sul', certa: true, ...ver('dezembro'), explica: 'Isso. A linha roxa é dezembro: o Sol nasce mais para o sul.' },
+        { t: 'Bem no leste, como em março', erro: 'mesmo-ponto', ...ver('dezembro'), explica: 'Não. A linha roxa é dezembro. O ponto do nascer mudou de novo.' },
         { t: 'Entre o leste e o norte', erro: 'estacao-invertida', ...ver('dezembro'), explica: 'Não. Esse é o nascer de junho, a linha azul.' }] },
       { t: 'Em que mês o dia é mais longo?', nota: 'Compare as três linhas. Linha mais comprida, mais horas de Sol.', opcoes: [
         { t: 'Dezembro', certa: true, explica: 'Isso. São cerca de 14 horas de Sol. É verão.' },
