@@ -1,5 +1,6 @@
 // O Sol no céu (P-6.6-W2 e E8). Primeira cena: o aluno está parado na orla do Guaíba, ao sul da Usina do Gasômetro, e
 // acompanha o Sol do nascer, atrás do Centro, ao pôr, no lago. A vista gira no lugar, como quem vira a cabeça.
+// "Ver de cima" mostra o caminho do Sol por fora, com os pontos cardeais. As perguntas ficam em etapas.js; o mascote, em hu.js.
 // Design: notas/design/3d-sol-no-ceu-v2.md. Modelo: blender/scripts/sol_gasometro.py.
 // Unidades: metros. Leste = +X, Norte = -Z; origem no pé da chaminé. A direção do Sol é a real; só o tamanho está fora de escala.
 import * as THREE from 'three';
@@ -8,6 +9,8 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { criarPalco, CELULAR } from '../../componentes/visualizador.js';
 import { painelMovel } from '../../componentes/painel.js';
 import { enquadrar } from '../../componentes/enquadrar.js';
+import { etapas } from './etapas.js';
+import { criarHu } from './hu.js';
 
 const params = new URLSearchParams(location.search);
 if (params.has('cena')) {
@@ -15,18 +18,26 @@ if (params.has('cena')) {
   addEventListener('error', (e) => { window.__erros += e.message + ' | '; });
   addEventListener('unhandledrejection', (e) => { window.__erros += String(e.reason) + ' | '; });
 }
+const EM = (params.get('etapa') || 'sol').endsWith('-m');
 const $ = (id) => document.getElementById(id);
 const rad = THREE.MathUtils.degToRad, grau = THREE.MathUtils.radToDeg;
 const { lerp, clamp, smoothstep } = THREE.MathUtils;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-// ---------- o Sol: posição pela hora solar, em 30,03° S, em março (declinação 0°) ----------
-const LAT = rad(-30.03), DEC = 0, H0 = 5, H1 = 19;
-function direcao(t, v = V(0, 0, 0)) {
+// ---------- o Sol: posição pela hora solar, pela latitude e pela declinação do Sol no dia (sem refração) ----------
+const MESES = {
+  marco: { nome: 'março', dec: 0, cor: 0xffd23f },
+  junho: { nome: 'junho', dec: rad(23.44), cor: 0x5fb4ff },
+  dezembro: { nome: 'dezembro', dec: rad(-23.44), cor: 0xff6b4f },
+};
+const POA = rad(-30.03), MANAUS = rad(-3.1), H0 = 4.5, H1 = 19.5;
+let mesAtual = 'marco', LAT = POA, DEC = 0;
+function direcao(t, v = V(0, 0, 0), dec = DEC, lat = LAT) {
   const H = rad(15 * (t - 12));
-  return v.set(-Math.cos(DEC) * Math.sin(H), Math.sin(LAT) * Math.sin(DEC) + Math.cos(LAT) * Math.cos(DEC) * Math.cos(H),
-    -(Math.cos(LAT) * Math.sin(DEC) - Math.sin(LAT) * Math.cos(DEC) * Math.cos(H)));
+  return v.set(-Math.cos(dec) * Math.sin(H), Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(H),
+    -(Math.cos(lat) * Math.sin(dec) - Math.sin(lat) * Math.cos(dec) * Math.cos(H)));
 }
+const meioDia = (dec = DEC, lat = LAT) => grau(Math.acos(-Math.tan(lat) * Math.tan(dec))) / 15;   // horas entre o nascer e o meio-dia
 
 // ---------- palco ----------
 const palco = criarPalco($('palco'), { fundo: 0x6f8db0, lente: 38, camera: [0, 10, 0] });
@@ -44,8 +55,8 @@ sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.4;
 const CENTRO_SOMBRA = V(-20, 0, 60);
 sol.target.position.copy(CENTRO_SOMBRA);
 cena.add(sol.target);
-controles.enabled = false; controles.enableDamping = false;   // a câmera não sai do lugar: só gira
-enquadrar(palco);
+controles.enabled = false; controles.enableDamping = false; controles.enablePan = false;   // na orla a câmera não sai do lugar: só gira
+const quadro = enquadrar(palco);
 const OLHO = V(-100, 6.5, 122);   // o ponto da orla de onde se vê tudo
 
 // ---------- céu, com as cores da hora ----------
@@ -211,6 +222,7 @@ const eixoY = V(0, 1, 0), mtx = new THREE.Matrix4(), giroQ = new THREE.Quaternio
 const PALMEIRAS = [[-84, -60], [-76, -88], [-68, -112], [-62, -136], [-66, -160], [-72, -182], [-24, -62], [-14, -92],
   [-8, -122], [-96, 96], [-84, 118], [-70, 84], [22, -34], [34, -66], [-124, -131], [-134, -109]];
 // clareiras: perto do observador, e nas direções em que ele precisa ver o lago e a Usina
+const daOrla = [], deCima = [];   // as árvores de cada vista
 const livres = plantas.filter(([x, y]) => {
   const dx = x - OLHO.x, dz = -y - OLHO.z, d = Math.hypot(dx, dz), az = (grau(Math.atan2(dx, -dz)) + 360) % 360;
   return d > 26 && !(az > 225 && az < 335) && !(az > 8 && az < 48 && d < 130);
@@ -225,10 +237,14 @@ const livres = plantas.filter(([x, y]) => {
       m.setMatrixAt(i, mtx.compose(V(a.x, 0, a.z), giroQ.setFromAxisAngle(eixoY, Math.atan2(OLHO.x - a.x, OLHO.z - a.z)), V(a.e, a.e, a.e)));
       m.setColorAt(i, new THREE.Color(0.55, 0.78, 0.33).multiplyScalar(a.s));
     });
-    m.frustumCulled = false; cena.add(m);
+    m.frustumCulled = false; cena.add(m); daOrla.push(m);
   }
-  const s = new THREE.InstancedMesh(geoPlanos(w, h, zb, [0, 60, 120]), new THREE.MeshBasicMaterial({ map: mapa, alphaTest: 0.4, side: THREE.DoubleSide, colorWrite: false, depthWrite: false }), lista.length);
-  lista.forEach((a, i) => s.setMatrixAt(i, mtx.compose(V(a.x, 0, a.z), giroQ.setFromAxisAngle(eixoY, a.s * 9), V(a.e, a.e, a.e))));
+  const s = new THREE.InstancedMesh(geoPlanos(w, h, zb, [0, 60, 120]), new THREE.MeshLambertMaterial({ map: mapa, alphaTest: 0.4, side: THREE.DoubleSide, colorWrite: false, depthWrite: false }), lista.length);
+  lista.forEach((a, i) => {
+    s.setMatrixAt(i, mtx.compose(V(a.x, 0, a.z), giroQ.setFromAxisAngle(eixoY, a.s * 9), V(a.e, a.e, a.e)));
+    s.setColorAt(i, new THREE.Color(0.55, 0.78, 0.33).multiplyScalar(a.s));
+  });
+  deCima.push(s);
   s.castShadow = true; s.frustumCulled = false; cena.add(s);
 });
 for (const n of ['PalmeiraTronco', 'PalmeiraFolha']) {
@@ -256,13 +272,14 @@ const longe = new THREE.Group(); cena.add(longe);
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i) - 39, z = p.getZ(i) + 210, r = Math.hypot(x, z), molhado = d[i * 4 + 2] > 127;
     const alt = (d[i * 4] * 256 + d[i * 4 + 1]) / 10 - 5;
-    p.setY(i, molhado || (x > -440 && x < 460 && Math.abs(z) < 360) ? LAGO - 6 : r < 5000 && x < -200 ? LAGO + 0.8 : Math.max(alt, LAGO + 0.6));   // as ilhas do delta são rasas; o SRTM soma a mata
+    const borda = !molhado && x > 40 && x < 460 && Math.abs(z) < 360 && (x > 290 || Math.abs(z) > 200);   // emenda com o modelo da cidade
+    p.setY(i, borda ? -0.8 : molhado || (x > -440 && x < 460 && Math.abs(z) < 360) ? LAGO - 6 : r < 5000 && x < -200 ? LAGO + 0.8 : Math.max(alt, LAGO + 0.6));   // as ilhas do delta são rasas; o SRTM soma a mata
     if (!molhado && (x < -200 || (z < -900 && x < 900)) && r > 750 && r < 9000 && alt < 40) {
       for (let k = 0; k < (r < 4500 ? 9 : 3); k++) mata.push([x + (sorte() - 0.5) * 156, r < 5000 ? LAGO + 0.8 : Math.max(alt, LAGO), z + (sorte() - 0.5) * 156, r]);
     }
   }
   geo.computeVertexNormals();
-  const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: textura('horizonte.webp', 1, { glb: false }) }));
+  const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: textura('horizonte.webp', 1, { glb: false }), color: 0x98a088 }));
   m.material.map.wrapS = m.material.map.wrapT = THREE.ClampToEdgeWrapping;
   m.position.set(-39, 0, 210); longe.add(m);
   const copas = new THREE.InstancedMesh(geoPlanos(4.917, 5.128, -0.05, [0, 60, 120]), new THREE.MeshLambertMaterial({
@@ -303,38 +320,85 @@ const halo = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMater
 halo.renderOrder = 5;
 cena.add(bola, halo);
 
-const lugarDoSol = (t, v = V(0, 0, 0)) => direcao(t, v).multiplyScalar(LONGE_SOL).add(OLHO);
-bola.scale.setScalar(RAIO_SOL); halo.scale.setScalar(RAIO_SOL * 5.2);
+// ---------- as vistas: da orla (a principal), de cima, a sombra da chaminé e o Hu ----------
+let vista = 'orla';
+const RAIO_CIMA = 330;   // de cima, o Sol anda sobre um círculo de 330 m em volta do observador
+const porFora = () => vista === 'cima' || vista === 'chamine';
+const distSol = () => (porFora() ? RAIO_CIMA : LONGE_SOL);
+const lugarDoSol = (t, v = V(0, 0, 0)) => direcao(t, v).multiplyScalar(distSol()).add(OLHO);
+const raioSol = () => (porFora() ? 26 : RAIO_SOL);
+
+const mapaCeu = new THREE.Group(); mapaCeu.visible = false; cena.add(mapaCeu);
+const linhaMat = (cor, alfa) => new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: alfa, depthTest: false, toneMapped: false, side: THREE.DoubleSide, fog: false });
+{
+  const anel = new THREE.Mesh(new THREE.RingGeometry(RAIO_CIMA - 1.6, RAIO_CIMA + 1.6, 160).rotateX(-Math.PI / 2), linhaMat(0xffffff, 0.75));
+  const ns = new THREE.Mesh(new THREE.PlaneGeometry(1.8, RAIO_CIMA * 2).rotateX(-Math.PI / 2), linhaMat(0xffffff, 0.45));
+  const lo = new THREE.Mesh(new THREE.PlaneGeometry(RAIO_CIMA * 2, 1.8).rotateX(-Math.PI / 2), linhaMat(0xffffff, 0.45));
+  const eu = new THREE.Mesh(new THREE.CircleGeometry(6, 32).rotateX(-Math.PI / 2), linhaMat(0xffffff, 1));
+  for (const o of [anel, ns, lo, eu]) { o.position.set(OLHO.x, 1, OLHO.z); o.renderOrder = 2; mapaCeu.add(o); }
+}
+// fio de prumo: liga o Sol ao ponto do chão que fica embaixo dele, para mostrar de que lado ele está
+const prumo = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 8), linhaMat(0xffb23e, 0.9));
+const pe = new THREE.Mesh(new THREE.CircleGeometry(9, 32).rotateX(-Math.PI / 2), linhaMat(0xffb23e, 1));
+const raioPe = new THREE.Mesh(new THREE.PlaneGeometry(3, 1).rotateX(-Math.PI / 2), linhaMat(0xffb23e, 0.9));
+for (const o of [prumo, pe, raioPe]) { o.renderOrder = 3; mapaCeu.add(o); }
+function porPrumo() {
+  const p = bola.position, d = Math.hypot(p.x - OLHO.x, p.z - OLHO.z), alto = Math.max(p.y - 26, 0.1), ver = p.y > 20;
+  prumo.visible = pe.visible = raioPe.visible = ver;
+  prumo.position.set(p.x, alto / 2, p.z); prumo.scale.y = alto; pe.position.set(p.x, 1.2, p.z);
+  raioPe.position.set((p.x + OLHO.x) / 2, 1.1, (p.z + OLHO.z) / 2); raioPe.scale.z = Math.max(d, 0.1); raioPe.rotation.y = Math.atan2(p.x - OLHO.x, p.z - OLHO.z);
+}
+const trilha = {};
+function criarTrilha(chave, cor, dec, lat) {
+  const m = meioDia(dec, lat);
+  class Caminho extends THREE.Curve { getPoint(u, v = V(0, 0, 0)) { return direcao(lerp(12 - m, 12 + m, u), v, dec, lat).multiplyScalar(RAIO_CIMA).add(OLHO); } }
+  const g = new THREE.Group(), mt = new THREE.MeshBasicMaterial({ color: cor, toneMapped: false, fog: false });
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new Caminho(), 120, 2.4, 8), mt));
+  for (const u of [0, 1]) { const b = new THREE.Mesh(new THREE.SphereGeometry(7, 20, 14), mt); b.position.copy(new Caminho().getPoint(u)); g.add(b); }
+  g.visible = false; mapaCeu.add(g);
+  trilha[chave] = { g, ponto: (t) => direcao(t, V(0, 0, 0), dec, lat).multiplyScalar(RAIO_CIMA).add(OLHO) };
+}
+for (const [k, m] of Object.entries(MESES)) criarTrilha(k, m.cor, m.dec, POA);
+criarTrilha('manaus', 0x5fe08a, MESES.dezembro.dec, MANAUS);
+trilha.marco.g.visible = true;
 
 // ---------- estado e atualização ----------
-let hora = 7, alturaSol = 0, mudou = true, tempo = 0;
+let hora = 7.2, alturaSol = 0, mudou = true, tempo = 0;
 const rotulos = [];
 function rotulo(texto, pos, classe, vale = () => true) {
   const el = document.createElement('div'); el.className = 'rotulo ' + classe; el.textContent = texto; $('rotulos').appendChild(el);
   rotulos.push({ el, pos, vale });
 }
 const daqui = (az, alt) => V(Math.sin(rad(az)) * 1000, Math.tan(rad(alt)) * 1000, -Math.cos(rad(az)) * 1000).add(OLHO);
-rotulo('Usina do Gasômetro', () => V(-38, 45, -20), 'lugar');
-rotulo('Guaíba', () => daqui(285, -2.2), 'agua');
-rotulo('Centro', () => daqui(101, 10), 'lugar');
-rotulo('Sol fora de escala', () => bola.position.clone().addScaledVector(cima, RAIO_SOL * 1.12), 'sol', () => alturaSol > 1 && $('dica').hidden);
+const naOrla = () => vista === 'orla', deFora = () => vista === 'cima', emPoa = () => LAT === POA;
+rotulo('Usina do Gasômetro', () => V(-38, 45, -20), 'lugar', () => vista !== 'chamine' && emPoa());
+rotulo('Guaíba', () => (naOrla() ? daqui(285, -2.2) : V(-330, 0, 20)), 'agua', () => vista !== 'hu' && vista !== 'chamine' && emPoa());
+rotulo('Centro', () => (naOrla() ? daqui(101, 10) : V(210, 40, 60)), 'lugar', () => vista !== 'hu' && vista !== 'chamine' && emPoa());
+rotulo('Você', () => V(OLHO.x, 6, OLHO.z), 'eu', () => deFora() && emPoa());
+rotulo('sombra', () => V(-dir.x, 0, -dir.z).multiplyScalar(117 / Math.max(dir.y, 0.3) * 0.8), 'eu', () => vista === 'chamine' && alturaSol > 18);
+rotulo('Manaus', () => V(OLHO.x, 6, OLHO.z), 'eu', () => deFora() && !emPoa());
+rotulo('Chaminé', () => V(0, 119, 0), 'lugar', () => vista === 'chamine');
+// pontos cardeais: no círculo da vista de cima, em volta da chaminé e em volta do Hu
+let letrasHu = false;
+const HU_POS = V(-100, 0, 114);
+for (const [l, x, z] of [['N', 0, -1], ['S', 0, 1], ['L', 1, 0], ['O', -1, 0]]) {
+  rotulo(l, () => (deFora() ? V(OLHO.x + x * RAIO_CIMA * 1.05, 1, OLHO.z + z * RAIO_CIMA * 1.05) : vista === 'chamine' ? V(x * 82, 0, z * 82) : V(HU_POS.x + x * 1.6, z < 0 ? 1.95 : 0.1, HU_POS.z + (z < 0 ? -1 : z * 1.5))),
+    'letra' + (l === 'N' ? ' norte' : ''), () => porFora() || (vista === 'hu' && letrasHu));
+}
+rotulo('braço direito', () => hu.mao('D').add(V(0, 0.12, 0)), 'lugar', () => vista === 'hu');
+for (const [k, m] of Object.entries(MESES)) rotulo(m.nome, () => trilha[k].ponto(k === 'marco' ? 14.3 : 12 + meioDia(m.dec, POA) - 0.35), 'mes ' + k, () => deFora() && trilha[k].g.visible);
+rotulo('Manaus, dezembro', () => trilha.manaus.ponto(9.2), 'mes manaus', () => deFora() && trilha.manaus.g.visible);
 // por onde o Sol já passou: uma marca pequena no céu a cada hora
-for (let h = 6; h <= 18; h++) rotulo(h + 'h', () => lugarDoSol(h), 'passou', () => hora - h > 0.62 && direcao(h).y > 0.02);
+for (let h = 5; h <= 19; h++) rotulo(h + 'h', () => lugarDoSol(h), 'passou', () => naOrla() && hora - h > 0.62 && direcao(h).y > 0.02);
 
 const dir = V(0, 1, 0), cima = V(0, 1, 0);
 const relogio = (t) => { const m = Math.round(t * 60); return Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0'); };
-function parte(t) {
-  if (t < 5.8 || t > 18.35) return 'O Sol está abaixo do horizonte. As luzes da cidade estão acesas.';
-  if (t < 7) return 'O Sol nasce atrás dos prédios do Centro.';
-  if (t < 11.5) return 'Manhã. O Sol sobe.';
-  if (t <= 12.5) return 'Meio-dia solar. O Sol está no ponto mais alto do dia.';
-  if (t < 17.4) return 'Tarde. O Sol desce para o lado do Guaíba.';
-  return 'O Sol se põe no Guaíba.';
-}
 function acertar() {
   direcao(hora, dir); alturaSol = grau(Math.asin(dir.y));
   climaEm(alturaSol);
   lugarDoSol(hora, bola.position); halo.position.copy(bola.position);
+  if (vista === 'cima') porPrumo();
+  bola.scale.setScalar(raioSol()); halo.scale.setScalar(raioSol() * 5.2);
   bola.visible = alturaSol > -12;
   halo.material.uniforms.uForca.value = smoothstep(alturaSol, -7, 2) * lerp(0.75, 1, smoothstep(alturaSol, 4, 25));
   U.uSol.value.copy(dir); U.uPosSol.value.copy(bola.position); U.uAlt.value = alturaSol; U.uNoite.value = clima.noite;
@@ -346,7 +410,6 @@ function acertar() {
   MATERIAL.UsinaPilastra.emissiveIntensity = n * 0.16; MATERIAL.UsinaParede.emissiveIntensity = n * 0.07;
   luzesUsina.forEach((p) => { p.intensity = n * 900; });
   $('hora-txt').textContent = relogio(hora); $('hora').value = hora;
-  const frase = parte(hora); if ($('conta').textContent !== frase) $('conta').textContent = frase;
   renderer.shadowMap.needsUpdate = true;
 }
 const porHora = (t) => { hora = clamp(t, H0, H1); mudou = true; };
@@ -359,7 +422,7 @@ const volta = (a) => ((a + 540) % 360) - 180;
 // com menos altura livre, a vista sobe junto com o Sol
 function olharDaHora(t) {
   const d = direcao(t), a = Math.max(0, grau(Math.asin(d.y)));
-  return { az: grau(Math.atan2(d.x, -d.z)), alt: innerWidth < 900 ? Math.max(4, a - 11) : 4 + a * 0.47, fov: lerp(40, 77, smoothstep(a, 0, 58)) };
+  return { az: grau(Math.atan2(d.x, -d.z)), alt: innerWidth < 900 ? Math.max(4, a - 11) : Math.max(4 + a * 0.47, a - 27), fov: lerp(40, 77, smoothstep(a, 0, 58)) };
 }
 function virar(k) {
   const o = olharDaHora(hora);
@@ -379,15 +442,70 @@ const area = () => {   // a parte da tela que o painel não cobre
   return w < 900 ? { x0: 0, x1: w, y0: 60, y1: h * 0.56 } : { x0: 0, x1: w - ($('painel').classList.contains('solto') ? 0 : 386), y0: 60, y1: h };
 };
 
+const nota = { orla: 'O Sol está fora de escala: aqui ele aparece maior do que no céu de verdade.',
+  cima: 'O Sol está fora de escala: nesta vista ele aparece muito maior e muito mais perto do que é. O caminho e a direção são os reais.' };
+const pausa = (ms) => new Promise((f) => setTimeout(f, ms));
+let troca = 0;
+async function verVista(v) {
+  if (v === vista) return;
+  const eu = ++troca;
+  $('palco').classList.add('some'); $('rotulos').classList.add('some'); $('dica').hidden = true;
+  await pausa(240);
+  if (eu !== troca) return;
+  vista = v; pega = gira = null;
+  const fora = porFora();
+  mapaCeu.visible = v === 'cima'; hu.g.visible = v === 'hu';
+  daOrla.forEach((m) => { m.visible = !fora; });
+  deCima.forEach((m) => { m.material.colorWrite = m.material.depthWrite = fora; });
+  controles.enabled = fora;
+  controles.minDistance = fora ? 120 : 0; controles.maxDistance = fora ? 4000 : Infinity; controles.maxPolarAngle = fora ? 1.4 : Math.PI;
+  if (fora) enquadrarFora(); else { seguindo = true; virar(1); }
+  $('cima').textContent = v === 'cima' ? 'Ver da orla' : 'Ver de cima'; $('cima').setAttribute('aria-pressed', v === 'cima');
+  $('escala').textContent = nota[fora ? 'cima' : 'orla'];
+  mudou = true;
+  await pausa(60);
+  $('palco').classList.remove('some'); $('rotulos').classList.remove('some');
+  await pausa(240);
+}
+function enquadrarFora() {
+  cam.fov = 38; cam.updateProjectionMatrix();
+  const R = RAIO_CIMA + 25;
+  const w = vista === 'cima' ? quadro.vista(V(-0.2, 1.05, 1), new THREE.Box3(V(OLHO.x - R, 0, OLHO.z - R), V(OLHO.x + R, 270, OLHO.z + R)), CELULAR ? 0.95 : 0.88)
+    : quadro.vista(V(-0.55, 0.85, 1), new THREE.Box3(V(-88, 0, -70), V(88, 112, 88)), 0.95);
+  cam.position.copy(w.pos); controles.target.copy(w.alvo); cam.lookAt(w.alvo);
+}
+function porMes(k) {
+  mesAtual = k; DEC = MESES[k].dec; trilha[k].g.visible = true; mudou = true;
+  document.querySelectorAll('#meses button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mes === k));
+  selo();
+}
+function porManaus(sim) { LAT = sim ? MANAUS : POA; if (sim) trilha.manaus.g.visible = true; mudou = true; selo(); }
+const selo = () => { $('selo').textContent = LAT === POA ? `Porto Alegre, em ${MESES[mesAtual].nome}` : `Manaus, em ${MESES[mesAtual].nome}`; };
+
 // ---------- o dia passando ----------
-let passando = false;
+let passando = false, ida = 0;
 function passar(sim) {
-  passando = sim;
-  if (sim) { seguindo = true; $('dica').hidden = true; if (hora > 18.6) { porHora(5.4); } }
+  passando = sim; ida++;
+  const m = meioDia();
+  if (sim) { seguindo = true; $('dica').hidden = true; if (hora > 12 + m + 0.5) porHora(12 - m - 0.6); }
   $('por').textContent = sim ? 'Parar' : 'Ver o dia passar';
 }
 // mais devagar no nascer e no pôr, que é quando a cena mais muda
-const passo = (t) => (t < 6.8 || t > 17 ? 0.13 : 0.42);
+const passo = (t) => (Math.abs(Math.abs(t - 12) - meioDia()) < 0.8 ? 0.13 : 0.42);
+// leva o Sol até uma hora; se o aluno mexer nele no meio do caminho, para ali
+function levarHora(t, seg = clamp(Math.abs(t - hora) * 0.45, 0.4, 2.6)) {
+  passar(false); $('dica').hidden = true; seguindo = true;
+  const eu = ida, h = hora;
+  if (!seg) { porHora(t); if (!porFora()) virar(1); return Promise.resolve(); }
+  let k = 0;
+  return new Promise((fim) => {
+    const f = (dt) => {
+      if (eu === ida) { k = Math.min(1, k + dt / seg); porHora(lerp(h, t, k * k * (3 - 2 * k))); if (k < 1) return; }
+      queueMicrotask(() => aoQuadro.splice(aoQuadro.indexOf(f), 1)); setTimeout(fim, 350);
+    };
+    aoQuadro.push(f);
+  });
+}
 
 // ---------- arrastar o próprio Sol ----------
 const tela = renderer.domElement, proj = V(0, 0, 0);
@@ -396,7 +514,7 @@ const naTela = (p) => { proj.copy(p).project(cam); return [(proj.x + 1) / 2 * te
 function noSol(ev) {
   if (!bola.visible) return false;
   const [x, y] = naTela(bola.position); if (proj.z > 1) return false;
-  const b = naTela(bola.position.clone().addScaledVector(cima, RAIO_SOL));
+  const b = naTela(bola.position.clone().addScaledVector(cima, raioSol()));
   return Math.hypot(ev.offsetX - x, ev.offsetY - y) < Math.max(34, Math.hypot(b[0] - x, b[1] - y) * 1.25);
 }
 function solNoDedo() {   // a hora em que o Sol passa mais perto do dedo
@@ -414,11 +532,13 @@ tela.addEventListener('pointerdown', (ev) => {
   ev.preventDefault();
   try { tela.setPointerCapture(ev.pointerId); } catch { /* ponteiro simulado */ }
   passar(false);
+  if (vista === 'hu') return;
   if (noSol(ev)) {
+    controles.enabled = false;
     const [x, y] = naTela(bola.position);
     pega = { id: ev.pointerId, x: ev.offsetX, y: ev.offsetY, dx: x - ev.offsetX, dy: y - ev.offsetY };
     seguindo = false; $('dica').hidden = true;
-  } else { gira = { id: ev.pointerId, x: ev.offsetX, y: ev.offsetY }; seguindo = false; }
+  } else if (!porFora()) { gira = { id: ev.pointerId, x: ev.offsetX, y: ev.offsetY }; seguindo = false; }
   tela.style.cursor = 'grabbing';
 });
 tela.addEventListener('pointermove', (ev) => {
@@ -431,12 +551,12 @@ tela.addEventListener('pointermove', (ev) => {
   if (!pega && !gira) tela.style.cursor = noSol(ev) ? 'grab' : '';
 });
 const largar = (ev) => {
-  if (pega?.id === ev.pointerId) { pega = null; seguindo = true; }
+  if (pega?.id === ev.pointerId) { pega = null; seguindo = true; controles.enabled = porFora(); }
   if (gira?.id === ev.pointerId) gira = null;
   tela.style.cursor = '';
 };
 tela.addEventListener('pointerup', largar); tela.addEventListener('pointercancel', largar);
-tela.addEventListener('wheel', (ev) => { ev.preventDefault(); zoom = clamp(zoom * Math.exp(ev.deltaY * 0.0008), 0.5, 1.15); }, { passive: false });
+tela.addEventListener('wheel', (ev) => { if (vista !== 'orla') return; ev.preventDefault(); zoom = clamp(zoom * Math.exp(ev.deltaY * 0.0008), 0.5, 1.15); }, { passive: false });
 // com o Sol na mão, a vista só vira quando ele chega perto da borda; assim ele não foge do dedo
 function virarNaBorda(dt) {
   const a = area(), [x, y] = naTela(bola.position), mx = (a.x1 - a.x0) * 0.24, my = (a.y1 - a.y0) * 0.24;
@@ -451,12 +571,16 @@ painelMovel({
 });
 $('hora').addEventListener('input', (e) => { passar(false); seguindo = true; porHora(+e.target.value); $('dica').hidden = true; });
 $('por').addEventListener('click', () => passar(!passando));
-$('vista').addEventListener('click', () => { seguindo = true; zoom = 1; });
+$('vista').addEventListener('click', () => { if (vista === 'orla') { seguindo = true; zoom = 1; } else if (porFora()) enquadrarFora(); else verVista('orla'); });
+$('cima').addEventListener('click', () => verVista(vista === 'cima' ? 'orla' : 'cima'));
+document.querySelectorAll('#meses button').forEach((b) => b.addEventListener('click', () => { porMes(b.dataset.mes); $('dica').hidden = true; }));
 $('recolher').addEventListener('click', () => { const r = document.body.classList.toggle('recolhido'); $('recolher').textContent = r ? 'Abrir ▴' : 'Recolher ▾'; });
 const sons = [['rio.mp3', 0.16], ['vento.mp3', 0.1]].map(([n, v]) => { const a = new Audio('media/sons/' + n); a.loop = true; a.volume = v; return a; });
 let comSom = true;
 const tocar = () => { if (comSom && !document.hidden) sons.forEach((a) => a.play().catch(() => {})); };
 addEventListener('pointerdown', tocar, { once: true });
+const curtos = Object.fromEntries(['confirmation_002', 'error_006', 'select_001'].map((n) => { const a = new Audio(`media/sons/${n}.ogg`); a.volume = 0.5; return [n, a]; }));
+const tocarCurto = (n) => { if (comSom && curtos[n]) { curtos[n].currentTime = 0; curtos[n].play().catch(() => {}); } };
 document.addEventListener('visibilitychange', () => { if (document.hidden) sons.forEach((a) => a.pause()); else if (navigator.userActivation?.hasBeenActive) tocar(); });
 $('som').addEventListener('click', () => {
   comSom = !comSom; $('som').textContent = comSom ? 'Som ligado' : 'Som desligado'; $('som').setAttribute('aria-pressed', comSom);
@@ -465,24 +589,39 @@ $('som').addEventListener('click', () => {
 
 aoQuadro.push((dt) => {
   tempo += dt; U.uT.value = tempo;
-  if (passando) { porHora(hora + passo(hora) * dt); if (hora > 18.65) passar(false); }
+  if (passando) { porHora(hora + passo(hora) * dt); if (hora > Math.min(H1, 12 + meioDia() + 0.65) - 0.01) passar(false); }
   if (mudou) { mudou = false; acertar(); }
-  if (pega) virarNaBorda(dt); else if (seguindo) virar(1 - Math.exp(-dt * 2.6));
-  porOlhar();
+  if (vista === 'orla') { if (pega) virarNaBorda(dt); else if (seguindo) virar(1 - Math.exp(-dt * 2.6)); porOlhar(); }
+  else if (vista === 'hu') {
+    cam.position.set(HU_POS.x, 2.15, HU_POS.z + 4.6); controles.target.set(HU_POS.x, 1.08, HU_POS.z);
+    const f = innerWidth < 900 ? 66 : 50; if (cam.fov !== f) { cam.fov = f; cam.updateProjectionMatrix(); }
+    cam.lookAt(controles.target); cam.updateMatrixWorld();
+  } else { cam.updateMatrixWorld(); cima.set(0, 1, 0).applyQuaternion(cam.quaternion); }
   ceu.position.copy(cam.position); halo.quaternion.copy(cam.quaternion);
   const w = tela.clientWidth, h = tela.clientHeight;
   for (const r of rotulos) {
-    const [x, y] = naTela(r.pos()), ver = r.vale() && proj.z < 1 && y > 40 && y < h && x > -80 && x < w + 80;
+    if (!r.vale()) { r.el.style.opacity = 0; continue; }
+    const [x, y] = naTela(r.pos()), ver = proj.z < 1 && y > 40 && y < h && x > -80 && x < w + 80;
     r.el.style.opacity = ver ? 1 : 0;
-    if (ver) r.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, ${r.el.classList.contains('passou') ? -50 : -100}%)`;
+    if (ver) r.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, ${/passou|letra|mes/.test(r.el.className) ? -50 : -100}%)`;
   }
   if (!$('dica').hidden) { const [x, y] = naTela(bola.position); $('dica').style.transform = `translate(${clamp(x, 90, w - 90)}px, ${y}px) translate(-50%, ${CELULAR ? 30 : 46}px)`; }
 });
 
+const hu = await criarHu({ gl, tl, cena, aoQuadro, pos: HU_POS });
+hu.aoMexer(() => { renderer.shadowMap.needsUpdate = true; });
 await Promise.all(espera);
 // ?cena=orla&hora=17.8: abre já num momento, para conferência
 if (params.has('hora')) { hora = clamp(+params.get('hora'), H0, H1); $('dica').hidden = true; }
-if (params.has('depurar')) window.__sol = { porHora, passar, olhar, get hora() { return hora; }, naTela: () => naTela(bola.position), renderer };
+if (params.has('depurar')) window.__sol = { porHora, passar, olhar, verVista, porMes, porManaus, hu, trilha, letras: (x) => { letrasHu = x; }, get vista() { return vista; }, get hora() { return hora; }, naTela: () => naTela(bola.position), renderer };
+selo(); $('escala').textContent = nota.orla;
 acertar(); virar(1); porOlhar();
-acertar();
+addEventListener('resize', () => { if (porFora()) enquadrarFora(); });
+etapas({
+  EM, tocar: tocarCurto, vista: verVista, hora: levarHora, mes: porMes, manaus: porManaus,
+  avisar: (evento, extra = {}) => window.parent?.postMessage({ lab: 'sol', evento, ...extra }, '*'),
+  hu: { virar: hu.virar, letras: (x) => { letrasHu = x; } },
+  trilhas: (l) => { for (const [k, t] of Object.entries(trilha)) t.g.visible = l.includes(k); },
+  livre: () => { $('meses').hidden = false; },
+});
 setTimeout(() => { window.pronto = true; $('carga').remove(); }, 60);

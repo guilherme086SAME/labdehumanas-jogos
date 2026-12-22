@@ -1,12 +1,13 @@
 # O Sol no céu, do zero · página de design
 
-Situação (22/12/2026): primeira cena refeita com a **vista da orla o tempo todo**, por decisão do professor, e à espera
-da avaliação dele. O pôr do sol foi aprovado. O bloco visto de fora, com o Sol num arco, foi reprovado ("lamparina
-orbitando o céu"): onde o texto abaixo fala em bloco, arco ou câmera de fora, vale a vista da orla. As perguntas
-(etapas 1 a 5) ainda não foram programadas.
+Situação (22/12/2026): cena da orla aceita pelo professor, com duas alterações pedidas e feitas: o botão "Ver de cima",
+para alternar com a orla e mostrar o caminho do Sol por fora, e o aviso "fora de escala" só na janela de explicação.
+As perguntas estão programadas: 4 etapas no 6º ano e 5 no EM. Falta a avaliação do professor.
 
 O observador fica parado na orla, ao sul da Usina, e a vista gira com o Sol: nascer a leste, atrás do Centro; meio-dia
-ao norte, bem alto, com a Usina e a chaminé à direita; pôr a oeste, no Guaíba. As horas já passadas ficam marcadas no céu.
+ao norte, bem alto; pôr a oeste, no Guaíba. Na vista de cima, um ponto laranja no chão marca o lugar que fica embaixo
+do Sol, para o lado dele não depender da perspectiva. Março, junho e dezembro têm linhas de cores diferentes.
+Onde o texto abaixo fala em bloco, vale a orla como vista principal.
 
 ## Em cinco frases
 

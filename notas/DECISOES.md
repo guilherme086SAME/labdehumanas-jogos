@@ -399,3 +399,6 @@ Formato: data · decisão · por quê.
   bloco com o Sol num arco sai, porque o Sol parecia uma lamparina orbitando. O aluno observa como se estivesse no local.
   - A câmera fica parada na orla, ao sul da Usina, e gira com o Sol, do Centro (leste) ao Guaíba (oeste), pelo norte.
   - O aluno arrasta o Sol, usa a hora ou deixa o dia passar; arrastando fora do Sol, olha em volta.
+- 22/12/2026 · **O Sol no céu: vista de cima como alternativa e perguntas.** Pedido do professor: um botão alterna entre a
+  orla (principal) e a vista de cima, em que o Sol pode parecer uma lâmpada; o aviso de escala saiu de cima do Sol e foi
+  para o painel. Perguntas em carrossel: o dia, o meio-dia e a sombra, os braços, o ano; no EM, também Manaus em dezembro.

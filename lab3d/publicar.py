@@ -49,6 +49,8 @@ ARQUIVOS = [
     "modelos/gasometro.glb",
     "experiencias/sol/index.html",
     "experiencias/sol/sol.js",
+    "experiencias/sol/etapas.js",
+    "experiencias/sol/hu.js",
     "experiencias/sol/dados/*",
     "experiencias/sol/media/**/*",
     "vendor/three-0.170.0/LICENSE",
