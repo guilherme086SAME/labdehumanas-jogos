@@ -5,15 +5,25 @@ atividade e não contar antes o que o aluno vai descobrir. Só a sessão das ati
 
 Regra: a ficha muda no mesmo commit em que mudar uma pergunta, um termo, um número ou um endereço.
 
+Duração marcada como estimada vale até alguém medir com um aluno.
+
 | Atividade | Ferramenta | Ficha |
 |---|---|---|
 | O Sol no céu | 3D | pronta |
-| Faça chover | 3D | a definir |
-| Zoom de escalas | 3D | a definir |
-| Anatomia da Terra | 3D | a definir |
-| Projete o globo | 3D | a definir |
-| Elementos da paisagem | 3D | a definir |
-| As oito do vale | Luanti | a definir |
+| Faça chover | 3D | pronta |
+| Zoom de escalas | 3D | pronta |
+| Anatomia da Terra | 3D | pronta |
+| Projete o globo | 3D | pronta |
+| Elementos da paisagem | 3D | pronta |
+| Natural ou cultural | Luanti | pronta |
+| Os planos da paisagem | Luanti | pronta |
+| Linha do tempo do vale | Luanti | pronta |
+| Onde fundar a vila? | Luanti | pronta |
+| O terreno vira bairro | Luanti | pronta |
+| Ache o norte no vale | Luanti | pronta |
+| Subir sobre o vale | Luanti | pronta |
+| Cem metros a pé | Luanti | pronta |
+| Investigue o alagamento | Luanti | pronta |
 
 ## O Sol no céu
 
@@ -22,11 +32,12 @@ Regra: a ficha muda no mesmo commit em que mudar uma pergunta, um termo, um núm
 - **Ferramenta:** 3D no navegador
 - **Situação:** aprovada pelo professor em 22/12/2026. Os ajustes pedidos depois, no mesmo dia, estão em teste. Não publicada.
 - **Versão e última mudança:** 22/12/2026. A hora também se digita. A câmera gira na etapa dos braços. O aluno troca o mês e vê
-  onde o Sol nasce antes de responder. A Terra vista do espaço mostra o motivo. O pé da janela se retrai.
+  onde o Sol nasce antes de responder. A Terra vista do espaço mostra o motivo. O pé da janela se retrai. A sombra do Hu sai dos pés dele.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `sol/index.html?etapa=sol`; EM,
   `sol/index.html?etapa=sol-m`. Link público: não tem. O código está na `main`, mas ainda não
   foi para o site.
-- **Duração:** a definir, nas duas séries. Falta medir com um aluno.
+- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 12 minutos; EM, cerca de 17. Conta de 35 a 40 segundos por
+  cartão: 21 no 6º ano e 27 no EM.
 
 ### O que a aula precisa ensinar antes
 
@@ -66,7 +77,7 @@ Termos com janela de explicação na atividade:
 
 ### Perguntas
 
-Copiadas de `lab3d/web/experiencias/sol/etapas.js` por `node lab3d/ferramentas/ficha-sol.mjs`. Depois de um erro, o aluno tenta de
+Copiadas de `lab3d/web/experiencias/sol/etapas.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de
 novo.
 <!-- sol:totais -->
 6º ano: 15 perguntas. EM: 21 perguntas.
@@ -77,187 +88,243 @@ novo.
 Abertura: Você está na orla do Guaíba, perto da Usina do Gasômetro.
 
 6º ano e EM · **Veja o dia inteiro.** *(ação; não conta como pergunta)*
+
 - Recado na tela: Toque em "Ver o dia passar" ou arraste o Sol, do nascer ao pôr.
 - Quando faz: Pronto. Você viu o Sol nascer e se pôr.
 
 6º ano e EM · **De que lado o Sol nasce?**
+
 - **[certa]** Do lado do Centro<br>Tela: Isso. O Centro fica a leste. O lado onde o Sol nasce se chama nascente.
 - [errada] Do lado do Guaíba · `nasce-no-poente`<br>Tela: Não. O Sol nasceu atrás dos prédios. No Guaíba ele se põe.
 - [errada] Atrás da Usina · `nasce-no-norte`<br>Tela: Não. O Sol passa por cima da Usina no fim da manhã. Ele nasceu atrás dos prédios.
+- Ordem embaralhada na tela.
 
 6º ano e EM · **De que lado ele se põe?**
+
 - **[certa]** Do lado do Guaíba<br>Tela: Isso. O Guaíba fica a oeste. O lado onde o Sol se põe se chama poente.
 - [errada] Do lado do Centro · `poe-no-nascente`<br>Tela: Não. No Centro ele nasceu. Agora ele desceu do outro lado.
 - [errada] Não se põe: só apaga · `apaga`<br>Tela: Não. Ele desce até sumir atrás do horizonte.
+- Ordem embaralhada na tela.
 
 Só 6º ano · **O Sol gira em volta da Terra?**
+
 - Recado na tela: Esta é a Terra vista do espaço. Siga o ponto branco, que é Porto Alegre.
 - **[certa]** Não. A Terra gira, e o Sol parece andar<br>Tela: Isso. A Terra gira em torno do próprio eixo e completa uma volta por dia.
 - [errada] Sim. Ele dá uma volta por dia · `geocentrismo`<br>Tela: Não. Parece que sim, porque nós giramos junto com a Terra.
+- Ordem embaralhada na tela.
 
 Só EM · **Por que o Sol parece ir de leste para oeste?**
+
 - Recado na tela: Esta é a Terra vista do espaço. Siga o ponto branco, que é Porto Alegre.
 - **[certa]** A Terra gira de oeste para leste<br>Tela: Isso. É a rotação da Terra. O movimento do Sol no céu é aparente.
 - [errada] O Sol dá uma volta na Terra por dia · `geocentrismo`<br>Tela: Não. Quem gira é a Terra. O Sol só parece andar.
 - [errada] A Terra dá uma volta no Sol por dia · `rotacao-translacao`<br>Tela: Não. Essa volta é a translação e leva um ano.
+- Ordem embaralhada na tela.
 
 #### Etapa 2 · Meio-dia
 
-Abertura, 6º ano: Meio-dia é a hora em que o Sol está mais alto.<br>
+Abertura, 6º ano: Meio-dia é a hora em que o Sol está mais alto.
+
 Abertura, EM: Hora solar: meio-dia é quando o Sol está mais alto. No relógio de Porto Alegre, isso ocorre entre 12h10 e 12h40.
 
 6º ano e EM · **Ao meio-dia, de que lado está o Sol?**
+
 - Recado na tela: Dica: toque em "Ver de cima". O ponto laranja no chão fica embaixo do Sol e deixa uma linha vermelha por onde passa.
 - **[certa]** Do lado norte<br>Tela: Isso. Em Porto Alegre, ao meio-dia, o Sol fica do lado norte.
 - [errada] Do lado sul · `meiodia-sul`<br>Tela: Não. O ponto embaixo do Sol está do lado da letra N.
 - [errada] Bem em cima da cabeça · `a-pino`<br>Tela: Não. A linha vermelha no chão não passa por você: ela fica do lado norte. Em Porto Alegre, o Sol nunca chega bem em cima da cabeça.
+- Ordem embaralhada na tela.
 
 6º ano e EM · **Para onde aponta a sombra da chaminé?**
+
 - Recado na tela: É meio-dia. O Sol está do lado norte.
 - **[certa]** Para o sul<br>Tela: Isso. A sombra fica do lado oposto ao Sol.
 - [errada] Para o norte · `sombra-para-o-sol`<br>Tela: Não. O norte é o lado do Sol. A sombra fica do lado oposto.
 - [errada] Para o oeste · `sombra-oeste`<br>Tela: Não. Ela aponta para o oeste de manhã, quando o Sol está a leste.
+- Ordem embaralhada na tela.
 
 6º ano e EM · **Quando a sombra é mais curta?**
+
 - Recado na tela: Mude a hora e olhe a sombra da chaminé.
 - **[certa]** Ao meio-dia<br>Tela: Isso. Sol mais alto, sombra mais curta.
 - [errada] De manhã cedo · `sombra-curta`<br>Tela: Não. Com o Sol baixo, a sombra fica comprida.
 - [errada] No fim da tarde · `sombra-curta`<br>Tela: Não. Com o Sol baixo, a sombra fica comprida.
+- Ordem embaralhada na tela.
 
 Só EM · **Qual é a altura do Sol nesse meio-dia?**
+
 - Recado na tela: É o equinócio de março: o Sol fica a pino no Equador. Regra: altura = 90° − latitude. Porto Alegre está a 30° de latitude sul.
 - [errada] 30° · `altura-latitude`<br>Tela: Não. 30° é a latitude. Falta fazer 90° − 30°.
 - **[certa]** 60°<br>Tela: Isso. 90° − 30° = 60°.
 - [errada] 90° · `a-pino`<br>Tela: Não. 90° é o Sol a pino. Nesse dia, isso só acontece no Equador.
-- As alternativas ficam nesta ordem; nas outras perguntas, elas são embaralhadas.
+- Ordem fixa na tela.
 
 #### Etapa 3 · Ache o norte com os braços
 
 Abertura: O Hu quer achar o norte. Ele só sabe onde o Sol nasce e onde se põe.
 
 6º ano e EM · **Ache o Sol.** *(ação; não conta como pergunta)*
+
 - Recado na tela: Arraste a cena para olhar em volta do Hu. O Sol acabou de nascer.
 - Quando faz: Achou. O Sol está do lado da letra L, o leste.
 
 6º ano e EM · **O Hu quer ficar de frente para o norte. Para onde ele aponta o braço direito?**
+
 - Recado na tela: Olhe as letras no chão. Marque uma opção, e o Hu faz o movimento.
 - **[certa]** Para onde o Sol nasce<br>Tela: Isso. Braço direito no nascente, o leste, e ele fica de frente para a letra N.
 - [errada] Para onde o Sol se põe · `braco-trocado`<br>Tela: Não. Assim ele fica de frente para a letra S, o sul.
 - [errada] Para a Usina · `braco-usina`<br>Tela: Não. Assim ele não fica de frente para a letra N. Olhe para onde ele virou.
+- Ordem embaralhada na tela.
 
 6º ano e EM · **Agora sem as letras. Braço direito no leste: o que fica atrás do Hu?**
+
 - **[certa]** O sul<br>Tela: Isso. Norte à frente e sul atrás.
 - [errada] O norte · `frente-sul`<br>Tela: Não. O norte fica à frente dele.
 - [errada] O oeste · `frente-oeste`<br>Tela: Não. O oeste é onde o Sol se põe: do lado do braço esquerdo.
+- Ordem embaralhada na tela.
 
 Só 6º ano · **O que o braço esquerdo aponta?**
+
 - **[certa]** O oeste<br>Tela: Isso. O oeste é o poente, onde o Sol se põe.
 - [errada] O leste · `esquerda-leste`<br>Tela: Não. O leste está no braço direito.
 - [errada] O sul · `esquerda-sul`<br>Tela: Não. O sul fica atrás dele.
+- Ordem embaralhada na tela.
 
 Só EM · **Uma pessoa vê o Sol se pôr à sua esquerda. Para onde ela olha?**
+
 - **[certa]** Para o norte<br>Tela: Isso. Oeste à esquerda, norte à frente.
 - [errada] Para o sul · `esquerda-sul`<br>Tela: Não. Olhando para o sul, o oeste fica à direita.
 - [errada] Para o oeste · `esquerda-oeste`<br>Tela: Não. Olhando para o oeste, o Sol estaria à frente.
+- Ordem embaralhada na tela.
 
 #### Etapa 4 · O ano todo
 
-Abertura, 6º ano: Você viu um dia de março. Agora veja outros meses.<br>
+Abertura, 6º ano: Você viu um dia de março. Agora veja outros meses.
+
 Abertura, EM: Março tem equinócio. Junho e dezembro têm solstício.
 
 6º ano e EM · **Em março, o Sol nasce bem no leste.** *(só leitura)*
+
 - Recado na tela: Veja: a linha amarela começa na letra L.
 
 6º ano e EM · **Vá para junho.** *(ação; não conta como pergunta)*
+
 - Recado na tela: Toque no botão Junho. Depois arraste o Sol, ou toque em "Ver o dia passar", e olhe de onde ele sai.
 - Quando faz: Pronto. A linha azul é o caminho de junho. A amarela é a de março.
 
 Só 6º ano · **Em junho, onde o Sol nasce?**
+
 - Recado na tela: Olhe onde a linha azul começa.
 - **[certa]** Entre o leste e o norte<br>Tela: Isso. Em junho o Sol nasce mais para o norte.
 - [errada] Bem no leste, como em março · `mesmo-ponto`<br>Tela: Não. A linha amarela começa na letra L. A azul começa em outro ponto.
 - [errada] Entre o leste e o sul · `estacao-invertida`<br>Tela: Não. Olhe as letras: a linha azul começa entre o L e o N.
+- Ordem embaralhada na tela.
 
 Só EM · **No solstício de junho, onde o Sol nasce?**
+
 - Recado na tela: Olhe onde a linha azul começa.
 - **[certa]** Entre o leste e o norte<br>Tela: Isso. Em junho o Sol nasce mais para o norte.
 - [errada] Bem no leste, como em março · `mesmo-ponto`<br>Tela: Não. A linha amarela começa na letra L. A azul começa em outro ponto.
 - [errada] Entre o leste e o sul · `estacao-invertida`<br>Tela: Não. Olhe as letras: a linha azul começa entre o L e o N.
+- Ordem embaralhada na tela.
 
 6º ano e EM · **Vá para dezembro.** *(ação; não conta como pergunta)*
+
 - Recado na tela: Toque no botão Dezembro. Depois arraste o Sol, ou toque em "Ver o dia passar", e olhe de onde ele sai.
 - Quando faz: Pronto. A linha roxa é o caminho de dezembro. A amarela é a de março.
 
 Só 6º ano · **Em dezembro, onde o Sol nasce?**
+
 - Recado na tela: Olhe onde a linha roxa começa.
 - **[certa]** Entre o leste e o sul<br>Tela: Isso. Em dezembro o Sol nasce mais para o sul.
 - [errada] Bem no leste, como em março · `mesmo-ponto`<br>Tela: Não. A linha amarela começa na letra L. A roxa começa em outro ponto.
 - [errada] Entre o leste e o norte · `estacao-invertida`<br>Tela: Não. Essa é a linha azul, de junho. A roxa começa entre o L e o S.
+- Ordem embaralhada na tela.
 
 Só EM · **No solstício de dezembro, onde o Sol nasce?**
+
 - Recado na tela: Olhe onde a linha roxa começa.
 - **[certa]** Entre o leste e o sul<br>Tela: Isso. Em dezembro o Sol nasce mais para o sul.
 - [errada] Bem no leste, como em março · `mesmo-ponto`<br>Tela: Não. A linha amarela começa na letra L. A roxa começa em outro ponto.
 - [errada] Entre o leste e o norte · `estacao-invertida`<br>Tela: Não. Essa é a linha azul, de junho. A roxa começa entre o L e o S.
+- Ordem embaralhada na tela.
 
 6º ano e EM · **Por que o ponto do nascer muda?** *(ação; não conta como pergunta)*
+
 - Recado na tela: Agora você vê a Terra e o Sol do espaço. Toque em Junho e em Dezembro. Olhe a linha vermelha, que é o eixo da Terra.
 - Quando faz: Viu? O eixo é inclinado e aponta sempre para o mesmo lado. Quem muda de lugar é a Terra.
 
 6º ano e EM · **Em junho, que metade da Terra está mais virada para o Sol?**
+
 - **[certa]** A metade norte<br>Tela: Isso. O Sol fica sobre a metade norte. Nós, no sul, vemos o Sol mais para o norte.
 - [errada] A metade sul · `estacao-invertida`<br>Tela: Não. Olhe a letra que está mais perto do Sol: é a ponta norte do eixo.
 - [errada] As duas, por igual · `eixo-reto`<br>Tela: Não. Isso acontece em março. Em junho, a ponta norte do eixo fica inclinada para o Sol.
+- Ordem embaralhada na tela.
 
 6º ano e EM · **E em dezembro?**
+
 - **[certa]** A metade sul<br>Tela: Isso. O Sol fica sobre a metade sul. Por isso ele nasce mais para o sul.
 - [errada] A metade norte · `estacao-invertida`<br>Tela: Não. Agora é a ponta sul do eixo que está inclinada para o Sol.
 - [errada] As duas, por igual · `eixo-reto`<br>Tela: Não. Isso acontece em março. Em dezembro, a ponta sul fica inclinada para o Sol.
+- Ordem embaralhada na tela.
 
 6º ano e EM · **Em que mês o dia é mais longo em Porto Alegre?**
+
 - Recado na tela: Porto Alegre dá uma volta por dia na linha colorida: amarela é dia, azul é noite. Troque o mês e compare.
 - **[certa]** Dezembro<br>Tela: Isso. São cerca de 14 horas de Sol. É verão.
 - [errada] Março · `dia-longo`<br>Tela: Não. Em março a linha é metade amarela, metade azul: 12 horas de Sol.
 - [errada] Junho · `dia-longo`<br>Tela: Não. Em junho a parte amarela é a menor: cerca de 10 horas de Sol. É inverno.
+- Ordem embaralhada na tela.
 
 Só EM · **Por que o caminho do Sol muda durante o ano?**
+
 - **[certa]** O eixo da Terra é inclinado<br>Tela: Isso. Com o eixo inclinado, a translação muda a metade da Terra que recebe mais luz.
 - [errada] A Terra fica mais perto do Sol no verão · `distancia-estacoes`<br>Tela: Não. A distância muda pouco. E, quando é verão aqui, é inverno no hemisfério norte.
 - [errada] A Terra gira mais devagar no inverno · `rotacao-lenta`<br>Tela: Não. A rotação dura o mesmo tempo o ano todo.
+- Ordem embaralhada na tela.
 
 6º ano e EM · **O que não muda o ano todo?**
+
 - Recado na tela: Compare as três linhas.
 - **[certa]** O Sol nasce do lado leste<br>Tela: Isso. O lado é sempre o mesmo. O ponto exato muda.
 - [errada] O ponto exato onde ele nasce · `mesmo-ponto`<br>Tela: Não. São três linhas, com três pontos de nascer.
 - [errada] O tamanho do dia · `dia-igual`<br>Tela: Não. O dia é mais longo em dezembro e mais curto em junho.
+- Ordem embaralhada na tela.
 
 #### Etapa 5 · Porto Alegre e Manaus (só EM)
 
 Abertura: Compare as duas cidades no solstício de dezembro.
 
 Só EM · **Qual cidade fica ao norte do Trópico?**
+
 - Recado na tela: Nesse dia, o Sol fica a pino no Trópico de Capricórnio, a 23° sul. Manaus: 3° sul. Porto Alegre: 30° sul.
 - **[certa]** Manaus<br>Tela: Isso. 3° sul está mais perto do Equador do que 23° sul.
 - [errada] Porto Alegre · `latitude`<br>Tela: Não. 30° sul está mais longe do Equador: fica ao sul do Trópico.
 - [errada] As duas · `latitude`<br>Tela: Não. 30° sul é maior que 23° sul: Porto Alegre fica ao sul do Trópico.
+- Ordem embaralhada na tela.
 
 Só EM · **Em Manaus, ao meio-dia, de que lado está o Sol?**
+
 - Recado na tela: Agora a cena mostra o Sol em Manaus. Olhe o ponto no chão, embaixo dele.
 - **[certa]** Do lado sul<br>Tela: Isso. Nesse dia o Sol está a pino no Trópico de Capricórnio, e o Trópico fica ao sul de Manaus.
 - [errada] Do lado norte · `sempre-norte`<br>Tela: Não. Isso vale para Porto Alegre. Em Manaus, o ponto embaixo do Sol está do lado da letra S.
 - [errada] Bem em cima da cabeça · `a-pino`<br>Tela: Não. O ponto embaixo do Sol não está sobre Manaus. Ele está do lado da letra S.
+- Ordem embaralhada na tela.
 
 Só EM · **E a sombra de um poste em Manaus?**
+
 - **[certa]** Aponta para o norte<br>Tela: Isso. Sol ao sul, sombra para o norte.
 - [errada] Aponta para o sul · `sombra-sempre-sul`<br>Tela: Não. O sul é o lado do Sol nesse dia. A sombra fica do lado oposto.
 - [errada] Não existe · `a-pino`<br>Tela: Não. Só não há sombra com o Sol a pino.
+- Ordem embaralhada na tela.
 
 Só EM · **Qual é a altura do Sol em Manaus nesse meio-dia?**
+
 - Recado na tela: Regra: 90° menos a distância até o Trópico. De 3° a 23° são 20°.
 - [errada] 20° · `altura-distancia`<br>Tela: Não. 20° é a distância até o Trópico. Falta fazer 90° − 20°.
 - **[certa]** 70°<br>Tela: Isso. 90° − 20° = 70°.
 - [errada] 87° · `altura-latitude`<br>Tela: Não. Você tirou a latitude, 3°. Nesse dia, a conta usa a distância até o Trópico.
-- As alternativas ficam nesta ordem; nas outras perguntas, elas são embaralhadas.
+- Ordem fixa na tela.
 <!-- /sol:perguntas -->
 
 ### Frase final
@@ -325,3 +392,2077 @@ Crédito da segunda: "Cena 3D do Lab de Humanas. Imagem da Terra: Blue Marble, N
    prefere que a tela diga só "Hora"?
 2. O 6º ano vai aprender a palavra "rotação"? Hoje a tela dele diz "a Terra gira em torno do próprio eixo".
 3. O EM fica com a mesma frase final do 6º ano ou o caderno quer uma própria?
+
+## Faça chover
+
+- **Chave e lab:** 6.2 / E4b · `chuva`
+- **Série e matéria do caderno:** 6º ano, Transformações da paisagem; EM, Transformações da paisagem e impactos ambientais
+- **Ferramenta:** 3D no navegador
+- **Situação:** em teste. Falta a aprovação do professor. Não publicada.
+- **Versão e última mudança:** 22/12/2026. Frase final nova no 6º ano, a pedido do caderno. O pé da janela se retrai.
+- **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `chuva/index.html?etapa=chuva`; EM,
+  `chuva/index.html?etapa=chuva-m`. Link público: não tem. O código está na `main`, mas ainda não foi para o site.
+- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 8 minutos; EM, cerca de 12. Conta os cartões, as chuvas e os
+  testes de obra.
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela, nas duas séries: mata, terra nua, asfalto, morro, enxurrada, córrego, bueiro, escorrer e absorver, infiltração,
+escoamento, erosão, assoreamento, enchente. A atividade apresenta "infiltração" e "escoamento" depois da primeira chuva, com a
+frase "Água que entra no chão: infiltração. Água que corre por cima do chão: escoamento."
+
+Só no EM: escoamento superficial, impermeável, evapotranspiração, pico da cheia, gráfico da cheia (hidrograma), soluções
+baseadas na natureza.
+
+A aula não deve contar antes: qual das três coberturas manda mais água para a rua; que o bueiro maior passa o problema para o
+córrego; no EM, que a mata também tem limite.
+
+Termos com janela de explicação na atividade:
+<!-- chuva:termos -->
+- **Infiltração** (6º ano): É a água da chuva que entra no chão. Ela vai descendo pelo solo, enche o lençol freático e chega aos rios aos poucos, pelas nascentes.
+- **Infiltração** (EM): Entrada da água da chuva no solo. Depende da cobertura, do tipo de solo e de quanto ele já está encharcado. A água infiltrada recarrega o lençol freático e chega aos rios devagar, pelas nascentes.
+- **Escoamento** (6º ano): É a água da chuva que não entra no chão e corre por cima dele, morro abaixo, até a rua, o córrego e o rio.
+- **Escoamento** (EM): Escoamento superficial: a parte da chuva que não infiltra e corre sobre o terreno, encosta abaixo, até a rede de drenagem e os rios. Cresce com a impermeabilização e com a chuva intensa.
+- **Enxurrada** (6º ano e EM): Água de chuva forte correndo com força pelo chão. Ela arrasta terra, folhas e lixo e abre sulcos onde o solo está descoberto.
+- **Erosão** (6º ano): É o desgaste do solo. A enxurrada arranca a terra solta e leva embora, abrindo sulcos no chão. Onde há mata, as folhas e as raízes protegem o solo.
+- **Erosão** (EM): Desgaste e transporte do solo pela água, pelo vento ou pelo gelo. Na erosão pela chuva, a enxurrada arranca as partículas da terra descoberta e abre sulcos e ravinas. A vegetação protege o solo do impacto das gotas e segura a terra com as raízes.
+- **Assoreamento** (6º ano): É a terra levada pela erosão que se junta no fundo do córrego e do rio. O rio fica mais raso e transborda mais fácil quando chove.
+- **Assoreamento** (EM): Acúmulo de sedimentos (terra, areia, cascalho) no leito de rios, lagos e represas, trazidos pela erosão das encostas. O leito fica mais raso, a água transborda com mais facilidade e a vida aquática é prejudicada. A mata ciliar reduz o problema.
+- **Impermeabilização** (6º ano e EM): Cobrir o chão com asfalto, concreto e telhados, que não deixam a água entrar no solo. Numa cidade muito impermeabilizada, quase toda a chuva vira escoamento.
+- **Evapotranspiração** (só EM): Água que volta para a atmosfera: a que evapora do solo, das folhas molhadas e das superfícies, mais a que as plantas soltam pela transpiração.
+- **Pico da cheia** (só EM): O momento de maior vazão num rio ou num bueiro depois da chuva. Com mais escoamento superficial, o pico fica maior e chega mais cedo; com mais infiltração, fica menor e atrasa.
+- **Hidrograma** (só EM): Gráfico da vazão (a quantidade de água que passa num ponto) ao longo do tempo. Mostra a subida durante a chuva, o pico e a descida depois.
+- **Soluções baseadas na natureza** (só EM): Usar matas, parques, jardins de chuva e áreas alagáveis para resolver problemas da cidade, como as enchentes. Essas áreas aumentam a infiltração e seguram a água por mais tempo.
+<!-- /chuva:termos -->
+
+### Etapas
+
+1. **Qual manda mais água?** O aluno aposta em uma das três coberturas. A tela mostra três pedaços de morro iguais, com mata, terra nua e
+   asfalto. A aposta não vale ponto e volta na etapa 2.
+2. **Chover.** Ele toca em "Chover". A tela enche dois potes por pedaço: o amarelo com a água que escorreu, o azul com a que o chão
+   absorveu. Ele descobre que a mata absorve mais e que o asfalto escorre mais.
+3. **Chover forte.** Ele toca em "Chover forte". A tela mostra a enxurrada, o córrego marrom da terra nua e a rua do asfalto
+   alagada. Ele descobre a erosão, o assoreamento e por que a rua alaga. No EM, lê o gráfico da cheia e faz uma chuva muito forte,
+   em que a mata também deixa escorrer mais água.
+4. **Consertar a rua.** Ele escolhe uma obra, e a tela faz a obra e testa com chuva forte. Ele descobre que o parque no lugar do
+   asfalto resolve e que o bueiro maior só leva o problema para o córrego.
+5. **Na cidade.** Ele responde sobre uma cidade quase toda coberta de asfalto e concreto. A tela mostra os três pedaços de morro. Ele
+   leva a ideia do morro para a cidade.
+
+### Perguntas
+
+Copiadas de `lab3d/web/experiencias/chuva/chuva.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de novo.
+Em "De onde escorreu mais água?", a explicação da certa muda com a aposta. Quem apostou no asfalto lê: "Isso, e você acertou a
+aposta. A água quase não entra no asfalto." O texto abaixo é o de quem apostou na terra nua.
+<!-- chuva:totais -->
+6º ano: 8 perguntas. EM: 10 perguntas.
+<!-- /chuva:totais -->
+<!-- chuva:perguntas -->
+#### Etapa 1 · Qual manda mais água?
+
+Abertura: São três pedaços de morro iguais. Só muda o que cobre o chão.
+
+6º ano e EM · **Vai chover. De qual deles vai descer mais água para a rua?** *(aposta; qualquer resposta vale e não conta)*
+
+- Mata<br>Tela: Boa. Vamos ver se é isso mesmo.
+- Terra nua<br>Tela: Boa. Vamos ver se é isso mesmo.
+- Asfalto<br>Tela: Boa. Vamos ver se é isso mesmo.
+- Ordem fixa na tela.
+
+#### Etapa 2 · Chover
+
+Abertura: Cada pedaço enche dois potes: o amarelo guarda a água que escorreu, e o azul, a água que o chão absorveu.
+
+6º ano e EM · **Toque em "Chover".** *(ação; não conta como pergunta)*
+
+Só EM · **Fonte na tela:** Mata: média de áreas com vegetação natural. Asfalto: média de áreas com 75 a 100% do chão coberto. O que falta para 100% volta ao ar pela evapotranspiração. Fonte: FISRWG, Stream Corridor Restoration, 1998, fig. 3.21. Essa figura não traz a terra nua.
+
+6º ano e EM · **Onde o chão absorveu mais água?**
+
+- **[certa]** Mata<br>Tela: Isso. Folhas e raízes ajudam a água a entrar no chão.
+- [errada] Terra nua · `absorveu-terra`<br>Tela: Compare as barras azuis. Uma delas é maior que a da terra nua.
+- [errada] Asfalto · `absorveu-asfalto`<br>Tela: A barra azul do asfalto é a menor das três.
+- Ordem fixa na tela.
+
+6º ano e EM · **De onde escorreu mais água?**
+
+- [errada] Mata · `escorreu-mata`<br>Tela: A barra amarela da mata é a menor das três.
+- [errada] Terra nua · `escorreu-terra`<br>Tela: Foi bastante, mas outra barra amarela é maior.
+- **[certa]** Asfalto<br>Tela: Isso. Você tinha apostado em terra nua. A água quase não entra no asfalto.
+- Ordem fixa na tela.
+
+6º ano e EM · **Guarde estes dois nomes** *(só leitura)*
+
+- Recado na tela: Água que entra no chão: infiltração. Água que corre por cima do chão: escoamento.
+
+#### Etapa 3 · Chover forte
+
+Abertura: Agora vem um temporal. Olhe a rua e o córrego de cada pedaço.
+
+6º ano e EM · **Toque em "Chover forte".** *(ação; não conta como pergunta)*
+
+Só EM · **Fonte na tela:** Terra perdida por ano, medida em São Paulo: na mata, 4 kg por hectare; na lavoura de algodão, com o solo descoberto entre as fileiras, 26 600 kg. Fonte: Bertoni e Lombardi Neto, Conservação do solo.
+
+6º ano e EM · **Qual córrego ficou marrom?**
+
+- [errada] O da mata · `barro-mata`<br>Tela: Na mata, as raízes seguram a terra. Olhe o córrego do meio.
+- **[certa]** O da terra nua<br>Tela: Isso. A enxurrada arrancou terra do morro. É a erosão.
+- [errada] O do asfalto · `barro-asfalto`<br>Tela: A água do asfalto desceu sem terra. Olhe o córrego do meio.
+- Ordem fixa na tela.
+
+6º ano e EM · **Onde essa terra vai parar?**
+
+- **[certa]** No fundo do córrego<br>Tela: Isso. O córrego fica mais raso. É o assoreamento.
+- [errada] Ela some na água · `terra-some`<br>Tela: A terra não some. Quando a água fica mais lenta, a terra desce e se junta em algum lugar.
+- [errada] Ela fica no alto do morro · `terra-morro`<br>Tela: A enxurrada corre morro abaixo e leva a terra junto.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **Qual rua alagou?**
+
+- [errada] A da mata · `alaga-mata`<br>Tela: Essa rua não alagou. Procure a rua coberta de água.
+- [errada] A da terra nua · `alaga-terra`<br>Tela: Essa rua não alagou. Procure a rua coberta de água.
+- **[certa]** A do asfalto<br>Tela: Isso. Desceu muita água de uma vez, e o bueiro não deu conta.
+- Ordem fixa na tela.
+
+Só EM · **Olhe o gráfico. Qual linha sobe primeiro e chega mais alto?**
+
+- Recado na tela: O gráfico mostra a água que chega a cada córrego. O ponto mais alto da linha é o pico da cheia.
+- [errada] Mata · `pico-mata`<br>Tela: A linha da mata é a mais baixa: a água chega aos poucos.
+- [errada] Terra nua · `pico-terra`<br>Tela: Ela fica no meio. Há uma linha que sobe antes e passa mais alto.
+- **[certa]** Asfalto<br>Tela: Isso. Com mais escoamento, o pico é maior e chega mais cedo.
+- Ordem fixa na tela.
+
+#### Etapa 3 · Chuva muito forte (só EM)
+
+Abertura: E se chover ainda mais? Será que a mata dá conta?
+
+Só EM · **Toque em "Chuva muito forte".** *(ação; não conta como pergunta)*
+
+Só EM · **O que aconteceu com a mata?**
+
+- **[certa]** Escorreu mais água do que antes<br>Tela: Isso. O solo encharcou: a infiltração tem limite. Mesmo assim, desceu menos água da mata que dos outros dois.
+- [errada] Ela absorveu toda a chuva · `mata-absorve-tudo`<br>Tela: Olhe a barra amarela da mata: ela cresceu.
+- [errada] Escorreu mais água que no asfalto · `mata-escoa-mais`<br>Tela: Compare as barras amarelas. A do asfalto continua maior.
+- Ordem embaralhada na tela.
+
+#### Etapa 4 · Consertar a rua
+
+Abertura: A rua do asfalto alaga quando chove forte.
+
+Só 6º ano · **Você cuida da obra. O que fazer?**
+
+- Recado na tela: Marque uma ideia e veja o que acontece.
+- **[certa]** Trocar o asfalto por um parque<br>Tela: Funcionou. O chão do parque absorveu mais água, e a rua não alagou.
+- [errada] Fazer um bueiro maior · `bueiro`<br>Tela: A rua secou, mas a água foi toda para o córrego, que transbordou. O problema só mudou de lugar.
+- [errada] Asfaltar a terra nua · `asfaltou-terra`<br>Tela: O barro sumiu, mas agora são duas ruas alagadas.
+- [errada] Plantar mata na terra nua · `terra-limpa`<br>Tela: O córrego do meio ficou limpo, o que é bom. Só que a rua do asfalto continua alagada: a água dela vem do asfalto.
+- Ordem embaralhada na tela.
+
+Só EM · **Você cuida da obra. O que fazer?**
+
+- Recado na tela: Marque uma ideia e veja o que acontece.
+- **[certa]** Trocar o asfalto por um parque<br>Tela: Funcionou. O chão do parque absorveu mais água, e a rua não alagou. Obras assim são chamadas de soluções baseadas na natureza.
+- [errada] Fazer um bueiro maior · `bueiro`<br>Tela: A rua secou, mas a água foi toda para o córrego, que transbordou. O problema só mudou de lugar.
+- [errada] Asfaltar a terra nua · `asfaltou-terra`<br>Tela: O barro sumiu, mas agora são duas ruas alagadas.
+- [errada] Plantar mata na terra nua · `terra-limpa`<br>Tela: O córrego do meio ficou limpo, o que é bom. Só que a rua do asfalto continua alagada: a água dela vem do asfalto.
+- Ordem embaralhada na tela.
+
+#### Etapa 5 · Na cidade
+
+Abertura: Agora pense numa cidade quase toda coberta de asfalto e concreto.
+
+Só 6º ano · **Quando chove forte nessa cidade, a água…**
+
+- **[certa]** corre toda junta para os rios<br>Tela: Isso. O rio recebe muita água de uma vez e transborda.
+- [errada] fica parada até secar no sol · `empoca-evapora`<br>Tela: Você viu: a água não ficou parada no asfalto. Ela correu para a rua.
+- [errada] sobe de debaixo da terra · `sobe-por-baixo`<br>Tela: Quase nenhuma água entrou embaixo do asfalto. Ela veio de cima.
+- Ordem embaralhada na tela.
+
+Só EM · **Quando chove forte nessa cidade, a água…**
+
+- **[certa]** corre toda junta para os rios<br>Tela: Isso. O chão impermeável aumenta o escoamento, e o pico da cheia chega mais cedo e mais alto.
+- [errada] fica parada até secar no sol · `empoca-evapora`<br>Tela: Você viu: a água não ficou parada no asfalto. Ela correu para a rua.
+- [errada] sobe de debaixo da terra · `sobe-por-baixo`<br>Tela: Quase nenhuma água entrou embaixo do asfalto. Ela veio de cima.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **O que ajuda a diminuir as enchentes?**
+
+- **[certa]** Parques e árvores no lugar de parte do asfalto<br>Tela: Isso. Assim uma parte da chuva entra no chão.
+- [errada] Asfaltar os terrenos vazios · `asfaltar-vazios`<br>Tela: Com mais asfalto, desce ainda mais água para a rua.
+- [errada] Tirar a mata dos morros · `tirar-mata`<br>Tela: Sem a mata, escorre mais água, e a terra desce junto.
+- Ordem embaralhada na tela.
+<!-- /chuva:perguntas -->
+
+### Frase final
+<!-- chuva:frase -->
+6º ano: "Sem a mata, entra menos água no chão. O resto desce depressa, leva a terra para o rio e enche a rua lá embaixo."
+
+EM: "Sem vegetação e com o chão impermeável, a infiltração diminui, o escoamento superficial aumenta e o pico da cheia chega mais cedo."
+<!-- /chuva:frase -->
+
+### Dados usados
+
+| Dado | Valor na atividade | Fonte |
+|---|---|---|
+| Chuva comum na mata (só no EM aparece o número) | escorre 10%; o chão absorve 50% | FISRWG, *Stream Corridor Restoration*, 1998, fig. 3.21: média de áreas com vegetação natural |
+| Chuva comum no asfalto (só no EM aparece o número) | escorre 55%; o chão absorve 15% | mesma figura: média de áreas com 75 a 100% do chão coberto |
+| O que falta para 100% | volta ao ar pela evapotranspiração | mesma figura |
+| Terra perdida por ano na mata (só EM) | 4 kg por hectare | Bertoni e Lombardi Neto, *Conservação do solo*, medida em São Paulo |
+| Terra perdida por ano na lavoura de algodão (só EM) | 26 600 kg por hectare | mesma fonte |
+
+Ilustrativos, sem número na tela: as barras da terra nua e do parque; as barras de todas as coberturas na chuva forte e na muito forte;
+as curvas do gráfico da cheia. Eles seguem a ordem indicada pelas fontes. O lugar é inventado.
+
+### Diferenças entre 6º ano e EM
+
+- **Etapas:** 5 nas duas séries. O EM tem mais uma chuva na etapa 3, "Chuva muito forte".
+- **Perguntas:** o EM tem duas a mais, uma sobre o gráfico da cheia e outra sobre o limite da mata.
+- **Termos:** o EM usa "escoamento superficial", "impermeável", "pico da cheia" e "soluções baseadas na natureza". As janelas de
+  explicação do EM são mais completas.
+- **Dados:** as porcentagens, a terra perdida por hectare e as fontes só aparecem no EM. O 6º ano compara as barras sem número.
+- **Frase final:** uma por série.
+
+### Mensagens para o caderno
+
+`acerto` sai só quando o aluno acerta na primeira tentativa. `total` é o número de perguntas, `certas` conta as certas de primeira, e
+`erros` traz cada código uma vez só. O `fim` leva também `aposta`: `mata`, `terra` ou `asfalto`.
+
+Exemplos reais, de um teste automático no EM que errou de propósito:
+
+```json
+{"lab":"chuva","evento":"acerto"}
+```
+
+```json
+{"lab":"chuva","evento":"fim","certas":9,"total":10,"erros":["bueiro"],"aposta":"terra"}
+```
+
+### Capturas
+
+| Arquivo | O que mostra | Uso |
+|---|---|---|
+| `notas/ponte/chuva/capa.webp` | os três pedaços de morro antes da chuva | capa do cartão |
+| `notas/ponte/chuva/chuva-forte.webp` | a chuva forte; mostra respostas | só depois da atividade |
+
+Crédito: "Cena 3D do Lab de Humanas. Texturas e plantas: Poly Haven (CC0). Grama: ambientCG (CC0)."
+
+### Dúvidas para o caderno
+
+1. A atividade apresenta "infiltração" e "escoamento" na etapa 2. O texto do 6º ano apresenta as duas palavras antes ou deixa a
+   atividade apresentar?
+2. A tela do 6º ano usa "assoreamento". O caderno mantém essa palavra no 6º ano?
+3. A tela diz "cobre o chão" e nunca "cobertura do solo". O caderno prefere o termo na tela?
+
+## Zoom de escalas
+
+- **Chave e lab:** P-6.9-W5 / E10 · `escala`
+- **Série e matéria do caderno:** Escala cartográfica, nas duas séries
+- **Ferramenta:** 3D no navegador
+- **Situação:** em teste. Falta a aprovação do professor. Não publicada.
+- **Versão e última mudança:** 22/12/2026. Perguntas em cartões e conversão ensinada passo a passo. O pé da janela se retrai.
+- **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `mapa/index.html?etapa=escala`; EM,
+  `mapa/index.html?etapa=escala-m`. Link público: não tem. O código está na `main`, mas ainda não foi para o site.
+- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 15 minutos; EM, cerca de 17.
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela, nas duas séries: mapa, régua, centímetro, metro, quilômetro, barra do mapa, escala gráfica, "1:50 000", escala,
+ampliar, detalhe, relevo, foto de satélite.
+
+Só no EM: escala numérica, denominador, terreno (no lugar de "lugar de verdade"), escala grande e escala pequena, generalização
+cartográfica.
+
+A atividade ensina a trocar centímetro por metro e metro por quilômetro cortando zeros. O 6º ano vê um exemplo antes de cada conta. O EM recebe um lembrete.
+
+A aula não deve contar antes: que a ponte e a capela ficam a 3 km; que o número maior depois dos dois-pontos dá um desenho menor; que
+a escala numérica deixa de valer na cópia ampliada e a barra continua valendo.
+
+Termos com janela de explicação na atividade:
+<!-- escala:termos -->
+Não tem.
+<!-- /escala:termos -->
+
+### Etapas
+
+1. **Medir no mapa.** O aluno leva dois alfinetes até as marcas e encosta a régua. A tela mostra blocos de 1 cm entre a Ponte Hercílio Luz
+   e a Capela do Bom Jesus, em Florianópolis. Ele descobre que são 6 cm no papel e que o lugar é muito maior.
+2. **A barra do mapa.** Ele arrasta a barra da escala gráfica até a linha verde. A tela mostra três pedaços de 1 km e depois o lugar em
+   foto de satélite sobre o relevo. Ele descobre que a distância real é de 3 km.
+3. **Os números do mapa.** Ele faz as trocas de unidade, uma por cartão. A tela escreve o valor sobre cada bloco. Num erro para 30 km, ou
+   para 12 km no EM, ela desenha um círculo vermelho desse tamanho. Ele descobre que 1:50 000 dá os mesmos 3 km da barra.
+4. **Outras escalas.** Ele troca o mapa por 1:250 000 e por 1:1 000 000. A tela mostra folhas do mesmo tamanho, com os alfinetes nos
+   mesmos dois lugares. Ele descobre que cabe mais lugar e aparece menos detalhe.
+5. **Ampliar o mapa.** Ele amplia a folha em 200%. A tela mostra a régua marcando 12 cm e a barra crescendo junto. Ele descobre que a
+   barra continua certa e o 1:50 000 não. No EM, calcula a nova escala, 1:25 000.
+
+### Perguntas
+
+Copiadas de `lab3d/web/experiencias/mapa/escala.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de novo.
+<!-- escala:totais -->
+6º ano: 13 perguntas. EM: 14 perguntas.
+<!-- /escala:totais -->
+<!-- escala:perguntas -->
+#### Etapa 1 · Medir no mapa
+
+Abertura: Leve o alfinete vermelho até a marca vermelha: é a Ponte Hercílio Luz, em Florianópolis.
+
+6º ano e EM · **Recado na tela:** Agora leve o alfinete azul até a marca azul: é a Capela do Bom Jesus.
+
+6º ano e EM · **Recado na tela:** Agora vamos medir a distância entre os dois alfinetes no mapa.
+
+6º ano e EM · **Toque em "Encostar a régua".** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Recado na tela:** Cada bloco colorido tem 1 centímetro (1 cm).
+
+6º ano e EM · **Quantos centímetros há entre os alfinetes?**
+
+- **[certa]** 6 cm<br>Tela: Isso. No mapa, da ponte até a capela são 6 cm.
+- [errada] 7 cm · `leitura-regua`<br>Tela: Conte os blocos coloridos de novo, do 1 até o último.
+- [errada] 30 cm · `leitura-regua`<br>Tela: 30 cm é a régua inteira. Conte só os blocos entre os alfinetes.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **No lugar de verdade, a distância também é de 6 cm?**
+
+- [errada] Sim · `mapa-tamanho-real`<br>Tela: 6 cm é menos que um lápis. Uma ponte e uma capela não cabem aí.
+- **[certa]** Não, é muito maior<br>Tela: Isso. O mapa é o lugar encolhido. A escala diz quanto ele encolheu.
+- Ordem fixa na tela.
+
+#### Etapa 2 · A barra do mapa
+
+Abertura: Todo mapa bem feito traz uma barra que mostra as distâncias: a escala gráfica. Arraste a barra até a linha verde.
+
+6º ano e EM · **Recado na tela:** Cada pedaço da barra vale 1 quilômetro (1 km) no lugar de verdade.
+
+6º ano e EM · **Qual é a distância de verdade da ponte até a capela?**
+
+- **[certa]** 3 km<br>Tela: Isso: 3 pedaços de 1 km. A pé, 3 km levam uns 45 minutos.
+- [errada] 1 km · `um-trecho`<br>Tela: 1 km é só um pedaço da barra. Conte quantos há entre os alfinetes.
+- [errada] 6 km · `cm-por-km`<br>Tela: 6 eram os centímetros da régua. Agora conte os pedaços de 1 km.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **Recado na tela:** Este é o lugar de verdade, numa foto de satélite. Gire a vista para olhar.
+
+6º ano e EM · **6 cm no mapa, 3 km no lugar de verdade** *(só leitura)*
+
+- Recado na tela: A linha verde é a mesma. O relevo está 3 vezes mais alto que o real, para aparecer melhor.
+
+#### Etapa 3 · Os números do mapa
+
+Abertura: No canto do mapa está escrito 1:50 000. Vamos descobrir o que isso quer dizer.
+
+Só 6º ano · **1:50 000 quer dizer:** *(só leitura)*
+
+- Recado na tela: 1 cm no mapa vale 50 000 cm no lugar de verdade. O mapa encolheu tudo 50 mil vezes.
+
+Só 6º ano · **50 000 cm é um número grande demais. Vamos trocar por metros.** *(só leitura)*
+
+- Recado na tela: Um metro tem 100 centímetros. Por isso, para trocar cm por m, corte dois zeros. Veja um exemplo:
+- Exemplo na tela: 500 cm → 5 m, com os zeros riscados
+
+Só 6º ano · **Corte dois zeros: 50 000 cm são quantos metros?**
+
+- **[certa]** 500 m<br>Tela: Isso. É como andar 5 quadras.
+- [errada] 5 000 m · `zero-a-mais`<br>Tela: Você cortou um zero só. Corte dois.
+- [errada] 50 m · `zero-a-menos`<br>Tela: Você cortou três zeros. Corte só dois.
+- Ordem embaralhada na tela.
+
+Só 6º ano · **Então cada 1 cm do mapa vale 500 m. Quanto valem os 6 cm?**
+
+- Recado na tela: Olhe o mapa: são 6 blocos de 500 m.
+- **[certa]** 3 000 m<br>Tela: Isso. Cada dois blocos dão 1 000 m, e há três pares de blocos.
+- [errada] 506 m · `somou`<br>Tela: Aí você somou 6 com 500. Some os 6 blocos: 500 + 500 + 500…
+- [errada] 1 000 m · `so-dois`<br>Tela: 1 000 m são só 2 blocos. No mapa há 6.
+- Ordem embaralhada na tela.
+
+Só 6º ano · **Falta trocar metros por quilômetros.** *(só leitura)*
+
+- Recado na tela: Um quilômetro tem 1 000 metros, umas 10 quadras. Para trocar m por km, corte três zeros. Veja um exemplo:
+- Exemplo na tela: 5 000 m → 5 km, com os zeros riscados
+
+Só 6º ano · **Corte três zeros: 3 000 m são quantos quilômetros?**
+
+- **[certa]** 3 km<br>Tela: Isso! A barra do mapa tinha dado o mesmo: 3 km.
+- [errada] 30 km · `zero-a-mais`<br>Tela: O círculo vermelho mostra 30 km: ele sai do mapa. Corte três zeros.
+- [errada] 300 km · `zero-a-mais`<br>Tela: Você cortou um zero só. 300 km é mais que a distância de Florianópolis a Curitiba em linha reta.
+- Ordem embaralhada na tela.
+
+Só EM · **1:50 000 quer dizer:**
+
+- **[certa]** 1 cm no mapa vale 50 000 cm no terreno<br>Tela: Isso. Os dois números estão sempre na mesma unidade.
+- [errada] 1 cm no mapa vale 50 000 km no terreno · `unidade-escala`<br>Tela: 50 000 km é mais que uma volta na Terra. A escala usa a mesma unidade dos dois lados: centímetro com centímetro.
+- [errada] O mapa tem 50 000 cm · `denominador`<br>Tela: O mapa cabe na mesa. O 50 000 diz quantas vezes o terreno é maior que o mapa.
+- Ordem embaralhada na tela.
+
+Só EM · **50 000 cm são quantos metros?**
+
+- Recado na tela: Lembrete: 1 m tem 100 cm. Para passar de cm para m, corte dois zeros.
+- **[certa]** 500 m<br>Tela: Isso: 50 000 cm viram 500 m.
+- [errada] 5 000 m · `zero-a-mais`<br>Tela: Aqui saiu só um zero. São dois, porque 1 m tem 100 cm.
+- [errada] 50 m · `zero-a-menos`<br>Tela: Aqui saíram três zeros. São só dois.
+- Ordem embaralhada na tela.
+
+Só EM · **500 m são quantos quilômetros?**
+
+- Recado na tela: Lembrete: 1 km tem 1 000 m.
+- **[certa]** 0,5 km<br>Tela: Isso: 500 m é metade de 1 000 m, ou seja, meio quilômetro.
+- [errada] 5 km · `zero-a-mais`<br>Tela: 5 km são 5 000 m. Aqui são só 500 m, menos de 1 km.
+- [errada] 0,05 km · `zero-a-menos`<br>Tela: 0,05 km são 50 m. Pense: 500 m é metade de 1 000 m.
+- Ordem embaralhada na tela.
+
+Só EM · **Cada 1 cm vale 0,5 km. Quanto valem os 6 cm?**
+
+- Recado na tela: A conta é 6 × 0,5 km.
+- **[certa]** 3 km<br>Tela: Isso: 6 metades formam 3 inteiros. A barra do mapa tinha dado o mesmo.
+- [errada] 30 km · `zero-a-mais`<br>Tela: O círculo vermelho tem 30 km de raio: ele sai do mapa. 6 metades não chegam a 30.
+- [errada] 12 km · `dividiu`<br>Tela: Esse é o resultado de 6 dividido por 0,5. Aqui é vezes: 6 pedaços de meio quilômetro.
+- Ordem embaralhada na tela.
+
+Só EM · **Atalho para a prova** *(só leitura)*
+
+- Recado na tela: De centímetro direto para quilômetro, corte cinco zeros: dois até o metro e mais três até o quilômetro.
+- Exemplo na tela: 300 000 cm → 3 km, com os zeros riscados
+
+#### Etapa 4 · Outras escalas
+
+Abertura: Este mapa é 1:50 000. Vamos trocar por outro, do mesmo tamanho de papel.
+
+6º ano e EM · **Toque em "Trocar para 1:250 000".** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Recado na tela:** Mapa 1:250 000. Os alfinetes continuam na ponte e na capela.
+
+6º ano e EM · **O que mudou no mapa?**
+
+- **[certa]** Cabe mais lugar, com menos detalhe<br>Tela: Isso. Apareceram as cidades vizinhas, e as ruas sumiram.
+- [errada] A ponte e a capela ficaram mais perto de verdade · `distancia-mudou`<br>Tela: Elas não saíram do lugar: ainda são 3 km. Só o desenho encolheu.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **Recado na tela:** Mapa 1:1 000 000 (um milhão). Florianópolis virou uma mancha. O botão "Terreno" mostra o quanto coube.
+
+6º ano e EM · **Em qual mapa dá para ver as ruas?**
+
+- **[certa]** 1:50 000<br>Tela: Isso. Ele mostra um lugar pequeno, com muito detalhe.
+- [errada] 1:250 000 · `detalhe`<br>Tela: Nele as ruas já tinham sumido.
+- [errada] 1:1 000 000 · `detalhe`<br>Tela: Olhe a mesa: neste mapa a cidade inteira é uma mancha.
+- Ordem fixa na tela.
+
+6º ano e EM · **Pense numa pizza** *(só leitura)*
+
+- Recado na tela: Dividida em 4, cada pedaço é grande. Dividida em 100, cada pedaço é um farelo. Com a escala é igual: quanto maior o número depois dos dois-pontos, menor o desenho.
+
+Só 6º ano · **Qual escala é maior, a que deixa o desenho maior?**
+
+- **[certa]** 1:50 000<br>Tela: Isso. O lugar foi dividido por um número menor, e o desenho ficou maior.
+- [errada] 1:1 000 000 · `numero-maior`<br>Tela: O número é maior, mas ele divide. É a pizza cortada em um milhão de pedaços.
+- [errada] São iguais · `escalas-iguais`<br>Tela: O papel é do mesmo tamanho, mas o desenho mudou muito.
+- Ordem fixa na tela.
+
+Só EM · **Qual escala é maior, a que deixa o desenho maior?**
+
+- **[certa]** 1:50 000<br>Tela: Isso. O lugar foi dividido por um número menor, e o desenho ficou maior. Escala grande: área pequena, muito detalhe. Na escala pequena o desenho é simplificado: é a generalização cartográfica.
+- [errada] 1:1 000 000 · `numero-maior`<br>Tela: O número é maior, mas ele divide. É a pizza cortada em um milhão de pedaços.
+- [errada] São iguais · `escalas-iguais`<br>Tela: O papel é do mesmo tamanho, mas o desenho mudou muito.
+- Ordem fixa na tela.
+
+#### Etapa 5 · Ampliar o mapa
+
+Abertura: Vamos copiar este mapa com zoom de 200%. Tudo o que está no papel dobra de tamanho.
+
+6º ano e EM · **Toque em "Ampliar o mapa".** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Recado na tela:** Mapa ampliado: o dobro do tamanho.
+
+6º ano e EM · **A régua marca 12 cm agora. De verdade, a capela ficou mais longe da ponte?**
+
+- [errada] Sim, dobrou · `distancia-mudou`<br>Tela: Só o papel aumentou. A ponte e a capela não saíram do lugar.
+- **[certa]** Não, continua 3 km<br>Tela: Isso. Mudou o papel; o lugar, não.
+- Ordem fixa na tela.
+
+6º ano e EM · **A barra cresceu junto com o mapa. Ela ainda mostra 3 km?**
+
+- **[certa]** Sim, 3 km<br>Tela: Isso. A barra é parte do desenho, então cresce com ele.
+- [errada] Não · `grafica-na-copia`<br>Tela: Conte os pedaços entre os alfinetes: 1, 2, 3 km.
+- Ordem fixa na tela.
+
+Só 6º ano · **No papel ainda está escrito 1:50 000. Com 1 cm valendo 500 m, 12 cm dariam 6 km. Está certo?**
+
+- [errada] Sim, 6 km · `numerica-na-copia`<br>Tela: A distância de verdade é 3 km. Os números deram o dobro.
+- **[certa]** Não, são 3 km<br>Tela: Isso. O 1:50 000 só vale no tamanho original do mapa.
+- Ordem fixa na tela.
+
+Só 6º ano · **Num mapa ampliado, em qual escala dá para confiar?**
+
+- **[certa]** Na barra<br>Tela: Isso. A barra cresce junto com o mapa.
+- [errada] Nos números (1:50 000) · `numerica-na-copia`<br>Tela: Os números continuam iguais, mas o mapa mudou de tamanho.
+- Ordem fixa na tela.
+
+Só EM · **No papel ainda está escrito 1:50 000. Esse número serve para a cópia?**
+
+- [errada] Sim, está impresso no mapa · `numerica-na-copia`<br>Tela: Faça a conta: 12 cm × 0,5 km = 6 km. A distância real é 3 km.
+- **[certa]** Não, ele daria 6 km<br>Tela: Isso. 12 cm × 0,5 km = 6 km, o dobro da distância real.
+- Ordem fixa na tela.
+
+Só EM · **Qual é a escala numérica da cópia?**
+
+- Recado na tela: Agora 12 cm valem 3 km, que são 300 000 cm. Para saber quanto vale 1 cm, divida 300 000 por 12.
+- **[certa]** 1:25 000<br>Tela: Isso: 300 000 ÷ 12 = 25 000. O desenho dobrou, e o denominador caiu pela metade.
+- [errada] 1:100 000 · `denominador-dobrado`<br>Tela: O denominador vai no sentido contrário: quanto maior o desenho, menor ele é.
+- [errada] 1:50 000 · `numerica-na-copia`<br>Tela: Essa era a escala antes de ampliar. O desenho agora é maior.
+- Ordem embaralhada na tela.
+<!-- /escala:perguntas -->
+
+### Frase final
+<!-- escala:frase -->
+6º ano: "A escala diz quanto o lugar encolheu para caber no papel. Neste mapa, 1 cm vale 500 m. Se o mapa mudar de tamanho, confie na barra."
+
+EM: "A escala diz quantas vezes o terreno foi reduzido para caber no papel. Denominador menor, escala maior e mais detalhe. Numa cópia ampliada ou reduzida, só a escala gráfica continua certa."
+<!-- /escala:frase -->
+
+### Dados usados
+
+| Dado | Valor na atividade | Fonte |
+|---|---|---|
+| Mapa 1:50 000 | folha Florianópolis, SG-22-Z-D-V-2 | IBGE, primeira edição 1981, segunda impressão 1995 |
+| Mapa 1:250 000 | folha Florianópolis, SG-22-Z-D | IBGE |
+| Mapa 1:1 000 000 | folha Curitiba, SG-22, da Carta Internacional do Mundo | IBGE, terceira edição, 2004 |
+| Distância da ponte à capela | 6 cm no mapa de 1:50 000; 3 km | medida na folha: 6,00 cm |
+| Terreno | foto de satélite sobre o relevo | Sentinel-2 cloudless 2016, EOX (CC BY 4.0, dados Copernicus modificados); relevo SRTM, NASA |
+
+Aproximados na tela: "a pé, 3 km levam uns 45 minutos" (4 km por hora) e "5 quadras" para 500 m (quadra de 100 m). O relevo aparece
+3 vezes mais alto que o real, e a tela avisa.
+
+### Diferenças entre 6º ano e EM
+
+- **Etapas:** 5 nas duas séries, com os mesmos títulos.
+- **Perguntas:** mudam a etapa 3 e o fim da etapa 5. O 6º ano troca 50 000 cm por 500 m, soma os seis blocos e chega a 3 km. O EM vai
+  de centímetro a quilômetro, multiplica 6 por 0,5 km e calcula a escala da cópia.
+- **Termos:** o 6º ano lê "lugar de verdade"; o EM lê "terreno", "denominador" e "generalização cartográfica".
+- **Dados:** os mesmos.
+- **Frase final:** uma por série.
+
+### Mensagens para o caderno
+
+`acerto` sai só quando o aluno acerta na primeira tentativa. `total` é o número de perguntas, `certas` conta as certas de primeira, e
+`erros` traz cada código uma vez só.
+
+Exemplos reais, de um teste automático no EM que errou de propósito:
+
+```json
+{"lab":"escala","evento":"acerto"}
+```
+
+```json
+{"lab":"escala","evento":"fim","certas":13,"total":14,"erros":["zero-a-mais"]}
+```
+
+### Capturas
+
+| Arquivo | O que mostra | Uso |
+|---|---|---|
+| `notas/ponte/escala/capa.webp` | o mapa 1:50 000 sobre a mesa, com as duas marcas e os alfinetes ao lado | capa do cartão |
+| `notas/ponte/escala/terreno.webp` | o mesmo lugar em foto de satélite sobre o relevo | só depois da etapa 2 |
+
+Crédito da capa: "Cena 3D do Lab de Humanas. Mapa: folha Florianópolis 1:50 000, IBGE. Mesa, bússola e luminária: Poly Haven (CC0)."
+Crédito da segunda: "Cena 3D do Lab de Humanas. Imagem: Sentinel-2 cloudless 2016, EOX IT Services (CC BY 4.0, dados Copernicus
+modificados). Relevo: SRTM, NASA."
+
+### Dúvidas para o caderno
+
+1. A tela do 6º ano diz "a barra do mapa" e apresenta "escala gráfica" uma vez. O texto usa qual das duas como nome principal?
+2. A tela do 6º ano nunca diz "escala numérica": diz "os números do mapa". O caderno quer o termo na tela?
+3. A atividade usa Florianópolis porque o IBGE não tem folha 1:50 000 de Porto Alegre. O texto apresenta a cidade antes?
+
+## Anatomia da Terra
+
+- **Chave e lab:** 6.13 · `anatomia-da-terra`
+- **Série e matéria do caderno:** 6º ano, Estrutura interna da Terra; EM, a definir
+- **Ferramenta:** 3D no navegador
+- **Situação:** a versão nova, com perguntas em cartões, está em teste e falta a aprovação do professor. A versão anterior está publicada.
+- **Versão e última mudança:** 22/12/2026. Quatro etapas com perguntas em cartões. O pé da janela se retrai.
+- **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `anatomia-da-terra/index.html?etapa=anatomia`; EM,
+  `anatomia-da-terra/index.html?etapa=anatomia-m`. Link público, só da versão anterior:
+  https://jogos.labdehumanas.com.br/lab3d/experiencias/anatomia-da-terra/?etapa=anatomia (EM: `?etapa=anatomia-m`). As perguntas
+  desta ficha não estão nela.
+- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 8 minutos; EM, cerca de 10.
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela, nas duas séries: crosta, manto superior, manto inferior, núcleo externo, núcleo interno, camada, temperatura,
+pressão, sólido e líquido, ferro e níquel, rocha.
+
+Só no EM: denso, ondas S, ondas dos terremotos. As fichas das camadas no EM citam litosfera, astenosfera, Moho, Gutenberg e Lehmann.
+
+A aula não deve contar antes: qual camada é líquida; que o manto é sólido; por que o núcleo interno, o mais quente, é sólido; que o
+furo mais fundo não saiu da crosta.
+
+Termos com janela de explicação na atividade:
+<!-- anatomia:termos -->
+- **Crosta** (6º ano e EM): A camada de fora, de rocha fria e dura. É onde vivemos. Tem de 5 a 70 km.
+- **Manto** (6º ano e EM): A camada mais grossa. É de rocha sólida e muito quente, que se move bem devagar.
+- **Núcleo** (6º ano e EM): O centro da Terra, de ferro e níquel. A parte externa é líquida, e a interna é sólida.
+- **Ondas S** (só EM): Ondas de terremoto que só atravessam material sólido. Num líquido, elas param.
+<!-- /anatomia:termos -->
+
+### Etapas
+
+1. **A Terra por dentro.** O aluno puxa um pedaço do globo ou toca em "Abrir a Terra". A tela mostra o corte com os nomes das
+   camadas. Ele descobre que pisamos na crosta e que o núcleo interno fica no centro.
+2. **Desça com a sonda.** Ele toca em duas camadas. A tela mostra profundidade, temperatura, pressão, estado e material. Ele descobre
+   que temperatura e pressão aumentam para dentro. No EM, também por que o núcleo é mais denso.
+3. **A camada líquida.** Ele procura a camada líquida tocando no corte. A tela explica cada tentativa errada. Ele descobre que só o
+   núcleo externo é líquido, que o manto é rocha sólida e que a pressão mantém sólido o núcleo interno.
+4. **A crosta de verdade.** Ele troca a crosta ampliada pela escala real. A tela mostra a crosta quase sumindo. Ele descobre como ela é
+   fina e que o furo mais fundo ainda está nela. No EM, também como as ondas dos terremotos revelam o interior.
+
+### Perguntas
+
+Copiadas de `lab3d/web/experiencias/anatomia-da-terra/anatomia-da-terra.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro,
+o aluno tenta de novo.
+<!-- anatomia:totais -->
+6º ano: 7 perguntas. EM: 9 perguntas.
+<!-- /anatomia:totais -->
+<!-- anatomia:perguntas -->
+#### Etapa 1 · A Terra por dentro
+
+Abertura: Você vai abrir a Terra e ver as camadas.
+
+6º ano e EM · **Abra a Terra.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Arraste para fora o pedaço que brilha, ou toque em "Abrir a Terra".
+- Quando faz: Pronto. Agora dá para ver as camadas.
+
+6º ano e EM · **Em que camada nós pisamos?**
+
+- Recado na tela: Leia os nomes no corte, de fora para dentro.
+- **[certa]** Crosta<br>Tela: Isso. A crosta é a camada de fora.
+- [errada] Manto superior · `pisa-manto`<br>Tela: Não. O manto fica embaixo da crosta.
+- [errada] Núcleo externo · `pisa-nucleo`<br>Tela: Não. O núcleo externo fica muito fundo, a 2.900 km.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **Que camada fica bem no centro?**
+
+- **[certa]** Núcleo interno<br>Tela: Isso. O centro fica a 6.371 km de profundidade.
+- [errada] Manto inferior · `centro-manto`<br>Tela: Não. O manto inferior fica em volta do núcleo.
+- [errada] Núcleo externo · `centro-externo`<br>Tela: Quase. O núcleo externo fica em volta do núcleo interno.
+- Ordem embaralhada na tela.
+
+#### Etapa 2 · Desça com a sonda
+
+Abertura: A sonda mede cada camada.
+
+6º ano e EM · **Toque em duas camadas do corte.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Leia os números que aparecem. Compare a temperatura e a pressão.
+- Quando faz: Pronto. Você mediu duas camadas.
+
+6º ano e EM · **O que acontece com a temperatura quando a sonda desce?**
+
+- Recado na tela: Se precisar, toque de novo no corte e leia os números.
+- **[certa]** Aumenta<br>Tela: Isso. Quanto mais fundo, mais quente.
+- [errada] Diminui · `esfria-fundo`<br>Tela: Não. Toque perto da superfície e depois perto do centro. Compare.
+- [errada] Fica igual · `temperatura-igual`<br>Tela: Não. Toque em duas camadas e compare os números.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **E com a pressão?**
+
+- Recado na tela: Se precisar, toque de novo no corte e leia os números.
+- **[certa]** Aumenta<br>Tela: Isso. Quanto mais fundo, mais material pesa em cima.
+- [errada] Diminui · `pressao-diminui`<br>Tela: Não. No fundo há mais material pesando em cima.
+- [errada] Fica igual · `pressao-igual`<br>Tela: Não. Toque em duas camadas e compare os números.
+- Ordem embaralhada na tela.
+
+Só EM · **Por que o núcleo é mais denso que o manto?**
+
+- Recado na tela: Toque nas duas camadas e leia do que cada uma é feita.
+- **[certa]** É feito de ferro e níquel<br>Tela: Isso. O metal é mais denso que a rocha do manto e se concentrou no centro.
+- [errada] É mais quente · `densidade-calor`<br>Tela: Não. O calor sozinho deixaria o material menos denso.
+- [errada] É mais antigo · `densidade-idade`<br>Tela: Não. A densidade depende do material e da pressão.
+- Ordem embaralhada na tela.
+
+#### Etapa 3 · A camada líquida
+
+Abertura: Só uma camada da Terra é líquida.
+
+Só 6º ano · **Toque na camada líquida.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque nas camadas e leia o estado de cada uma: sólido ou líquido.
+- Quando faz: Isso. O núcleo externo é de ferro e níquel derretidos.
+
+Só EM · **As ondas S não atravessam líquidos. Toque na camada que barra essas ondas.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque nas camadas e leia o estado de cada uma: sólido ou líquido.
+- Quando faz: Isso. O núcleo externo é líquido: as ondas S param ali.
+
+6º ano e EM · **O manto é feito de quê?**
+
+- Recado na tela: Toque no manto e leia.
+- **[certa]** Rocha sólida e muito quente<br>Tela: Isso. A rocha é apertada demais para derreter.
+- [errada] Lava líquida · `manto-lava`<br>Tela: Não. Muita gente pensa isso. Toque no manto: o estado dele é sólido.
+- [errada] Metal derretido · `manto-metal`<br>Tela: Não. O metal derretido está no núcleo externo.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **O núcleo interno é o mais quente. Por que ele é sólido?**
+
+- Recado na tela: Toque no centro e veja a pressão.
+- **[certa]** A pressão não deixa o ferro derreter<br>Tela: Isso. Todo o peso da Terra aperta o ferro ali.
+- [errada] Ele já esfriou · `nucleo-frio`<br>Tela: Não. Toque no centro: a temperatura é a maior de todas.
+- [errada] Ele é feito de rocha · `nucleo-rocha`<br>Tela: Não. Ele é de ferro e níquel. Toque no centro e leia do que ele é feito.
+- Ordem embaralhada na tela.
+
+#### Etapa 4 · A crosta de verdade
+
+Abertura: Até aqui, a crosta estava 10 vezes mais grossa, para aparecer.
+
+6º ano e EM · **Veja o tamanho real.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em "Ver a crosta em escala real".
+- Quando faz: A crosta quase some. Se a Terra fosse um ovo, ela seria mais fina que a casca.
+
+6º ano e EM · **O furo mais fundo já feito tem 12,3 km. Até onde ele chegou?**
+
+- Recado na tela: A crosta dos continentes tem cerca de 35 km.
+- **[certa]** Ainda está na crosta<br>Tela: Isso. O furo de Kola, na Rússia, passou só de 35% da crosta.
+- [errada] Chegou ao manto · `furo-manto`<br>Tela: Não. 12,3 km é menos que 35 km.
+- [errada] Chegou ao núcleo · `furo-nucleo`<br>Tela: Não. O núcleo começa a 2.900 km.
+- Ordem embaralhada na tela.
+
+Só EM · **Ninguém foi até o núcleo. Como sabemos que ele existe?**
+
+- Recado na tela: Lembre o que barrou as ondas S.
+- **[certa]** Pelas ondas dos terremotos<br>Tela: Isso. Elas mudam de velocidade e de caminho em cada camada.
+- [errada] Por furos até o centro · `como-furos`<br>Tela: Não. O furo mais fundo nem saiu da crosta.
+- [errada] Por fotos de satélite · `como-satelite`<br>Tela: Não. O satélite fotografa a superfície.
+- Ordem embaralhada na tela.
+<!-- /anatomia:perguntas -->
+
+Na ação "Toque na camada líquida", tocar em outra camada mostra uma explicação e não envia código:
+
+| Camada tocada | 6º ano | EM |
+|---|---|---|
+| Crosta | A crosta é rocha fria e dura. O líquido está bem mais fundo. | A crosta é sólida e rígida: faz parte da litosfera. |
+| Manto superior | Muita gente acha que o manto é lava. Ele é rocha sólida: quente, mas apertada demais para derreter. | A astenosfera tem fusão parcial pequena, mas as ondas S a atravessam: o manto é sólido. |
+| Manto inferior | Ainda é rocha sólida. Quanto mais fundo, maior o peso que aperta a rocha. | As ondas S atravessam o manto inferior. A pressão mantém o silicato sólido. |
+| Núcleo interno | É o lugar mais quente, mas é sólido: a pressão não deixa o ferro derreter. | O núcleo interno é sólido: as ondas P mudam de velocidade ali (Lehmann, 1936). |
+
+### Frase final
+<!-- anatomia:frase -->
+6º ano: "A Terra tem crosta, manto e núcleo. Quanto mais fundo, mais quente. Só o núcleo externo é líquido."
+
+EM: "A Terra tem crosta, manto e núcleo. Só o núcleo externo é líquido, e sabemos disso pelas ondas sísmicas."
+<!-- /anatomia:frase -->
+
+### Dados usados
+
+| Dado | Valor na atividade | Fonte |
+|---|---|---|
+| Crosta | até 35 km no modelo; de 5 a 70 km na janela de explicação | média dos continentes |
+| Manto superior | de 35 a 660 km | PREM: Dziewonski e Anderson, 1981 |
+| Manto inferior | de 660 a 2.891 km (a tela arredonda para 2.900 nas perguntas) | mesma fonte |
+| Núcleo externo | de 2.891 a 5.150 km, líquido | mesma fonte |
+| Núcleo interno | de 5.150 a 6.371 km, sólido | mesma fonte |
+| Pressão no centro | cerca de 364 GPa | mesma fonte |
+| Temperatura no centro | cerca de 5.800 °C | estimativa; fronteira do núcleo interno por Anzellini e outros, 2013 |
+| Furo mais fundo | 12,3 km, em Kola, na Rússia; 35% da crosta de 35 km | poço SG-3: 12.262 m |
+
+As temperaturas profundas são estimativas. As cores das camadas são ilustrativas. A crosta aparece 10 vezes mais grossa até a etapa 4,
+e a tela avisa.
+
+### Diferenças entre 6º ano e EM
+
+- **Etapas:** 4 nas duas séries.
+- **Perguntas:** o EM tem duas a mais: por que o núcleo é mais denso e como sabemos que ele existe.
+- **Termos:** só o EM fala em densidade e em ondas S. As fichas das camadas são mais técnicas no EM.
+- **Dados:** os mesmos números.
+- **Frase final:** uma por série.
+
+### Mensagens para o caderno
+
+`acerto` sai só quando o aluno acerta na primeira tentativa e leva `passo`, o número da etapa. `total` é o número de perguntas,
+`certas` conta as certas de primeira, e `erros` traz cada código uma vez só.
+
+Exemplos reais, de um teste automático no EM que errou de propósito:
+
+```json
+{"lab":"anatomia-da-terra","evento":"acerto","passo":2}
+```
+
+```json
+{"lab":"anatomia-da-terra","evento":"fim","certas":3,"total":9,"erros":["pisa-manto","centro-manto","centro-externo","esfria-fundo","densidade-idade","densidade-calor","manto-metal","manto-lava","como-satelite","como-furos"]}
+```
+
+### Capturas
+
+| Arquivo | O que mostra | Uso |
+|---|---|---|
+| `notas/ponte/anatomia/capa.webp` | o globo fechado, com o pedaço que o aluno puxa em destaque | capa do cartão |
+| `notas/ponte/anatomia/corte.webp` | a Terra aberta, com as camadas | só depois da etapa 1 |
+
+Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA."
+
+### Dúvidas para o caderno
+
+1. Em que matéria do EM esta atividade entra?
+2. O 6º ano separa manto superior e inferior na tela. O texto usa as cinco camadas ou só crosta, manto e núcleo?
+3. O EM diz "ondas S". O texto apresenta ondas P e S antes?
+
+## Projete o globo
+
+- **Chave e lab:** E11 · `projecoes`
+- **Série e matéria do caderno:** 6º ano, a definir; EM, Projeções
+- **Ferramenta:** 3D no navegador
+- **Situação:** a versão nova, com perguntas em cartões, está em teste e falta a aprovação do professor. A versão anterior está publicada.
+- **Versão e última mudança:** 22/12/2026. Cinco etapas com perguntas em cartões. O pé da janela se retrai.
+- **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `projecoes/index.html?etapa=projecoes`; EM,
+  `projecoes/index.html?etapa=projecoes-m`. Sem o parâmetro, abre a do EM. Link público, só da versão anterior:
+  https://jogos.labdehumanas.com.br/lab3d/experiencias/projecoes/?etapa=projecoes (EM: `?etapa=projecoes-m`). As perguntas desta ficha
+  não estão nela.
+- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 12 minutos; EM, cerca de 13.
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela, nas duas séries: globo, Equador, polos, Polo Norte, grade (as linhas do mapa), cilindro, cone, plano, projetar,
+Mercator, Gall-Peters, círculos de Tissot, área em km².
+
+Só no EM: projeção conforme, projeção equivalente, indicatrizes de Tissot, paralelo, cilindro tangente, rumo da bússola, estereográfica
+polar.
+
+A aula não deve contar antes: que na África cabem 14 Groenlândias; que o mapa de Mercator aumenta o que está perto dos polos; que todo
+mapa plano deforma alguma coisa.
+
+Termos com janela de explicação na atividade:
+<!-- projecoes:termos -->
+Não tem.
+<!-- /projecoes:termos -->
+
+### Etapas
+
+1. **Três lugares no globo.** O aluno gira o globo e toca no Brasil, na Groenlândia e na África. A tela mostra a área real de cada um.
+   Ele descobre que a África é cerca de 14 vezes maior que a Groenlândia.
+2. **Do globo ao cilindro.** Ele envolve o globo num cilindro, projeta e abre o papel. A tela mostra o mapa de Mercator se formando.
+   Ele descobre que o tamanho só está certo no Equador e que a grade cresce perto dos polos.
+3. **Dois mapas diferentes.** Ele compara Mercator com Gall-Peters, liga os círculos de Tissot e move as linhas de contato. A tela mostra a
+   Groenlândia mudando de tamanho. Ele descobre que Gall-Peters guarda as áreas e muda as formas. No EM, também que Mercator
+   serve para seguir um rumo.
+4. **O cone.** Ele projeta num cone e move a linha de contato. A tela mostra os círculos menores andando junto com a linha. Ele descobre
+   que o mapa deforma menos perto do contato.
+5. **O plano.** Ele encosta um plano no Polo Norte e projeta. A tela mostra os raios que saem do Polo Sul. Ele descobre que esse mapa
+   serve para o polo e que nenhum mapa plano escapa da deformação.
+
+### Perguntas
+
+Copiadas de `lab3d/web/experiencias/projecoes/projecoes.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de
+novo.
+<!-- projecoes:totais -->
+6º ano: 9 perguntas. EM: 10 perguntas.
+<!-- /projecoes:totais -->
+<!-- projecoes:perguntas -->
+#### Etapa 1 · Três lugares no globo
+
+Abertura: não tem
+
+6º ano e EM · **Gire o globo e toque no Brasil.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Agora toque na Groenlândia, lá no norte.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Agora toque na África.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Recado na tela:** Pronto. Os números mostram o tamanho real de cada lugar.
+
+6º ano e EM · **Quantas Groenlândias cabem na África?**
+
+- Recado na tela: África: 30,0 milhões de km². Groenlândia: 2,1 milhões de km².
+- [errada] Uma · `mesmo-tamanho`<br>Tela: Não. Uma só caberia se as duas tivessem o mesmo tamanho.
+- [errada] Cerca de 4 · `conta-area`<br>Tela: Não. Divida 30,0 por 2,1.
+- **[certa]** Cerca de 14<br>Tela: Isso. Guarde esse número: um mapa vai tentar enganar você.
+- Ordem fixa na tela.
+
+#### Etapa 2 · Do globo ao cilindro
+
+Abertura: não tem
+
+6º ano e EM · **Toque em Cilindro.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **A linha vermelha é onde o cilindro encosta no globo. Gire para ver e toque em Projetar.** *(ação; não conta como pergunta)*
+
+Só 6º ano · **Recado na tela:** Uma conta define a altura de cada linha. Perto dos polos, as linhas se afastam cada vez mais.
+
+Só EM · **Recado na tela:** Uma conta define a altura de cada paralelo: y = R · ln tan(45° + φ/2). Ela cresce sem limite perto dos polos.
+
+6º ano e EM · **Toque em Abrir.** *(ação; não conta como pergunta)*
+
+Só 6º ano · **Recado na tela:** Este é o mapa de Mercator.
+
+Só EM · **Recado na tela:** Este é o mapa de Mercator: cilindro tangente ao Equador.
+
+6º ano e EM · **Onde o mapa ficou com o tamanho certo?**
+
+- Recado na tela: A linha vermelha é onde o cilindro encostava.
+- **[certa]** Na linha do Equador<br>Tela: Isso. Ali o cilindro tocava o globo.
+- [errada] Perto dos polos · `certo-polos`<br>Tela: Não. Perto dos polos o cilindro estava longe do globo.
+- [errada] No mapa inteiro · `mapa-perfeito`<br>Tela: Não. Olhe os quadrados da grade: eles mudam de tamanho.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **O que acontece com os quadrados da grade perto dos polos?**
+
+- Recado na tela: No globo, eles diminuem em direção aos polos. Olhe o mapa.
+- **[certa]** Ficam maiores<br>Tela: Isso. Por isso os lugares perto dos polos parecem grandes demais.
+- [errada] Ficam menores · `grade-menor`<br>Tela: Não. Isso acontece no globo. Compare com o mapa.
+- [errada] Ficam iguais · `mapa-perfeito`<br>Tela: Não. Compare um quadrado do Equador com um do norte.
+- Ordem embaralhada na tela.
+
+#### Etapa 3 · Dois mapas diferentes
+
+Abertura: não tem
+
+6º ano e EM · **Toque na Groenlândia no mapa.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Recado na tela:** Neste mapa, a Groenlândia parece ter 105% do tamanho da África. Na Terra, tem 7%.
+
+6º ano e EM · **Agora toque em Gall-Peters.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Recado na tela:** Agora o tamanho está certo: 7%. Este cilindro é mais fino e corta o globo em duas linhas.
+
+Só 6º ano · **Ligue os círculos de Tissot.** *(ação; não conta como pergunta)*
+
+Só EM · **Ligue as indicatrizes de Tissot.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Recado na tela:** Cada círculo mostra como um pedaço redondo da Terra fica no mapa. Aqui todos têm a mesma área.
+
+6º ano e EM · **Arraste o controle "Onde o cilindro corta o globo" e mova as linhas vermelhas.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Você mudou o mapa, e as áreas continuaram certas.** *(só leitura)*
+
+- Recado na tela: As formas só ficam certas perto das linhas vermelhas.
+
+6º ano e EM · **Por que a Groenlândia parece tão grande no mapa de Mercator?**
+
+- Recado na tela: Toque em Mercator e em Gall-Peters para comparar.
+- **[certa]** O mapa aumenta o que está perto dos polos<br>Tela: Isso. A Groenlândia fica perto do Polo Norte.
+- [errada] Ela é quase do tamanho da África · `mesmo-tamanho`<br>Tela: Não. Você viu: na África cabem 14 Groenlândias.
+- [errada] O mapa diminui a África · `africa-menor`<br>Tela: Não. A África fica no Equador, onde o mapa quase não deforma.
+- Ordem embaralhada na tela.
+
+Só 6º ano · **Você quer comparar o tamanho dos países. Que mapa usa?**
+
+- **[certa]** Gall-Peters<br>Tela: Isso. Ele guarda as áreas.
+- [errada] Mercator · `area-mercator`<br>Tela: Não. Ele aumenta os países perto dos polos.
+- [errada] Tanto faz · `tanto-faz`<br>Tela: Não. Veja como a Groenlândia muda de um mapa para o outro.
+- Ordem embaralhada na tela.
+
+Só EM · **Você quer comparar o tamanho dos países. Que mapa usa?**
+
+- **[certa]** Gall-Peters<br>Tela: Isso. Ele guarda as áreas: é uma projeção equivalente.
+- [errada] Mercator · `area-mercator`<br>Tela: Não. Ele aumenta os países perto dos polos.
+- [errada] Tanto faz · `tanto-faz`<br>Tela: Não. Veja como a Groenlândia muda de um mapa para o outro.
+- Ordem embaralhada na tela.
+
+Só EM · **Um navio segue sempre o mesmo rumo da bússola. Que mapa ajuda?**
+
+- Recado na tela: Mercator guarda os ângulos: é uma projeção conforme.
+- **[certa]** Mercator<br>Tela: Isso. Nele, o rumo constante vira uma linha reta.
+- [errada] Gall-Peters · `rumo-peters`<br>Tela: Não. Ele guarda as áreas, mas muda os ângulos.
+- [errada] Tanto faz · `tanto-faz`<br>Tela: Não. Para seguir a bússola, o ângulo precisa estar certo.
+- Ordem embaralhada na tela.
+
+#### Etapa 4 · O cone
+
+Abertura: não tem
+
+6º ano e EM · **Toque em Cone.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **A linha vermelha é onde o cone encosta. Toque em Projetar.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Toque em Abrir.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Recado na tela:** Os círculos de Tissot estão ligados. Os menores ficam sobre a linha vermelha.
+
+6º ano e EM · **Arraste o controle "Onde o cone encosta" e mova a linha vermelha.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **Recado na tela:** Pronto. A parte certa do mapa anda junto com a linha vermelha.
+
+6º ano e EM · **Onde este mapa deforma menos?**
+
+- Recado na tela: Olhe o tamanho dos círculos.
+- **[certa]** Perto da linha vermelha<br>Tela: Isso. Ali o cone encosta no globo.
+- [errada] Longe da linha vermelha · `cone-longe`<br>Tela: Não. Longe da linha, os círculos crescem.
+- [errada] Em todo lugar, por igual · `mapa-perfeito`<br>Tela: Não. Os círculos têm tamanhos diferentes.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **Você vai fazer o mapa de um país. Onde encosta o cone?**
+
+- Recado na tela: Mova a linha vermelha e veja o que muda.
+- **[certa]** No meio do país<br>Tela: Isso. Assim a parte mais certa do mapa cai no país.
+- [errada] Sempre no Equador · `cone-equador`<br>Tela: Não. Se o país está longe do Equador, ele fica deformado.
+- [errada] Sempre no polo · `cone-polo`<br>Tela: Não. O país ficaria longe da linha vermelha.
+- Ordem embaralhada na tela.
+
+#### Etapa 5 · O plano
+
+Abertura: não tem
+
+6º ano e EM · **Toque em Plano.** *(ação; não conta como pergunta)*
+
+6º ano e EM · **O ponto vermelho no Polo Norte é onde o plano encosta. Toque em Projetar e siga os raios.** *(ação; não conta como pergunta)*
+
+Só 6º ano · **Recado na tela:** Cada ponto seguiu um raio que sai do Polo Sul, como a luz de uma lanterna.
+
+Só EM · **Recado na tela:** Na estereográfica polar, cada ponto segue um raio que sai do Polo Sul.
+
+6º ano e EM · **Que lugar este mapa mostra melhor?**
+
+- Recado na tela: Procure o ponto vermelho.
+- **[certa]** O Polo Norte<br>Tela: Isso. O plano encosta ali. Longe do ponto, tudo cresce.
+- [errada] O Equador · `plano-equador`<br>Tela: Não. O Equador está longe do ponto vermelho.
+- [errada] O Brasil · `plano-brasil`<br>Tela: Não. O Brasil está muito longe do ponto vermelho.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **Existe mapa plano sem nenhuma deformação?**
+
+- Recado na tela: Pense nos quatro mapas que você fez.
+- **[certa]** Não. Todo mapa plano deforma algo<br>Tela: Isso. A Terra é redonda, e o papel é plano.
+- [errada] Sim, o de Mercator · `mapa-perfeito`<br>Tela: Não. Ele aumenta os lugares perto dos polos.
+- [errada] Sim, o de Gall-Peters · `mapa-perfeito`<br>Tela: Não. Ele guarda as áreas, mas estica as formas.
+- Ordem embaralhada na tela.
+<!-- /projecoes:perguntas -->
+
+Quando toca no lugar errado, a tela diz, sem enviar código: "Aí não é o Brasil. Procure na América do Sul."; "Aí não é a Groenlândia.
+Ela fica no extremo norte."; "Aí não é a África. Ela fica do outro lado do oceano Atlântico."
+
+### Frase final
+<!-- projecoes:frase -->
+6º ano e EM: "Todo mapa plano deforma alguma coisa: Mercator guarda as formas, Gall-Peters guarda as áreas."
+<!-- /projecoes:frase -->
+
+### Dados usados
+
+| Dado | Valor na atividade | Fonte |
+|---|---|---|
+| Área da África | 30,0 milhões de km² | calculada na esfera com os contornos Natural Earth 1:50m |
+| Área da Groenlândia | 2,1 milhões de km² | mesma conta |
+| Groenlândia em relação à África | 7% na Terra e em Gall-Peters; 105% em Mercator | mesma conta, com as fórmulas de Snyder, 1987 |
+| Cone | começa encostado em 30° de latitude sul | cônica conforme de Lambert |
+| História dos mapas | Mercator, 1569; Gall, 1855; Peters, 1973; Lambert, 1772 | Snyder, *Flattening the Earth*, 1993; Monmonier, *Rhumb Lines and Map Wars*, 2004; IBGE |
+
+Ilustrativo: a animação do papel que envolve e se abre. A posição final de cada ponto sai das fórmulas.
+
+### Diferenças entre 6º ano e EM
+
+- **Etapas:** 5 nas duas séries.
+- **Perguntas:** o EM tem uma a mais, sobre o navio que segue o rumo da bússola.
+- **Termos:** o EM usa conforme, equivalente, tangente, paralelo e indicatrizes. Mostra também a fórmula de Mercator.
+- **Dados:** os mesmos números. Os textos de história são mais longos no EM.
+- **Frase final:** a mesma.
+
+### Mensagens para o caderno
+
+`acerto` sai só quando o aluno acerta na primeira tentativa e leva `passo`, o número da etapa. `total` é o número de perguntas,
+`certas` conta as certas de primeira, e `erros` traz cada código uma vez só.
+
+Exemplos reais, de um teste automático no EM que errou de propósito:
+
+```json
+{"lab":"projecoes","evento":"acerto","passo":2}
+```
+
+```json
+{"lab":"projecoes","evento":"fim","certas":5,"total":10,"erros":["mesmo-tamanho","conta-area","mapa-perfeito","tanto-faz","cone-polo","plano-equador","plano-brasil"]}
+```
+
+### Capturas
+
+| Arquivo | O que mostra | Uso |
+|---|---|---|
+| `notas/ponte/projecoes/capa.webp` | o globo com a grade | capa do cartão |
+
+Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA. Contornos: Natural Earth."
+
+### Dúvidas para o caderno
+
+1. Em que matéria do 6º ano esta atividade entra?
+2. A tela do 6º ano diz "círculos de Tissot". O texto apresenta esse nome ou prefere que a tela diga só "círculos"?
+3. O EM fica com a mesma frase final do 6º ano ou o caderno quer uma com "conforme" e "equivalente"?
+
+## Elementos da paisagem
+
+- **Chave e lab:** 6.1 · `paisagem`
+- **Série e matéria do caderno:** 6º ano, Paisagem: elementos naturais e culturais; EM, A ciência geográfica
+- **Ferramenta:** 3D no navegador (vista de 360 graus)
+- **Situação:** publicada
+- **Versão e última mudança:** 10/12/2026. Nove perguntas, movimento e sons.
+- **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `paisagem/panorama.html?etapa=paisagem`; EM,
+  `paisagem/panorama.html?etapa=paisagem-m`. Link público:
+  https://jogos.labdehumanas.com.br/lab3d/experiencias/paisagem/panorama.html?etapa=paisagem (EM: `?etapa=paisagem-m`)
+- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 8 minutos; EM, cerca de 9.
+- **Junto com o Luanti:** esta atividade é o espaço de integração. As duas do vale, Natural ou cultural e Os planos da paisagem, vêm
+  depois.
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela, nas duas séries: paisagem, mirante, serra, mata, milharal, pinheiral. No 6º ano: "o que a natureza fez", "o que as
+pessoas fizeram", perto, meio e longe.
+
+Só no EM: elementos naturais e culturais, primeiro plano, plano intermediário, fundo, ponto de observação, espaço geográfico, lugar,
+silvicultura.
+
+A aula não deve contar antes: que o pinheiral foi plantado; que da ponte aparece uma cachoeira escondida do mirante; que a ponte muda de
+plano quando o aluno muda de lugar.
+
+Termos com janela de explicação na atividade:
+<!-- paisagem:termos -->
+Não tem.
+<!-- /paisagem:termos -->
+
+### Etapas
+
+1. **Do mirante.** O aluno gira a vista, ouve os sons, marca elementos e diz em que plano cada um está. A tela acende na paisagem os
+   elementos certos e põe o nome neles. Ele descobre que a paisagem se vê e se ouve, que natureza e obra humana aparecem juntas e
+   que ela está sempre em movimento.
+2. **Da ponte.** Ele desce até a ponte e compara com a vista do mirante numa janela pequena. A tela mostra a cachoeira, que antes não
+   aparecia. Ele descobre que a paisagem depende do lugar de onde se olha.
+
+A tela não usa a palavra "etapa": conta "Pergunta 1 de 9".
+
+### Perguntas
+
+Copiadas de `lab3d/web/experiencias/paisagem/panorama.js` por `node lab3d/ferramentas/ficha.mjs`. O aluno marca, toca em "Conferir" e
+corrige até acertar.
+<!-- paisagem:totais -->
+6º ano: 9 perguntas. EM: 9 perguntas.
+<!-- /paisagem:totais -->
+<!-- paisagem:perguntas -->
+#### Etapa 1 · Do mirante
+
+Abertura: não tem
+
+Só 6º ano · **Quais destes sons vêm da natureza?**
+
+- Pergunta `sons`; marcar todas as certas.
+- Recado na tela: Toque em ▶ ou nas ondas para ouvir. Marque todos.
+- **[certa]** A água do rio
+- **[certa]** Os pássaros
+- [errada] O sino da igreja<br>Tela: O sino foi feito e é tocado por pessoas.
+- [errada] O motor do caminhão<br>Tela: O caminhão e a estrada foram feitos por pessoas.
+- Quando acerta: A paisagem é tudo o que você vê, ouve e sente de um lugar.
+- Ordem fixa na tela.
+
+Só 6º ano · **Marque o que a natureza fez.**
+
+- Pergunta `natural`; marcar todas as certas.
+- Recado na tela: Você também pode tocar na paisagem.
+- **[certa]** O rio
+- **[certa]** A serra
+- **[certa]** A mata
+- [errada] A estrada<br>Tela: A estrada foi feita por pessoas.
+- [errada] As casas<br>Tela: As casas foram construídas por pessoas.
+- Se faltar uma certa: Ainda falta algo que a natureza fez.
+- Quando acerta: O rio, a serra e a mata estavam aqui antes das pessoas.
+- Ordem fixa na tela.
+
+Só 6º ano · **Marque o que as pessoas fizeram.**
+
+- Pergunta `cultural`; marcar todas as certas.
+- Recado na tela: Cuidado: nem tudo o que é verde nasceu sozinho.
+- **[certa]** O milharal
+- **[certa]** A igreja
+- **[certa]** A estrada
+- [errada] A mata<br>Tela: A mata nasceu sozinha.
+- **[certa]** O pinheiral<br>Tela: se faltar marcar: O pinheiral parece mata, mas foi plantado em fileiras.
+- Quando acerta: Na paisagem, o que a natureza fez e o que as pessoas fizeram aparecem juntos.
+- Ordem fixa na tela.
+
+Só 6º ano · **Perto, no meio ou longe?**
+
+- Pergunta `planos`; uma escolha por linha, entre Perto, Meio, Longe.
+- Recado na tela: Toque no nome para ver onde está.
+- **[certa]** A cerca do mirante: Perto
+- **[certa]** As casas: Meio
+- **[certa]** A serra: Longe
+- Quando acerta: Perto, meio e longe: os três planos da paisagem vista do mirante.
+- Ordem fixa na tela.
+
+Só 6º ano · **O que se move nesta paisagem?**
+
+- Pergunta `movimento`; marcar todas as certas.
+- Recado na tela: Olhe com calma. Marque todos.
+- **[certa]** A água do rio
+- **[certa]** Os carros na estrada
+- **[certa]** As nuvens e as sombras delas
+- **[certa]** Os urubus no céu
+- [errada] A serra<br>Tela: A serra também muda, mas tão devagar que leva milhões de anos.
+- Se faltar uma certa: Mais alguma coisa se mexe. Olhe o céu e a estrada.
+- Quando acerta: A paisagem muda ao longo do dia e do ano.
+- Ordem fixa na tela.
+
+Só EM · **Quais destes sons vêm de elementos naturais?**
+
+- Pergunta `sons`; marcar todas as certas.
+- Recado na tela: Toque em ▶ ou nas ondas para ouvir. Marque todos os naturais.
+- **[certa]** A água do rio
+- **[certa]** Os pássaros
+- [errada] O sino da igreja<br>Tela: O sino foi feito e é tocado por pessoas.
+- [errada] O motor do caminhão<br>Tela: Motor e estrada são produção humana.
+- Quando acerta: A paisagem reúne o que os sentidos percebem de um lugar: formas, cores, sons e cheiros.
+- Ordem fixa na tela.
+
+Só EM · **Marque os elementos naturais.**
+
+- Pergunta `natural`; marcar todas as certas.
+- Recado na tela: Formados sem intervenção humana. Você também pode tocar na paisagem.
+- **[certa]** O rio
+- **[certa]** A serra
+- **[certa]** A mata
+- [errada] A estrada<br>Tela: A estrada foi aberta pela sociedade: é cultural.
+- [errada] As casas<br>Tela: As casas são construções: elemento cultural.
+- Se faltar uma certa: Ainda falta um elemento natural.
+- Quando acerta: Rio, serra e mata se formaram sem intervenção humana.
+- Ordem fixa na tela.
+
+Só EM · **Marque os elementos culturais.**
+
+- Pergunta `cultural`; marcar todas as certas.
+- Recado na tela: Construídos ou modificados pela sociedade. Atenção às áreas verdes.
+- **[certa]** O milharal
+- **[certa]** A igreja
+- **[certa]** A estrada
+- [errada] A mata<br>Tela: A mata nativa se formou sem plantio.
+- **[certa]** O pinheiral<br>Tela: se faltar marcar: O pinheiral é silvicultura: pinus plantado em fileiras.
+- Quando acerta: Elementos naturais e culturais aparecem juntos na mesma paisagem.
+- Ordem fixa na tela.
+
+Só EM · **Em que plano está cada elemento?**
+
+- Pergunta `planos`; uma escolha por linha, entre Primeiro plano, Plano intermediário, Fundo.
+- Recado na tela: Toque no elemento da linha para vê-lo na paisagem.
+- **[certa]** A cerca do mirante: Primeiro plano
+- **[certa]** As casas: Plano intermediário
+- **[certa]** A serra: Fundo
+- Quando acerta: Primeiro plano, plano intermediário e fundo organizam o que se vê do ponto de observação.
+- Ordem fixa na tela.
+
+Só EM · **O que está em movimento nesta paisagem?**
+
+- Pergunta `movimento`; marcar todas as certas.
+- Recado na tela: Observe por alguns segundos antes de marcar.
+- **[certa]** A água do rio
+- **[certa]** Os carros na estrada
+- **[certa]** As nuvens e as sombras delas
+- **[certa]** Os urubus no céu
+- [errada] A serra<br>Tela: O relevo também muda, mas em milhões de anos (erosão).
+- Se faltar uma certa: Algo mais está em movimento. Observe o céu e a estrada.
+- Quando acerta: A paisagem muda ao longo do dia e do ano: ela é dinâmica.
+- Ordem fixa na tela.
+
+#### Etapa 2 · Da ponte
+
+Abertura: não tem
+
+Só 6º ano · **Daqui aparece algo que não aparecia no mirante. O quê?**
+
+- Pergunta `cachoeira`; uma opção certa.
+- Recado na tela: Você desceu até a ponte. Gire a vista se precisar.
+- **[certa]** A cachoeira
+- [errada] A igreja<br>Tela: A igreja também aparecia do mirante.
+- [errada] A serra<br>Tela: A serra também aparecia do mirante.
+- Quando acerta: Do mirante, a cachoeira ficava escondida atrás do morro.
+- Ordem fixa na tela.
+
+Só 6º ano · **Daqui, a cachoeira está perto, no meio ou longe?**
+
+- Pergunta `cachoeira-plano`; uma escolha por linha, entre Perto, Meio, Longe.
+- **[certa]** A cachoeira: Meio
+- Quando acerta: Da ponte, a cachoeira fica no meio.
+- Ordem fixa na tela.
+
+Só 6º ano · **No mirante, a ponte ficava no meio. E daqui?**
+
+- Pergunta `ponte`; uma escolha por linha, entre Perto, Meio, Longe.
+- Recado na tela: A janela mostra como era no mirante. Toque nela para ampliar.
+- **[certa]** A ponte, daqui: Perto
+- Quando acerta: Do mirante, a ponte ficava no meio. Em cima dela, fica perto. O lugar de onde você olha muda o que fica perto ou longe.
+- Ordem fixa na tela.
+
+Só 6º ano · **Por que a paisagem mudou, se o vale é o mesmo?**
+
+- Pergunta `conceito`; uma opção certa.
+- **[certa]** Mudou o lugar de onde eu olho.
+- [errada] O vale mudou de um dia para o outro.<br>Tela: Você mudou de lugar em segundos. O vale é o mesmo.
+- [errada] A ponte foi construída depois.<br>Tela: A ponte já estava lá quando você olhou do mirante.
+- Quando acerta: A paisagem é o que você percebe de um lugar. Mudou o lugar, mudou a paisagem.
+- Ordem fixa na tela.
+
+Só EM · **Deste ponto aparece algo que não aparecia do mirante. O quê?**
+
+- Pergunta `cachoeira`; uma opção certa.
+- Recado na tela: Você desceu até a ponte. Gire a vista se precisar.
+- **[certa]** A cachoeira
+- [errada] A igreja<br>Tela: A igreja também era visível do mirante.
+- [errada] A serra<br>Tela: A serra também era visível do mirante.
+- Quando acerta: Do mirante, a borda da ravina escondia a cachoeira.
+- Ordem fixa na tela.
+
+Só EM · **Em que plano a cachoeira aparece daqui?**
+
+- Pergunta `cachoeira-plano`; uma escolha por linha, entre Primeiro plano, Plano intermediário, Fundo.
+- **[certa]** A cachoeira: Plano intermediário
+- Quando acerta: Da ponte, a cachoeira aparece no plano intermediário.
+- Ordem fixa na tela.
+
+Só EM · **Do mirante, a ponte aparecia no plano intermediário. Em que plano ela aparece agora?**
+
+- Pergunta `ponte`; uma escolha por linha, entre Primeiro plano, Plano intermediário, Fundo.
+- Recado na tela: A janela mostra a vista do mirante. Toque nela para ampliar.
+- **[certa]** A ponte, vista daqui: Primeiro plano
+- Quando acerta: Do mirante, a ponte aparece no plano intermediário; da ponte, no primeiro plano. O plano depende do ponto de observação.
+- Ordem fixa na tela.
+
+Só EM · **Qual frase define paisagem?**
+
+- Pergunta `conceito`; uma opção certa.
+- **[certa]** A porção do espaço percebida a partir de um ponto de observação.
+- [errada] O conjunto das relações entre a sociedade e a natureza, como a estrada e a ponte que ligam o campo à vila.<br>Tela: Essa é a definição de espaço geográfico, que inclui relações que não cabem numa só vista.
+- [errada] O espaço com que uma pessoa tem vínculo, como quem mora na vila e frequenta a igreja.<br>Tela: Essa é a definição de lugar.
+- Quando acerta: Mudou o ponto de observação, mudou a paisagem; o espaço geográfico continua o mesmo.
+- Ordem fixa na tela.
+<!-- /paisagem:perguntas -->
+
+Quando o plano marcado está errado, a tela diz, por exemplo, "A serra está mais longe do que você marcou." No EM: "A serra está mais
+distante do que você indicou."
+
+### Frase final
+<!-- paisagem:frase -->
+6º ano: "A paisagem é o que você percebe de um lugar. Mudou o lugar, mudou a paisagem."
+
+EM: "Paisagem é a porção do espaço percebida a partir de um ponto de observação."
+<!-- /paisagem:frase -->
+
+A tela completa com o placar: "Você acertou 6 de 9 perguntas na primeira tentativa."
+
+### Dados usados
+
+| Dado | Valor na atividade | Fonte |
+|---|---|---|
+| Vale | inventado, com plantas e construções de um vale do sul do Brasil | ilustrativo |
+| Plantas, pedras e texturas | modelos escaneados | Poly Haven (CC0) |
+| Sons | rio, mata, vento, sino, motor | BigSoundBank (CC0), Joseph Sardin |
+| Plano de cada elemento | perto, meio ou longe | calculado pela distância no modelo |
+
+### Diferenças entre 6º ano e EM
+
+- **Etapas:** as mesmas.
+- **Perguntas:** 9 nas duas séries. A última muda: o 6º ano explica por que a paisagem mudou; o EM separa paisagem, espaço geográfico e
+  lugar.
+- **Termos:** o 6º ano lê "o que a natureza fez" e "perto, meio, longe"; o EM lê "elementos naturais" e "primeiro plano, plano
+  intermediário, fundo".
+- **Dados:** os mesmos.
+- **Frase final:** uma por série.
+
+### Mensagens para o caderno
+
+Esta atividade ainda não envia códigos de erro. O `acerto` sai em toda pergunta resolvida, com `id` da pergunta e `primeira`, que é
+`true` quando o aluno acertou sem errar antes. No `fim`, `certas` conta as resolvidas de primeira.
+
+Exemplos reais, de um teste automático no EM que errou três perguntas de propósito:
+
+```json
+{"lab":"paisagem","evento":"acerto","id":"sons","primeira":true}
+```
+
+```json
+{"lab":"paisagem","evento":"fim","certas":6,"total":9}
+```
+
+### Capturas
+
+| Arquivo | O que mostra | Uso |
+|---|---|---|
+| `notas/ponte/paisagem/capa.webp` | o vale visto do mirante | capa do cartão |
+| `notas/ponte/paisagem/ponte.webp` | a vista da ponte, com a cachoeira | só depois da pergunta 6 |
+
+Crédito: "Cena 3D do Lab de Humanas. Árvores, pedras, texturas e céu: Poly Haven (CC0)."
+
+### Dúvidas para o caderno
+
+1. No EM, esta atividade fica mesmo em A ciência geográfica?
+2. A tela do 6º ano diz "o que a natureza fez" e "o que as pessoas fizeram", e nunca "elemento natural" ou "elemento cultural". O texto
+   usa os termos?
+3. O caderno precisa de códigos de erro aqui, como nas outras?
+
+## As atividades do vale (Luanti)
+
+Valem para as nove fichas abaixo:
+
+- **Ferramenta:** Luanti, no mundo "Vale da aula de paisagens".
+- **Onde roda:** no computador do professor. O servidor para os alunos entrarem de casa ainda não existe.
+- **Série:** `/serie 6` ou `/serie em`, antes de começar. O menu `/aula` tem os mesmos comandos em botões.
+- **Duração:** estimada, ainda sem medir com um aluno.
+- **Etapa:** aqui, cada etapa é uma parada que o professor abre com um comando.
+- **Código de erro:** não tem. O Luanti não envia mensagens ao caderno.
+- **Capturas:** a definir. Os pedidos de imagem do caderno ainda não foram feitos.
+- **Textos:** copiados de `luanti/mods/vale_paisagem/` por `node luanti/ferramentas/ficha.mjs`. "[nome]" e "[número]" são preenchidos
+  na hora. Quando só há um texto, ele vale para as duas séries.
+
+## Natural ou cultural
+
+- **Chave e lab:** 6.1 · etapa 1; lab: não tem
+- **Série e matéria do caderno:** 6º ano, Paisagem: elementos naturais e culturais; EM, A ciência geográfica
+- **Ferramenta:** Luanti
+- **Situação:** aprovada pelo professor em 19/12/2026. Não publicada: depende do servidor dos alunos.
+- **Versão e última mudança:** 19/12/2026. Oito marcos com bases de pedra baixas.
+- **Duração (estimada, ainda sem medir com um aluno):** 10 a 14 minutos
+- **Comandos do professor, na ordem:** `/etapa 1` → `/perguntar`, no mirante → `/ir vila` → `/perguntar`, na rua da vila
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela: natureza, pessoas, marco, bandeira, paisagem. No 6º ano, "elementos naturais" e "elementos culturais" só aparecem
+nas perguntas finais. No EM, elemento natural, elemento cultural (humanizado) e silvicultura.
+
+Pode vir depois de Elementos da paisagem, que é o espaço de integração. A aula não deve contar antes: que a lavoura, a clareira e o pinheiral são obra das pessoas, embora
+sejam verdes ou fiquem na mata; o que predomina em cada lugar.
+
+### Etapas: o que o aluno observa em cada parada
+
+1. **Os marcos.** O aluno anda ou voa até os 8 marcos e finca a bandeira verde ou a laranja. A tela explica cada escolha e mostra os
+   marcos que faltam. Ele descobre que nem tudo o que é verde é natural.
+2. **Do mirante.** Ele responde o que predomina na vista. A tela explica a resposta. Ele descobre que natureza e trabalho humano
+   se misturam.
+3. **Na rua da vila.** Ele responde à mesma pergunta em outro lugar. Ele descobre que ali predomina o que as pessoas fizeram, porque
+   mudou o lugar de onde olha.
+
+### Perguntas e frases da tela
+
+<!-- vale-natural:falas -->
+**Frase na tela em cada momento**
+
+- `/etapa 1`: Ande até cada marco do vale e finque uma bandeira. Verde: a natureza fez. Laranja: as pessoas fizeram.<br>EM: Percorra os marcos do vale e classifique cada elemento. Verde: natural. Laranja: cultural (humanizado).
+- ao chegar num marco: Marco [nome]. Olhe em volta: a natureza fez ou as pessoas fizeram? Escolha a cor (tecla 1 ou 2) e clique.<br>EM: Marco [nome]. O elemento é natural ou cultural? Escolha a cor (tecla 1 ou 2) e clique.
+- com os 8 marcos feitos: Você passou por todos os marcos!<br>EM: Você classificou todos os marcos.
+
+**Os 8 marcos**
+
+- RIO **[verde, natural]**: Rio: a água corre sozinha pelo fundo do vale.<br>EM: Rio: elemento natural.
+- LAVOURA **[laranja, cultural]**: Lavoura: as pessoas plantaram até a beira do rio, onde antes havia mata.<br>EM: Lavoura sobre a faixa de mata ciliar: elemento cultural.
+- MATA CILIAR **[verde, natural]**: Mata ciliar: mata nativa na beira do rio.<br>EM: Mata ciliar: vegetação nativa, elemento natural.
+- MATA **[verde, natural]**: Mata nativa: nasceu sozinha na encosta.<br>EM: Vegetação nativa: elemento natural.
+- ENCOSTA **[verde, natural]**: Encosta: é o relevo do vale. A natureza fez.<br>EM: Relevo (encosta): elemento natural.
+- PONTE **[laranja, cultural]**: Ponte: as pessoas construíram para atravessar o rio.<br>EM: Ponte: elemento cultural.
+- CLAREIRA **[laranja, cultural]**: Clareira: as pessoas cortaram a mata. Veja os tocos.<br>EM: Clareira: desmatamento, modificação feita pela sociedade.
+- PINHEIRAL **[laranja, cultural]**: Pinheiral: parece mata, mas foi plantado em fileiras.<br>EM: Silvicultura: árvores plantadas em fileiras. É elemento cultural.
+
+**Daqui, o que predomina na paisagem?** · EM: **Deste ponto de observação, que elementos predominam?** (`/perguntar`, no mirante)
+
+- [errada] Predominam elementos naturais<br>Tela: Olhe de novo: a lavoura, o pinheiral, a estrada e a vila foram feitos pelas pessoas. Natureza e trabalho humano se misturam.<br>EM: Lavoura, silvicultura, estrada e vila também ocupam a vista. Natural e cultural aparecem misturados.
+- [errada] Predominam elementos culturais (humanos)<br>EM: Predominam elementos culturais (humanizados)<br>Tela: Olhe de novo: a mata, o rio e as encostas ocupam muito da vista. Natureza e trabalho humano se misturam.<br>EM: Relevo, rio e mata nativa ocupam boa parte da vista. Natural e cultural aparecem misturados.
+- **[certa]** Natureza e trabalho humano misturados quase por igual<br>EM: Naturais e culturais em proporção parecida<br>Tela: Certo. Daqui se vê mata, rio e encosta, mas também lavoura, pinheiral, estrada e vila. Natureza e trabalho humano se misturam.<br>EM: Certo. Relevo, rio e mata nativa dividem a vista com lavoura, silvicultura, estrada e vila: natural e cultural se misturam.
+
+**Daqui, o que predomina na paisagem?** · EM: **Deste ponto de observação, que elementos predominam?** (`/ir vila` e `/perguntar`)
+
+- [errada] Predominam elementos naturais<br>Tela: Olhe em volta: casas, rua, cercas e horta foram feitas pelas pessoas. Predominam elementos culturais.<br>EM: Casas, rua, cercas e horta são elementos culturais. Aqui a paisagem é cultural ou humanizada.
+- **[certa]** Predominam elementos culturais (humanos)<br>EM: Predominam elementos culturais (humanizados)<br>Tela: Certo. Aqui predominam casas, rua, cercas e horta: paisagem cultural ou humanizada.<br>EM: Certo. Predominam elementos culturais: paisagem cultural ou humanizada.
+- [errada] Natureza e trabalho humano misturados quase por igual<br>EM: Naturais e culturais em proporção parecida<br>Tela: Daqui quase não se vê a mata nem o rio. Quase tudo em volta foi feito pelas pessoas: predominam elementos culturais.<br>EM: Os elementos naturais quase não aparecem deste ponto. Predominam os culturais: paisagem cultural ou humanizada.
+<!-- /vale-natural:falas -->
+
+Perguntas que o professor faz de viva voz, além das da tela: a definir.
+
+### Frase final
+<!-- vale-natural:frase -->
+6º ano: "As duas são paisagens. Mudou o que predomina, porque mudou o lugar de onde você olha."
+
+EM: "A paisagem é o que se percebe a partir de um ponto de observação: mudou o ponto, mudou o que predomina."
+<!-- /vale-natural:frase -->
+
+### Dados usados
+
+O vale é inventado. A faixa de mata ciliar tem 30 m, a largura que o Código Florestal (Lei 12.651/2012, art. 4º) pede para rios com menos de 10 m.
+
+### Diferenças entre 6º ano e EM
+
+As mesmas etapas e perguntas. O 6º ano lê "a natureza fez" e "as pessoas fizeram"; o EM lê "natural" e "cultural (humanizado)".
+
+### Dúvidas para o caderno
+
+1. A tela do 6º ano fala em "elementos culturais (humanos)" e o EM em "elementos culturais (humanizados)". O caderno usa qual?
+
+## Os planos da paisagem
+
+- **Chave e lab:** P-6.1-L1; lab: não tem
+- **Série e matéria do caderno:** 6º ano, Paisagem: elementos naturais e culturais; EM, A ciência geográfica
+- **Ferramenta:** Luanti
+- **Situação:** aprovada pelo professor em 19/12/2026. Não publicada: depende do servidor dos alunos.
+- **Versão e última mudança:** 19/12/2026. Segunda parada na clareira, do outro lado do vale.
+- **Duração (estimada, ainda sem medir com um aluno):** 6 a 8 minutos
+- **Comandos do professor, na ordem:** `/parada 1` (mirante) → `/parada 2` (clareira) → `/parada fim`
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela: perto, no meio, longe, primeiro plano, segundo plano, plano de fundo, luneta. No EM, ponto de observação e
+distância relativa.
+
+A aula não deve contar antes: que o mirante vira plano de fundo quando o aluno olha da clareira.
+
+### Etapas: o que o aluno observa em cada parada
+
+1. **Do mirante.** O aluno clica com a luneta em algo perto, algo no meio e algo longe. A tela mostra a distância de cada coisa em
+   metros. Ele descobre que o plano depende da distância.
+2. **Da clareira.** Ele repete do outro lado do vale. A tela compara as distâncias com as do mirante. Ele descobre que o plano muda com o
+   lugar de onde se olha.
+
+### Perguntas e frases da tela
+
+<!-- vale-planos:falas -->
+**Frase na tela em cada momento**
+
+- `/parada 1`: Parada 1 de 2 · Do mirante. Com a luneta, clique em algo perto, depois no meio, depois longe.<br>EM: Parada 1 de 2 · Do mirante. Marque um elemento próximo, um intermediário e um distante.
+- `/parada 2`: Parada 2 de 2 · Do outro lado do vale. De novo: perto, no meio e longe. Onde ficou o mirante?<br>EM: Parada 2 de 2 · Do outro lado do vale. Outro ponto de observação: marque de novo os três planos.
+
+**O que a tela responde ao que ele faz**
+
+- [nome]: [número] m de você. Fica [nome]. [nome]<br>EM: [nome]: [número] m do ponto de observação. Fica [nome]. [nome]
+- [nome]: [número] m de você, quase tão perto quanto [nome] ([número] m). Os dois ficam no mesmo plano. Procure algo mais longe.<br>EM: [nome]: [número] m, distância próxima à de [nome] ([número] m): mesmo plano. Marque um elemento mais distante.
+- [nome]: [número] m de você, mais perto que [nome] ([número] m). Agora ele fica [nome]. Procure algo mais longe.<br>EM: [nome]: [número] m, mais próximo que [nome] ([número] m). Passa a ser o elemento [nome]. Marque um mais distante.
+- Quanto mais longe de você, mais ao fundo: [nome] perto, [nome] no meio, [nome] longe.<br>EM: Planos pela distância relativa: [nome] (primeiro), [nome] (segundo), [nome] (fundo).
+- [nome]: do mirante, estava a [número] m de você; daqui, está a [número] m. E o mirante, de onde você olhou antes, agora está a [número] m. O que está no fundo para uma pessoa pode estar no primeiro plano para outra.<br>EM: [nome]: a [número] m do mirante; a [número] m daqui. O próprio mirante agora está a [número] m, no plano de fundo. O plano depende do ponto de vista.
+<!-- /vale-planos:falas -->
+
+Perguntas que o professor faz de viva voz, além das da tela: a definir.
+
+### Frase final
+<!-- vale-planos:frase -->
+6º ano e EM: "Do mirante, a paisagem se divide em primeiro plano, segundo plano e plano de fundo; de perto, descubro que quase tudo nela mistura natureza e trabalho humano."
+<!-- /vale-planos:frase -->
+
+### Dados usados
+
+Distâncias medidas no próprio vale, em metros. O vale é inventado.
+
+### Diferenças entre 6º ano e EM
+
+As mesmas paradas. O EM lê "ponto de observação" e "elemento próximo, intermediário e distante".
+
+### Dúvidas para o caderno
+
+1. Elementos da paisagem diz "plano intermediário" no EM; aqui a tela diz "segundo plano". O caderno prefere qual dos dois?
+
+## Linha do tempo do vale
+
+- **Chave e lab:** P-6.2-L2 / E4b; lab: não tem
+- **Série e matéria do caderno:** 6º ano, Transformações da paisagem; EM, Transformações da paisagem e impactos ambientais
+- **Ferramenta:** Luanti
+- **Situação:** aprovada pelo professor em 19/12/2026. Não publicada: depende do servidor dos alunos.
+- **Versão e última mudança:** 19/12/2026. Grupos por época e "O que não muda".
+- **Duração (estimada, ainda sem medir com um aluno):** 10 a 15 minutos
+- **Comandos do professor, na ordem:** `/epoca 1` (1890) → `/epoca 2` (1925) → `/epoca 3` (1975) → `/epoca 4` (hoje) → `/epoca fim`
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela: época, trilha, lavoura, pinheiral, deslizamento, encosta. No EM, período técnico, forma, rugosidade, silvicultura,
+tempo geológico e tempo histórico.
+
+A aula não deve contar antes: o que apareceu em cada época; que a estrada de hoje segue a trilha de 1890; quanto tempo levou o vale.
+
+### Etapas: o que o aluno observa em cada parada
+
+1. **1890.** O aluno acha a trilha e algo que não muda. A tela mostra mata fechada.
+2. **1925.** Ele acha as casas e a capela, a estrada e a ponte, a roça e o pasto. Ele descobre as primeiras mudanças feitas pelas pessoas.
+3. **1975.** Ele acha as casas novas, a estrada asfaltada, as plantações e o deslizamento. Ele descobre que a mudança acelerou.
+4. **Hoje.** Ele procura, na cidade, duas coisas de 1925 que continuam lá. Ele descobre que a paisagem guarda marcas de outras épocas.
+5. **Pergunta final.** Ele compara o tempo do vale com o da cidade.
+
+Em todas, a lista na tela mostra o que falta, e o livro de dicas ajuda a achar.
+
+### Perguntas e frases da tela
+
+<!-- vale-tempo:falas -->
+**Frase na tela em cada momento**
+
+- `/epoca 1`: Vale em 1890. Ache o que as pessoas já tinham feito e o que não muda com o tempo.<br>EM: 1890. Identifique a forma produzida pela sociedade e uma forma natural.
+- `/epoca 2`: Vale em 1925. Ache o que apareceu nesta época e o que não mudou.<br>EM: 1925. Marque as formas deste período técnico e uma que permanece igual.
+- `/epoca 3`: Vale em 1975. Ache o que apareceu nesta época e o que não mudou.<br>EM: 1975. Marque as formas deste período técnico e uma que permanece igual.
+- `/epoca 4`: Vale hoje. Ache duas coisas feitas pelas pessoas que já estavam aqui em 1925.<br>EM: Hoje. Marque duas rugosidades: formas de 1925 que permanecem na paisagem.
+
+**O que a tela responde ao que ele faz**
+
+- Certo: apareceu em [nome].<br>EM: Certo: forma de [nome].
+- Isso já estava aqui antes de [nome]. Procure uma coisa que apareceu em [nome].<br>EM: Forma anterior a [nome]. Marque uma forma produzida em [nome].
+- Isso já estava aqui muito antes da primeira casa. Procure uma coisa que apareceu em [nome].<br>EM: Elemento natural, anterior à ocupação. Marque uma forma produzida em [nome].
+- Isso a natureza fez. Procure o que as pessoas já tinham feito aqui.<br>EM: Elemento natural. Marque a forma produzida pela sociedade.
+- Isso não muda: a natureza fez, e está igual em todas as épocas.<br>EM: Forma natural: permanece igual em todos os períodos. O tempo da natureza é outro.
+- Certo: isso já estava aqui em 1925.<br>EM: Certo: rugosidade, forma de 1925 que permanece.
+- Isso é de [nome]. Procure uma coisa que já estava aqui em 1925.<br>EM: Forma de [nome]. Marque uma forma de 1925 que permanece.
+- Isso a natureza fez e não mudou desde 1890. Procure uma construção que já estava aqui em 1925.<br>EM: Elemento natural. Marque uma forma construída em 1925 que permanece.
+
+**O que levou mais tempo para ficar como está?** · EM: **Compare o tempo do entalhamento do vale com o da urbanização:** (`/epoca fim`)
+
+- **[certa]** O vale, cavado pelo rio<br>EM: O entalhamento do vale pelo rio foi muito mais longo (tempo geológico)<br>Tela: Certo. O rio levou centenas de milhares de anos para cavar o vale. A vila de 1925 virou cidade em menos de cem anos.<br>EM: Certo. O entalhamento do vale é tempo geológico: centenas de milhares de anos. A urbanização é tempo histórico, acelerado pela técnica: menos de cem anos.
+- [errada] A cidade, desde as primeiras casas<br>EM: A urbanização foi mais longa, porque exigiu técnicas acumuladas<br>Tela: A primeira casa é de 1925: a cidade levou menos de cem anos. O rio levou centenas de milhares de anos para cavar o vale.<br>EM: A urbanização levou menos de cem anos (1925 a hoje): tempo histórico. O entalhamento do vale é tempo geológico: centenas de milhares de anos.
+- [errada] Os dois levaram mais ou menos o mesmo tempo<br>EM: Os dois processos ocorreram em escalas de tempo parecidas<br>Tela: O rio levou centenas de milhares de anos para cavar o vale; a cidade, menos de cem. São tempos muito diferentes.<br>EM: As escalas são muito diferentes: tempo geológico (centenas de milhares de anos) e tempo histórico (menos de cem anos).
+<!-- /vale-tempo:falas -->
+
+Perguntas que o professor faz de viva voz, além das da tela: a definir.
+
+### Frase final
+<!-- vale-tempo:frase -->
+6º ano e EM: "O rio levou centenas de milhares de anos para cavar o vale; as pessoas mudaram tudo em menos de cem."
+<!-- /vale-tempo:frase -->
+
+### Dados usados
+
+As datas e o vale são inventados, para comparar quatro épocas. "Centenas de milhares de anos" para o rio cavar o vale é ordem de grandeza, sem fonte na tela.
+
+### Diferenças entre 6º ano e EM
+
+As mesmas épocas e a mesma pergunta. O EM usa "formas", "rugosidades", "tempo geológico" e "tempo histórico".
+
+### Dúvidas para o caderno
+
+1. O texto do EM apresenta "rugosidade" (Milton Santos) antes desta atividade?
+
+## Onde fundar a vila?
+
+- **Chave e lab:** P-6.3-L3 / E2; lab: não tem
+- **Série e matéria do caderno:** 6º ano, O espaço geográfico; EM, Conceitos fundamentais da Geografia
+- **Ferramenta:** Luanti
+- **Situação:** aprovada pelo professor em 19/12/2026. Não publicada: depende do servidor dos alunos.
+- **Versão e última mudança:** 19/12/2026. No 6º ano, só a casa; estrada e roça ficam no EM.
+- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, 8 minutos; EM, 15 minutos
+- **Comandos do professor, na ordem:** 6º ano: `/vila_nova` → `/chuva_forte` → `/parar` → `/vila_nova fim`. EM: `/vila_nova` → `/vila_nova estrada` → `/vila_nova roca` → `/chuva_forte` → `/parar` → `/vila_nova fim`
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela: várzea, encosta, terraço, cheia, terreno. No EM, leito maior, movimento de massa, erosão, sedimentos, objeto técnico,
+determinismo.
+
+A aula não deve contar antes: qual terreno alaga, qual desliza e por que a vila foi feita no terraço.
+
+### Etapas: o que o aluno observa em cada parada
+
+1. **Construir.** O aluno escolhe a várzea, a encosta ou o terraço e constrói a casa. No EM, abre também um trecho de estrada e planta uma
+   roça.
+2. **Chuva forte.** O rio sobe 3 m e a encosta desliza. A tela diz o que aconteceu com cada coisa que ele construiu. Ele descobre o custo
+   de cada escolha.
+3. **A água baixa.** O estrago continua no vale. Ele responde por que a vila foi feita no terraço.
+
+### Perguntas e frases da tela
+
+<!-- vale-vila:falas -->
+**Frase na tela em cada momento**
+
+- `/vila_nova`: Escolha um terreno e construa a sua casa. Ande até lá e clique no chão.<br>EM: Escolha o terreno da sua casa: várzea, encosta ou terraço. Vá até ele e clique no chão.
+- `/vila_nova estrada`, só EM: EM: Agora a via. Escolha um dos traçados (estacas amarelas) e clique junto a ele para abrir um trecho.
+- `/vila_nova roca`, só EM: EM: Agora a roça: no PLANO ou na ENCOSTA. Vá até o terreno e clique no chão.
+- `/chuva_forte`: Vai cair uma chuva muito forte. Fique onde está e olhe o vale.<br>EM: Chuva intensa a caminho. Permaneça onde está e observe o vale.
+- depois da chuva: Veja o que aconteceu com o que você construiu. A lista à direita mostra cada peça.<br>EM: Observe o que aconteceu com cada objeto que você construiu. A lista à direita resume.
+- `/parar`: A água baixou e clareou. O estrago da chuva continua no vale.<br>EM: A água baixou e clareou. Os danos da chuva permanecem no vale.
+
+**O que a tela responde ao que ele faz**
+
+- A água chegou à sua casa. A várzea é a parte do vale que o rio ocupa nas cheias.<br>EM: A cheia ocupou o leito maior. A ocupação da várzea expõe a população às cheias.
+- A terra da encosta desceu com a sua casa. Sem mata, a chuva forte solta a terra da encosta.<br>EM: Encosta desmatada e chuva intensa: movimento de massa. A casa foi atingida pelo deslizamento.
+- Sua casa ficou seca e firme. O terraço é plano e fica acima de onde as cheias chegam.<br>EM: Fora do leito maior e em terreno estável: a natureza condiciona, a sociedade escolhe.
+- EM: Roça no plano: sem erosão e fora da cheia.
+- EM: Solo exposto em declive: a enxurrada levou o solo (erosão) e o rio recebeu os sedimentos.
+- EM: Objeto técnico no leito maior: a via existe, mas a cheia interrompe a circulação.
+- EM: A via da meia encosta ficou fora da cheia, com custo: [número] m a mais de extensão e [número] m de subidas no traçado.
+
+**Por que a vila de verdade foi feita no terraço?** · EM: **Por que a vila real foi construída no terraço?** (`/vila_nova fim`)
+
+- **[certa]** Porque é plano e firme e fica acima de onde as cheias chegam<br>EM: Porque fica fora do leito maior e em terreno plano e estável<br>Tela: Certo. O terraço é plano e firme e fica acima das cheias. As pessoas escolheram bem o lugar.<br>EM: Certo. A natureza condiciona: o terraço fica fora do leito maior. A escolha do lugar foi da sociedade.
+- [errada] Porque o rio obrigou as pessoas a morar longe dele<br>EM: Porque o relevo determina onde cada sociedade vive<br>Tela: O rio não obriga ninguém: dá para morar na várzea, mas a cheia cobra caro. Foi uma escolha das pessoas.<br>EM: Determinismo: o relevo condiciona, mas não determina. A ocupação da várzea é possível; o risco é que muda.
+- [errada] Porque perto do rio a terra é ruim para construir<br>EM: Porque, com técnica, qualquer terreno serve, e o terraço era o mais barato<br>Tela: A terra da várzea é boa, tanto que dá vontade de construir ali. O problema é a água das cheias.<br>EM: A técnica não elimina a cheia: a ocupação do leito maior continua exposta a ela.
+- [errada] Porque no alto da encosta não havia espaço<br>Tela: Espaço havia. Mas a encosta sem mata desliza com a chuva forte.<br>EM: Havia espaço. O problema da encosta desmatada é a instabilidade com chuva intensa.
+<!-- /vale-vila:falas -->
+
+Perguntas que o professor faz de viva voz, além das da tela: a definir.
+
+### Frase final
+<!-- vale-vila:frase -->
+6º ano: "O relevo e o rio não mandam onde construir, mas cobram caro de quem ignora o que eles fazem."
+
+EM: "O relevo e o rio não mandam onde construir, mas cobram caro de quem ignora o que eles fazem. A natureza condiciona possibilidades, mas as respostas dependem da história."
+<!-- /vale-vila:frase -->
+
+### Dados usados
+
+A cheia de 3 m, o vale e as construções são inventados.
+
+### Diferenças entre 6º ano e EM
+
+O 6º ano constrói só a casa. O EM constrói casa, estrada e roça e discute determinismo.
+
+### Dúvidas para o caderno
+
+1. A pergunta final do EM trata de determinismo. O texto apresenta a palavra antes?
+
+## O terreno vira bairro
+
+- **Chave e lab:** P-6.5-L4 / E3; lab: não tem
+- **Série e matéria do caderno:** 6º ano, Trabalho, atividades econômicas e paisagens; EM, A produção do espaço geográfico
+- **Ferramenta:** Luanti
+- **Situação:** aprovada pelo professor. Não publicada: depende do servidor dos alunos.
+- **Versão e última mudança:** dezembro de 2026. Dez lotes, com os agentes chamados um de cada vez.
+- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, 10 a 12 minutos; EM, 15 minutos
+- **Comandos do professor, na ordem:** 6º ano: `/agente` → `/agente moradores` → `/agente estado` → `/agente empresa` → `/agente movimento` → `/agente fim`. EM: os mesmos, com `/agente promotor` e `/agente especulador` antes de `/agente fim`
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela: agente, lote, moradores, Estado (a prefeitura), empresa, movimento, posto de saúde, preço do m². No EM, movimento
+social, promotor imobiliário, proprietário fundiário, infraestrutura, valorização.
+
+A aula não deve contar antes: quem ganha e quem perde com cada mudança; que o lote cercado valoriza sem obra.
+
+### Etapas: o que o aluno observa em cada parada
+
+1. **O terreno vazio.** A tela mostra dez lotes ao lado da vila.
+2. **Moradores.** O aluno faz três casas e a praça, um lote por vez.
+3. **Estado.** Ele asfalta a rua e faz a escola. O preço do m² sobe. Ele descobre que um agente muda muito com poucos toques.
+4. **Empresa.** Ele abre o mercado e escolhe onde fica o estacionamento, na praça ou num lote livre. Ele vê quem ganha e quem perde.
+5. **Movimento.** Ele junta o apoio das três casas e leva a faixa à escola. O posto de saúde aparece.
+6. **Promotor e proprietário (só EM).** Ele troca duas casas por edifícios, e as famílias vão para a encosta. Depois cerca um lote, que
+   valoriza sem obra.
+
+### Perguntas e frases da tela
+
+<!-- vale-bairro:falas -->
+**Frase na tela em cada momento**
+
+- `/agente`: Um terreno vazio ao lado da vila. Ninguém mora aqui ainda. Espere o professor chamar o primeiro agente.<br>EM: Terra à espera: um lote vazio ao lado da vila. Aguarde o professor chamar o primeiro agente.
+- `/agente moradores`: Agora você faz o papel dos moradores. Construa 3 casas e uma praça: clique no chão de um lote livre.<br>EM: Agente: moradores. Construa 3 casas e uma praça nos lotes livres.
+- `/agente estado`: Agora você é o Estado (a prefeitura). Abra a rua (clique na trilha) e faça a escola num lote livre.<br>EM: Agente: Estado. Implante a infraestrutura: asfalte a rua (clique na trilha) e construa a escola num lote livre.
+- `/agente empresa`: Agora você é uma empresa. Abra o mercado num lote ao lado da praça. Depois, escolha onde fica o estacionamento.<br>EM: Agente: empresa. Instale o mercado num lote vizinho à praça e decida onde fica o estacionamento.
+- `/agente movimento`: Agora você é o movimento dos moradores. O bairro quer um posto de saúde: junte o apoio das 3 casas e leve a faixa à escola.<br>EM: Agente: movimento social. Reivindique um posto de saúde: reúna o apoio das 3 casas e leve a faixa à escola.
+- `/agente promotor`, só EM: EM: Agente: promotor imobiliário. Compre 2 casas (clique nelas) e erga edifícios no lugar.
+- `/agente especulador`, só EM: EM: Agente: proprietário fundiário. Cerque um lote livre, ponha à venda e não construa nada.
+
+**O que a tela responde ao que ele faz**
+
+- Casa pronta no lote [número] ([número] de 3). Cada casa muda um lote: os moradores constroem casas e organizam o bairro.<br>EM: Casa no lote [número] ([número] de 3): os moradores produzem o espaço no cotidiano, casa por casa.
+- Operários asfaltaram a rua inteira de uma vez: [número] m. O preço do m² subiu para R$ [número] (ilustrativo).<br>EM: Infraestrutura: [número] m de rua asfaltada de uma vez. O m² passou a R$ [número] (valores ilustrativos).
+- Pedreiros levantaram a escola no lote [número]. O Estado constrói estradas, escolas e hospitais.<br>EM: Escola no lote [número]: o Estado intervém com equipamentos públicos.
+- Quem estaciona ganha. Quem jogava bola e descansava ali perdeu um espaço público.<br>EM: O espaço público virou estacionamento: a empresa ganha, quem usava a praça perde.
+- A praça ficou. O estacionamento ficou mais longe, e o bairro manteve o espaço de todos.
+- Sozinho, ninguém ouve. Junte antes o apoio das 3 casas (clique na porta de cada uma).
+- O movimento não levantou nenhuma parede, mas o posto existe porque os moradores se juntaram e reivindicaram. O Estado atendeu: lote [número].<br>EM: Ação coletiva: o movimento disputou um equipamento público e o Estado atendeu. Posto no lote [número].
+- EM: Edifício de 4 andares no lote [número]. A infraestrutura valorizou a terra: quem pagava aluguel saiu. Famílias antigas que ficaram: [número] de 3.
+- EM: A família que saiu foi morar na encosta sem mata, onde a terra é mais barata e o risco de deslizamento é maior.
+- EM: O lote [número] valorizou sem nenhuma obra, com a rua, a escola e o mercado que os outros fizeram. Vale R$ [nome].
+
+**O que o bairro mostra?** · EM: **O que a produção deste bairro mostra?** (`/agente fim`)
+
+- **[certa]** Muita gente muda o lugar, mas cada um com um poder diferente<br>EM: Poderes desiguais: a valorização pode expulsar quem já morava ali<br>Tela: Certo. Todos mudaram o terreno, mas não do mesmo jeito: o Estado e a empresa mudaram muito com poucos toques.<br>EM: Certo. Os agentes têm recursos e capacidades de decisão desiguais, e a valorização expulsou famílias antigas.
+- [errada] O governo decide como cada rua e cada bairro vai ser<br>EM: Todos os agentes têm o mesmo poder, pois todos votam<br>Tela: O Estado abriu a rua, mas as casas são dos moradores, o mercado é da empresa e o posto veio da luta do movimento.<br>EM: O voto não iguala o poder: o promotor comprou casas e o especulador lucrou sem construir.
+- [errada] As mudanças são boas para todos que moram no bairro<br>EM: A valorização imobiliária beneficia todos os moradores<br>Tela: Nem todos ganharam: quem jogava bola e descansava na praça perdeu o espaço para o estacionamento.<br>EM: A valorização expulsou quem pagava aluguel, e a praça virou estacionamento: houve quem perdesse.<br>Ou, em outra escolha: Nem sempre. Se o estacionamento fosse na praça, quem usava a praça perderia o espaço.<br>EM: A valorização expulsou quem pagava aluguel: famílias antigas foram para a encosta.
+- [errada] Só quem constrói muda o espaço<br>EM: A técnica define sozinha a direção das mudanças<br>Tela: O movimento não construiu nada, e o posto existe porque ele reivindicou.<br>EM: A rua asfaltada é técnica, mas quem decidiu onde e para quem foram os agentes, com poderes diferentes.
+<!-- /vale-bairro:falas -->
+
+Perguntas que o professor faz de viva voz, além das da tela: a definir.
+
+### Frase final
+<!-- vale-bairro:frase -->
+6º ano: "Muita gente muda o lugar, mas cada um com um poder diferente."
+
+EM: "Muita gente muda o lugar, mas cada um com um poder diferente. A produção do espaço é também produção de desigualdades."
+<!-- /vale-bairro:frase -->
+
+### Dados usados
+
+O preço do m² é ilustrativo, e a tela avisa: começa em R$ 80; a rua soma 40, a escola 20, o mercado 15, o posto 10, cada edifício 25, cada casa e a praça 5.
+
+### Diferenças entre 6º ano e EM
+
+O EM tem dois agentes a mais, outra pergunta final e o vocabulário da valorização imobiliária.
+
+### Dúvidas para o caderno
+
+1. O comando do EM diz "especulador" e a tela diz "proprietário fundiário". O caderno usa qual nome?
+
+## Ache o norte no vale
+
+- **Chave e lab:** P-6.6-L6; lab: não tem
+- **Série e matéria do caderno:** 6º ano, Orientação no espaço geográfico; EM, Orientação e localização
+- **Ferramenta:** Luanti
+- **Situação:** aprovada pelo professor em 19/12/2026. Não publicada: depende do servidor dos alunos.
+- **Versão e última mudança:** 19/12/2026.
+- **Duração (estimada, ainda sem medir com um aluno):** 6 a 8 minutos
+- **Comandos do professor, na ordem:** `/norte 1` (manhã) → `/norte 2` (Nordeste e meia-volta) → `/norte 3` (tarde) → `/norte 4` (meio-dia) → `/norte fim`
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela: Norte, Sul, Leste, Oeste, nascente, poente, rosa dos ventos, Nordeste, Noroeste, Sudoeste, a pino. No EM, Norte
+geográfico, pontos cardeais e colaterais, zona tropical, 30° S.
+
+Combina com O Sol no céu, que usa os mesmos braços. A aula não deve contar antes: onde o Sol está ao meio-dia.
+
+### Etapas: o que o aluno observa em cada parada
+
+1. **Manhã.** Sem bússola nem mapa, o aluno abre o braço direito para o Sol e clica. A rosa dos ventos aparece no chão. Ele descobre o
+   Norte.
+2. **Nordeste.** Ele se vira para o Nordeste e dá meia-volta. Ele descobre que a rosa não gira: quem gira é ele.
+3. **Tarde.** Com o Sol se pondo à esquerda, ele acha o mesmo Norte.
+4. **Meio-dia.** Ele aposta onde vai estar o Sol, e o relógio avança. Ele descobre que o Sol fica do lado norte do céu.
+
+### Perguntas e frases da tela
+
+<!-- vale-norte:falas -->
+**Frase na tela em cada momento**
+
+- `/norte 1`: O Sol acabou de nascer. Abra o braço direito para ele, olhe para a frente e clique com a rosa dos ventos.
+- `/norte 2`: Use a rosa no chão. Vire-se para o Nordeste e clique.
+- depois de achar o Nordeste: Agora dê meia-volta e clique: para onde você olha?
+- `/norte 3`: Fim da tarde: o Sol está se pondo. Fique com ele à sua esquerda e clique.
+- `/norte 4`: Para onde vai estar o Sol ao meio-dia? Vire-se para esse lado do céu e clique.
+- quando o relógio chega ao meio-dia: Meio-dia. Olhe onde o Sol está.
+
+**O que a tela responde ao que ele faz**
+
+- Isso: você olha para o Norte. O Sol está à sua direita, no Leste. Atrás fica o Sul; à esquerda, o Oeste. A rosa no chão mostra os oito pontos.<br>EM: Isso: Norte geográfico à frente. O nascente, a Leste, está à sua direita; o Sul atrás; o Oeste, o poente, à esquerda. A rosa no chão mostra os pontos cardeais e colaterais.
+- Você está olhando para o Sol: ali é o Leste, o nascente. Abra o braço direito para ele e olhe para a frente.
+- O Sol ficou à sua esquerda: você abriu o braço esquerdo e está olhando para o Sul.
+- O Sol ficou às suas costas: você olha para o Oeste, o poente. Abra o braço direito para o Sol.
+- Isso: o Nordeste, entre o Norte e o Leste. A vila fica a nordeste de você.
+- Aí é o Noroeste, entre o Norte e o Oeste. O Nordeste fica entre o Norte e o Leste, o lado em que o Sol nasceu.
+- Você olha para o Sudoeste. A vila continua a nordeste: a rosa não girou, quem girou foi você. O que estava à frente agora está atrás.
+- Isso: o Sol se põe no Oeste, à sua esquerda, e você olha de novo para o Norte, para a mesma letra N.
+- Você está olhando para o Sol: ali é o Oeste, o poente. Deixe-o à sua esquerda e olhe para a frente.
+- O Sol está à sua direita: assim você olha para o Sul. De tarde o Sol está no Oeste, o poente: deixe-o à esquerda.
+- Você apostou no Norte, e o Sol está lá: alto, do lado norte do céu. No sul do Brasil, ao meio-dia, ele fica para o norte, e a sombra aponta para o sul.<br>EM: Você apostou no Norte, e o Sol está lá. A cerca de 30° S, ao meio-dia o Sol fica do lado norte do céu o ano inteiro, e a sombra aponta para o sul.
+- Você apostou que ele estaria a pino, bem em cima. Ele está alto, mas do lado norte do céu. No sul do Brasil, ao meio-dia, a sombra aponta para o sul.<br>EM: Você apostou no Sol a pino. A cerca de 30° S, fora da zona tropical, ele nunca chega a pino: ao meio-dia fica do lado norte, e a sombra aponta para o sul.
+- Você apostou no [nome]. O Sol está do lado norte do céu: no sul do Brasil, ao meio-dia, ele fica para o norte, e a sombra aponta para o sul.<br>EM: Você apostou no [nome]. A cerca de 30° S, ao meio-dia o Sol fica do lado norte do céu o ano inteiro, e a sombra aponta para o sul.
+
+**Uma pessoa vê o Sol nascer à sua esquerda. Para onde ela olha?** (`/norte fim`)
+
+- [errada] Para o Norte<br>Tela: O Norte fica à frente de quem abre o braço direito para o nascente. Com o Sol à esquerda, é o contrário: ela olha para o Sul.
+- **[certa]** Para o Sul<br>Tela: Certo. Com o nascente, o Leste, à esquerda, ela olha para o Sul.
+- [errada] Para o Leste<br>Tela: Ela olharia para o Leste se o Sol nascesse à frente dela. Com o Sol à esquerda, ela olha para o Sul.
+- [errada] Para o Oeste<br>Tela: O Oeste é o poente, o lado em que o Sol se põe. Com o nascente à esquerda, ela olha para o Sul.
+<!-- /vale-norte:falas -->
+
+Perguntas que o professor faz de viva voz, além das da tela: a definir.
+
+### Frase final
+<!-- vale-norte:frase -->
+6º ano e EM: "Quem abre o braço direito para onde o Sol nasce fica com o Norte à frente, o Sul atrás e o Oeste à esquerda."
+<!-- /vale-norte:frase -->
+
+### Dados usados
+
+O Sol do jogo está inclinado 30°, como na latitude de cerca de 30° sul. O tamanho do Sol e a passagem rápida das horas são do jogo.
+
+### Diferenças entre 6º ano e EM
+
+As mesmas paradas e a mesma pergunta. O EM lê "Norte geográfico", "pontos colaterais" e a latitude.
+
+### Dúvidas para o caderno
+
+1. A tela escreve Norte, Sul, Leste e Oeste com maiúscula, e O Sol no céu escreve com minúscula. Qual o caderno usa?
+
+## Subir sobre o vale
+
+- **Chave e lab:** P-6.8-L7; lab: não tem
+- **Série e matéria do caderno:** 6º ano, Representações do espaço geográfico; EM, Fundamentos da cartografia
+- **Ferramenta:** Luanti
+- **Situação:** aprovada pelo professor em 20/12/2026. Não publicada: depende do servidor dos alunos.
+- **Versão e última mudança:** 20/12/2026. As frases são provisórias até o texto da matéria chegar.
+- **Duração (estimada, ainda sem medir com um aluno):** 5 a 7 minutos
+- **Comandos do professor, na ordem:** `/subir 1` (rua) → `/subir 2` (30 m) → `/subir 3` (120 m) → `/subir 4` (mapa) → `/subir fim`. Antes, desligar o minimapa redondo no aparelho do aluno
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela: capela, vista oblíqua, planta, mapa, símbolos, legenda. No EM, vista vertical, projeção, generalização cartográfica.
+
+A aula não deve contar antes: que a fachada some na vista de cima e os telhados se parecem.
+
+### Etapas: o que o aluno observa em cada parada
+
+1. **Na rua.** O aluno acha a capela e clica nela com a luneta. A tela mostra a fachada inteira.
+2. **A 30 m.** Ele acha a mesma capela de cima e de lado. É a vista oblíqua.
+3. **A 120 m.** Ele olha reto para baixo e procura a capela entre os telhados. Ele descobre que a fachada some e cabe mais lugar.
+4. **O mapa.** Ele voa até a ponte guiado só pelo mapa no canto da tela. Ele descobre que o mapa escolhe o que mostrar.
+
+### Perguntas e frases da tela
+
+<!-- vale-subir:falas -->
+**Frase na tela em cada momento**
+
+- `/subir 1`: Você está na rua da vila. Mire a luneta na capela, no fim da rua, e clique.
+- `/subir 2`: Você subiu 30 m. Ache a capela de novo e clique.
+- `/subir 3`: 120 m acima da vila, olhando reto para baixo. Ache a capela e clique.
+- `/subir 4`: O mapa apareceu no canto da tela. Ache a ponte nele e voe até lá.
+
+**O que a tela responde ao que ele faz**
+
+- Daqui você vê a capela de frente: as colunas de pedra, o vitral colorido, o beiral do telhado. É assim que a gente vê a paisagem andando.
+- De cima e de lado: você vê o telhado da capela e ainda um pouco das colunas e do vitral. É a vista oblíqua.<br>EM: Vista oblíqua: de cima e de lado, aparecem o telhado e ainda parte das colunas e do vitral. A forma dos objetos já se mistura com a posição deles.
+- Olhando reto para baixo, você vê a vila como numa planta: só o telhado, o formato e o lugar de cada coisa. As colunas e o vitral sumiram.<br>EM: Vista vertical: olhando a 90° para baixo, você vê só a forma e a posição de cada objeto, como numa planta. É a projeção que o mapa usa; as colunas e o vitral sumiram.
+- Quanto mais alto, mais lugar cabe na tela e menos detalhe se vê.<br>EM: Quanto maior a altura, maior a área vista e menor o detalhe: a mesma relação da escala.
+- Esse é o telhado de uma casa. De cima, a fachada some e os telhados se parecem: procure pelo formato e pelo lugar, no fim da rua.
+- Essa é a biblioteca, do outro lado da rua. A capela fica no fim da rua, do lado do rio.
+- No mapa, o rio virou uma faixa azul, a mata uma mancha verde-escura e a estrada uma linha. O mapa não mostra tudo: mostra o que serve, com cores e símbolos.<br>EM: O minimapa é uma generalização cartográfica: simplifica e escolhe. O rio virou uma faixa azul, a mata uma mancha verde-escura e a estrada uma linha.
+
+**O que o mapa mostra que a vista do alto não mostra?** · EM: **O que diferencia um mapa de uma imagem vertical do mesmo lugar?** (`/subir fim`)
+
+- [errada] Tudo, como uma foto<br>EM: Nada: o mapa é uma imagem vertical reduzida, sem escolha<br>Tela: A vista do alto é que mostra tudo, como uma foto. O mapa escolhe só o que interessa e usa símbolos, explicados na legenda.<br>EM: A imagem vertical registra tudo o que aparece. O mapa é uma generalização: seleciona, simplifica e usa símbolos explicados na legenda.
+- [errada] A fachada das casas<br>EM: O mapa representa o terreno em vista oblíqua<br>Tela: A fachada só aparece da rua. De cima ela some, e no mapa também. O mapa usa símbolos, explicados na legenda.<br>EM: O mapa usa a projeção vertical, não a vista oblíqua. Ele seleciona, simplifica e usa símbolos explicados na legenda.
+- **[certa]** Símbolos e só o que interessa, explicados na legenda<br>EM: O mapa seleciona e simplifica, com símbolos explicados na legenda<br>Tela: Certo. O mapa escolhe o que mostrar e troca as coisas por símbolos; a legenda explica cada um.<br>EM: Certo. O mapa é uma generalização cartográfica: seleciona o que interessa, simplifica e usa símbolos explicados na legenda.
+- [errada] Mais detalhes que a vista da rua<br>EM: O mapa tem mais detalhe que a imagem, porque é feito de perto<br>Tela: Da rua você via mais detalhe: as colunas, o vitral. O mapa mostra menos detalhe e mais lugar, com símbolos explicados na legenda.<br>EM: O mapa tem menos detalhe que a imagem: ele generaliza. Seleciona, simplifica e usa símbolos explicados na legenda.
+<!-- /vale-subir:falas -->
+
+Perguntas que o professor faz de viva voz, além das da tela: a definir.
+
+### Frase final
+<!-- vale-subir:frase -->
+6º ano: "A vista vertical mostra o lugar como ele é visto de cima; o mapa escolhe o que mostrar e usa símbolos, explicados na legenda."
+
+EM: "A imagem vertical registra o lugar visto de cima; o mapa é uma generalização: seleciona, simplifica e usa símbolos explicados na legenda."
+<!-- /vale-subir:frase -->
+
+### Dados usados
+
+Alturas de 30 m e 120 m no vale inventado.
+
+### Diferenças entre 6º ano e EM
+
+As mesmas paradas. O EM tem outra redação da pergunta final e usa "generalização cartográfica".
+
+### Dúvidas para o caderno
+
+1. O mapa do jogo não tem legenda, mas a conclusão fala em legenda. O caderno mostra uma ao lado?
+
+## Cem metros a pé
+
+- **Chave e lab:** P-6.9-L8 / E10; lab: não tem
+- **Série e matéria do caderno:** Escala cartográfica, nas duas séries
+- **Ferramenta:** Luanti
+- **Situação:** aprovada pelo professor em 20/12/2026. Não publicada: depende do servidor dos alunos.
+- **Versão e última mudança:** 20/12/2026. As frases são provisórias até o texto da matéria chegar.
+- **Duração (estimada, ainda sem medir com um aluno):** 5 a 7 minutos
+- **Comandos do professor, na ordem:** `/cem 1` (palpite e caminhada) → `/cem 2`, quando todos chegarem (linha reta) → `/cem fim`
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela: metro, palpite, linha reta, régua, mapa, escala. No EM, escala numérica e 1:1.000.
+
+Vem antes de Zoom de escalas. A aula não deve contar antes: quantos metros há da ponte à capela, a pé ou em linha reta.
+
+### Etapas: o que o aluno observa em cada parada
+
+1. **Palpite e caminhada.** O aluno escolhe entre cerca de 30 m, 100 m, 300 m e 1 km. Depois anda da ponte à porta da capela, com um
+   contador de metros na tela. Ele compara o palpite com o que andou.
+2. **Linha reta.** Um fio listrado a cada 10 m liga os dois lugares. Ele descobre que a linha reta é mais curta que o caminho.
+3. **Pergunta final.** O 6º ano explica a diferença. O EM calcula a medida num mapa.
+
+### Perguntas e frases da tela
+
+<!-- vale-cem:falas -->
+**Frase na tela em cada momento**
+
+- `/cem 1`: Quantos metros você vai andar daqui até a porta da capela, pela estrada e pela rua?<br>EM: Estime: quantos metros você vai percorrer daqui até a porta da capela, pela estrada e pela rua?
+- depois do palpite: Ande até a porta da capela, pela estrada e pela rua.
+- ao chegar: Você andou [número] m. Seu palpite era [nome].
+- `/cem 2`: Em linha reta, da ponte à capela, são [número] m: [nome].<br>EM: Distância em linha reta, da ponte à capela: [número] m, [nome].
+
+**O que a tela responde ao que ele faz**
+
+- Você cortou caminho pelo mato, por isso andou menos que pela estrada e pela rua.
+- Você andou [número] m porque a estrada e a rua fazem curvas. A linha reta é o caminho mais curto.
+- Você andou [número] m, perto da linha reta, porque cortou caminho. Pela estrada e pela rua seriam uns 107 m.
+
+**No mapa do caderno, a régua mede [número] m da ponte à capela. Por que você andou mais?** · EM: **Num mapa na escala 1:1.000, quantos centímetros tem a reta da ponte à capela ([número] m)?** (`/cem fim`)
+
+- [errada] O mapa está errado<br>EM: 65 cm<br>Tela: O mapa está certo: a régua mede a linha reta, o fio que você viu. O caminho pela estrada e pela rua faz curvas e é mais longo.<br>EM: 65 cm seria a escala 1:100. Em 1:1.000, 1 cm no mapa vale 1.000 cm, que são 10 m: 65 m ÷ 10 m = 6,5 cm.
+- **[certa]** O mapa mede a linha reta; o caminho faz curvas<br>EM: 6,5 cm<br>Tela: Certo. A régua do mapa mede a linha reta; quem anda segue a estrada e a rua, que fazem curvas.<br>EM: Certo. Em 1:1.000, 1 cm vale 10 m: 65 m ÷ 10 m = 6,5 cm.
+- [errada] Eu andei devagar<br>EM: 0,65 cm<br>Tela: Andar devagar muda o tempo, não a distância. Você andou mais porque o caminho faz curvas; a régua mede a linha reta.<br>EM: 0,65 cm seria a escala 1:10.000. Em 1:1.000, 1 cm vale 10 m: 65 m ÷ 10 m = 6,5 cm.
+- [errada] A escala do mapa é pequena demais<br>EM: 10,7 cm<br>Tela: A escala muda o tamanho do desenho, não a distância medida. A régua mede a linha reta; o caminho faz curvas.<br>EM: 10,7 cm é o caminho a pé, 107 m. A escala mede a reta: 65 m ÷ 10 m = 6,5 cm.
+<!-- /vale-cem:falas -->
+
+Perguntas que o professor faz de viva voz, além das da tela: a definir.
+
+### Frase final
+<!-- vale-cem:frase -->
+6º ano: "A escala do mapa mede a distância em linha reta. O caminho que a gente anda faz curvas e quase sempre é mais longo."
+
+EM: "A escala numérica relaciona a distância no mapa à distância real em linha reta: em 1:1.000, 1 cm = 10 m. O percurso a pé é maior que a reta."
+<!-- /vale-cem:frase -->
+
+### Dados usados
+
+65 m em linha reta e cerca de 107 m a pé, medidos no vale. O vale é inventado.
+
+### Diferenças entre 6º ano e EM
+
+A pergunta final muda: o 6º ano explica por que andou mais; o EM calcula 65 m na escala 1:1.000.
+
+### Dúvidas para o caderno
+
+1. A pergunta do 6º ano cita "o mapa do caderno" com 65 m da ponte à capela. O caderno vai trazer esse mapa?
+
+## Investigue o alagamento
+
+- **Chave e lab:** P-E6-L5; lab: não tem
+- **Série e matéria do caderno:** 6º ano, não tem; EM, O raciocínio geográfico
+- **Ferramenta:** Luanti
+- **Situação:** aprovada pelo professor em 20/12/2026. Não publicada: depende do servidor dos alunos.
+- **Versão e última mudança:** 20/12/2026. Quatro paradas, uma por princípio.
+- **Duração (estimada, ainda sem medir com um aluno):** 10 a 12 minutos
+- **Comandos do professor, na ordem:** `/serie em` → `/alagamento` → `/alagamento 1` → `/alagamento 2` → `/alagamento 3` → `/alagamento 4` → `/alagamento fim` → `/parar`. Se faltar tempo, `/alagamento levar` leva todos à parada aberta
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela: localização, distribuição, extensão, conexão, ocupação humana, relevo, associação. A tela dá uma definição curta de
+cada princípio: a posição do fenômeno; como o fenômeno aparece no espaço; o alcance espacial do fenômeno; relações entre fenômenos
+e entre lugares.
+
+A aula não deve contar antes: que lugares alagam e que o asfalto e a encosta sem mata mandam a água para o rio.
+
+### Etapas: o que o aluno observa em cada parada
+
+1. **Localização.** O aluno entra num prédio com água e clica nele. A tela dá as coordenadas e os vizinhos.
+2. **Distribuição.** Ele voa sobre a cidade, olha as marcas azuis e responde. Ele descobre a faixa ao longo do rio.
+3. **Extensão.** Ele finca uma estaca na borda da água. A tela mede a distância até o rio.
+4. **Conexão.** Ele clica no que mandou tanta água para o rio. Precisa achar duas ligações: a cidade (asfalto ou telhado) e a encosta
+   sem mata.
+
+### Perguntas e frases da tela
+
+<!-- vale-alagamento:falas -->
+**Frase na tela em cada momento**
+
+- `/alagamento`: Chuva forte sobre a cidade. O rio está enchendo entre os muros.
+- `/alagamento 1`: Localização: onde? Ache um prédio com água dentro e clique nele.
+- `/alagamento 2`: Distribuição: como se espalha? Voe sobre a cidade, olhe as marcas azuis e responda.
+- `/alagamento 3`: Extensão: até onde chega? Ande até a borda da água e finque uma estaca.
+- `/alagamento 4`: Conexão: com o que se relaciona? Clique no que mandou tanta água para o rio.
+- `/parar`: A água baixou. As estacas ficam.
+
+**Distribuição: como os lugares alagados aparecem na cidade?** (`/alagamento 2`)
+
+- **[certa]** Juntos, numa faixa ao longo do rio<br>Tela: Certo. Essa é a distribuição: as marcas azuis formam uma faixa contínua dos dois lados do rio.
+- [errada] Espalhados pela cidade toda<br>Tela: Voe de novo e olhe as marcas azuis: não há nenhuma no centro antigo nem na encosta. Elas ficam juntas, perto do rio.
+- [errada] Numa área muito grande<br>Tela: Isso é a extensão: até onde a água chega. A distribuição pergunta outra coisa: como ela se espalha, juntos ou espalhados?
+
+**Na parada 4, conforme o lugar clicado**
+
+- Rio: O rio está aqui, mas estar perto do rio é só uma associação. Para explicar, ligue a enchente ao que mandou a água para ele: onde a chuva caiu e correu depressa?
+- Muro: O muro só guia a água entre as margens; na cheia ela passa por cima. Procure onde a chuva cai e corre direto para o rio.
+- Asfalto **[certa]**: Certo: conexão com a ocupação humana. No asfalto a chuva não entra no chão e escorre pelas ruas até o rio.
+- Telhado ou parede **[certa]**: Certo: conexão com a ocupação humana. Telhado e parede não deixam a chuva entrar no chão; ela escorre até o rio.
+- Encosta sem mata **[certa]**: Certo: conexão com o relevo. Na encosta sem mata a chuva desce depressa e chega ao rio mais cedo.
+- Mata: Na mata a chuva entra no chão devagar. Pouca água corre daqui direto para o rio.
+- Encosta com mata: Esta parte da encosta tem mata: a chuva entra no chão devagar. Procure a encosta sem árvores.
+<!-- /vale-alagamento:falas -->
+
+Perguntas que o professor faz de viva voz, além das da tela: a definir.
+
+### Frase final
+<!-- vale-alagamento:frase -->
+EM: "Assim, a Geografia nos ajuda a explicar os acontecimentos, e não apenas a descrevê-los."
+<!-- /vale-alagamento:frase -->
+
+### Dados usados
+
+A água sobe até 4 m acima do nível normal. A cidade é inventada.
+
+### Diferenças entre 6º ano e EM
+
+Só existe no EM.
+
+### Dúvidas para o caderno
+
+1. O caderno usa os mesmos quatro princípios, com as mesmas definições?

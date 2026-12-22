@@ -873,7 +873,7 @@ function terminar() {
   $('barra').style.width = '100%';
   $('frase').innerHTML = marcar(EM
     ? 'Sem vegetação e com o chão impermeável, a infiltração diminui, o escoamento superficial aumenta e o pico da cheia chega mais cedo.'
-    : 'Quando a mata sai, a chuva não entra no chão: a terra vai embora com a enxurrada, e a água desce de uma vez para a rua e para o rio.');
+    : 'Sem a mata, entra menos água no chão. O resto desce depressa, leva a terra para o rio e enche a rua lá embaixo.');
   avisar('fim', { certas, total, erros, aposta });
 }
 

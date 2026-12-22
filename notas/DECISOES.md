@@ -423,3 +423,7 @@ Formato: data · decisão · por quê.
   repositório público, nos arquivos e no histórico; a pasta existe só no computador dele e está no `.gitignore`.
 - 22/12/2026 · **Ficha de ponte.** `notas/PONTE-CADERNO.md` tem uma ficha por atividade e muda no mesmo commit em que mudar
   pergunta, termo, número ou endereço.
+- 22/12/2026 · **Fichas da ponte completas**: seis atividades 3D e nove do vale em `notas/PONTE-CADERNO.md`. As perguntas e frases são
+  copiadas do código por `node lab3d/ferramentas/ficha.mjs` e `node luanti/ferramentas/ficha.mjs`. Rodar os dois a cada mudança de texto
+  (com `--conferir`, só comparam). Durações estimadas até medir com um aluno.
+- 22/12/2026 · Faça chover: frase final do 6º ano trocada a pedido do caderno, já aprovada pelo professor.

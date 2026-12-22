@@ -524,6 +524,7 @@ function sombraPerto(sim) {
   const c = sol.shadow.camera, L = sim ? 45 : 260, A = sim ? 45 : 230;
   Object.assign(c, { left: -L, right: L, top: A, bottom: -A }); c.updateProjectionMatrix();
   sol.shadow.normalBias = sim ? 0.03 : 0.4;
+  sol.shadow.bias = sim ? -0.00003 : -0.0006;   // vale em 1.690 m de profundidade: 0,0006 dá 1 m e soltava a sombra dos pés
 }
 // a câmera gira em volta do Hu; começa atrás dele, olhando para o norte
 let giroHu = null;
