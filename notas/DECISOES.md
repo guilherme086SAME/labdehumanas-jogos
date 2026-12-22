@@ -446,3 +446,5 @@ Formato: data · decisão · por quê.
   fracos e prepara para provas, então cada erro parte de uma confusão real. Ele aprovou as 17 perguntas refeitas. Vale para as próximas atividades.
 - 22/12/2026 · **Um mapa para o Hu, corte do que era extra**, a pedido do professor. Saiu a pergunta dos carros, que a tela já explicava. No EM
   saíram também a do barco, que a etapa 5 repete, e a da vista de cima. O Hu sai sozinho quando a legenda fica pronta.
+- 22/12/2026 · **35 perguntas revistas em nove atividades** (sete em 3D e duas do Luanti), aprovadas pelo professor. Duas perguntas do Zoom
+  viraram uma, e duas da Anatomia também. O site não mudou.

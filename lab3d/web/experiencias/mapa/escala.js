@@ -551,9 +551,10 @@ function etapaMedir() {
         { t: '6 cm', certa: true, explica: 'Isso. No mapa, da ponte até a capela são 6 cm.' },
         { t: '7 cm', erro: 'leitura-regua', explica: 'Conte os blocos coloridos de novo, do 1 até o último.' },
         { t: '30 cm', erro: 'leitura-regua', explica: '30 cm é a régua inteira. Conte só os blocos entre os alfinetes.' }] },
-      { t: 'No lugar de verdade, a distância também é de 6 cm?', fixa: true, segue: 'Próxima etapa ›', opcoes: [
-        { t: 'Sim', erro: 'mapa-tamanho-real', explica: '6 cm é menos que um lápis. Uma ponte e uma capela não cabem aí.' },
-        { t: 'Não, é muito maior', certa: true, explica: 'Isso. O mapa é o lugar encolhido. A escala diz quanto ele encolheu.' }] },
+      { t: 'O que os 6 cm mostram?', segue: 'Próxima etapa ›', opcoes: [
+        { t: 'A distância no papel, que representa outra maior no terreno', certa: true, explica: 'Isso. O mapa é o lugar encolhido. A escala diz quanto ele encolheu.' },
+        { t: 'A distância no terreno, em linha reta', erro: 'mapa-tamanho-real', explica: 'No terreno são quilômetros. A escala faz essa passagem.' },
+        { t: 'O caminho a pé, com as curvas das ruas', erro: 'regua-caminho', explica: 'A régua mede em linha reta.' }] },
     ]);
     etapaGrafica();
   };
@@ -644,8 +645,8 @@ async function etapaNumerica() {
   await perguntar(EM ? [
     { t: '1:50 000 quer dizer:', opcoes: [
       { t: '1 cm no mapa vale 50 000 cm no terreno', certa: true, explica: 'Isso. Os dois números estão sempre na mesma unidade.' },
-      { t: '1 cm no mapa vale 50 000 km no terreno', erro: 'unidade-escala', explica: '50 000 km é mais que uma volta na Terra. A escala usa a mesma unidade dos dois lados: centímetro com centímetro.' },
-      { t: 'O mapa tem 50 000 cm', erro: 'denominador', explica: 'O mapa cabe na mesa. O 50 000 diz quantas vezes o terreno é maior que o mapa.' }] },
+      { t: '1 cm no mapa vale 50 000 m no terreno', erro: 'unidade-escala', explica: 'A unidade é a mesma dos dois lados: centímetro com centímetro.' },
+      { t: '50 000 cm no mapa valem 1 cm no terreno', erro: 'escala-invertida', explica: 'Está invertido: o terreno é o maior.' }] },
     { t: '50 000 cm são quantos metros?', nota: 'Lembrete: 1 m tem 100 cm. Para passar de cm para m, corte dois zeros.', opcoes: [
       { t: '500 m', certa: true, explica: 'Isso: 50 000 cm viram 500 m.' },
       { t: '5 000 m', erro: 'zero-a-mais', explica: 'Aqui saiu só um zero. São dois, porque 1 m tem 100 cm.' },
@@ -668,13 +669,13 @@ async function etapaNumerica() {
       { t: '50 m', erro: 'zero-a-menos', explica: 'Você cortou três zeros. Corte só dois.' }] },
     { t: 'Então cada 1 cm do mapa vale 500 m. Quanto valem os 6 cm?', nota: 'Olhe o mapa: são 6 blocos de 500 m.', aoEntrar: () => porBlocos(6, () => '500 m', 0.3), opcoes: [
       { t: '3 000 m', certa: true, explica: 'Isso. Cada dois blocos dão 1 000 m, e há três pares de blocos.' },
-      { t: '506 m', erro: 'somou', explica: 'Aí você somou 6 com 500. Some os 6 blocos: 500 + 500 + 500…' },
-      { t: '1 000 m', erro: 'so-dois', explica: '1 000 m são só 2 blocos. No mapa há 6.' }] },
+      { t: '300 m', erro: 'zero-a-menos', explica: 'Faltou um zero: 6 × 500 = 3 000.' },
+      { t: '2 500 m', erro: 'cinco-blocos', explica: 'Isso são 5 blocos. No mapa há 6.' }] },
     { t: 'Falta trocar metros por quilômetros.', nota: 'Um quilômetro tem 1 000 metros, umas 10 quadras. Para trocar m por km, corte três zeros. Veja um exemplo:', visual: corta('5', ' 000', 'm', '5', 'km'), segue: 'Agora eu ›' },
     { t: 'Corte três zeros: 3 000 m são quantos quilômetros?', segue: 'Próxima etapa ›', opcoes: [
       { t: '3 km', certa: true, explica: 'Isso! A barra do mapa tinha dado o mesmo: 3 km.', ao: chegou },
-      { t: '30 km', erro: 'zero-a-mais', explica: 'O círculo vermelho mostra 30 km: ele sai do mapa. Corte três zeros.', ao: verCirculo(30) },
-      { t: '300 km', erro: 'zero-a-mais', explica: 'Você cortou um zero só. 300 km é mais que a distância de Florianópolis a Curitiba em linha reta.' }] },
+      { t: '30 km', erro: 'zero-a-mais', explica: 'O círculo vermelho mostra 30 km: ele sai do mapa. Você cortou dois zeros. Corte três.', ao: verCirculo(30) },
+      { t: '0,3 km', erro: 'zero-a-menos', explica: 'Você cortou zeros demais: 0,3 km são 300 m.' }] },
   ]);
   $('conta').textContent = '';
   etapaAfastar();
@@ -705,7 +706,8 @@ async function etapaAfastar() {
   instrucao('Mapa 1:250 000. Os alfinetes continuam na ponte e na capela.');
   await perguntar([{ t: 'O que mudou no mapa?', segue: 'Mais um mapa ›', opcoes: [
     { t: 'Cabe mais lugar, com menos detalhe', certa: true, explica: 'Isso. Apareceram as cidades vizinhas, e as ruas sumiram.' },
-    { t: 'A ponte e a capela ficaram mais perto de verdade', erro: 'distancia-mudou', explica: 'Elas não saíram do lugar: ainda são 3 km. Só o desenho encolheu.' }] }]);
+    { t: 'Cabe mais lugar, com mais detalhe', erro: 'mais-detalhe', explica: 'Procure as ruas: elas sumiram.' },
+    { t: 'Cabe o mesmo lugar, desenhado menor', erro: 'mesmo-lugar', explica: 'Olhe as bordas: apareceram as cidades vizinhas.' }] }]);
   await trocarFolha(2);
   desenharLinha();
   instrucao('Mapa 1:1 000 000 (um milhão). Florianópolis virou uma mancha. O botão "Terreno" mostra o quanto coube.');
@@ -717,8 +719,8 @@ async function etapaAfastar() {
     { t: 'Pense numa pizza', nota: 'Dividida em 4, cada pedaço é grande. Dividida em 100, cada pedaço é um farelo. Com a escala é igual: quanto maior o número depois dos dois-pontos, menor o desenho.' },
     { t: 'Qual escala é maior, a que deixa o desenho maior?', fixa: true, segue: 'Próxima etapa ›', opcoes: [
       { t: '1:50 000', certa: true, explica: 'Isso. O lugar foi dividido por um número menor, e o desenho ficou maior.' + (EM ? ' Escala grande: área pequena, muito detalhe. Na escala pequena o desenho é simplificado: é a generalização cartográfica.' : '') },
-      { t: '1:1 000 000', erro: 'numero-maior', explica: 'O número é maior, mas ele divide. É a pizza cortada em um milhão de pedaços.' },
-      { t: 'São iguais', erro: 'escalas-iguais', explica: 'O papel é do mesmo tamanho, mas o desenho mudou muito.' }] },
+      { t: '1:250 000', erro: 'numero-maior', explica: 'O número maior divide mais, e o desenho fica menor.' },
+      { t: '1:1 000 000', erro: 'numero-maior', explica: 'O número é o maior, mas ele divide. É a pizza cortada em um milhão de pedaços.' }] },
   ]);
   await trocarFolha(0);
   etapaAmpliar();
@@ -745,27 +747,28 @@ async function etapaAmpliar() {
   const medir = () => { faixa.visible = false; encostarRegua(); return porBlocos(12, (k) => String(k + 1), 0.12); };
   const barra = () => { regua.visible = false; faixa.visible = true; return trechosKm(0.3); };
   await perguntar([
-    { t: 'A régua marca 12 cm agora. De verdade, a capela ficou mais longe da ponte?', aoEntrar: medir, fixa: true, opcoes: [
-      { t: 'Sim, dobrou', erro: 'distancia-mudou', explica: 'Só o papel aumentou. A ponte e a capela não saíram do lugar.' },
-      { t: 'Não, continua 3 km', certa: true, explica: 'Isso. Mudou o papel; o lugar, não.' }] },
-    { t: 'A barra cresceu junto com o mapa. Ela ainda mostra 3 km?', aoEntrar: barra, fixa: true, opcoes: [
-      { t: 'Sim, 3 km', certa: true, explica: 'Isso. A barra é parte do desenho, então cresce com ele.' },
-      { t: 'Não', erro: 'grafica-na-copia', explica: 'Conte os pedaços entre os alfinetes: 1, 2, 3 km.' }] },
+    { t: 'A régua marca 12 cm na cópia. O que isso quer dizer?', aoEntrar: medir, opcoes: [
+      { t: 'O desenho dobrou, e a distância real continua 3 km', certa: true, explica: 'Isso. Mudou o papel; o lugar, não.' },
+      { t: 'A distância real dobrou para 6 km', erro: 'distancia-mudou', explica: 'Só o papel aumentou. A ponte e a capela não saíram do lugar.' },
+      { t: 'A distância real caiu pela metade', erro: 'distancia-metade', explica: 'A ponte e a capela não saíram do lugar. Só o papel aumentou.' }] },
+    { t: 'A barra ainda dá a distância certa na cópia?', aoEntrar: barra, opcoes: [
+      { t: 'Sim, porque cresceu junto com o mapa', certa: true, explica: 'Isso. A barra é parte do desenho, então cresce com ele.' },
+      { t: 'Sim, porque a escala não muda numa cópia', erro: 'escala-fixa', explica: 'A escala mudou. A barra acompanhou o desenho.' },
+      { t: 'Não, porque cada pedaço agora vale 2 km', erro: 'grafica-na-copia', explica: 'Entre os alfinetes ainda há 3 pedaços, e a distância é 3 km.' }] },
     ...(EM ? [
-      { t: 'No papel ainda está escrito 1:50 000. Esse número serve para a cópia?', fixa: true, opcoes: [
-        { t: 'Sim, está impresso no mapa', erro: 'numerica-na-copia', explica: 'Faça a conta: 12 cm × 0,5 km = 6 km. A distância real é 3 km.' },
-        { t: 'Não, ele daria 6 km', certa: true, explica: 'Isso. 12 cm × 0,5 km = 6 km, o dobro da distância real.' }] },
+      { t: 'O número 1:50 000 serve para a cópia?', opcoes: [
+        { t: 'Não, porque daria 6 km, o dobro da distância real', certa: true, explica: 'Isso. 12 cm × 0,5 km = 6 km, e a distância real é 3 km.' },
+        { t: 'Não, porque daria 1,5 km, a metade da distância real', erro: 'conta-copia', explica: 'Faça a conta: 12 cm × 0,5 km.' },
+        { t: 'Sim, porque a escala de um mapa não muda', erro: 'numerica-na-copia', explica: 'Ela muda quando o desenho muda de tamanho.' }] },
       { t: 'Qual é a escala numérica da cópia?', nota: 'Agora 12 cm valem 3 km, que são 300 000 cm. Para saber quanto vale 1 cm, divida 300 000 por 12.', segue: 'Terminar ›', opcoes: [
         { t: '1:25 000', certa: true, explica: 'Isso: 300 000 ÷ 12 = 25 000. O desenho dobrou, e o denominador caiu pela metade.' },
         { t: '1:100 000', erro: 'denominador-dobrado', explica: 'O denominador vai no sentido contrário: quanto maior o desenho, menor ele é.' },
         { t: '1:50 000', erro: 'numerica-na-copia', explica: 'Essa era a escala antes de ampliar. O desenho agora é maior.' }] },
     ] : [
-      { t: 'No papel ainda está escrito 1:50 000. Com 1 cm valendo 500 m, 12 cm dariam 6 km. Está certo?', fixa: true, opcoes: [
-        { t: 'Sim, 6 km', erro: 'numerica-na-copia', explica: 'A distância de verdade é 3 km. Os números deram o dobro.' },
-        { t: 'Não, são 3 km', certa: true, explica: 'Isso. O 1:50 000 só vale no tamanho original do mapa.' }] },
-      { t: 'Num mapa ampliado, em qual escala dá para confiar?', fixa: true, segue: 'Terminar ›', opcoes: [
-        { t: 'Na barra', certa: true, explica: 'Isso. A barra cresce junto com o mapa.' },
-        { t: 'Nos números (1:50 000)', erro: 'numerica-na-copia', explica: 'Os números continuam iguais, mas o mapa mudou de tamanho.' }] },
+      { t: 'Pelo número 1:50 000, os 12 cm dariam 6 km. Por que não dá certo?', nota: 'A distância real é 3 km.', segue: 'Terminar ›', opcoes: [
+        { t: 'Porque esse número só vale no tamanho original', certa: true, explica: 'Isso. Num mapa ampliado, confie na barra: ela cresce junto.' },
+        { t: 'Porque a conta está errada: 12 × 500 m são 3 km', erro: 'conta-copia', explica: 'A conta dá 6 000 m. O número é que não serve mais.' },
+        { t: 'Porque a barra foi esticada e ficou errada', erro: 'grafica-na-copia', explica: 'A barra é a que continua certa.' }] },
     ]),
   ]);
   terminar();
@@ -804,7 +807,7 @@ async function simular(ate) {
       soltarEm(pinos[1], alvo(1)); await bt(); await cartao(); await esperar(0.5);
     }],
     ['grafica', async () => {
-      await marca('6 cm'); await segue(); await marca('Não, é muito maior'); await segue(); await quando(() => arrastaveis.length);
+      await marca('6 cm'); await segue(); await marca('A distância no papel, que representa outra maior no terreno'); await segue(); await quando(() => arrastaveis.length);
       const l = grupo.worldToLocal(pinos[1].position.clone()); faixa.position.set(l.x + 0.01, 0.0006, l.z + 0.008);
       arrastaveis[0].solto(); await cartao(); await esperar(0.5);
     }],
@@ -820,10 +823,10 @@ async function simular(ate) {
     ['afastar1', async () => { await segue(); await bt(); await cartao(); await esperar(0.5); }],
     ['afastar2', async () => { await marca('Cabe mais lugar, com menos detalhe'); await segue(); await marca('1:50 000'); await segue(); await segue(); await marca('1:50 000'); }],
     ['ampliar', async () => { await segue(); await bt(); await quando(() => blocos?.children.length === 12, 60); await esperar(0.5); }],
-    ['barra', async () => { await marca('Não, continua 3 km'); await segue(); await quando(() => blocos?.children.length === 3); await esperar(0.6); }],
+    ['barra', async () => { await marca('O desenho dobrou, e a distância real continua 3 km'); await segue(); await quando(() => blocos?.children.length === 3); await esperar(0.6); }],
     ['fim', async () => {
-      await marca('Sim, 3 km'); await segue(); await marca(EM ? 'Não, ele daria 6 km' : 'Não, são 3 km'); await segue();
-      await marca(EM ? '1:25 000' : 'Na barra'); await segue(); await esperar(0.4);
+      await marca('Sim, porque cresceu junto com o mapa'); await segue(); await marca(EM ? 'Não, porque daria 6 km, o dobro da distância real' : 'Porque esse número só vale no tamanho original'); await segue();
+      if (EM) { await marca('1:25 000'); await segue(); } await esperar(0.4);
     }],
   ];
   for (const [nome, f] of passos) { await f(); if (nome === ate) break; }

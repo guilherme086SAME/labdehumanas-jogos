@@ -68,17 +68,15 @@ local TX = {
 			.. "seriam uns 107 m.",
 		curvas_nao = "Pela estrada e pela rua são uns 107 m: a estrada e a rua fazem curvas.",
 		pergunta = "No mapa do caderno, a régua mede %d m da ponte à capela. Por que você andou mais?",
-		op_a = "O mapa está errado",
-		op_b = "O mapa mede a linha reta; o caminho faz curvas",
-		op_c = "Eu andei devagar",
-		op_d = "A escala do mapa é pequena demais",
-		r_a = "O mapa está certo: a régua mede a linha reta, o fio que você viu. O caminho pela estrada e pela rua "
-			.. "faz curvas e é mais longo.",
+		op_a = "O mapa é antigo, e as ruas mudaram",
+		op_b = "A régua mede a linha reta, e o caminho faz curvas",
+		op_c = "A régua mede em centímetros, e eu andei em metros",
+		op_d = "A escala diminuiu a distância",
+		r_a = "As ruas são as mesmas. A régua mede a linha reta, o fio que você viu, e não segue as curvas.",
 		r_b = "Certo. A régua do mapa mede a linha reta; quem anda segue a estrada e a rua, que fazem curvas.",
-		r_c = "Andar devagar muda o tempo, não a distância. Você andou mais porque o caminho faz curvas; a régua "
-			.. "mede a linha reta.",
-		r_d = "A escala muda o tamanho do desenho, não a distância medida. A régua mede a linha reta; o caminho faz "
-			.. "curvas.",
+		r_c = "Trocar a unidade não muda a distância. A régua mede a linha reta; o caminho faz curvas.",
+		r_d = "A escala diminui o desenho, e a conta devolve a distância real. A régua mede a linha reta; o caminho "
+			.. "faz curvas.",
 		conclusao = "A escala do mapa mede a distância em linha reta. O caminho que a gente anda faz curvas e quase "
 			.. "sempre é mais longo.",
 	},

@@ -765,9 +765,9 @@ async function etapaForte() {
       { t: 'O da terra nua', certa: true, explica: 'Isso. A enxurrada arrancou terra do morro. É a erosão.' },
       { t: 'O do asfalto', erro: 'barro-asfalto', explica: 'A água do asfalto desceu sem terra. Olhe o córrego do meio.' }] },
     { t: 'Onde essa terra vai parar?', opcoes: [
-      { t: 'No fundo do córrego', certa: true, explica: 'Isso. O córrego fica mais raso. É o assoreamento.' },
-      { t: 'Ela some na água', erro: 'terra-some', explica: 'A terra não some. Quando a água fica mais lenta, a terra desce e se junta em algum lugar.' },
-      { t: 'Ela fica no alto do morro', erro: 'terra-morro', explica: 'A enxurrada corre morro abaixo e leva a terra junto.' }] },
+      { t: 'No fundo do córrego, que fica mais raso', certa: true, explica: 'Isso. A terra se junta no fundo. É o assoreamento.' },
+      { t: 'No mar, porque a água leva toda a terra embora', erro: 'terra-mar', explica: 'Uma parte segue. Onde a água fica lenta, muita terra se junta no fundo.' },
+      { t: 'No lençol freático, com a água que infiltra', erro: 'terra-infiltra', explica: 'A terra foi com a água que correu por cima do chão.' }] },
     { t: 'Qual rua alagou?', fixa: true, opcoes: [
       { t: 'A da mata', erro: 'alaga-mata', explica: 'Essa rua não alagou. Procure a rua coberta de água.' },
       { t: 'A da terra nua', erro: 'alaga-terra', explica: 'Essa rua não alagou. Procure a rua coberta de água.' },
@@ -784,9 +784,9 @@ async function etapaForte() {
     await secar();
     await chover('muito', 'muito forte');
     await perguntar([{ t: 'O que aconteceu com a mata?', opcoes: [
-      { t: 'Escorreu mais água do que antes', certa: true, explica: 'Isso. O solo encharcou: a infiltração tem limite. Mesmo assim, desceu menos água da mata que dos outros dois.' },
-      { t: 'Ela absorveu toda a chuva', erro: 'mata-absorve-tudo', explica: 'Olhe a barra amarela da mata: ela cresceu.' },
-      { t: 'Escorreu mais água que no asfalto', erro: 'mata-escoa-mais', explica: 'Compare as barras amarelas. A do asfalto continua maior.' }] }]);
+      { t: 'Escorreu mais água do que antes, porque o solo encharcou', certa: true, explica: 'Isso. A infiltração tem limite. Mesmo assim, desceu menos água da mata que dos outros dois.' },
+      { t: 'Escorreu a mesma água, porque as raízes seguram qualquer chuva', erro: 'mata-absorve-tudo', explica: 'A barra amarela da mata cresceu. A infiltração tem limite.' },
+      { t: 'Escorreu tanta água quanto no asfalto', erro: 'mata-igual-asfalto', explica: 'Compare as barras amarelas. A do asfalto continua maior.' }] }]);
   }
   etapaConsertar();
 }
@@ -843,8 +843,6 @@ async function etapaConsertar() {
       explica: 'Funcionou. O chão do parque absorveu mais água, e a rua não alagou.' + (EM ? ' Obras assim são chamadas de soluções baseadas na natureza.' : '') },
     { t: 'Fazer um bueiro maior', erro: 'bueiro', espera, ao: alargarBueiro,
       explica: 'A rua secou, mas a água foi toda para o córrego, que transbordou. O problema só mudou de lugar.' },
-    { t: 'Asfaltar a terra nua', erro: 'asfaltou-terra', espera, ao: () => trocarCobertura(1, 'asfalto', 'asfalto na terra nua'),
-      explica: 'O barro sumiu, mas agora são duas ruas alagadas.' },
     { t: 'Plantar mata na terra nua', erro: 'terra-limpa', espera, ao: () => trocarCobertura(1, 'mata', 'mata na terra nua'),
       explica: 'O córrego do meio ficou limpo, o que é bom. Só que a rua do asfalto continua alagada: a água dela vem do asfalto.' },
   ] }]);
@@ -856,14 +854,14 @@ async function etapaPergunta() {
   passo(5, 'Na cidade', 'Agora pense numa cidade quase toda coberta de asfalto e concreto.');
   verVista(VISTA.tudo());
   await perguntar([
-    { t: 'Quando chove forte nessa cidade, a água…', opcoes: [
-      { t: 'corre toda junta para os rios', certa: true, explica: EM ? 'Isso. O chão impermeável aumenta o escoamento, e o pico da cheia chega mais cedo e mais alto.' : 'Isso. O rio recebe muita água de uma vez e transborda.' },
-      { t: 'fica parada até secar no sol', erro: 'empoca-evapora', explica: 'Você viu: a água não ficou parada no asfalto. Ela correu para a rua.' },
-      { t: 'sobe de debaixo da terra', erro: 'sobe-por-baixo', explica: 'Quase nenhuma água entrou embaixo do asfalto. Ela veio de cima.' }] },
+    { t: 'Numa cidade quase toda asfaltada, por que o rio sobe tão rápido?', opcoes: [
+      { t: 'Porque o chão quase não absorve, e a água chega junta ao rio', certa: true, explica: EM ? 'Isso. O chão impermeável aumenta o escoamento, e o pico da cheia chega mais cedo e mais alto.' : 'Isso. O rio recebe muita água de uma vez e transborda.' },
+      { t: 'Porque chove mais na cidade do que no campo', erro: 'chove-mais', explica: 'A chuva pode ser igual. O que mudou foi o chão.' },
+      { t: 'Porque o rio recebe mais água do subsolo', erro: 'sobe-por-baixo', explica: 'É o contrário: com asfalto, entra menos água no solo.' }] },
     { t: 'O que ajuda a diminuir as enchentes?', opcoes: [
-      { t: 'Parques e árvores no lugar de parte do asfalto', certa: true, explica: 'Isso. Assim uma parte da chuva entra no chão.', },
-      { t: 'Asfaltar os terrenos vazios', erro: 'asfaltar-vazios', explica: 'Com mais asfalto, desce ainda mais água para a rua.' },
-      { t: 'Tirar a mata dos morros', erro: 'tirar-mata', explica: 'Sem a mata, escorre mais água, e a terra desce junto.' }], segue: 'Terminar ›' },
+      { t: 'Parques e praças com chão que absorve', certa: true, explica: 'Isso. Assim uma parte da chuva entra no chão.' },
+      { t: 'Canalizar o rio, para a água correr mais depressa', erro: 'canalizar', explica: 'Alivia ali, mas a água chega junta aos bairros de baixo.' },
+      { t: 'Fazer bueiros maiores na cidade toda', erro: 'bueiros-maiores', explica: 'A rua seca, mas o rio recebe a água ainda mais depressa.' }], segue: 'Terminar ›' },
   ]);
   terminar();
 }
@@ -895,12 +893,12 @@ async function simular(ate) {
     ['fraca', async () => { await segue(); await bt(); await quando(() => $('opcoes').children.length); }],
     ['nomes', async () => { await marca('Mata'); await segue(); await marca('Asfalto'); await segue(); }],
     ['forte', async () => { await segue(); await bt(); await quando(() => $('opcoes').children.length); }],
-    ['cartoes', async () => { await marca('O da terra nua'); await segue(); await marca('No fundo do córrego'); await segue(); await marca('A do asfalto'); }],
-    ...(EM ? [['muito', async () => { await segue(); await marca('Asfalto'); await segue(); await bt(); await marca('Escorreu mais água do que antes'); }]] : []),
+    ['cartoes', async () => { await marca('O da terra nua'); await segue(); await marca('No fundo do córrego, que fica mais raso'); await segue(); await marca('A do asfalto'); }],
+    ...(EM ? [['muito', async () => { await segue(); await marca('Asfalto'); await segue(); await bt(); await marca('Escorreu mais água do que antes, porque o solo encharcou'); }]] : []),
     ['obra', async () => { await segue(); await quando(() => $('passo-n').textContent.startsWith('4')); await parado(); }],
     ['bueiro', () => marca('Fazer um bueiro maior')],
     ['parque', async () => { await quando(() => document.querySelector('.explica.errado')); await marca('Trocar o asfalto por um parque'); await quando(() => document.querySelector('.explica.certo')); }],
-    ['fim', async () => { await segue(); await marca('corre toda junta para os rios'); await segue(); await marca('Parques e árvores no lugar de parte do asfalto'); await segue(); await esperar(0.3); }],
+    ['fim', async () => { await segue(); await marca('Porque o chão quase não absorve, e a água chega junta ao rio'); await segue(); await marca('Parques e praças com chão que absorve'); await segue(); await esperar(0.3); }],
   ];
   for (const [nome, f] of passos) { await f(); if (nome === ate) break; }
 }

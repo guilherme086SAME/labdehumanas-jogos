@@ -412,18 +412,14 @@ async function missao() {
   mostrarPasso(1, 'Desça com a sonda', 'A sonda mede cada camada.');
   await perguntar([
     { t: 'Toque em duas camadas do corte.', nota: 'Leia os números que aparecem. Compare a temperatura e a pressão.', aguarda: () => esperar('sondou'), feito: 'Pronto. Você mediu duas camadas.' },
-    { t: 'O que acontece com a temperatura quando a sonda desce?', nota: RELER, opcoes: [
-      { t: 'Aumenta', certa: true, explica: 'Isso. Quanto mais fundo, mais quente.' },
-      { t: 'Diminui', erro: 'esfria-fundo', explica: 'Não. Toque perto da superfície e depois perto do centro. Compare.' },
-      { t: 'Fica igual', erro: 'temperatura-igual', explica: 'Não. Toque em duas camadas e compare os números.' }] },
-    { t: 'E com a pressão?', nota: RELER, opcoes: [
-      { t: 'Aumenta', certa: true, explica: 'Isso. Quanto mais fundo, mais material pesa em cima.' },
-      { t: 'Diminui', erro: 'pressao-diminui', explica: 'Não. No fundo há mais material pesando em cima.' },
-      { t: 'Fica igual', erro: 'pressao-igual', explica: 'Não. Toque em duas camadas e compare os números.' }] },
+    { t: 'O que acontece com a temperatura e a pressão quando a sonda desce?', nota: RELER, opcoes: [
+      { t: 'As duas aumentam', certa: true, explica: 'Isso. Quanto mais fundo, mais quente e mais material pesando em cima.' },
+      { t: 'A temperatura aumenta, e a pressão diminui', erro: 'pressao-diminui', explica: 'Não. No fundo há cada vez mais material pesando em cima.' },
+      { t: 'A pressão aumenta, e a temperatura diminui', erro: 'esfria-fundo', explica: 'Não. O centro é o lugar mais quente.' }] },
     ...(EM ? [{ t: 'Por que o núcleo é mais denso que o manto?', nota: 'Toque nas duas camadas e leia do que cada uma é feita.', opcoes: [
-      { t: 'É feito de ferro e níquel', certa: true, explica: 'Isso. O metal é mais denso que a rocha do manto e se concentrou no centro.' },
-      { t: 'É mais quente', erro: 'densidade-calor', explica: 'Não. O calor sozinho deixaria o material menos denso.' },
-      { t: 'É mais antigo', erro: 'densidade-idade', explica: 'Não. A densidade depende do material e da pressão.' }] }] : []),
+      { t: 'Porque é feito de ferro e níquel', certa: true, explica: 'Isso. O metal é mais denso que a rocha do manto e se concentrou no centro.' },
+      { t: 'Porque é mais quente', erro: 'densidade-calor', explica: 'Não. O calor sozinho deixaria o material menos denso.' },
+      { t: 'Porque é todo sólido', erro: 'densidade-solido', explica: 'Não. O núcleo externo é líquido e, mesmo assim, é mais denso que o manto.' }] }] : []),
   ]);
 
   mostrarPasso(2, 'A camada líquida', 'Só uma camada da Terra é líquida.');
@@ -442,13 +438,13 @@ async function missao() {
   await perguntar([
     { t: 'Veja o tamanho real.', nota: 'Toque em "Ver a crosta em escala real".', aguarda: () => esperar('escala').then(() => $('bt-escala').classList.remove('chama')), feito: 'A crosta quase some. Se a Terra fosse um ovo, ela seria mais fina que a casca.' },
     { t: `O furo mais fundo já feito tem ${fmt(KOLA_KM, 1)} km. Até onde ele chegou?`, nota: 'A crosta dos continentes tem cerca de 35 km.', opcoes: [
-      { t: 'Ainda está na crosta', certa: true, explica: `Isso. O furo de Kola, na Rússia, passou só de ${Math.round((KOLA_KM / 35) * 100)}% da crosta.` },
-      { t: 'Chegou ao manto', erro: 'furo-manto', explica: `Não. ${fmt(KOLA_KM, 1)} km é menos que 35 km.` },
-      { t: 'Chegou ao núcleo', erro: 'furo-nucleo', explica: 'Não. O núcleo começa a 2.900 km.' }], segue: EM ? undefined : 'Terminar ›' },
+      { t: 'Parou antes da metade da crosta', certa: true, explica: `Isso. O furo de Kola, na Rússia, atravessou só ${Math.round((KOLA_KM / 35) * 100)}% da crosta.` },
+      { t: 'Passou da metade da crosta', erro: 'furo-metade', explica: 'Não. A metade de 35 km seria 17,5 km.' },
+      { t: 'Chegou ao manto', erro: 'furo-manto', explica: 'Não. Ali, o manto começa a cerca de 35 km.' }], segue: EM ? undefined : 'Terminar ›' },
     ...(EM ? [{ t: 'Ninguém foi até o núcleo. Como sabemos que ele existe?', nota: 'Lembre o que barrou as ondas S.', segue: 'Terminar ›', opcoes: [
       { t: 'Pelas ondas dos terremotos', certa: true, explica: 'Isso. Elas mudam de velocidade e de caminho em cada camada.' },
-      { t: 'Por furos até o centro', erro: 'como-furos', explica: 'Não. O furo mais fundo nem saiu da crosta.' },
-      { t: 'Por fotos de satélite', erro: 'como-satelite', explica: 'Não. O satélite fotografa a superfície.' }] }] : []),
+      { t: 'Por amostras de furos profundos', erro: 'como-furos', explica: 'Não. O furo mais fundo nem saiu da crosta.' },
+      { t: 'Pela lava dos vulcões, que vem do núcleo', erro: 'como-lava', explica: 'Não. O magma se forma no manto ou na crosta.' }] }] : []),
   ]);
 
   mostrarPasso(3, 'Você terminou', 'Agora explore: toque nas camadas e mude a escala da crosta.');

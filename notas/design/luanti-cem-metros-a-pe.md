@@ -49,7 +49,7 @@ Desenho da tela do aluno:
 | Distância real, a pé | Anda até a porta da capela (voo desligado) | O contador soma os metros horizontais a cada passo; a chegada à porta conta | — | Na porta: "Você andou 109 m. Seu palpite era 30 m." Quem cortou caminho pelo mato vê um número menor e a frase diz por quê | — |
 | Linha reta × caminho | `/cem 2`: o fio aparece | Um fio de lã a 4 m de altura, da ponte à porta da capela, com a cor trocando a cada 10 m | 2 | "Em linha reta são 65 m: seis trechos de 10 m e meio. Você andou 107 m porque a estrada e a rua fazem curvas." | Pergunta do caderno (a definir) |
 | Escala gráfica | Conta os trechos do fio | O fio é a régua: cada trecho vale 10 m | — | A lista mostra "trechos: 6,5 × 10 m = 65 m" | — |
-| Conclusão | `/cem fim`: "No mapa do caderno, a régua mede 65 m da ponte à capela. Por que você andou mais?" | Opções: "O mapa mede a linha reta; o caminho faz curvas" (certa); "O mapa está errado"; "Eu andei devagar"; "A escala do mapa é pequena demais" | 2 | Cada opção errada tem a sua frase | Conclusão do caderno (a definir) |
+| Conclusão | `/cem fim`: "No mapa do caderno, a régua mede 65 m da ponte à capela. Por que você andou mais?" | Opções: "A régua mede a linha reta, e o caminho faz curvas" (certa); "O mapa é antigo, e as ruas mudaram"; "A régua mede em centímetros, e eu andei em metros"; "A escala diminuiu a distância" | 2 | Cada opção errada tem a sua frase | Conclusão do caderno (a definir) |
 
 No EM, a pergunta final é uma conta: "Num mapa na escala 1:1000, quantos centímetros tem a reta da ponte à
 capela?" (6,5 cm; distratores 65 cm, 0,65 cm e 10,7 cm, este último o caminho a pé).
@@ -58,7 +58,7 @@ Testes de validação:
 
 1. **Dá para vencer sem entender?** O palpite não vale ponto; o que conta é a comparação. A pergunta final exige
    separar a reta do caminho.
-2. **O erro é tentador?** "O mapa está errado" parece razoável depois de andar 107 m; o fio no ar mostra que não.
+2. **O erro é tentador?** "O mapa é antigo, e as ruas mudaram" parece razoável depois de andar 107 m; o fio no ar mostra que não.
 3. **Vocabulário:** escala, escala gráfica, escala numérica, distância real, linha reta (a confirmar com o caderno).
 4. **O fim devolve para a aula?** A pergunta final se ajusta ao texto da 6.9; o painel conta os palpites por faixa
    e as respostas.

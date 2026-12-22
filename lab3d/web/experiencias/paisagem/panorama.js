@@ -985,8 +985,8 @@ const PERGUNTAS = [
     sub: '',
     opcoes: [
       { id: 'lugar', t: 'Mudou o lugar de onde eu olho.', certo: true },
-      { id: 'dia', t: 'O vale mudou de um dia para o outro.', erro: 'Você mudou de lugar em segundos. O vale é o mesmo.' },
-      { id: 'ponte', t: 'A ponte foi construída depois.', erro: 'A ponte já estava lá quando você olhou do mirante.' },
+      { id: 'elementos', t: 'Mudaram os elementos do vale.', erro: 'A cachoeira já estava lá. Mudou o que dá para ver.' },
+      { id: 'hora', t: 'Mudou a hora do dia.', erro: 'A hora também muda a paisagem, mas aqui passaram só segundos.' },
     ],
     fecho: 'A paisagem é o que você percebe de um lugar. Mudou o lugar, mudou a paisagem.',
   },

@@ -35,6 +35,7 @@ Duração marcada como estimada vale até alguém medir com um aluno.
 - **Situação:** aprovada pelo professor em 22/12/2026. Os ajustes pedidos depois, no mesmo dia, estão em teste. Não publicada.
 - **Versão e última mudança:** 22/12/2026. A hora também se digita. A câmera gira na etapa dos braços. O aluno troca o mês e vê
   onde o Sol nasce antes de responder. A Terra vista do espaço mostra o motivo. O pé da janela se retrai. A sombra do Hu sai dos pés dele.
+  Alternativas erradas refeitas no nível de prova.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `sol/index.html?etapa=sol`; EM,
   `sol/index.html?etapa=sol-m`. Link público: não tem. O código está na `main`, mas ainda não
   foi para o site.
@@ -105,7 +106,7 @@ Abertura: Você está na orla do Guaíba, perto da Usina do Gasômetro.
 
 - **[certa]** Do lado do Guaíba<br>Tela: Isso. O Guaíba fica a oeste. O lado onde o Sol se põe se chama poente.
 - [errada] Do lado do Centro · `poe-no-nascente`<br>Tela: Não. No Centro ele nasceu. Agora ele desceu do outro lado.
-- [errada] Não se põe: só apaga · `apaga`<br>Tela: Não. Ele desce até sumir atrás do horizonte.
+- [errada] Atrás da Usina · `poe-no-norte`<br>Tela: Não. A Usina fica ao norte. O Sol desceu sobre a água.
 - Ordem embaralhada na tela.
 
 Só 6º ano · **O Sol gira em volta da Terra?**
@@ -113,6 +114,7 @@ Só 6º ano · **O Sol gira em volta da Terra?**
 - Recado na tela: Esta é a Terra vista do espaço. Siga o ponto branco, que é Porto Alegre.
 - **[certa]** Não. A Terra gira, e o Sol parece andar<br>Tela: Isso. A Terra gira em torno do próprio eixo e completa uma volta por dia.
 - [errada] Sim. Ele dá uma volta por dia · `geocentrismo`<br>Tela: Não. Parece que sim, porque nós giramos junto com a Terra.
+- [errada] Não. A Terra dá uma volta no Sol por dia · `rotacao-translacao`<br>Tela: Não. Essa volta leva um ano.
 - Ordem embaralhada na tela.
 
 Só EM · **Por que o Sol parece ir de leste para oeste?**
@@ -150,7 +152,7 @@ Abertura, EM: Hora solar: meio-dia é quando o Sol está mais alto. No relógio 
 - Recado na tela: Mude a hora e olhe a sombra da chaminé.
 - **[certa]** Ao meio-dia<br>Tela: Isso. Sol mais alto, sombra mais curta.
 - [errada] De manhã cedo · `sombra-curta`<br>Tela: Não. Com o Sol baixo, a sombra fica comprida.
-- [errada] No fim da tarde · `sombra-curta`<br>Tela: Não. Com o Sol baixo, a sombra fica comprida.
+- [errada] Às três da tarde, a hora mais quente · `sombra-calor`<br>Tela: Não. Às três, o Sol já está mais baixo do que ao meio-dia.
 - Ordem embaralhada na tela.
 
 Só EM · **Qual é a altura do Sol nesse meio-dia?**
@@ -282,7 +284,7 @@ Só EM · **Por que o caminho do Sol muda durante o ano?**
 
 - **[certa]** O eixo da Terra é inclinado<br>Tela: Isso. Com o eixo inclinado, a translação muda a metade da Terra que recebe mais luz.
 - [errada] A Terra fica mais perto do Sol no verão · `distancia-estacoes`<br>Tela: Não. A distância muda pouco. E, quando é verão aqui, é inverno no hemisfério norte.
-- [errada] A Terra gira mais devagar no inverno · `rotacao-lenta`<br>Tela: Não. A rotação dura o mesmo tempo o ano todo.
+- [errada] O eixo muda de inclinação a cada estação · `eixo-balanca`<br>Tela: Não. O eixo aponta sempre para o mesmo lado. Quem muda de lugar é a Terra.
 - Ordem embaralhada na tela.
 
 6º ano e EM · **O que não muda o ano todo?**
@@ -302,7 +304,7 @@ Só EM · **Qual cidade fica ao norte do Trópico?**
 - Recado na tela: Nesse dia, o Sol fica a pino no Trópico de Capricórnio, a 23° sul. Manaus: 3° sul. Porto Alegre: 30° sul.
 - **[certa]** Manaus<br>Tela: Isso. 3° sul está mais perto do Equador do que 23° sul.
 - [errada] Porto Alegre · `latitude`<br>Tela: Não. 30° sul está mais longe do Equador: fica ao sul do Trópico.
-- [errada] As duas · `latitude`<br>Tela: Não. 30° sul é maior que 23° sul: Porto Alegre fica ao sul do Trópico.
+- [errada] Nenhuma, porque as duas ficam no hemisfério sul · `hemisferio-tropico`<br>Tela: Não. Manaus fica no hemisfério sul, mas entre o Equador e o Trópico.
 - Ordem embaralhada na tela.
 
 Só EM · **Em Manaus, ao meio-dia, de que lado está o Sol?**
@@ -317,7 +319,7 @@ Só EM · **E a sombra de um poste em Manaus?**
 
 - **[certa]** Aponta para o norte<br>Tela: Isso. Sol ao sul, sombra para o norte.
 - [errada] Aponta para o sul · `sombra-sempre-sul`<br>Tela: Não. O sul é o lado do Sol nesse dia. A sombra fica do lado oposto.
-- [errada] Não existe · `a-pino`<br>Tela: Não. Só não há sombra com o Sol a pino.
+- [errada] Não existe, porque Manaus fica perto do Equador · `a-pino`<br>Tela: Não. Só não há sombra com o Sol a pino, e nesse dia ele está a pino no Trópico.
 - Ordem embaralhada na tela.
 
 Só EM · **Qual é a altura do Sol em Manaus nesse meio-dia?**
@@ -373,7 +375,7 @@ Exemplos reais, de um teste automático no EM que errou de propósito:
 ```
 
 ```json
-{"lab":"sol","evento":"fim","certas":9,"total":21,"erros":["nasce-no-poente","sombra-curta","altura-latitude","braco-trocado","braco-usina","frente-oeste","mesmo-ponto","estacao-invertida","distancia-estacoes","rotacao-lenta","dia-igual","latitude","sombra-sempre-sul","altura-distancia"]}
+{"lab":"sol","evento":"fim","certas":10,"total":21,"erros":["nasce-no-norte","poe-no-nascente","a-pino","meiodia-sul","altura-latitude","braco-usina","braco-trocado","estacao-invertida","distancia-estacoes","eixo-balanca","altura-distancia"]}
 ```
 
 ### Capturas
@@ -402,6 +404,7 @@ Crédito da segunda: "Cena 3D do Lab de Humanas. Imagem da Terra: Blue Marble, N
 - **Ferramenta:** 3D no navegador
 - **Situação:** em teste. Falta a aprovação do professor. Não publicada.
 - **Versão e última mudança:** 22/12/2026. Frase final nova no 6º ano, a pedido do caderno. O pé da janela se retrai.
+  Alternativas erradas refeitas no nível de prova.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `chuva/index.html?etapa=chuva`; EM,
   `chuva/index.html?etapa=chuva-m`. Link público: não tem. O código está na `main`, mas ainda não foi para o site.
 - **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 8 minutos; EM, cerca de 12. Conta os cartões, as chuvas e os
@@ -514,9 +517,9 @@ Só EM · **Fonte na tela:** Terra perdida por ano, medida em São Paulo: na mat
 
 6º ano e EM · **Onde essa terra vai parar?**
 
-- **[certa]** No fundo do córrego<br>Tela: Isso. O córrego fica mais raso. É o assoreamento.
-- [errada] Ela some na água · `terra-some`<br>Tela: A terra não some. Quando a água fica mais lenta, a terra desce e se junta em algum lugar.
-- [errada] Ela fica no alto do morro · `terra-morro`<br>Tela: A enxurrada corre morro abaixo e leva a terra junto.
+- **[certa]** No fundo do córrego, que fica mais raso<br>Tela: Isso. A terra se junta no fundo. É o assoreamento.
+- [errada] No mar, porque a água leva toda a terra embora · `terra-mar`<br>Tela: Uma parte segue. Onde a água fica lenta, muita terra se junta no fundo.
+- [errada] No lençol freático, com a água que infiltra · `terra-infiltra`<br>Tela: A terra foi com a água que correu por cima do chão.
 - Ordem embaralhada na tela.
 
 6º ano e EM · **Qual rua alagou?**
@@ -542,9 +545,9 @@ Só EM · **Toque em "Chuva muito forte".** *(ação; não conta como pergunta)*
 
 Só EM · **O que aconteceu com a mata?**
 
-- **[certa]** Escorreu mais água do que antes<br>Tela: Isso. O solo encharcou: a infiltração tem limite. Mesmo assim, desceu menos água da mata que dos outros dois.
-- [errada] Ela absorveu toda a chuva · `mata-absorve-tudo`<br>Tela: Olhe a barra amarela da mata: ela cresceu.
-- [errada] Escorreu mais água que no asfalto · `mata-escoa-mais`<br>Tela: Compare as barras amarelas. A do asfalto continua maior.
+- **[certa]** Escorreu mais água do que antes, porque o solo encharcou<br>Tela: Isso. A infiltração tem limite. Mesmo assim, desceu menos água da mata que dos outros dois.
+- [errada] Escorreu a mesma água, porque as raízes seguram qualquer chuva · `mata-absorve-tudo`<br>Tela: A barra amarela da mata cresceu. A infiltração tem limite.
+- [errada] Escorreu tanta água quanto no asfalto · `mata-igual-asfalto`<br>Tela: Compare as barras amarelas. A do asfalto continua maior.
 - Ordem embaralhada na tela.
 
 #### Etapa 4 · Consertar a rua
@@ -556,7 +559,6 @@ Só 6º ano · **Você cuida da obra. O que fazer?**
 - Recado na tela: Marque uma ideia e veja o que acontece.
 - **[certa]** Trocar o asfalto por um parque<br>Tela: Funcionou. O chão do parque absorveu mais água, e a rua não alagou.
 - [errada] Fazer um bueiro maior · `bueiro`<br>Tela: A rua secou, mas a água foi toda para o córrego, que transbordou. O problema só mudou de lugar.
-- [errada] Asfaltar a terra nua · `asfaltou-terra`<br>Tela: O barro sumiu, mas agora são duas ruas alagadas.
 - [errada] Plantar mata na terra nua · `terra-limpa`<br>Tela: O córrego do meio ficou limpo, o que é bom. Só que a rua do asfalto continua alagada: a água dela vem do asfalto.
 - Ordem embaralhada na tela.
 
@@ -565,7 +567,6 @@ Só EM · **Você cuida da obra. O que fazer?**
 - Recado na tela: Marque uma ideia e veja o que acontece.
 - **[certa]** Trocar o asfalto por um parque<br>Tela: Funcionou. O chão do parque absorveu mais água, e a rua não alagou. Obras assim são chamadas de soluções baseadas na natureza.
 - [errada] Fazer um bueiro maior · `bueiro`<br>Tela: A rua secou, mas a água foi toda para o córrego, que transbordou. O problema só mudou de lugar.
-- [errada] Asfaltar a terra nua · `asfaltou-terra`<br>Tela: O barro sumiu, mas agora são duas ruas alagadas.
 - [errada] Plantar mata na terra nua · `terra-limpa`<br>Tela: O córrego do meio ficou limpo, o que é bom. Só que a rua do asfalto continua alagada: a água dela vem do asfalto.
 - Ordem embaralhada na tela.
 
@@ -573,25 +574,25 @@ Só EM · **Você cuida da obra. O que fazer?**
 
 Abertura: Agora pense numa cidade quase toda coberta de asfalto e concreto.
 
-Só 6º ano · **Quando chove forte nessa cidade, a água…**
+Só 6º ano · **Numa cidade quase toda asfaltada, por que o rio sobe tão rápido?**
 
-- **[certa]** corre toda junta para os rios<br>Tela: Isso. O rio recebe muita água de uma vez e transborda.
-- [errada] fica parada até secar no sol · `empoca-evapora`<br>Tela: Você viu: a água não ficou parada no asfalto. Ela correu para a rua.
-- [errada] sobe de debaixo da terra · `sobe-por-baixo`<br>Tela: Quase nenhuma água entrou embaixo do asfalto. Ela veio de cima.
+- **[certa]** Porque o chão quase não absorve, e a água chega junta ao rio<br>Tela: Isso. O rio recebe muita água de uma vez e transborda.
+- [errada] Porque chove mais na cidade do que no campo · `chove-mais`<br>Tela: A chuva pode ser igual. O que mudou foi o chão.
+- [errada] Porque o rio recebe mais água do subsolo · `sobe-por-baixo`<br>Tela: É o contrário: com asfalto, entra menos água no solo.
 - Ordem embaralhada na tela.
 
-Só EM · **Quando chove forte nessa cidade, a água…**
+Só EM · **Numa cidade quase toda asfaltada, por que o rio sobe tão rápido?**
 
-- **[certa]** corre toda junta para os rios<br>Tela: Isso. O chão impermeável aumenta o escoamento, e o pico da cheia chega mais cedo e mais alto.
-- [errada] fica parada até secar no sol · `empoca-evapora`<br>Tela: Você viu: a água não ficou parada no asfalto. Ela correu para a rua.
-- [errada] sobe de debaixo da terra · `sobe-por-baixo`<br>Tela: Quase nenhuma água entrou embaixo do asfalto. Ela veio de cima.
+- **[certa]** Porque o chão quase não absorve, e a água chega junta ao rio<br>Tela: Isso. O chão impermeável aumenta o escoamento, e o pico da cheia chega mais cedo e mais alto.
+- [errada] Porque chove mais na cidade do que no campo · `chove-mais`<br>Tela: A chuva pode ser igual. O que mudou foi o chão.
+- [errada] Porque o rio recebe mais água do subsolo · `sobe-por-baixo`<br>Tela: É o contrário: com asfalto, entra menos água no solo.
 - Ordem embaralhada na tela.
 
 6º ano e EM · **O que ajuda a diminuir as enchentes?**
 
-- **[certa]** Parques e árvores no lugar de parte do asfalto<br>Tela: Isso. Assim uma parte da chuva entra no chão.
-- [errada] Asfaltar os terrenos vazios · `asfaltar-vazios`<br>Tela: Com mais asfalto, desce ainda mais água para a rua.
-- [errada] Tirar a mata dos morros · `tirar-mata`<br>Tela: Sem a mata, escorre mais água, e a terra desce junto.
+- **[certa]** Parques e praças com chão que absorve<br>Tela: Isso. Assim uma parte da chuva entra no chão.
+- [errada] Canalizar o rio, para a água correr mais depressa · `canalizar`<br>Tela: Alivia ali, mas a água chega junta aos bairros de baixo.
+- [errada] Fazer bueiros maiores na cidade toda · `bueiros-maiores`<br>Tela: A rua seca, mas o rio recebe a água ainda mais depressa.
 - Ordem embaralhada na tela.
 <!-- /chuva:perguntas -->
 
@@ -619,7 +620,7 @@ as curvas do gráfico da cheia. Eles seguem a ordem indicada pelas fontes. O lug
 
 - **Etapas:** 5 nas duas séries. O EM tem mais uma chuva na etapa 3, "Chuva muito forte".
 - **Perguntas:** o EM tem duas a mais, uma sobre o gráfico da cheia e outra sobre o limite da mata.
-- **Termos:** o EM usa "escoamento superficial", "impermeável", "pico da cheia" e "soluções baseadas na natureza". As janelas de
+- **Termos:** as duas séries leem "lençol freático", "subsolo" e "canalizar" em alternativas erradas. O EM usa "escoamento superficial", "impermeável", "pico da cheia" e "soluções baseadas na natureza". As janelas de
   explicação do EM são mais completas.
 - **Dados:** as porcentagens, a terra perdida por hectare e as fontes só aparecem no EM. O 6º ano compara as barras sem número.
 - **Frase final:** uma por série.
@@ -636,7 +637,7 @@ Exemplos reais, de um teste automático no EM que errou de propósito:
 ```
 
 ```json
-{"lab":"chuva","evento":"fim","certas":9,"total":10,"erros":["bueiro"],"aposta":"terra"}
+{"lab":"chuva","evento":"fim","certas":3,"total":10,"erros":["escorreu-mata","escorreu-terra","barro-mata","terra-mar","alaga-mata","alaga-terra","pico-mata","pico-terra","bueiro","canalizar"],"aposta":"mata"}
 ```
 
 ### Capturas
@@ -662,6 +663,7 @@ Crédito: "Cena 3D do Lab de Humanas. Texturas e plantas: Poly Haven (CC0). Gram
 - **Ferramenta:** 3D no navegador
 - **Situação:** em teste. Falta a aprovação do professor. Não publicada.
 - **Versão e última mudança:** 22/12/2026. Perguntas em cartões e conversão ensinada passo a passo. O pé da janela se retrai.
+  Alternativas erradas refeitas no nível de prova. As duas últimas perguntas do 6º ano viraram uma.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `mapa/index.html?etapa=escala`; EM,
   `mapa/index.html?etapa=escala-m`. Link público: não tem. O código está na `main`, mas ainda não foi para o site.
 - **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 15 minutos; EM, cerca de 17.
@@ -701,7 +703,7 @@ Não tem.
 
 Copiadas de `lab3d/web/experiencias/mapa/escala.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de novo.
 <!-- escala:totais -->
-6º ano: 13 perguntas. EM: 14 perguntas.
+6º ano: 12 perguntas. EM: 14 perguntas.
 <!-- /escala:totais -->
 <!-- escala:perguntas -->
 #### Etapa 1 · Medir no mapa
@@ -723,11 +725,12 @@ Abertura: Leve o alfinete vermelho até a marca vermelha: é a Ponte Hercílio L
 - [errada] 30 cm · `leitura-regua`<br>Tela: 30 cm é a régua inteira. Conte só os blocos entre os alfinetes.
 - Ordem embaralhada na tela.
 
-6º ano e EM · **No lugar de verdade, a distância também é de 6 cm?**
+6º ano e EM · **O que os 6 cm mostram?**
 
-- [errada] Sim · `mapa-tamanho-real`<br>Tela: 6 cm é menos que um lápis. Uma ponte e uma capela não cabem aí.
-- **[certa]** Não, é muito maior<br>Tela: Isso. O mapa é o lugar encolhido. A escala diz quanto ele encolheu.
-- Ordem fixa na tela.
+- **[certa]** A distância no papel, que representa outra maior no terreno<br>Tela: Isso. O mapa é o lugar encolhido. A escala diz quanto ele encolheu.
+- [errada] A distância no terreno, em linha reta · `mapa-tamanho-real`<br>Tela: No terreno são quilômetros. A escala faz essa passagem.
+- [errada] O caminho a pé, com as curvas das ruas · `regua-caminho`<br>Tela: A régua mede em linha reta.
+- Ordem embaralhada na tela.
 
 #### Etapa 2 · A barra do mapa
 
@@ -772,8 +775,8 @@ Só 6º ano · **Então cada 1 cm do mapa vale 500 m. Quanto valem os 6 cm?**
 
 - Recado na tela: Olhe o mapa: são 6 blocos de 500 m.
 - **[certa]** 3 000 m<br>Tela: Isso. Cada dois blocos dão 1 000 m, e há três pares de blocos.
-- [errada] 506 m · `somou`<br>Tela: Aí você somou 6 com 500. Some os 6 blocos: 500 + 500 + 500…
-- [errada] 1 000 m · `so-dois`<br>Tela: 1 000 m são só 2 blocos. No mapa há 6.
+- [errada] 300 m · `zero-a-menos`<br>Tela: Faltou um zero: 6 × 500 = 3 000.
+- [errada] 2 500 m · `cinco-blocos`<br>Tela: Isso são 5 blocos. No mapa há 6.
 - Ordem embaralhada na tela.
 
 Só 6º ano · **Falta trocar metros por quilômetros.** *(só leitura)*
@@ -784,15 +787,15 @@ Só 6º ano · **Falta trocar metros por quilômetros.** *(só leitura)*
 Só 6º ano · **Corte três zeros: 3 000 m são quantos quilômetros?**
 
 - **[certa]** 3 km<br>Tela: Isso! A barra do mapa tinha dado o mesmo: 3 km.
-- [errada] 30 km · `zero-a-mais`<br>Tela: O círculo vermelho mostra 30 km: ele sai do mapa. Corte três zeros.
-- [errada] 300 km · `zero-a-mais`<br>Tela: Você cortou um zero só. 300 km é mais que a distância de Florianópolis a Curitiba em linha reta.
+- [errada] 30 km · `zero-a-mais`<br>Tela: O círculo vermelho mostra 30 km: ele sai do mapa. Você cortou dois zeros. Corte três.
+- [errada] 0,3 km · `zero-a-menos`<br>Tela: Você cortou zeros demais: 0,3 km são 300 m.
 - Ordem embaralhada na tela.
 
 Só EM · **1:50 000 quer dizer:**
 
 - **[certa]** 1 cm no mapa vale 50 000 cm no terreno<br>Tela: Isso. Os dois números estão sempre na mesma unidade.
-- [errada] 1 cm no mapa vale 50 000 km no terreno · `unidade-escala`<br>Tela: 50 000 km é mais que uma volta na Terra. A escala usa a mesma unidade dos dois lados: centímetro com centímetro.
-- [errada] O mapa tem 50 000 cm · `denominador`<br>Tela: O mapa cabe na mesa. O 50 000 diz quantas vezes o terreno é maior que o mapa.
+- [errada] 1 cm no mapa vale 50 000 m no terreno · `unidade-escala`<br>Tela: A unidade é a mesma dos dois lados: centímetro com centímetro.
+- [errada] 50 000 cm no mapa valem 1 cm no terreno · `escala-invertida`<br>Tela: Está invertido: o terreno é o maior.
 - Ordem embaralhada na tela.
 
 Só EM · **50 000 cm são quantos metros?**
@@ -835,7 +838,8 @@ Abertura: Este mapa é 1:50 000. Vamos trocar por outro, do mesmo tamanho de pap
 6º ano e EM · **O que mudou no mapa?**
 
 - **[certa]** Cabe mais lugar, com menos detalhe<br>Tela: Isso. Apareceram as cidades vizinhas, e as ruas sumiram.
-- [errada] A ponte e a capela ficaram mais perto de verdade · `distancia-mudou`<br>Tela: Elas não saíram do lugar: ainda são 3 km. Só o desenho encolheu.
+- [errada] Cabe mais lugar, com mais detalhe · `mais-detalhe`<br>Tela: Procure as ruas: elas sumiram.
+- [errada] Cabe o mesmo lugar, desenhado menor · `mesmo-lugar`<br>Tela: Olhe as bordas: apareceram as cidades vizinhas.
 - Ordem embaralhada na tela.
 
 6º ano e EM · **Recado na tela:** Mapa 1:1 000 000 (um milhão). Florianópolis virou uma mancha. O botão "Terreno" mostra o quanto coube.
@@ -854,15 +858,15 @@ Abertura: Este mapa é 1:50 000. Vamos trocar por outro, do mesmo tamanho de pap
 Só 6º ano · **Qual escala é maior, a que deixa o desenho maior?**
 
 - **[certa]** 1:50 000<br>Tela: Isso. O lugar foi dividido por um número menor, e o desenho ficou maior.
-- [errada] 1:1 000 000 · `numero-maior`<br>Tela: O número é maior, mas ele divide. É a pizza cortada em um milhão de pedaços.
-- [errada] São iguais · `escalas-iguais`<br>Tela: O papel é do mesmo tamanho, mas o desenho mudou muito.
+- [errada] 1:250 000 · `numero-maior`<br>Tela: O número maior divide mais, e o desenho fica menor.
+- [errada] 1:1 000 000 · `numero-maior`<br>Tela: O número é o maior, mas ele divide. É a pizza cortada em um milhão de pedaços.
 - Ordem fixa na tela.
 
 Só EM · **Qual escala é maior, a que deixa o desenho maior?**
 
 - **[certa]** 1:50 000<br>Tela: Isso. O lugar foi dividido por um número menor, e o desenho ficou maior. Escala grande: área pequena, muito detalhe. Na escala pequena o desenho é simplificado: é a generalização cartográfica.
-- [errada] 1:1 000 000 · `numero-maior`<br>Tela: O número é maior, mas ele divide. É a pizza cortada em um milhão de pedaços.
-- [errada] São iguais · `escalas-iguais`<br>Tela: O papel é do mesmo tamanho, mas o desenho mudou muito.
+- [errada] 1:250 000 · `numero-maior`<br>Tela: O número maior divide mais, e o desenho fica menor.
+- [errada] 1:1 000 000 · `numero-maior`<br>Tela: O número é o maior, mas ele divide. É a pizza cortada em um milhão de pedaços.
 - Ordem fixa na tela.
 
 #### Etapa 5 · Ampliar o mapa
@@ -873,35 +877,34 @@ Abertura: Vamos copiar este mapa com zoom de 200%. Tudo o que está no papel dob
 
 6º ano e EM · **Recado na tela:** Mapa ampliado: o dobro do tamanho.
 
-6º ano e EM · **A régua marca 12 cm agora. De verdade, a capela ficou mais longe da ponte?**
+6º ano e EM · **A régua marca 12 cm na cópia. O que isso quer dizer?**
 
-- [errada] Sim, dobrou · `distancia-mudou`<br>Tela: Só o papel aumentou. A ponte e a capela não saíram do lugar.
-- **[certa]** Não, continua 3 km<br>Tela: Isso. Mudou o papel; o lugar, não.
-- Ordem fixa na tela.
+- **[certa]** O desenho dobrou, e a distância real continua 3 km<br>Tela: Isso. Mudou o papel; o lugar, não.
+- [errada] A distância real dobrou para 6 km · `distancia-mudou`<br>Tela: Só o papel aumentou. A ponte e a capela não saíram do lugar.
+- [errada] A distância real caiu pela metade · `distancia-metade`<br>Tela: A ponte e a capela não saíram do lugar. Só o papel aumentou.
+- Ordem embaralhada na tela.
 
-6º ano e EM · **A barra cresceu junto com o mapa. Ela ainda mostra 3 km?**
+6º ano e EM · **A barra ainda dá a distância certa na cópia?**
 
-- **[certa]** Sim, 3 km<br>Tela: Isso. A barra é parte do desenho, então cresce com ele.
-- [errada] Não · `grafica-na-copia`<br>Tela: Conte os pedaços entre os alfinetes: 1, 2, 3 km.
-- Ordem fixa na tela.
+- **[certa]** Sim, porque cresceu junto com o mapa<br>Tela: Isso. A barra é parte do desenho, então cresce com ele.
+- [errada] Sim, porque a escala não muda numa cópia · `escala-fixa`<br>Tela: A escala mudou. A barra acompanhou o desenho.
+- [errada] Não, porque cada pedaço agora vale 2 km · `grafica-na-copia`<br>Tela: Entre os alfinetes ainda há 3 pedaços, e a distância é 3 km.
+- Ordem embaralhada na tela.
 
-Só 6º ano · **No papel ainda está escrito 1:50 000. Com 1 cm valendo 500 m, 12 cm dariam 6 km. Está certo?**
+Só 6º ano · **Pelo número 1:50 000, os 12 cm dariam 6 km. Por que não dá certo?**
 
-- [errada] Sim, 6 km · `numerica-na-copia`<br>Tela: A distância de verdade é 3 km. Os números deram o dobro.
-- **[certa]** Não, são 3 km<br>Tela: Isso. O 1:50 000 só vale no tamanho original do mapa.
-- Ordem fixa na tela.
+- Recado na tela: A distância real é 3 km.
+- **[certa]** Porque esse número só vale no tamanho original<br>Tela: Isso. Num mapa ampliado, confie na barra: ela cresce junto.
+- [errada] Porque a conta está errada: 12 × 500 m são 3 km · `conta-copia`<br>Tela: A conta dá 6 000 m. O número é que não serve mais.
+- [errada] Porque a barra foi esticada e ficou errada · `grafica-na-copia`<br>Tela: A barra é a que continua certa.
+- Ordem embaralhada na tela.
 
-Só 6º ano · **Num mapa ampliado, em qual escala dá para confiar?**
+Só EM · **O número 1:50 000 serve para a cópia?**
 
-- **[certa]** Na barra<br>Tela: Isso. A barra cresce junto com o mapa.
-- [errada] Nos números (1:50 000) · `numerica-na-copia`<br>Tela: Os números continuam iguais, mas o mapa mudou de tamanho.
-- Ordem fixa na tela.
-
-Só EM · **No papel ainda está escrito 1:50 000. Esse número serve para a cópia?**
-
-- [errada] Sim, está impresso no mapa · `numerica-na-copia`<br>Tela: Faça a conta: 12 cm × 0,5 km = 6 km. A distância real é 3 km.
-- **[certa]** Não, ele daria 6 km<br>Tela: Isso. 12 cm × 0,5 km = 6 km, o dobro da distância real.
-- Ordem fixa na tela.
+- **[certa]** Não, porque daria 6 km, o dobro da distância real<br>Tela: Isso. 12 cm × 0,5 km = 6 km, e a distância real é 3 km.
+- [errada] Não, porque daria 1,5 km, a metade da distância real · `conta-copia`<br>Tela: Faça a conta: 12 cm × 0,5 km.
+- [errada] Sim, porque a escala de um mapa não muda · `numerica-na-copia`<br>Tela: Ela muda quando o desenho muda de tamanho.
+- Ordem embaralhada na tela.
 
 Só EM · **Qual é a escala numérica da cópia?**
 
@@ -937,7 +940,7 @@ Aproximados na tela: "a pé, 3 km levam uns 45 minutos" (4 km por hora) e "5 qua
 - **Etapas:** 5 nas duas séries, com os mesmos títulos.
 - **Perguntas:** mudam a etapa 3 e o fim da etapa 5. O 6º ano troca 50 000 cm por 500 m, soma os seis blocos e chega a 3 km. O EM vai
   de centímetro a quilômetro, multiplica 6 por 0,5 km e calcula a escala da cópia.
-- **Termos:** o 6º ano lê "lugar de verdade"; o EM lê "terreno", "denominador" e "generalização cartográfica".
+- **Termos:** o 6º ano lê "lugar de verdade" e, em duas perguntas, "terreno" e "distância real"; o EM lê "terreno", "denominador" e "generalização cartográfica".
 - **Dados:** os mesmos.
 - **Frase final:** uma por série.
 
@@ -953,7 +956,7 @@ Exemplos reais, de um teste automático no EM que errou de propósito:
 ```
 
 ```json
-{"lab":"escala","evento":"fim","certas":13,"total":14,"erros":["zero-a-mais"]}
+{"lab":"escala","evento":"fim","certas":10,"total":14,"erros":["zero-a-mais","distancia-mudou","escala-fixa","numerica-na-copia"]}
 ```
 
 ### Capturas
@@ -980,6 +983,7 @@ modificados). Relevo: SRTM, NASA."
 - **Ferramenta:** 3D no navegador
 - **Situação:** a versão nova, com perguntas em cartões, está em teste e falta a aprovação do professor. A versão anterior está publicada.
 - **Versão e última mudança:** 22/12/2026. Quatro etapas com perguntas em cartões. O pé da janela se retrai.
+  Alternativas erradas refeitas no nível de prova. Temperatura e pressão viraram uma pergunta só.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `anatomia-da-terra/index.html?etapa=anatomia`; EM,
   `anatomia-da-terra/index.html?etapa=anatomia-m`. Link público, só da versão anterior:
   https://jogos.labdehumanas.com.br/lab3d/experiencias/anatomia-da-terra/?etapa=anatomia (EM: `?etapa=anatomia-m`). As perguntas
@@ -1020,7 +1024,7 @@ Termos com janela de explicação na atividade:
 Copiadas de `lab3d/web/experiencias/anatomia-da-terra/anatomia-da-terra.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro,
 o aluno tenta de novo.
 <!-- anatomia:totais -->
-6º ano: 7 perguntas. EM: 9 perguntas.
+6º ano: 6 perguntas. EM: 8 perguntas.
 <!-- /anatomia:totais -->
 <!-- anatomia:perguntas -->
 #### Etapa 1 · A Terra por dentro
@@ -1056,28 +1060,20 @@ Abertura: A sonda mede cada camada.
 - Recado na tela: Leia os números que aparecem. Compare a temperatura e a pressão.
 - Quando faz: Pronto. Você mediu duas camadas.
 
-6º ano e EM · **O que acontece com a temperatura quando a sonda desce?**
+6º ano e EM · **O que acontece com a temperatura e a pressão quando a sonda desce?**
 
 - Recado na tela: Se precisar, toque de novo no corte e leia os números.
-- **[certa]** Aumenta<br>Tela: Isso. Quanto mais fundo, mais quente.
-- [errada] Diminui · `esfria-fundo`<br>Tela: Não. Toque perto da superfície e depois perto do centro. Compare.
-- [errada] Fica igual · `temperatura-igual`<br>Tela: Não. Toque em duas camadas e compare os números.
-- Ordem embaralhada na tela.
-
-6º ano e EM · **E com a pressão?**
-
-- Recado na tela: Se precisar, toque de novo no corte e leia os números.
-- **[certa]** Aumenta<br>Tela: Isso. Quanto mais fundo, mais material pesa em cima.
-- [errada] Diminui · `pressao-diminui`<br>Tela: Não. No fundo há mais material pesando em cima.
-- [errada] Fica igual · `pressao-igual`<br>Tela: Não. Toque em duas camadas e compare os números.
+- **[certa]** As duas aumentam<br>Tela: Isso. Quanto mais fundo, mais quente e mais material pesando em cima.
+- [errada] A temperatura aumenta, e a pressão diminui · `pressao-diminui`<br>Tela: Não. No fundo há cada vez mais material pesando em cima.
+- [errada] A pressão aumenta, e a temperatura diminui · `esfria-fundo`<br>Tela: Não. O centro é o lugar mais quente.
 - Ordem embaralhada na tela.
 
 Só EM · **Por que o núcleo é mais denso que o manto?**
 
 - Recado na tela: Toque nas duas camadas e leia do que cada uma é feita.
-- **[certa]** É feito de ferro e níquel<br>Tela: Isso. O metal é mais denso que a rocha do manto e se concentrou no centro.
-- [errada] É mais quente · `densidade-calor`<br>Tela: Não. O calor sozinho deixaria o material menos denso.
-- [errada] É mais antigo · `densidade-idade`<br>Tela: Não. A densidade depende do material e da pressão.
+- **[certa]** Porque é feito de ferro e níquel<br>Tela: Isso. O metal é mais denso que a rocha do manto e se concentrou no centro.
+- [errada] Porque é mais quente · `densidade-calor`<br>Tela: Não. O calor sozinho deixaria o material menos denso.
+- [errada] Porque é todo sólido · `densidade-solido`<br>Tela: Não. O núcleo externo é líquido e, mesmo assim, é mais denso que o manto.
 - Ordem embaralhada na tela.
 
 #### Etapa 3 · A camada líquida
@@ -1122,17 +1118,17 @@ Abertura: Até aqui, a crosta estava 10 vezes mais grossa, para aparecer.
 6º ano e EM · **O furo mais fundo já feito tem 12,3 km. Até onde ele chegou?**
 
 - Recado na tela: A crosta dos continentes tem cerca de 35 km.
-- **[certa]** Ainda está na crosta<br>Tela: Isso. O furo de Kola, na Rússia, passou só de 35% da crosta.
-- [errada] Chegou ao manto · `furo-manto`<br>Tela: Não. 12,3 km é menos que 35 km.
-- [errada] Chegou ao núcleo · `furo-nucleo`<br>Tela: Não. O núcleo começa a 2.900 km.
+- **[certa]** Parou antes da metade da crosta<br>Tela: Isso. O furo de Kola, na Rússia, atravessou só 35% da crosta.
+- [errada] Passou da metade da crosta · `furo-metade`<br>Tela: Não. A metade de 35 km seria 17,5 km.
+- [errada] Chegou ao manto · `furo-manto`<br>Tela: Não. Ali, o manto começa a cerca de 35 km.
 - Ordem embaralhada na tela.
 
 Só EM · **Ninguém foi até o núcleo. Como sabemos que ele existe?**
 
 - Recado na tela: Lembre o que barrou as ondas S.
 - **[certa]** Pelas ondas dos terremotos<br>Tela: Isso. Elas mudam de velocidade e de caminho em cada camada.
-- [errada] Por furos até o centro · `como-furos`<br>Tela: Não. O furo mais fundo nem saiu da crosta.
-- [errada] Por fotos de satélite · `como-satelite`<br>Tela: Não. O satélite fotografa a superfície.
+- [errada] Por amostras de furos profundos · `como-furos`<br>Tela: Não. O furo mais fundo nem saiu da crosta.
+- [errada] Pela lava dos vulcões, que vem do núcleo · `como-lava`<br>Tela: Não. O magma se forma no manto ou na crosta.
 - Ordem embaralhada na tela.
 <!-- /anatomia:perguntas -->
 
@@ -1188,7 +1184,7 @@ Exemplos reais, de um teste automático no EM que errou de propósito:
 ```
 
 ```json
-{"lab":"anatomia-da-terra","evento":"fim","certas":3,"total":9,"erros":["pisa-manto","centro-manto","centro-externo","esfria-fundo","densidade-idade","densidade-calor","manto-metal","manto-lava","como-satelite","como-furos"]}
+{"lab":"anatomia-da-terra","evento":"fim","certas":3,"total":8,"erros":["centro-manto","densidade-calor","manto-metal","manto-lava","nucleo-frio","nucleo-rocha","como-furos","como-lava"]}
 ```
 
 ### Capturas
@@ -1213,6 +1209,7 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA."
 - **Ferramenta:** 3D no navegador
 - **Situação:** a versão nova, com perguntas em cartões, está em teste e falta a aprovação do professor. A versão anterior está publicada.
 - **Versão e última mudança:** 22/12/2026. Cinco etapas com perguntas em cartões. O pé da janela se retrai.
+  Alternativas erradas refeitas no nível de prova.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `projecoes/index.html?etapa=projecoes`; EM,
   `projecoes/index.html?etapa=projecoes-m`. Sem o parâmetro, abre a do EM. Link público, só da versão anterior:
   https://jogos.labdehumanas.com.br/lab3d/experiencias/projecoes/?etapa=projecoes (EM: `?etapa=projecoes-m`). As perguntas desta ficha
@@ -1347,14 +1344,14 @@ Só 6º ano · **Você quer comparar o tamanho dos países. Que mapa usa?**
 
 - **[certa]** Gall-Peters<br>Tela: Isso. Ele guarda as áreas.
 - [errada] Mercator · `area-mercator`<br>Tela: Não. Ele aumenta os países perto dos polos.
-- [errada] Tanto faz · `tanto-faz`<br>Tela: Não. Veja como a Groenlândia muda de um mapa para o outro.
+- [errada] Qualquer um, desde que a escala seja a mesma · `escala-igual`<br>Tela: Não. Mercator aumenta o que está longe do Equador.
 - Ordem embaralhada na tela.
 
 Só EM · **Você quer comparar o tamanho dos países. Que mapa usa?**
 
 - **[certa]** Gall-Peters<br>Tela: Isso. Ele guarda as áreas: é uma projeção equivalente.
 - [errada] Mercator · `area-mercator`<br>Tela: Não. Ele aumenta os países perto dos polos.
-- [errada] Tanto faz · `tanto-faz`<br>Tela: Não. Veja como a Groenlândia muda de um mapa para o outro.
+- [errada] Qualquer um, desde que a escala seja a mesma · `escala-igual`<br>Tela: Não. Mercator aumenta o que está longe do Equador.
 - Ordem embaralhada na tela.
 
 Só EM · **Um navio segue sempre o mesmo rumo da bússola. Que mapa ajuda?**
@@ -1362,7 +1359,7 @@ Só EM · **Um navio segue sempre o mesmo rumo da bússola. Que mapa ajuda?**
 - Recado na tela: Mercator guarda os ângulos: é uma projeção conforme.
 - **[certa]** Mercator<br>Tela: Isso. Nele, o rumo constante vira uma linha reta.
 - [errada] Gall-Peters · `rumo-peters`<br>Tela: Não. Ele guarda as áreas, mas muda os ângulos.
-- [errada] Tanto faz · `tanto-faz`<br>Tela: Não. Para seguir a bússola, o ângulo precisa estar certo.
+- [errada] Qualquer um que tenha rosa dos ventos · `rosa-dos-ventos`<br>Tela: Não. A rosa não corrige os ângulos do mapa. Dos dois, só Mercator os guarda.
 - Ordem embaralhada na tela.
 
 #### Etapa 4 · O cone
@@ -1393,8 +1390,8 @@ Abertura: não tem
 
 - Recado na tela: Mova a linha vermelha e veja o que muda.
 - **[certa]** No meio do país<br>Tela: Isso. Assim a parte mais certa do mapa cai no país.
-- [errada] Sempre no Equador · `cone-equador`<br>Tela: Não. Se o país está longe do Equador, ele fica deformado.
-- [errada] Sempre no polo · `cone-polo`<br>Tela: Não. O país ficaria longe da linha vermelha.
+- [errada] No Equador, a maior linha do globo · `cone-equador`<br>Tela: Não. Um país longe do Equador ficaria deformado.
+- [errada] Na borda do país mais perto do polo · `cone-borda`<br>Tela: Não. O outro lado do país ficaria longe da linha.
 - Ordem embaralhada na tela.
 
 #### Etapa 5 · O plano
@@ -1414,15 +1411,15 @@ Só EM · **Recado na tela:** Na estereográfica polar, cada ponto segue um raio
 - Recado na tela: Procure o ponto vermelho.
 - **[certa]** O Polo Norte<br>Tela: Isso. O plano encosta ali. Longe do ponto, tudo cresce.
 - [errada] O Equador · `plano-equador`<br>Tela: Não. O Equador está longe do ponto vermelho.
-- [errada] O Brasil · `plano-brasil`<br>Tela: Não. O Brasil está muito longe do ponto vermelho.
+- [errada] O hemisfério norte inteiro, por igual · `plano-hemisferio`<br>Tela: Não. Quanto mais longe do ponto vermelho, mais tudo cresce.
 - Ordem embaralhada na tela.
 
 6º ano e EM · **Existe mapa plano sem nenhuma deformação?**
 
 - Recado na tela: Pense nos quatro mapas que você fez.
 - **[certa]** Não. Todo mapa plano deforma algo<br>Tela: Isso. A Terra é redonda, e o papel é plano.
-- [errada] Sim, o de Mercator · `mapa-perfeito`<br>Tela: Não. Ele aumenta os lugares perto dos polos.
-- [errada] Sim, o de Gall-Peters · `mapa-perfeito`<br>Tela: Não. Ele guarda as áreas, mas estica as formas.
+- [errada] Sim, o de Mercator, porque guarda as formas · `mapa-perfeito`<br>Tela: Não. Ele aumenta os lugares perto dos polos.
+- [errada] Sim, o de Gall-Peters, porque guarda as áreas · `mapa-perfeito`<br>Tela: Não. Ele estica as formas.
 - Ordem embaralhada na tela.
 <!-- /projecoes:perguntas -->
 
@@ -1466,7 +1463,7 @@ Exemplos reais, de um teste automático no EM que errou de propósito:
 ```
 
 ```json
-{"lab":"projecoes","evento":"fim","certas":5,"total":10,"erros":["mesmo-tamanho","conta-area","mapa-perfeito","tanto-faz","cone-polo","plano-equador","plano-brasil"]}
+{"lab":"projecoes","evento":"fim","certas":5,"total":10,"erros":["mesmo-tamanho","conta-area","mapa-perfeito","certo-polos","grade-menor","africa-menor","area-mercator"]}
 ```
 
 ### Capturas
@@ -1489,7 +1486,7 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA. Contorno
 - **Série e matéria do caderno:** 6º ano, Paisagem: elementos naturais e culturais; EM, A ciência geográfica
 - **Ferramenta:** 3D no navegador (vista de 360 graus)
 - **Situação:** publicada
-- **Versão e última mudança:** 10/12/2026. Nove perguntas, movimento e sons.
+- **Versão e última mudança:** 22/12/2026. Alternativas novas na última pergunta do 6º ano. O site ainda mostra a versão de 10/12/2026.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `paisagem/panorama.html?etapa=paisagem`; EM,
   `paisagem/panorama.html?etapa=paisagem-m`. Link público:
   https://jogos.labdehumanas.com.br/lab3d/experiencias/paisagem/panorama.html?etapa=paisagem (EM: `?etapa=paisagem-m`)
@@ -1686,8 +1683,8 @@ Só 6º ano · **Por que a paisagem mudou, se o vale é o mesmo?**
 
 - Pergunta `conceito`; uma opção certa.
 - **[certa]** Mudou o lugar de onde eu olho.
-- [errada] O vale mudou de um dia para o outro.<br>Tela: Você mudou de lugar em segundos. O vale é o mesmo.
-- [errada] A ponte foi construída depois.<br>Tela: A ponte já estava lá quando você olhou do mirante.
+- [errada] Mudaram os elementos do vale.<br>Tela: A cachoeira já estava lá. Mudou o que dá para ver.
+- [errada] Mudou a hora do dia.<br>Tela: A hora também muda a paisagem, mas aqui passaram só segundos.
 - Quando acerta: A paisagem é o que você percebe de um lugar. Mudou o lugar, mudou a paisagem.
 - Ordem fixa na tela.
 
@@ -1809,6 +1806,7 @@ Valem para as nove fichas abaixo:
 - **Ferramenta:** 3D no navegador
 - **Situação:** aprovada pelo professor em 22/12/2026, com quatro etapas no 6º ano e cinco no EM. Não publicada.
 - **Versão e última mudança:** 22/12/2026. Entraram as etapas 3 (as letras), 4 (sozinho) e 5 (precisão, só no EM).
+  Alternativas erradas refeitas no nível de prova.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `globo/index.html?etapa=coordenadas`; EM,
   `globo/index.html?etapa=coordenadas-m`. Link público: não tem.
 - **Duração (estimada, ainda sem medir com um aluno):** 9 a 11 minutos no 6º ano; 14 a 17 minutos no EM.
@@ -1910,7 +1908,7 @@ Abertura: O barco volta a chamar. Agora ele diz também quanto está para o lado
 - Recado na tela: Olhe as duas linhas vermelhas no globo.
 - **[certa]** As duas linhas se cruzam num ponto só<br>Tela: Isso. Uma linha dá a volta no mundo. A outra vai de polo a polo. O barco estava no cruzamento.
 - [errada] A linha de pé já mostra o lugar sozinha · `linha-ponto`<br>Tela: Não. Ela vai do polo norte ao polo sul. Sozinha, também é uma linha inteira.
-- [errada] O número 30 é maior que o 20 · `numero-maior`<br>Tela: Não. O tamanho do número não importa. Importa ter os dois.
+- [errada] A longitude corrigiu a latitude, que estava errada · `longitude-corrige`<br>Tela: Não. A latitude estava certa. Sozinha, ela não bastava.
 - Ordem embaralhada na tela.
 
 Só 6º ano · **Qual linha separa o leste do oeste?**
@@ -1936,14 +1934,14 @@ Só 6º ano · **O que os 20° medem?**
 
 - **[certa]** A abertura entre as duas linhas, no centro da Terra<br>Tela: Isso. O grau mede uma abertura, chamada ângulo. Por isso serve para qualquer lugar do globo.
 - [errada] A distância até o Equador, em quilômetros · `grau-distancia`<br>Tela: Não. São 20 graus, e não 20 km. Do barco até o Equador há mais de 2.200 km.
-- [errada] A profundidade do mar · `grau-profundidade`<br>Tela: Não. O mar é uma camada fina demais para aparecer aqui. A parte branca vai até o centro da Terra.
+- [errada] O afastamento até Greenwich · `lat-long`<br>Tela: Não. Essa medida é a longitude, 30° oeste.
 - Ordem embaralhada na tela.
 
 Só EM · **O que os 20° medem?**
 
 - **[certa]** A abertura entre as duas linhas, no centro da Terra<br>Tela: Isso. A latitude é um ângulo com vértice no centro da Terra, entre o plano do Equador e o lugar.
 - [errada] A distância até o Equador, em quilômetros · `grau-distancia`<br>Tela: Não. São 20 graus, e não 20 km. Do barco até o Equador há mais de 2.200 km.
-- [errada] A profundidade do mar · `grau-profundidade`<br>Tela: Não. O mar é uma camada fina demais para aparecer aqui. A parte branca vai até o centro da Terra.
+- [errada] O afastamento até Greenwich · `lat-long`<br>Tela: Não. Essa medida é a longitude, 30° oeste.
 - Ordem embaralhada na tela.
 
 #### Etapa 3 · As letras
@@ -2090,7 +2088,7 @@ Exemplos reais, de um teste automático no EM que errou de propósito:
 ```
 
 ```json
-{"lab":"coordenadas","evento":"fim","certas":3,"total":13,"erros":["lat-long","latitude-clima","linha-ponto","leste-oeste","grau-distancia","grau-profundidade","brasil-sul","norte-sul","minuto-km","minuto-tempo","minuto-decimal","minuto-grau","soma-latitudes"]}
+{"lab":"coordenadas","evento":"fim","certas":2,"total":13,"erros":["lat-long","linha-ponto","leste-oeste","grau-distancia","norte-sul","minuto-tempo","minuto-decimal","grau-longitude-fixo","soma-latitudes"]}
 ```
 
 ### Capturas
@@ -2885,7 +2883,7 @@ As mesmas paradas e a mesma pergunta. O EM lê "Norte geográfico", "pontos cola
 - **Série e matéria do caderno:** 6º ano, Representações do espaço geográfico; EM, Fundamentos da cartografia
 - **Ferramenta:** Luanti
 - **Situação:** aprovada pelo professor em 20/12/2026. Não publicada: depende do servidor dos alunos.
-- **Versão e última mudança:** 20/12/2026. As frases são provisórias até o texto da matéria chegar.
+- **Versão e última mudança:** 22/12/2026. Alternativas novas na pergunta final do 6º ano. As frases são provisórias até o texto da matéria chegar.
 - **Duração (estimada, ainda sem medir com um aluno):** 5 a 7 minutos
 - **Comandos do professor, na ordem:** `/subir 1` (rua) → `/subir 2` (30 m) → `/subir 3` (120 m) → `/subir 4` (mapa) → `/subir fim`. Antes, desligar o minimapa redondo no aparelho do aluno
 
@@ -2925,7 +2923,7 @@ A aula não deve contar antes: que a fachada some na vista de cima e os telhados
 **O que o mapa mostra que a vista do alto não mostra?** · EM: **O que diferencia um mapa de uma imagem vertical do mesmo lugar?** (`/subir fim`)
 
 - [errada] Tudo, como uma foto<br>EM: Nada: o mapa é uma imagem vertical reduzida, sem escolha<br>Tela: A vista do alto é que mostra tudo, como uma foto. O mapa escolhe só o que interessa e usa símbolos, explicados na legenda.<br>EM: A imagem vertical registra tudo o que aparece. O mapa é uma generalização: seleciona, simplifica e usa símbolos explicados na legenda.
-- [errada] A fachada das casas<br>EM: O mapa representa o terreno em vista oblíqua<br>Tela: A fachada só aparece da rua. De cima ela some, e no mapa também. O mapa usa símbolos, explicados na legenda.<br>EM: O mapa usa a projeção vertical, não a vista oblíqua. Ele seleciona, simplifica e usa símbolos explicados na legenda.
+- [errada] O lugar visto de cima e de lado<br>EM: O mapa representa o terreno em vista oblíqua<br>Tela: Essa é a vista oblíqua. O mapa usa a vista reta para baixo, com símbolos explicados na legenda.<br>EM: O mapa usa a projeção vertical, não a vista oblíqua. Ele seleciona, simplifica e usa símbolos explicados na legenda.
 - **[certa]** Símbolos e só o que interessa, explicados na legenda<br>EM: O mapa seleciona e simplifica, com símbolos explicados na legenda<br>Tela: Certo. O mapa escolhe o que mostrar e troca as coisas por símbolos; a legenda explica cada um.<br>EM: Certo. O mapa é uma generalização cartográfica: seleciona o que interessa, simplifica e usa símbolos explicados na legenda.
 - [errada] Mais detalhes que a vista da rua<br>EM: O mapa tem mais detalhe que a imagem, porque é feito de perto<br>Tela: Da rua você via mais detalhe: as colunas, o vitral. O mapa mostra menos detalhe e mais lugar, com símbolos explicados na legenda.<br>EM: O mapa tem menos detalhe que a imagem: ele generaliza. Seleciona, simplifica e usa símbolos explicados na legenda.
 <!-- /vale-subir:falas -->
@@ -2957,7 +2955,7 @@ As mesmas paradas. O EM tem outra redação da pergunta final e usa "generaliza�
 - **Série e matéria do caderno:** Escala cartográfica, nas duas séries
 - **Ferramenta:** Luanti
 - **Situação:** aprovada pelo professor em 20/12/2026. Não publicada: depende do servidor dos alunos.
-- **Versão e última mudança:** 20/12/2026. As frases são provisórias até o texto da matéria chegar.
+- **Versão e última mudança:** 22/12/2026. Alternativas novas na pergunta final do 6º ano. As frases são provisórias até o texto da matéria chegar.
 - **Duração (estimada, ainda sem medir com um aluno):** 5 a 7 minutos
 - **Comandos do professor, na ordem:** `/cem 1` (palpite e caminhada) → `/cem 2`, quando todos chegarem (linha reta) → `/cem fim`
 
@@ -2992,10 +2990,10 @@ Vem antes de Zoom de escalas. A aula não deve contar antes: quantos metros há 
 
 **No mapa do caderno, a régua mede [número] m da ponte à capela. Por que você andou mais?** · EM: **Num mapa na escala 1:1.000, quantos centímetros tem a reta da ponte à capela ([número] m)?** (`/cem fim`)
 
-- [errada] O mapa está errado<br>EM: 65 cm<br>Tela: O mapa está certo: a régua mede a linha reta, o fio que você viu. O caminho pela estrada e pela rua faz curvas e é mais longo.<br>EM: 65 cm seria a escala 1:100. Em 1:1.000, 1 cm no mapa vale 1.000 cm, que são 10 m: 65 m ÷ 10 m = 6,5 cm.
-- **[certa]** O mapa mede a linha reta; o caminho faz curvas<br>EM: 6,5 cm<br>Tela: Certo. A régua do mapa mede a linha reta; quem anda segue a estrada e a rua, que fazem curvas.<br>EM: Certo. Em 1:1.000, 1 cm vale 10 m: 65 m ÷ 10 m = 6,5 cm.
-- [errada] Eu andei devagar<br>EM: 0,65 cm<br>Tela: Andar devagar muda o tempo, não a distância. Você andou mais porque o caminho faz curvas; a régua mede a linha reta.<br>EM: 0,65 cm seria a escala 1:10.000. Em 1:1.000, 1 cm vale 10 m: 65 m ÷ 10 m = 6,5 cm.
-- [errada] A escala do mapa é pequena demais<br>EM: 10,7 cm<br>Tela: A escala muda o tamanho do desenho, não a distância medida. A régua mede a linha reta; o caminho faz curvas.<br>EM: 10,7 cm é o caminho a pé, 107 m. A escala mede a reta: 65 m ÷ 10 m = 6,5 cm.
+- [errada] O mapa é antigo, e as ruas mudaram<br>EM: 65 cm<br>Tela: As ruas são as mesmas. A régua mede a linha reta, o fio que você viu, e não segue as curvas.<br>EM: 65 cm seria a escala 1:100. Em 1:1.000, 1 cm no mapa vale 1.000 cm, que são 10 m: 65 m ÷ 10 m = 6,5 cm.
+- **[certa]** A régua mede a linha reta, e o caminho faz curvas<br>EM: 6,5 cm<br>Tela: Certo. A régua do mapa mede a linha reta; quem anda segue a estrada e a rua, que fazem curvas.<br>EM: Certo. Em 1:1.000, 1 cm vale 10 m: 65 m ÷ 10 m = 6,5 cm.
+- [errada] A régua mede em centímetros, e eu andei em metros<br>EM: 0,65 cm<br>Tela: Trocar a unidade não muda a distância. A régua mede a linha reta; o caminho faz curvas.<br>EM: 0,65 cm seria a escala 1:10.000. Em 1:1.000, 1 cm vale 10 m: 65 m ÷ 10 m = 6,5 cm.
+- [errada] A escala diminuiu a distância<br>EM: 10,7 cm<br>Tela: A escala diminui o desenho, e a conta devolve a distância real. A régua mede a linha reta; o caminho faz curvas.<br>EM: 10,7 cm é o caminho a pé, 107 m. A escala mede a reta: 65 m ÷ 10 m = 6,5 cm.
 <!-- /vale-cem:falas -->
 
 Perguntas que o professor faz de viva voz, além das da tela: a definir.

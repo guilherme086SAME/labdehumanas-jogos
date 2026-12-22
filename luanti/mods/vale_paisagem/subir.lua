@@ -73,13 +73,12 @@ local TX = {
 			.. "não mostra tudo: mostra o que serve, com cores e símbolos.",
 		pergunta = "O que o mapa mostra que a vista do alto não mostra?",
 		op_a = "Tudo, como uma foto",
-		op_b = "A fachada das casas",
+		op_b = "O lugar visto de cima e de lado",
 		op_c = "Símbolos e só o que interessa, explicados na legenda",
 		op_d = "Mais detalhes que a vista da rua",
 		r_a = "A vista do alto é que mostra tudo, como uma foto. O mapa escolhe só o que interessa e usa símbolos, "
 			.. "explicados na legenda.",
-		r_b = "A fachada só aparece da rua. De cima ela some, e no mapa também. O mapa usa símbolos, explicados na "
-			.. "legenda.",
+		r_b = "Essa é a vista oblíqua. O mapa usa a vista reta para baixo, com símbolos explicados na legenda.",
 		r_c = "Certo. O mapa escolhe o que mostrar e troca as coisas por símbolos; a legenda explica cada um.",
 		r_d = "Da rua você via mais detalhe: as colunas, o vitral. O mapa mostra menos detalhe e mais lugar, com "
 			.. "símbolos explicados na legenda.",

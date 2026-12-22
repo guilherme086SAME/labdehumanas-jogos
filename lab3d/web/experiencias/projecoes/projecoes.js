@@ -833,27 +833,27 @@ const PERG = [
   { t: 'Você quer comparar o tamanho dos países. Que mapa usa?', opcoes: [
     { t: 'Gall-Peters', certa: true, explica: EM ? 'Isso. Ele guarda as áreas: é uma projeção equivalente.' : 'Isso. Ele guarda as áreas.' },
     { t: 'Mercator', erro: 'area-mercator', explica: 'Não. Ele aumenta os países perto dos polos.' },
-    { t: 'Tanto faz', erro: 'tanto-faz', explica: 'Não. Veja como a Groenlândia muda de um mapa para o outro.' }] },
+    { t: 'Qualquer um, desde que a escala seja a mesma', erro: 'escala-igual', explica: 'Não. Mercator aumenta o que está longe do Equador.' }] },
   ...(EM ? [{ t: 'Um navio segue sempre o mesmo rumo da bússola. Que mapa ajuda?', nota: 'Mercator guarda os ângulos: é uma projeção conforme.', opcoes: [
     { t: 'Mercator', certa: true, explica: 'Isso. Nele, o rumo constante vira uma linha reta.' },
     { t: 'Gall-Peters', erro: 'rumo-peters', explica: 'Não. Ele guarda as áreas, mas muda os ângulos.' },
-    { t: 'Tanto faz', erro: 'tanto-faz', explica: 'Não. Para seguir a bússola, o ângulo precisa estar certo.' }] }] : [])],
+    { t: 'Qualquer um que tenha rosa dos ventos', erro: 'rosa-dos-ventos', explica: 'Não. A rosa não corrige os ângulos do mapa. Dos dois, só Mercator os guarda.' }] }] : [])],
   [{ t: 'Onde este mapa deforma menos?', nota: 'Olhe o tamanho dos círculos.', opcoes: [
     { t: 'Perto da linha vermelha', certa: true, explica: 'Isso. Ali o cone encosta no globo.' },
     { t: 'Longe da linha vermelha', erro: 'cone-longe', explica: 'Não. Longe da linha, os círculos crescem.' },
     { t: 'Em todo lugar, por igual', erro: 'mapa-perfeito', explica: 'Não. Os círculos têm tamanhos diferentes.' }] },
   { t: 'Você vai fazer o mapa de um país. Onde encosta o cone?', nota: 'Mova a linha vermelha e veja o que muda.', opcoes: [
     { t: 'No meio do país', certa: true, explica: 'Isso. Assim a parte mais certa do mapa cai no país.' },
-    { t: 'Sempre no Equador', erro: 'cone-equador', explica: 'Não. Se o país está longe do Equador, ele fica deformado.' },
-    { t: 'Sempre no polo', erro: 'cone-polo', explica: 'Não. O país ficaria longe da linha vermelha.' }] }],
+    { t: 'No Equador, a maior linha do globo', erro: 'cone-equador', explica: 'Não. Um país longe do Equador ficaria deformado.' },
+    { t: 'Na borda do país mais perto do polo', erro: 'cone-borda', explica: 'Não. O outro lado do país ficaria longe da linha.' }] }],
   [{ t: 'Que lugar este mapa mostra melhor?', nota: 'Procure o ponto vermelho.', opcoes: [
     { t: 'O Polo Norte', certa: true, explica: 'Isso. O plano encosta ali. Longe do ponto, tudo cresce.' },
     { t: 'O Equador', erro: 'plano-equador', explica: 'Não. O Equador está longe do ponto vermelho.' },
-    { t: 'O Brasil', erro: 'plano-brasil', explica: 'Não. O Brasil está muito longe do ponto vermelho.' }] },
+    { t: 'O hemisfério norte inteiro, por igual', erro: 'plano-hemisferio', explica: 'Não. Quanto mais longe do ponto vermelho, mais tudo cresce.' }] },
   { t: 'Existe mapa plano sem nenhuma deformação?', nota: 'Pense nos quatro mapas que você fez.', segue: 'Terminar ›', opcoes: [
     { t: 'Não. Todo mapa plano deforma algo', certa: true, explica: 'Isso. A Terra é redonda, e o papel é plano.' },
-    { t: 'Sim, o de Mercator', erro: 'mapa-perfeito', explica: 'Não. Ele aumenta os lugares perto dos polos.' },
-    { t: 'Sim, o de Gall-Peters', erro: 'mapa-perfeito', explica: 'Não. Ele guarda as áreas, mas estica as formas.' }] }],
+    { t: 'Sim, o de Mercator, porque guarda as formas', erro: 'mapa-perfeito', explica: 'Não. Ele aumenta os lugares perto dos polos.' },
+    { t: 'Sim, o de Gall-Peters, porque guarda as áreas', erro: 'mapa-perfeito', explica: 'Não. Ele estica as formas.' }] }],
 ];
 
 // por que cada projeção foi criada ou preferida (Snyder, 1993; Monmonier, 2004)

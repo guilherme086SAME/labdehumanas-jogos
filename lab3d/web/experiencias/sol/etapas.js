@@ -47,7 +47,7 @@ export function etapas({ EM, tocar, avisar, vista, hora, mes, manaus, hu, trilha
       { t: 'De que lado ele se põe?', opcoes: [
         { t: 'Do lado do Guaíba', certa: true, ...verPor, explica: 'Isso. O Guaíba fica a oeste. O lado onde o Sol se põe se chama poente.' },
         { t: 'Do lado do Centro', erro: 'poe-no-nascente', ...verPor, explica: 'Não. No Centro ele nasceu. Agora ele desceu do outro lado.' },
-        { t: 'Não se põe: só apaga', erro: 'apaga', ...verPor, explica: 'Não. Ele desce até sumir atrás do horizonte.' }] },
+        { t: 'Atrás da Usina', erro: 'poe-no-norte', ...verPor, explica: 'Não. A Usina fica ao norte. O Sol desceu sobre a água.' }] },
       { t: EM ? 'Por que o Sol parece ir de leste para oeste?' : 'O Sol gira em volta da Terra?', nota: 'Esta é a Terra vista do espaço. Siga o ponto branco, que é Porto Alegre.',
         aoEntrar: () => vista('terra'),
         opcoes: EM ? [
@@ -55,7 +55,8 @@ export function etapas({ EM, tocar, avisar, vista, hora, mes, manaus, hu, trilha
           { t: 'O Sol dá uma volta na Terra por dia', erro: 'geocentrismo', explica: 'Não. Quem gira é a Terra. O Sol só parece andar.' },
           { t: 'A Terra dá uma volta no Sol por dia', erro: 'rotacao-translacao', explica: 'Não. Essa volta é a translação e leva um ano.' }] : [
           { t: 'Não. A Terra gira, e o Sol parece andar', certa: true, explica: 'Isso. A Terra gira em torno do próprio eixo e completa uma volta por dia.' },
-          { t: 'Sim. Ele dá uma volta por dia', erro: 'geocentrismo', explica: 'Não. Parece que sim, porque nós giramos junto com a Terra.' }] },
+          { t: 'Sim. Ele dá uma volta por dia', erro: 'geocentrismo', explica: 'Não. Parece que sim, porque nós giramos junto com a Terra.' },
+          { t: 'Não. A Terra dá uma volta no Sol por dia', erro: 'rotacao-translacao', explica: 'Não. Essa volta leva um ano.' }] },
     ]);
   }
 
@@ -78,7 +79,7 @@ export function etapas({ EM, tocar, avisar, vista, hora, mes, manaus, hu, trilha
       { t: 'Quando a sombra é mais curta?', nota: 'Mude a hora e olhe a sombra da chaminé.', opcoes: [
         { t: 'Ao meio-dia', certa: true, ...sombra, explica: 'Isso. Sol mais alto, sombra mais curta.' },
         { t: 'De manhã cedo', erro: 'sombra-curta', espera: 'Olhe a sombra…', ao: () => hora(7.6), explica: 'Não. Com o Sol baixo, a sombra fica comprida.' },
-        { t: 'No fim da tarde', erro: 'sombra-curta', espera: 'Olhe a sombra…', ao: () => hora(16.4), explica: 'Não. Com o Sol baixo, a sombra fica comprida.' }] },
+        { t: 'Às três da tarde, a hora mais quente', erro: 'sombra-calor', espera: 'Olhe a sombra…', ao: () => hora(15), explica: 'Não. Às três, o Sol já está mais baixo do que ao meio-dia.' }] },
       ...(EM ? [{ t: 'Qual é a altura do Sol nesse meio-dia?', nota: 'É o equinócio de março: o Sol fica a pino no Equador. Regra: altura = 90° − latitude. Porto Alegre está a 30° de latitude sul.',
         fixa: true, aoEntrar: sombra.ao, opcoes: [
           { t: '30°', erro: 'altura-latitude', explica: 'Não. 30° é a latitude. Falta fazer 90° − 30°.' },
@@ -150,7 +151,7 @@ export function etapas({ EM, tocar, avisar, vista, hora, mes, manaus, hu, trilha
       ...(EM ? [{ t: 'Por que o caminho do Sol muda durante o ano?', opcoes: [
         { t: 'O eixo da Terra é inclinado', certa: true, explica: 'Isso. Com o eixo inclinado, a translação muda a metade da Terra que recebe mais luz.' },
         { t: 'A Terra fica mais perto do Sol no verão', erro: 'distancia-estacoes', explica: 'Não. A distância muda pouco. E, quando é verão aqui, é inverno no hemisfério norte.' },
-        { t: 'A Terra gira mais devagar no inverno', erro: 'rotacao-lenta', explica: 'Não. A rotação dura o mesmo tempo o ano todo.' }] }] : []),
+        { t: 'O eixo muda de inclinação a cada estação', erro: 'eixo-balanca', explica: 'Não. O eixo aponta sempre para o mesmo lado. Quem muda de lugar é a Terra.' }] }] : []),
       { t: 'O que não muda o ano todo?', nota: 'Compare as três linhas.', aoEntrar: async () => { await vista('cima'); hora(12); }, segue: EM ? 'Continuar ›' : 'Terminar ›', opcoes: [
         { t: 'O Sol nasce do lado leste', certa: true, explica: 'Isso. O lado é sempre o mesmo. O ponto exato muda.' },
         { t: 'O ponto exato onde ele nasce', erro: 'mesmo-ponto', explica: 'Não. São três linhas, com três pontos de nascer.' },
@@ -166,7 +167,7 @@ export function etapas({ EM, tocar, avisar, vista, hora, mes, manaus, hu, trilha
         aoEntrar: async () => { mes('dezembro'); trilhas(['dezembro']); await vista('cima'); hora(12); }, opcoes: [
           { t: 'Manaus', certa: true, explica: 'Isso. 3° sul está mais perto do Equador do que 23° sul.' },
           { t: 'Porto Alegre', erro: 'latitude', explica: 'Não. 30° sul está mais longe do Equador: fica ao sul do Trópico.' },
-          { t: 'As duas', erro: 'latitude', explica: 'Não. 30° sul é maior que 23° sul: Porto Alegre fica ao sul do Trópico.' }] },
+          { t: 'Nenhuma, porque as duas ficam no hemisfério sul', erro: 'hemisferio-tropico', explica: 'Não. Manaus fica no hemisfério sul, mas entre o Equador e o Trópico.' }] },
       { t: 'Em Manaus, ao meio-dia, de que lado está o Sol?', nota: 'Agora a cena mostra o Sol em Manaus. Olhe o ponto no chão, embaixo dele.',
         aoEntrar: async () => { await vista('cima'); await hora(8, 0); manaus(true); hora(12, 3); }, opcoes: [
         { t: 'Do lado sul', certa: true, explica: 'Isso. Nesse dia o Sol está a pino no Trópico de Capricórnio, e o Trópico fica ao sul de Manaus.' },
@@ -175,7 +176,7 @@ export function etapas({ EM, tocar, avisar, vista, hora, mes, manaus, hu, trilha
       { t: 'E a sombra de um poste em Manaus?', opcoes: [
         { t: 'Aponta para o norte', certa: true, explica: 'Isso. Sol ao sul, sombra para o norte.' },
         { t: 'Aponta para o sul', erro: 'sombra-sempre-sul', explica: 'Não. O sul é o lado do Sol nesse dia. A sombra fica do lado oposto.' },
-        { t: 'Não existe', erro: 'a-pino', explica: 'Não. Só não há sombra com o Sol a pino.' }] },
+        { t: 'Não existe, porque Manaus fica perto do Equador', erro: 'a-pino', explica: 'Não. Só não há sombra com o Sol a pino, e nesse dia ele está a pino no Trópico.' }] },
       { t: 'Qual é a altura do Sol em Manaus nesse meio-dia?', nota: 'Regra: 90° menos a distância até o Trópico. De 3° a 23° são 20°.', fixa: true, segue: 'Terminar ›', opcoes: [
         { t: '20°', erro: 'altura-distancia', explica: 'Não. 20° é a distância até o Trópico. Falta fazer 90° − 20°.' },
         { t: '70°', certa: true, explica: 'Isso. 90° − 20° = 70°.' },

@@ -84,7 +84,7 @@ export function etapas({ EM, tocar, avisar, ate, aviso, falaLat, falaLon, textoL
       { t: 'O que resolveu o resgate?', aoEntrar: async () => { await cena.voltar(); aviso(); cena.podeUsar({ lon: true }); }, nota: 'Olhe as duas linhas vermelhas no globo.', opcoes: [
         { t: 'As duas linhas se cruzam num ponto só', certa: true, explica: 'Isso. Uma linha dá a volta no mundo. A outra vai de polo a polo. O barco estava no cruzamento.' },
         { t: 'A linha de pé já mostra o lugar sozinha', erro: 'linha-ponto', explica: 'Não. Ela vai do polo norte ao polo sul. Sozinha, também é uma linha inteira.' },
-        { t: 'O número 30 é maior que o 20', erro: 'numero-maior', explica: 'Não. O tamanho do número não importa. Importa ter os dois.' }] },
+        { t: 'A longitude corrigiu a latitude, que estava errada', erro: 'longitude-corrige', explica: 'Não. A latitude estava certa. Sozinha, ela não bastava.' }] },
       EM ? { t: 'Em quais hemisférios está o ponto 20° S, 30° O?', opcoes: [
         { t: 'Sul e ocidental', certa: true, explica: 'Isso. Ao sul do Equador e a oeste de Greenwich.' },
         { t: 'Sul e oriental', erro: 'leste-oeste', explica: 'Não. Oriental é o lado leste de Greenwich. O barco está a oeste.' },
@@ -98,7 +98,7 @@ export function etapas({ EM, tocar, avisar, ate, aviso, falaLat, falaLon, textoL
       { t: 'O que os 20° medem?', segue: 'Ir para a etapa 3 ›', opcoes: [
         { t: 'A abertura entre as duas linhas, no centro da Terra', certa: true, explica: EM ? 'Isso. A latitude é um ângulo com vértice no centro da Terra, entre o plano do Equador e o lugar.' : 'Isso. O grau mede uma abertura, chamada ângulo. Por isso serve para qualquer lugar do globo.' },
         { t: 'A distância até o Equador, em quilômetros', erro: 'grau-distancia', explica: 'Não. São 20 graus, e não 20 km. Do barco até o Equador há mais de 2.200 km.' },
-        { t: 'A profundidade do mar', erro: 'grau-profundidade', explica: 'Não. O mar é uma camada fina demais para aparecer aqui. A parte branca vai até o centro da Terra.' }] },
+        { t: 'O afastamento até Greenwich', erro: 'lat-long', explica: 'Não. Essa medida é a longitude, 30° oeste.' }] },
     ]);
   }
 
