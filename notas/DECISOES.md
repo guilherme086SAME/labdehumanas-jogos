@@ -407,3 +407,9 @@ Formato: data · decisão · por quê.
   caminho de dezembro passou de vermelho para roxo, para não se confundir com ela.
 - 22/12/2026 · **O Sol no céu aprovado** (W2 e a versão EM do E8), com um último pedido atendido: botão "Acelerar", que
   passa a animação para 2 e 4 vezes a velocidade. Painel atualizado; o globo do E8 virou item à parte, junto da W3.
+- 22/12/2026 · **Formato padrão das atividades.** O professor aprovou o formato do O Sol no céu e quer que ele valha para
+  todas em que couber: regras em `notas/PADRAO-ATIVIDADES.md`. Anatomia da Terra e Projete o globo foram refeitas nesse
+  formato (ação, depois pergunta em carrossel). O pé da janela, com comandos e referências, se retrai em todas.
+- 22/12/2026 · **O Sol no céu, correções:** a hora também se digita (dois cliques); na etapa dos braços a câmera gira e o
+  Hu pisa no terreno sem entrar nele; no ano todo, o aluno troca o mês e vê onde o Sol nasce antes de responder, e a
+  Terra vista do espaço mostra por que o ponto muda. Manaus (EM) segue a mesma regra.

@@ -51,6 +51,7 @@ ARQUIVOS = [
     "experiencias/sol/sol.js",
     "experiencias/sol/etapas.js",
     "experiencias/sol/hu.js",
+    "experiencias/sol/terra.js",
     "experiencias/sol/dados/*",
     "experiencias/sol/media/**/*",
     "vendor/three-0.170.0/LICENSE",

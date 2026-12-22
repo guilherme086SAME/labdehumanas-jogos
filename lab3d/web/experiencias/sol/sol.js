@@ -11,6 +11,7 @@ import { painelMovel } from '../../componentes/painel.js';
 import { enquadrar } from '../../componentes/enquadrar.js';
 import { etapas } from './etapas.js';
 import { criarHu } from './hu.js';
+import { criarTerra } from './terra.js';
 
 const params = new URLSearchParams(location.search);
 if (params.has('cena')) {
@@ -324,6 +325,7 @@ cena.add(bola, halo);
 let vista = 'orla';
 const RAIO_CIMA = 330;   // de cima, o Sol anda sobre um círculo de 330 m em volta do observador
 const porFora = () => vista === 'cima' || vista === 'chamine';
+const livreCam = () => vista !== 'orla';   // nas outras vistas, arrastar gira a câmera em volta do alvo
 const distSol = () => (porFora() ? RAIO_CIMA : LONGE_SOL);
 const lugarDoSol = (t, v = V(0, 0, 0)) => direcao(t, v).multiplyScalar(distSol()).add(OLHO);
 const raioSol = () => (porFora() ? 26 : RAIO_SOL);
@@ -400,20 +402,38 @@ function rotulo(texto, pos, classe, vale = () => true) {
 }
 const daqui = (az, alt) => V(Math.sin(rad(az)) * 1000, Math.tan(rad(alt)) * 1000, -Math.cos(rad(az)) * 1000).add(OLHO);
 const naOrla = () => vista === 'orla', deFora = () => vista === 'cima', emPoa = () => LAT === POA;
-rotulo('Usina do Gasômetro', () => V(-38, 45, -20), 'lugar', () => vista !== 'chamine' && emPoa());
-rotulo('Guaíba', () => (naOrla() ? daqui(285, -2.2) : V(-330, 0, 20)), 'agua', () => vista !== 'hu' && vista !== 'chamine' && emPoa());
-rotulo('Centro', () => (naOrla() ? daqui(101, 10) : V(210, 40, 60)), 'lugar', () => vista !== 'hu' && vista !== 'chamine' && emPoa());
+rotulo('Usina do Gasômetro', () => V(-38, 45, -20), 'lugar', () => (naOrla() || deFora()) && emPoa());
+rotulo('Guaíba', () => (naOrla() ? daqui(285, -2.2) : V(-330, 0, 20)), 'agua', () => (naOrla() || deFora()) && emPoa());
+rotulo('Centro', () => (naOrla() ? daqui(101, 10) : V(210, 40, 60)), 'lugar', () => (naOrla() || deFora()) && emPoa());
 rotulo('Você', () => V(OLHO.x, 6, OLHO.z), 'eu', () => deFora() && emPoa());
 rotulo('sombra', () => V(-dir.x, 0, -dir.z).multiplyScalar(117 / Math.max(dir.y, 0.3) * 0.8), 'eu', () => vista === 'chamine' && alturaSol > 18);
 rotulo('Manaus', () => V(OLHO.x, 6, OLHO.z), 'eu', () => deFora() && !emPoa());
 rotulo('Chaminé', () => V(0, 119, 0), 'lugar', () => vista === 'chamine');
 // pontos cardeais: no círculo da vista de cima, em volta da chaminé e em volta do Hu
 let letrasHu = false;
+const atrasDele = (x, z) => { const a = HU_POS.x - cam.position.x, b = HU_POS.z - cam.position.z; return (a * x + b * z) / Math.hypot(a, b) > 0.85; };   // a letra atrás do Hu sobe, para ele não a cobrir
+function alturaDoChao(p, raio) {   // o ponto mais alto do terreno num círculo, para o mascote girar sem entrar no chão
+  const ray = new THREE.Raycaster(), alvos = CHAO.map((n) => pecas[n]).filter(Boolean);
+  glb.scene.updateMatrixWorld(true);
+  let y = -Infinity;
+  for (let i = 0; i < 17; i++) {
+    const a = i * Math.PI / 4, r = i === 16 ? 0 : i < 8 ? raio : raio / 2;
+    ray.set(V(p.x + Math.sin(a) * r, 60, p.z + Math.cos(a) * r), V(0, -1, 0));
+    const h = ray.intersectObjects(alvos, false)[0]; if (h) y = Math.max(y, h.point.y);
+  }
+  return Number.isFinite(y) ? y + 0.02 : 0;
+}
 const HU_POS = V(-100, 0, 114);
+HU_POS.y = alturaDoChao(HU_POS, 0.75);
 for (const [l, x, z] of [['N', 0, -1], ['S', 0, 1], ['L', 1, 0], ['O', -1, 0]]) {
-  rotulo(l, () => (deFora() ? V(OLHO.x + x * RAIO_CIMA * 1.05, 1, OLHO.z + z * RAIO_CIMA * 1.05) : vista === 'chamine' ? V(x * 82, 0, z * 82) : V(HU_POS.x + x * 1.6, z < 0 ? 1.95 : 0.1, HU_POS.z + (z < 0 ? -1 : z * 1.5))),
+  rotulo(l, () => (deFora() ? V(OLHO.x + x * RAIO_CIMA * 1.05, 1, OLHO.z + z * RAIO_CIMA * 1.05) : vista === 'chamine' ? V(x * 82, 0, z * 82) : V(HU_POS.x + x * 1.7, HU_POS.y + (atrasDele(x, z) ? 1.6 : 0.05), HU_POS.z + z * 1.7)),
     'letra' + (l === 'N' ? ' norte' : ''), () => porFora() || (vista === 'hu' && letrasHu));
 }
+const noEspaco = () => vista === 'terra';
+rotulo('Sol', () => terra.pontos.sol(), 'mes', noEspaco);
+rotulo('Norte', () => terra.pontos.norte(), 'letra norte', noEspaco);
+rotulo('Sul', () => terra.pontos.sul(), 'letra', noEspaco);
+rotulo('Porto Alegre', () => terra.pontos.poa(), 'eu', () => noEspaco() && terra.poaVisivel());
 rotulo('braço direito', () => hu.mao('D').add(V(0, 0.12, 0)), 'lugar', () => vista === 'hu');
 for (const [k, m] of Object.entries(MESES)) rotulo(m.nome, () => trilha[k].ponto(k === 'marco' ? 14.3 : 12 + meioDia(m.dec, POA) - 0.35), 'mes ' + k, () => deFora() && trilha[k].g.visible);
 rotulo('Manaus, dezembro', () => trilha.manaus.ponto(9.2), 'mes manaus', () => deFora() && trilha.manaus.g.visible);
@@ -472,7 +492,8 @@ const area = () => {   // a parte da tela que o painel não cobre
 };
 
 const nota = { orla: 'O Sol está fora de escala: aqui ele aparece maior do que no céu de verdade.',
-  cima: 'O Sol está fora de escala: nesta vista ele aparece muito maior e muito mais perto do que é. O caminho e a direção são os reais. A linha vermelha no chão mostra por onde passou o ponto que fica embaixo dele.' };
+  cima: 'O Sol está fora de escala: nesta vista ele aparece muito maior e muito mais perto do que é. O caminho e a direção são os reais. A linha vermelha no chão mostra por onde passou o ponto que fica embaixo dele.',
+  terra: 'Tamanhos e distâncias fora de escala. A inclinação do eixo da Terra, de 23°, é a real.' };
 const pausa = (ms) => new Promise((f) => setTimeout(f, ms));
 let troca = 0;
 async function verVista(v) {
@@ -483,19 +504,45 @@ async function verVista(v) {
   if (eu !== troca) return;
   vista = v; pega = gira = null;
   const fora = porFora();
-  mapaCeu.visible = v === 'cima'; hu.g.visible = v === 'hu';
+  mapaCeu.visible = v === 'cima'; palco.outraCena = v === 'terra' ? terra.cena : null; $('relogio').hidden = v === 'terra'; hu.g.visible = v === 'hu';
   daOrla.forEach((m) => { m.visible = !fora; });
   deCima.forEach((m) => { m.material.colorWrite = m.material.depthWrite = fora; });
-  controles.enabled = fora;
-  controles.minDistance = fora ? 120 : 0; controles.maxDistance = fora ? 4000 : Infinity; controles.maxPolarAngle = fora ? 1.4 : Math.PI;
-  if (fora) enquadrarFora(); else { seguindo = true; virar(1); }
+  sombraPerto(v === 'hu');
+  controles.enabled = livreCam();
+  [controles.minDistance, controles.maxDistance, controles.maxPolarAngle] = fora ? [120, 4000, 1.4] : v === 'hu' ? [2.6, 11, 1.52] : v === 'terra' ? [260, 3000, 2.6] : [0, Infinity, Math.PI];
+  if (fora) enquadrarFora(); else if (v === 'hu') atrasDoHu(); else if (v === 'terra') { terra.mes(mesAtual, true); terra.enquadrar(); } else { seguindo = true; virar(1); }
   $('cima').textContent = v === 'cima' ? 'Ver da orla' : 'Ver de cima'; $('cima').setAttribute('aria-pressed', v === 'cima');
-  $('escala').textContent = nota[fora ? 'cima' : 'orla'];
+  $('escala').textContent = nota[v === 'terra' ? 'terra' : fora ? 'cima' : 'orla']; $('espaco').textContent = v === 'terra' ? 'Voltar à cidade' : 'Ver a Terra do espaço';
   mudou = true;
   await pausa(60);
   $('palco').classList.remove('some'); $('rotulos').classList.remove('some');
   await pausa(240);
 }
+// perto do Hu, a sombra é calculada numa área menor, para ficar nítida e presa aos pés dele
+function sombraPerto(sim) {
+  CENTRO_SOMBRA.copy(sim ? HU_POS : V(-20, 0, 60)); sol.target.position.copy(CENTRO_SOMBRA);
+  const c = sol.shadow.camera, L = sim ? 45 : 260, A = sim ? 45 : 230;
+  Object.assign(c, { left: -L, right: L, top: A, bottom: -A }); c.updateProjectionMatrix();
+  sol.shadow.normalBias = sim ? 0.03 : 0.4;
+}
+// a câmera gira em volta do Hu; começa atrás dele, olhando para o norte
+let giroHu = null;
+function atrasDoHu() {
+  cam.fov = innerWidth < 900 ? 66 : 50; cam.updateProjectionMatrix();
+  controles.target.set(HU_POS.x, HU_POS.y + 0.95, HU_POS.z);
+  cam.position.set(HU_POS.x, HU_POS.y + 1.75, HU_POS.z + 4.6); cam.lookAt(controles.target);
+}
+function acharSolDoHu() {   // leva a câmera para o lado oposto ao do Sol, para ele aparecer atrás do Hu
+  const o = cam.position.clone().sub(controles.target), de = Math.atan2(o.x, o.z), para = Math.atan2(-dir.x, -dir.z);
+  giroHu = { k: 0, de, d: Math.atan2(Math.sin(para - de), Math.cos(para - de)), r: 4.6, y0: o.y, y1: clamp(0.5 - Math.max(0, dir.y) * 2.2, -0.75, 0.5) };
+}
+aoQuadro.push((dt) => {
+  if (vista !== 'hu' || !giroHu) return;
+  const g = giroHu; g.k = Math.min(1, g.k + dt / 1.2);
+  const e = g.k * g.k * (3 - 2 * g.k), a = g.de + g.d * e;
+  cam.position.set(controles.target.x + Math.sin(a) * g.r, controles.target.y + lerp(g.y0, g.y1, e), controles.target.z + Math.cos(a) * g.r);
+  if (g.k >= 1) giroHu = null;
+});
 function enquadrarFora() {
   cam.fov = 38; cam.updateProjectionMatrix();
   const R = RAIO_CIMA + 25;
@@ -506,6 +553,7 @@ function enquadrarFora() {
 function porMes(k) {
   mesAtual = k; DEC = MESES[k].dec; novoRastro(); trilha[k].g.visible = true; mudou = true;
   document.querySelectorAll('#meses button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mes === k));
+  if (vista === 'terra') terra.mes(k);
   selo();
 }
 function porManaus(sim) { LAT = sim ? MANAUS : POA; novoRastro(); if (sim) trilha.manaus.g.visible = true; mudou = true; selo(); }
@@ -561,13 +609,14 @@ tela.addEventListener('pointerdown', (ev) => {
   ev.preventDefault();
   try { tela.setPointerCapture(ev.pointerId); } catch { /* ponteiro simulado */ }
   passar(false);
-  if (vista === 'hu') return;
+  giroHu = null;
+  if (vista === 'terra') return;
   if (noSol(ev)) {
     controles.enabled = false;
     const [x, y] = naTela(bola.position);
     pega = { id: ev.pointerId, x: ev.offsetX, y: ev.offsetY, dx: x - ev.offsetX, dy: y - ev.offsetY };
     seguindo = false; $('dica').hidden = true;
-  } else if (!porFora()) { gira = { id: ev.pointerId, x: ev.offsetX, y: ev.offsetY }; seguindo = false; }
+  } else if (!livreCam()) { gira = { id: ev.pointerId, x: ev.offsetX, y: ev.offsetY }; seguindo = false; }
   tela.style.cursor = 'grabbing';
 });
 tela.addEventListener('pointermove', (ev) => {
@@ -577,10 +626,10 @@ tela.addEventListener('pointermove', (ev) => {
     olhar.az -= (ev.offsetX - gira.x) * g; olhar.alt = clamp(olhar.alt + (ev.offsetY - gira.y) * g, -12, 75);
     gira.x = ev.offsetX; gira.y = ev.offsetY; return;
   }
-  if (!pega && !gira) tela.style.cursor = noSol(ev) ? 'grab' : '';
+  if (!pega && !gira) tela.style.cursor = vista !== 'terra' && noSol(ev) ? 'grab' : '';
 });
 const largar = (ev) => {
-  if (pega?.id === ev.pointerId) { pega = null; seguindo = true; controles.enabled = porFora(); }
+  if (pega?.id === ev.pointerId) { pega = null; seguindo = true; controles.enabled = livreCam(); }
   if (gira?.id === ev.pointerId) gira = null;
   tela.style.cursor = '';
 };
@@ -595,8 +644,8 @@ function virarNaBorda(dt) {
 
 // ---------- controles do painel ----------
 painelMovel({
-  pc: '<b>Sol:</b> clique nele e arraste. <b>Olhar em volta:</b> arraste fora do Sol. <b>Aproximar:</b> roda do mouse.',
-  celular: '<b>Sol:</b> arraste com um dedo. <b>Olhar em volta:</b> arraste fora do Sol.',
+  pc: '<b>Sol:</b> clique nele e arraste. <b>Hora:</b> arraste a barra ou clique duas vezes no número e digite. <b>Olhar em volta:</b> arraste fora do Sol. <b>Aproximar:</b> roda do mouse.',
+  celular: '<b>Sol:</b> arraste com um dedo. <b>Hora:</b> arraste a barra ou toque duas vezes no número e digite. <b>Olhar em volta:</b> arraste fora do Sol.',
 });
 $('hora').addEventListener('input', (e) => { passar(false); seguindo = true; porHora(+e.target.value); $('dica').hidden = true; });
 $('por').addEventListener('click', () => passar(!passando));
@@ -605,9 +654,33 @@ $('veloz').addEventListener('click', () => {
   $('veloz').textContent = `Acelerar ${veloz}×`; $('veloz').setAttribute('aria-pressed', veloz > 1);
   $('veloz').setAttribute('aria-label', `Velocidade da animação: ${veloz === 1 ? 'normal' : veloz + ' vezes'}`);
 });
-$('vista').addEventListener('click', () => { if (vista === 'orla') { seguindo = true; zoom = 1; } else if (porFora()) enquadrarFora(); else verVista('orla'); });
+$('vista').addEventListener('click', () => { if (vista === 'orla') { seguindo = true; zoom = 1; } else if (porFora()) enquadrarFora(); else if (vista === 'hu') acharSolDoHu(); });
+$('espaco').addEventListener('click', () => verVista(vista === 'terra' ? 'cima' : 'terra'));
 $('cima').addEventListener('click', () => verVista(vista === 'cima' ? 'orla' : 'cima'));
-document.querySelectorAll('#meses button').forEach((b) => b.addEventListener('click', () => { porMes(b.dataset.mes); $('dica').hidden = true; }));
+document.querySelectorAll('#meses button').forEach((b) => b.addEventListener('click', () => { passar(false); $('dica').hidden = true; porMes(b.dataset.mes); novoRastro(); porHora(12 - meioDia() + 0.05); }));   // cada mês começa no nascer do Sol
+// a hora também se digita: dois toques no número (ou Enter, pelo teclado)
+function lerHora(s) {   // aceita 14, 14h30, 14:30, 14.30 e 1430
+  const m = s.trim().match(/^(\d{1,2})(?:\s*[h:.,]\s*(\d{1,2})?|(\d{2}))?\s*(?:min|m)?$/i);
+  if (!m) return NaN;
+  const h = +m[1], min = +(m[2] ?? m[3] ?? 0);
+  return min < 60 ? h + min / 60 : NaN;
+}
+function digitarHora() {
+  const b = $('hora-txt'), i = $('hora-dig'), av = $('hora-aviso');
+  passar(false); b.hidden = true; i.hidden = false; i.value = relogio(hora); i.focus(); i.select();
+  av.textContent = 'Digite a hora e aperte Enter. Exemplo: 14h30.';
+}
+function fimDigitar(vale) {
+  const b = $('hora-txt'), i = $('hora-dig'), av = $('hora-aviso'); if (i.hidden) return;
+  const t = lerHora(i.value);
+  if (vale && !(t >= H0 && t <= H1)) { av.textContent = 'Use uma hora entre 4h30 e 19h30. Exemplo: 14h30.'; i.select(); return; }
+  i.hidden = true; b.hidden = false; av.textContent = '';
+  if (vale) { seguindo = true; $('dica').hidden = true; porHora(t); }
+}
+$('hora-txt').addEventListener('dblclick', digitarHora);
+$('hora-txt').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); digitarHora(); } });
+$('hora-dig').addEventListener('keydown', (e) => { if (e.key === 'Enter') fimDigitar(true); else if (e.key === 'Escape') fimDigitar(false); });
+$('hora-dig').addEventListener('blur', () => { const t = lerHora($('hora-dig').value); fimDigitar(t >= H0 && t <= H1); });
 $('recolher').addEventListener('click', () => { const r = document.body.classList.toggle('recolhido'); $('recolher').textContent = r ? 'Abrir ▴' : 'Recolher ▾'; });
 const sons = [['rio.mp3', 0.16], ['vento.mp3', 0.1]].map(([n, v]) => { const a = new Audio('media/sons/' + n); a.loop = true; a.volume = v; return a; });
 let comSom = true;
@@ -627,9 +700,7 @@ aoQuadro.push((dt) => {
   if (mudou) { mudou = false; acertar(); }
   if (vista === 'orla') { if (pega) virarNaBorda(dt); else if (seguindo) virar(1 - Math.exp(-dt * 2.6)); porOlhar(); }
   else if (vista === 'hu') {
-    cam.position.set(HU_POS.x, 2.15, HU_POS.z + 4.6); controles.target.set(HU_POS.x, 1.08, HU_POS.z);
-    const f = innerWidth < 900 ? 66 : 50; if (cam.fov !== f) { cam.fov = f; cam.updateProjectionMatrix(); }
-    cam.lookAt(controles.target); cam.updateMatrixWorld();
+    cam.updateMatrixWorld(); cima.set(0, 1, 0).applyQuaternion(cam.quaternion);
   } else { cam.updateMatrixWorld(); cima.set(0, 1, 0).applyQuaternion(cam.quaternion); }
   ceu.position.copy(cam.position); halo.quaternion.copy(cam.quaternion);
   const w = tela.clientWidth, h = tela.clientHeight;
@@ -643,19 +714,25 @@ aoQuadro.push((dt) => {
 });
 
 const hu = await criarHu({ gl, tl, cena, aoQuadro, pos: HU_POS });
+const terra = criarTerra({ tl, aoQuadro, cam, controles, quadro, ativa: () => vista === 'terra', rapidez: () => veloz });
 hu.aoMexer(() => { renderer.shadowMap.needsUpdate = true; });
 await Promise.all(espera);
 // ?cena=orla&hora=17.8: abre já num momento, para conferência
 if (params.has('hora')) { hora = clamp(+params.get('hora'), H0, H1); $('dica').hidden = true; }
-if (params.has('depurar')) window.__sol = { porHora, passar, olhar, verVista, porMes, porManaus, hu, trilha, letras: (x) => { letrasHu = x; }, get vista() { return vista; }, get hora() { return hora; }, naTela: () => naTela(bola.position), renderer };
+if (params.has('depurar')) window.__sol = { porHora, passar, olhar, verVista, porMes, porManaus, hu, trilha, terra, cam, controles, HU_POS, letras: (x) => { letrasHu = x; }, get vista() { return vista; }, get hora() { return hora; }, naTela: () => naTela(bola.position), renderer };
 selo(); $('escala').textContent = nota.orla;
 acertar(); virar(1); porOlhar();
-addEventListener('resize', () => { if (porFora()) enquadrarFora(); });
+addEventListener('resize', () => { if (porFora()) enquadrarFora(); else if (vista === 'terra') terra.enquadrar(); });
+// espera o aluno fazer algo na cena: resolve quando a condição vale
+const ate = (cond) => new Promise((fim) => { const f = () => { if (!cond()) return; queueMicrotask(() => aoQuadro.splice(aoQuadro.indexOf(f), 1)); fim(); }; aoQuadro.push(f); });
+const solAVista = () => { const [x, y] = naTela(bola.position), a = area(); return bola.visible && proj.z < 1 && x > a.x0 && x < a.x1 && y > 0 && y < a.y1; };
 etapas({
   EM, tocar: tocarCurto, vista: verVista, hora: levarHora, mes: porMes, manaus: porManaus,
   avisar: (evento, extra = {}) => window.parent?.postMessage({ lab: 'sol', evento, ...extra }, '*'),
   hu: { virar: hu.virar, letras: (x) => { letrasHu = x; } },
   trilhas: (l) => { for (const [k, t] of Object.entries(trilha)) t.g.visible = l.includes(k); },
-  livre: () => { $('meses').hidden = false; },
+  meses: (sim) => { $('meses').hidden = !sim; },
+  ate, ve: { mes: () => mesAtual, ateHora: () => ateHora, sol: solAVista },
+  livre: () => { $('meses').hidden = $('espaco').hidden = false; },
 });
 setTimeout(() => { window.pronto = true; $('carga').remove(); }, 60);

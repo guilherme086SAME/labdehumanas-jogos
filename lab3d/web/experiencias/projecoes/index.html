@@ -58,8 +58,9 @@
   .deslizador label b { color: #ff8a80; }
   .deslizador .marca { display: inline-block; width: 14px; height: 4px; border-radius: 2px; background: #ff2a1f; margin-right: 7px; vertical-align: 3px; }
   .deslizador input { width: 100%; height: 44px; margin: 0; accent-color: #ff2a1f; cursor: pointer; }
-  #historia { border-top: 1px solid var(--borda); margin-top: 10px; padding-top: 10px; }
-  #historia h3 { margin: 0 0 4px; font-size: 15px; color: var(--ciano); }
+  #historia { border-top: 1px solid var(--borda); margin-top: 10px; }
+  #historia summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--ciano); cursor: pointer; }
+  #historia summary::after { content: '▾'; } #historia[open] summary::after { content: '▴'; }
   #historia p { margin: 0; font-size: 14px; line-height: 1.5; }
   #historia .fonte { margin-top: 6px; font-size: 11px; color: var(--suave); }
   .creditos { font-size: 11px; color: var(--suave); margin: 12px 0 0; line-height: 1.4; }
@@ -98,9 +99,7 @@
     <p id="passo-i"></p>
     <p id="retorno" class="retorno"></p>
     <p id="frase" class="frase"></p>
-    <div class="botoes">
-      <button class="bt prim chama" id="bt-proxima" type="button" hidden>Próxima etapa</button>
-    </div>
+    <div class="botoes" id="opcoes"></div>
     <div class="botoes grupo" id="g-sup" hidden>
       <button class="bt" id="bt-cil" type="button" aria-pressed="false">Cilindro</button>
       <button class="bt" id="bt-cone" type="button" aria-pressed="false">Cone</button>
@@ -121,11 +120,11 @@
     <div class="botoes">
       <label class="chk" id="ctl-tissot" hidden><input type="checkbox" id="tissot"> Indicatrizes de Tissot</label>
     </div>
-    <div id="historia" hidden>
-      <h3 id="hist-t"></h3>
+    <details id="historia" hidden>
+      <summary id="hist-t"></summary>
       <p id="hist-p"></p>
       <p id="hist-f" class="fonte"></p>
-    </div>
+    </details>
     <p class="creditos">Contornos: Natural Earth 1:50m. Superfície: NASA Blue Marble. Ambos de domínio público. Fórmulas: Snyder (1987),
       USGS. Sons: Kenney (CC0).</p>
   </div>

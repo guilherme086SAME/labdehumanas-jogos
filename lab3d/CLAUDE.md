@@ -27,4 +27,5 @@ nada gerado por IA, geografia correta, 6º ano e EM, contraste, skill `escrita-h
   (`notas/MODELO-DESIGN.md`).
 - Nunca alterar ou apagar o que o professor tem aberto no Blender sem pedir. Testes em cena temporária, removida
   no fim.
+- Formato das atividades (etapas, cartões, janela, texto): `notas/PADRAO-ATIVIDADES.md`. Vale para toda atividade nova.
 - Conferir no navegador (computador e celular) antes de mostrar: `preview_start` com a configuração `lab3d`.

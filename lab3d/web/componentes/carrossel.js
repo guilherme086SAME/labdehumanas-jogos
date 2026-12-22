@@ -3,6 +3,7 @@
 //      await girar([{ t: 'Pergunta?', opcoes: [{ t: 'Sim', certa: true, explica: '...' }, ...] }, ...]);
 // Cartão: t (frase ou pergunta), nota (lembrete), visual (HTML), opcoes, livre (qualquer resposta vale), fixa (não embaralha),
 //   aoEntrar(). Opção: t, certa, explica, erro (código), ao() (pode demorar: as caixas esperam a cena terminar).
+// Cartão de ação: aguarda() devolve uma promessa; o botão de seguir só aparece quando o aluno faz o que foi pedido, com a frase feito.
 // Sem opcoes, o cartão é só leitura. Os pontos e a seta voltam aos cartões já vistos.
 const escapar = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -64,6 +65,14 @@ export function carrossel(caixa, { marcar = escapar, som = () => {}, aoResponder
         segue.textContent = c.segue || 'Continuar ›'; segue.classList.remove('some'); pontos(el, i);
       };
       segue.onclick = () => (i + 1 < cartoes.length ? ir(i + 1) : fim());
+      if (c.aguarda) {
+        el.fazer = async () => {
+          await c.aguarda();
+          explica.innerHTML = marcar(c.feito || ''); explica.className = 'explica certo'; som('confirmation_002'); liberar();
+          segue.scrollIntoView({ block: 'nearest' });
+        };
+        return el;
+      }
       if (!c.opcoes) { liberar(); return el; }
       const lista = c.fixa || c.livre ? c.opcoes : [...c.opcoes].sort(() => Math.random() - 0.5);
       let errou = false, ocupado = false;
@@ -111,7 +120,7 @@ export function carrossel(caixa, { marcar = escapar, som = () => {}, aoResponder
       el.classList.remove('vem', 'volta'); void el.offsetWidth; el.classList.add(tras ? 'volta' : 'vem');
       pontos(el, i);
       raiz.replaceChildren(el);
-      if (nova) cartoes[i].aoEntrar?.();
+      if (nova) Promise.resolve(cartoes[i].aoEntrar?.()).then(() => el.fazer?.());
       raiz.scrollIntoView({ block: 'nearest' });
     }
     ir(0);

@@ -2,7 +2,8 @@
 // Uso: import { painelMovel } from '../../componentes/painel.js'; const ajuda = painelMovel();
 // Sem argumento, a ajuda é a da câmera que gira (OrbitControls padrão). Outra cena passa { pc, celular } em HTML;
 // a função devolve um trocador, ajuda({ pc, celular }), para quando os comandos mudam no meio da atividade.
-// Espera #painel com um .cab (cabeçalho) e um .corpo; a ajuda entra antes dos créditos.
+// Espera #painel com um .cab (cabeçalho) e um .corpo. No pé da janela, a ajuda, as fontes (.fonte soltas no .corpo) e os
+// créditos ficam numa parte que se retrai pelo botão "Comandos e referências"; a escolha vale para todas as atividades.
 import { CELULAR } from './visualizador.js';
 
 export const AJUDA_GIRAR = {
@@ -22,7 +23,12 @@ export function painelMovel(textos = AJUDA_GIRAR) {
     #painel .cab .alca { display: inline-block; width: 28px; height: 4px; border-radius: 2px; background: #3b4a66; margin-right: 10px; vertical-align: middle; }
     #painel.solto { right: auto !important; bottom: auto !important; }
     body.arrastando-painel, body.arrastando-painel #painel .cab { cursor: grabbing; }
-    #painel .ajuda { font-size: 12px; line-height: 1.45; color: var(--suave, #a9b6cc); margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--borda, #26324a); }
+    #painel .ajuda { font-size: 12px; line-height: 1.45; color: var(--suave, #a9b6cc); margin: 0 0 8px; }
+    #painel .pe-bt { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; margin-top: 10px;
+      border-top: 1px solid var(--borda, #26324a); font-size: 13px; font-weight: 600; color: var(--ciano, #7fe0ff); cursor: pointer; }
+    #painel .pe-bt:focus-visible { outline: 2px solid var(--ciano, #7fe0ff); outline-offset: -2px; border-radius: 6px; }
+    #painel .pe-corpo[hidden] { display: none; }
+    #painel .pe-corpo .creditos { margin-top: 8px; }
     #painel .ajuda b { color: var(--texto, #eef2f8); font-weight: 600; }
     #painel .canto { position: sticky; bottom: -14px; display: block; width: 34px; height: 34px; margin: 0 -16px -14px auto;
       cursor: nwse-resize; touch-action: none; border-bottom-right-radius: 14px;
@@ -39,8 +45,21 @@ export function painelMovel(textos = AJUDA_GIRAR) {
   ajuda.className = 'ajuda';
   const trocar = (t) => { ajuda.innerHTML = (CELULAR ? t.celular : t.pc) + JANELA; };
   trocar(textos);
-  const creditos = p.querySelector('.creditos');
-  (creditos?.parentElement || p.querySelector('.corpo') || p).insertBefore(ajuda, creditos || null);
+  const creditos = p.querySelector('.creditos'), corpo = p.querySelector('.corpo') || p;
+  const pe = document.createElement('div'), bt = document.createElement('button');
+  pe.className = 'pe-corpo'; pe.id = 'pe-corpo'; bt.className = 'pe-bt'; bt.type = 'button'; bt.setAttribute('aria-controls', 'pe-corpo');
+  pe.append(ajuda, ...corpo.querySelectorAll(':scope > .fonte'), ...(creditos ? [creditos] : []));
+  corpo.append(bt, pe);
+  const CHAVE = 'lab3d-pe-fechado';
+  const fechar = (sim) => { pe.hidden = sim; bt.innerHTML = `<span>Comandos e referências</span><span aria-hidden="true">${sim ? '▾' : '▴'}</span>`; bt.setAttribute('aria-expanded', !sim); };
+  let fechado = false;
+  try { fechado = localStorage.getItem(CHAVE) === '1'; } catch { /* sem armazenamento */ }
+  fechar(fechado);
+  bt.addEventListener('click', () => {
+    fechar(!pe.hidden);
+    try { localStorage.setItem(CHAVE, pe.hidden ? '1' : '0'); } catch { /* sem armazenamento */ }
+    if (pe.hidden) p.style.height = ''; else pe.scrollIntoView({ block: 'nearest' });
+  });
 
   let toque = null;
   const prender = () => {   // a barra de cima nunca sai da tela; o resto pode descer para liberar a cena

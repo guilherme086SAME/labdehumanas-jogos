@@ -1,6 +1,8 @@
 // Projete o globo: o globo vira mapa por deformação contínua, calculada na placa de vídeo com as fórmulas
 // de projecao.js. O aluno escolhe a superfície, projeta, abre e compara Mercator com Gall-Peters.
 import * as THREE from 'three';
+import { painelMovel } from '../../componentes/painel.js';
+import { carrossel } from '../../componentes/carrossel.js';
 import { criarPalco, CELULAR } from '../../componentes/visualizador.js';
 import { GLSL, R, COS45, CONE_LAT0, mercator, gallPeters, adensar, areaEsfera, areaPlana, parametrosCone } from './projecao.js';
 
@@ -783,54 +785,76 @@ function tissot(v) {
 // ---------- etapas ----------
 const pctMerc = fmt(razao('merc') * 100, 0), pctGP = fmt(razao('gp') * 100, 0), pctTerra = fmt(razao('terra') * 100, 0);
 const vezes = fmt(AREA.africa.terra / AREA.groenlandia.terra, 0);
-const T = EM ? {
-  p0: { t: 'Três lugares no globo', a: 'Gire o globo arrastando e toque no Brasil.', b: 'Agora toque na Groenlândia.', c: 'Agora toque na África.',
-    fim: `Na Terra, a África tem ${vezes} vezes a área da Groenlândia (a Groenlândia tem ${pctTerra}% da África). Guarde esse número.` },
-  p1: { t: 'Do globo ao cilindro', a: 'Toque em Cilindro.', b: 'A linha vermelha mostra onde o cilindro encosta no globo. Gire a câmera para vê-la de todos os lados e toque em Projetar.',
-    c: 'Toque em Abrir.',
-    aviso: 'Os pontos não saíram de uma lâmpada. Na Mercator, cada paralelo vai para a altura y = R · ln tan(45° + φ/2), e ela cresce sem limite perto dos polos.',
-    fim: 'Este é o mapa de Mercator: cilíndrica, tangente ao Equador. A linha vermelha é onde o cilindro encostava: só ali a escala do mapa é exata. Compare os quadrados da grade no Equador e perto dos polos.' },
-  p2: { t: 'Mercator e Gall-Peters', a: 'Toque na Groenlândia no mapa.', b: 'Agora toque em Gall-Peters.', c: 'Ligue as indicatrizes de Tissot.',
+const T = {
+  p0: { t: 'Três lugares no globo', a: 'Gire o globo e toque no Brasil.', b: 'Agora toque na Groenlândia, lá no norte.', c: 'Agora toque na África.',
+    fim: 'Pronto. Os números mostram o tamanho real de cada lugar.' },
+  p1: { t: 'Do globo ao cilindro', a: 'Toque em Cilindro.', b: 'A linha vermelha é onde o cilindro encosta no globo. Gire para ver e toque em Projetar.', c: 'Toque em Abrir.',
+    aviso: EM ? 'Uma conta define a altura de cada paralelo: y = R · ln tan(45° + φ/2). Ela cresce sem limite perto dos polos.' : 'Uma conta define a altura de cada linha. Perto dos polos, as linhas se afastam cada vez mais.',
+    fim: EM ? 'Este é o mapa de Mercator: cilindro tangente ao Equador.' : 'Este é o mapa de Mercator.' },
+  p2: { t: 'Dois mapas diferentes', a: 'Toque na Groenlândia no mapa.', b: 'Agora toque em Gall-Peters.', c: EM ? 'Ligue as indicatrizes de Tissot.' : 'Ligue os círculos de Tissot.',
     d: 'Arraste o controle "Onde o cilindro corta o globo" e mova as linhas vermelhas.',
-    merc: `Na Mercator, a Groenlândia parece ter ${pctMerc}% da área da África. Na Terra, tem ${pctTerra}%.`,
-    gp: `Gall-Peters é equivalente: a Groenlândia volta a ter ${pctGP}% da África. Este cilindro é mais fino que o globo e o corta em duas linhas vermelhas, 45° N e 45° S.`,
-    tissot: 'Cada elipse mostra, ampliado, o que acontece com um círculo minúsculo naquele ponto. Todas têm a mesma área; só sobre as linhas vermelhas elas continuam redondas.',
-    fim: 'Cada posição da linha dá uma projeção equivalente diferente: Lambert (contato no Equador, 1772), Behrmann (30°, 1910), Gall-Peters (45°). Todas guardam a área; muda só onde a forma fica certa. Toque em Mercator para comparar: lá os círculos continuam redondos em toda parte e crescem para os polos, porque a Mercator é conforme.' },
-  p3: { t: 'O cone', a: 'Toque em Cone.', b: 'Veja a linha vermelha onde o cone encosta e toque em Projetar.', c: 'Toque em Abrir.',
-    d: 'Arraste o controle "Onde o cone encosta" e mova a linha vermelha.',
-    aviso: 'Liguei as indicatrizes de Tissot. São todas redondas, porque a cônica de Lambert é conforme, e as menores ficam sobre a linha vermelha.',
-    fim: 'Quem faz o mapa escolhe o paralelo de contato no meio da região que quer mostrar: ali a escala é exata e a deformação cresce devagar para os lados. Perto do Equador o cone fica fino e alto; perto do polo, quase vira um plano.' },
-  p4: { t: 'O plano', a: 'Toque em Plano.', b: 'O ponto vermelho no Polo Norte é onde o plano encosta. Toque em Projetar e acompanhe os raios.',
-    fim: 'Na estereográfica polar, cada ponto segue o raio que sai do Polo Sul: esta é uma projeção perspectiva de verdade. O plano não precisa abrir. Perto do ponto vermelho quase não há deformação; para o sul, tudo cresce.' },
-  frase: 'Todo mapa plano distorce alguma coisa: Mercator guarda as formas, Gall-Peters guarda as áreas.',
-  erro: { brasil: 'Aí não é o Brasil. Procure na América do Sul, de frente para o Atlântico.', groenlandia: 'Aí não é a Groenlândia. Ela fica no extremo norte, entre a América do Norte e a Europa.', africa: 'Aí não é a África. Ela fica a leste do Brasil, do outro lado do Atlântico.' },
-  mapaErro: 'Toque na Groenlândia, a ilha grande perto do topo do mapa.',
-  livre: 'Agora é com você: troque a superfície, projete, abra, mova a linha de contato e compare.',
-  rotCil: 'Onde o cilindro corta o globo', rotCone: 'Onde o cone encosta',
-} : {
-  p0: { t: 'Três lugares no globo', a: 'Gire o globo com o dedo e toque no Brasil.', b: 'Agora toque na Groenlândia, lá no norte.', c: 'Agora toque na África.',
-    fim: `A África é ${vezes} vezes maior que a Groenlândia. Lembre desse número.` },
-  p1: { t: 'Do globo ao cilindro', a: 'Toque em Cilindro.', b: 'A linha vermelha mostra onde o cilindro encosta no globo. Gire para ver e toque em Projetar.', c: 'Toque em Abrir.',
-    aviso: 'Os pontos não seguem a luz de uma lâmpada: uma conta diz a altura de cada linha. Perto dos polos, as linhas se afastam cada vez mais.',
-    fim: 'Este é o mapa de Mercator. Na linha vermelha, onde o cilindro encostava, o mapa tem o tamanho certo. Longe dela, perto dos polos, os quadrados da grade ficam enormes.' },
-  p2: { t: 'Dois mapas, duas verdades', a: 'Toque na Groenlândia no mapa.', b: 'Agora toque em Gall-Peters.', c: 'Ligue os círculos de Tissot.',
-    d: 'Arraste o controle "Onde o cilindro corta o globo" e mova as linhas vermelhas.',
-    merc: `Neste mapa, a Groenlândia parece quase do tamanho da África. Na Terra, ela tem só ${pctTerra}% da África.`,
-    gp: 'Agora o tamanho está certo: a Groenlândia ficou pequena perto da África. Este cilindro é mais fino e corta o globo em duas linhas vermelhas.',
-    tissot: 'Cada círculo mostra como um pedacinho redondo da Terra fica no mapa. Todos têm o mesmo tamanho, mas só ficam redondos sobre as linhas vermelhas.',
-    fim: 'Mudar a linha muda o mapa, mas as áreas continuam certas. Toque em Mercator para comparar: lá os círculos ficam sempre redondos, mas crescem perto dos polos.' },
-  p3: { t: 'O cone', a: 'Toque em Cone.', b: 'Veja a linha vermelha onde o cone encosta e toque em Projetar.', c: 'Toque em Abrir.',
+    merc: `Neste mapa, a Groenlândia parece ter ${pctMerc}% do tamanho da África. Na Terra, tem ${pctTerra}%.`,
+    gp: `Agora o tamanho está certo: ${pctGP}%. Este cilindro é mais fino e corta o globo em duas linhas.`,
+    tissot: 'Cada círculo mostra como um pedaço redondo da Terra fica no mapa. Aqui todos têm a mesma área.',
+    fim: '' },
+  p3: { t: 'O cone', a: 'Toque em Cone.', b: 'A linha vermelha é onde o cone encosta. Toque em Projetar.', c: 'Toque em Abrir.',
     d: 'Arraste o controle "Onde o cone encosta" e mova a linha vermelha.',
     aviso: 'Os círculos de Tissot estão ligados. Os menores ficam sobre a linha vermelha.',
-    fim: 'Perto da linha vermelha o mapa quase não deforma. Por isso quem faz o mapa coloca a linha no meio do lugar que quer mostrar.' },
-  p4: { t: 'O plano', a: 'Toque em Plano.', b: 'O ponto vermelho no Polo Norte é onde o plano encosta. Toque em Projetar e acompanhe os raios.',
-    fim: 'Aqui cada ponto segue um raio que sai do Polo Sul, como a luz de uma lanterna. Perto do ponto vermelho, o mapa fica quase igual ao globo; longe dele, tudo cresce.' },
-  frase: 'Todo mapa plano distorce alguma coisa: Mercator guarda as formas, Gall-Peters guarda as áreas.',
+    fim: 'Pronto. A parte certa do mapa anda junto com a linha vermelha.' },
+  p4: { t: 'O plano', a: 'Toque em Plano.', b: 'O ponto vermelho no Polo Norte é onde o plano encosta. Toque em Projetar e siga os raios.',
+    fim: EM ? 'Na estereográfica polar, cada ponto segue um raio que sai do Polo Sul.' : 'Cada ponto seguiu um raio que sai do Polo Sul, como a luz de uma lanterna.' },
+  frase: 'Todo mapa plano deforma alguma coisa: Mercator guarda as formas, Gall-Peters guarda as áreas.',
   erro: { brasil: 'Aí não é o Brasil. Procure na América do Sul.', groenlandia: 'Aí não é a Groenlândia. Ela fica no extremo norte.', africa: 'Aí não é a África. Ela fica do outro lado do oceano Atlântico.' },
   mapaErro: 'Toque na Groenlândia, a ilha grande lá em cima no mapa.',
-  livre: 'Agora é com você: troque a superfície, projete, abra, mova a linha vermelha e compare.',
+  livre: 'Agora explore: troque a superfície, projete, abra e mova a linha vermelha.',
   rotCil: 'Onde o cilindro corta o globo', rotCone: 'Onde o cone encosta',
 };
+// perguntas de cada etapa: vêm depois da ação, com a resposta à vista na cena
+const mi = (k) => fmt(AREA[k].terra / 1e6, 1);
+const PERG = [
+  [{ t: 'Quantas Groenlândias cabem na África?', nota: `África: ${mi('africa')} milhões de km². Groenlândia: ${mi('groenlandia')} milhões de km².`, fixa: true, opcoes: [
+    { t: 'Uma', erro: 'mesmo-tamanho', explica: 'Não. Uma só caberia se as duas tivessem o mesmo tamanho.' },
+    { t: 'Cerca de 4', erro: 'conta-area', explica: `Não. Divida ${mi('africa')} por ${mi('groenlandia')}.` },
+    { t: `Cerca de ${vezes}`, certa: true, explica: 'Isso. Guarde esse número: um mapa vai tentar enganar você.' }] }],
+  [{ t: 'Onde o mapa ficou com o tamanho certo?', nota: 'A linha vermelha é onde o cilindro encostava.', opcoes: [
+    { t: 'Na linha do Equador', certa: true, explica: 'Isso. Ali o cilindro tocava o globo.' },
+    { t: 'Perto dos polos', erro: 'certo-polos', explica: 'Não. Perto dos polos o cilindro estava longe do globo.' },
+    { t: 'No mapa inteiro', erro: 'mapa-perfeito', explica: 'Não. Olhe os quadrados da grade: eles mudam de tamanho.' }] },
+  { t: 'O que acontece com os quadrados da grade perto dos polos?', nota: 'No globo, eles diminuem em direção aos polos. Olhe o mapa.', opcoes: [
+    { t: 'Ficam maiores', certa: true, explica: 'Isso. Por isso os lugares perto dos polos parecem grandes demais.' },
+    { t: 'Ficam menores', erro: 'grade-menor', explica: 'Não. Isso acontece no globo. Compare com o mapa.' },
+    { t: 'Ficam iguais', erro: 'mapa-perfeito', explica: 'Não. Compare um quadrado do Equador com um do norte.' }] }],
+  [{ t: 'Você mudou o mapa, e as áreas continuaram certas.', nota: 'As formas só ficam certas perto das linhas vermelhas.' },
+  { t: 'Por que a Groenlândia parece tão grande no mapa de Mercator?', nota: 'Toque em Mercator e em Gall-Peters para comparar.',
+    aoEntrar: () => { aplicarCilindro(45); $('contato').value = 45; mostrarValor(); if (S.aberto) irPara(poseAtual(), 0.8); }, opcoes: [
+    { t: 'O mapa aumenta o que está perto dos polos', certa: true, explica: 'Isso. A Groenlândia fica perto do Polo Norte.' },
+    { t: 'Ela é quase do tamanho da África', erro: 'mesmo-tamanho', explica: `Não. Você viu: na África cabem ${vezes} Groenlândias.` },
+    { t: 'O mapa diminui a África', erro: 'africa-menor', explica: 'Não. A África fica no Equador, onde o mapa quase não deforma.' }] },
+  { t: 'Você quer comparar o tamanho dos países. Que mapa usa?', opcoes: [
+    { t: 'Gall-Peters', certa: true, explica: EM ? 'Isso. Ele guarda as áreas: é uma projeção equivalente.' : 'Isso. Ele guarda as áreas.' },
+    { t: 'Mercator', erro: 'area-mercator', explica: 'Não. Ele aumenta os países perto dos polos.' },
+    { t: 'Tanto faz', erro: 'tanto-faz', explica: 'Não. Veja como a Groenlândia muda de um mapa para o outro.' }] },
+  ...(EM ? [{ t: 'Um navio segue sempre o mesmo rumo da bússola. Que mapa ajuda?', nota: 'Mercator guarda os ângulos: é uma projeção conforme.', opcoes: [
+    { t: 'Mercator', certa: true, explica: 'Isso. Nele, o rumo constante vira uma linha reta.' },
+    { t: 'Gall-Peters', erro: 'rumo-peters', explica: 'Não. Ele guarda as áreas, mas muda os ângulos.' },
+    { t: 'Tanto faz', erro: 'tanto-faz', explica: 'Não. Para seguir a bússola, o ângulo precisa estar certo.' }] }] : [])],
+  [{ t: 'Onde este mapa deforma menos?', nota: 'Olhe o tamanho dos círculos.', opcoes: [
+    { t: 'Perto da linha vermelha', certa: true, explica: 'Isso. Ali o cone encosta no globo.' },
+    { t: 'Longe da linha vermelha', erro: 'cone-longe', explica: 'Não. Longe da linha, os círculos crescem.' },
+    { t: 'Em todo lugar, por igual', erro: 'mapa-perfeito', explica: 'Não. Os círculos têm tamanhos diferentes.' }] },
+  { t: 'Você vai fazer o mapa de um país. Onde encosta o cone?', nota: 'Mova a linha vermelha e veja o que muda.', opcoes: [
+    { t: 'No meio do país', certa: true, explica: 'Isso. Assim a parte mais certa do mapa cai no país.' },
+    { t: 'Sempre no Equador', erro: 'cone-equador', explica: 'Não. Se o país está longe do Equador, ele fica deformado.' },
+    { t: 'Sempre no polo', erro: 'cone-polo', explica: 'Não. O país ficaria longe da linha vermelha.' }] }],
+  [{ t: 'Que lugar este mapa mostra melhor?', nota: 'Procure o ponto vermelho.', opcoes: [
+    { t: 'O Polo Norte', certa: true, explica: 'Isso. O plano encosta ali. Longe do ponto, tudo cresce.' },
+    { t: 'O Equador', erro: 'plano-equador', explica: 'Não. O Equador está longe do ponto vermelho.' },
+    { t: 'O Brasil', erro: 'plano-brasil', explica: 'Não. O Brasil está muito longe do ponto vermelho.' }] },
+  { t: 'Existe mapa plano sem nenhuma deformação?', nota: 'Pense nos quatro mapas que você fez.', segue: 'Terminar ›', opcoes: [
+    { t: 'Não. Todo mapa plano deforma algo', certa: true, explica: 'Isso. A Terra é redonda, e o papel é plano.' },
+    { t: 'Sim, o de Mercator', erro: 'mapa-perfeito', explica: 'Não. Ele aumenta os lugares perto dos polos.' },
+    { t: 'Sim, o de Gall-Peters', erro: 'mapa-perfeito', explica: 'Não. Ele guarda as áreas, mas estica as formas.' }] }],
+];
 
 // por que cada projeção foi criada ou preferida (Snyder, 1993; Monmonier, 2004)
 const HIST = EM ? {
@@ -854,13 +878,26 @@ const HIST = EM ? {
 };
 const FONTE_HIST = 'Fontes: Snyder, Flattening the Earth (1993); Monmonier, Rhumb Lines and Map Wars (2004); IBGE, Carta Internacional do Mundo ao Milionésimo.';
 const TOTAL = 5;
-const E = { passo: 0, sub: 'a', fim: false, certas: 0 };
+const E = { passo: 0, sub: 'a', fim: false, certas: 0, total: 0, erros: [] };
+const perguntar = carrossel($('opcoes'), {
+  som: (n) => som({ confirmation_002: 'acerto', error_006: 'erro', select_001: 'toque' }[n] || 'toque'),
+  aoResponder: (certa, { primeira, erro }) => {
+    if (primeira) E.total++;
+    if (certa && primeira) { E.certas++; avisaPai({ evento: 'acerto', passo: E.passo + 1 }); }
+    if (!certa && erro && !E.erros.includes(erro)) E.erros.push(erro);
+  },
+});
+// a ação pedida aparece no mesmo cartão das perguntas
+function cartaoAcao(texto) {
+  const c = document.createElement('div'); c.className = 'carrossel'; c.innerHTML = '<div class="cartao vem"><p class="perg" style="margin:0"></p></div>';
+  c.querySelector('.perg').textContent = texto; $('opcoes').replaceChildren(c);
+}
 const ALVOS = ['brasil', 'groenlandia', 'africa'];
 
 function retorno(txt, tipo = '') { $('retorno').textContent = txt; $('retorno').className = 'retorno ' + tipo; }
 function instrucao(sub) {
   E.sub = sub;
-  $('passo-i').textContent = E.fim ? T.livre : T['p' + E.passo][sub];
+  cartaoAcao(T['p' + E.passo][sub]);
   atualizarBotoes();
 }
 function mostrarPasso() {
@@ -868,35 +905,35 @@ function mostrarPasso() {
   $('passo-n').textContent = `${E.passo + 1} de ${TOTAL}`;
   $('passo-t').textContent = p.t;
   $('barra').style.width = `${(E.passo / TOTAL) * 100}%`;
-  $('bt-proxima').hidden = true;
+  $('passo-i').textContent = '';
   retorno('');
   instrucao('a');
   requestAnimationFrame(enquadrar);
 }
-function concluir(msg) {
+async function concluir(msg) {
   som('acerto');
   retorno(msg, 'certo');
-  E.certas++;
-  avisaPai({ evento: 'acerto', passo: E.passo + 1 });
   E.sub = 'feito';
-  $('passo-i').textContent = 'Toque em Próxima etapa.';
-  if (E.passo === TOTAL - 1) {
-    E.fim = true;
-    $('barra').style.width = '100%';
-    $('passo-n').textContent = 'Fim';
-    $('frase').textContent = T.frase;
-    $('passo-i').textContent = T.livre;
-    avisaPai({ evento: 'fim', certas: E.certas, total: TOTAL });
-  } else $('bt-proxima').hidden = false;
   atualizarBotoes();
   requestAnimationFrame(enquadrar);
-}
-$('bt-proxima').addEventListener('click', () => {
-  som('toque');
+  const cartoes = PERG[E.passo];
+  await perguntar(cartoes);
+  if (E.passo === TOTAL - 1) {
+    E.fim = true;
+    $('opcoes').replaceChildren(); retorno('');
+    $('barra').style.width = '100%';
+    $('passo-t').textContent = 'Você terminou';
+    $('frase').textContent = T.frase;
+    $('passo-i').textContent = T.livre;
+    avisaPai({ evento: 'fim', certas: E.certas, total: E.total, erros: E.erros });
+    atualizarBotoes();
+    requestAnimationFrame(enquadrar);
+    return;
+  }
   if (E.passo === 2 || E.passo === 3) tissot(false);
   E.passo++;
   mostrarPasso();
-});
+}
 
 function aoTocar(reg, l) {
   if (E.passo === 0 && !E.fim && E.sub !== 'feito') {
@@ -1027,6 +1064,7 @@ function atualizarHistoria() {
   $('historia').hidden = !mostra;
   if (!mostra || $('historia').dataset.k === k) return;
   $('historia').dataset.k = k;
+  $('historia').open = false;
   $('hist-t').textContent = HIST[k].t;
   $('hist-p').textContent = HIST[k].p;
   $('hist-f').textContent = FONTE_HIST;
@@ -1055,6 +1093,10 @@ aplicarCone(Math.round((CONE_LAT0 * 180) / Math.PI));
 enquadrar();
 irPara('globo', 0);
 mostrarPasso();
+painelMovel({
+  pc: '<b>Girar:</b> arraste. <b>Marcar um lugar:</b> clique nele. <b>Aproximar:</b> roda do mouse.',
+  celular: '<b>Girar:</b> arraste com um dedo. <b>Marcar um lugar:</b> toque nele. <b>Aproximar:</b> dois dedos.',
+});
 window.pronto = true;
 // avança a animação à mão (testes com a aba em segundo plano, onde o navegador não entrega quadros)
 const avancar = (seg, dt = 1 / 30) => { for (let t = 0; t < seg; t += dt) { palco.aoQuadro.forEach((f) => f(dt)); controles.update(); } renderer.render(cena, cam); };

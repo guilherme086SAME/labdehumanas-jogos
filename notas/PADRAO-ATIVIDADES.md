@@ -1,0 +1,36 @@
+# Padrão das atividades 3D
+
+Decisão do professor em 22/12/2026: o formato do O Sol no céu vale para toda atividade em que couber. Modelos no
+código: `lab3d/web/experiencias/sol/etapas.js` e os componentes `carrossel.js`, `painel.js` e `termos.js`.
+
+## Etapas e perguntas
+
+1. De 4 a 5 etapas. Cada uma tem título, uma frase de contexto e cartões em carrossel.
+2. Primeiro a ação, depois a pergunta. O cartão de ação (`aguarda`) só libera o botão quando o aluno faz o que foi
+   pedido; o cartão seguinte pergunta sobre o que ele acabou de ver.
+3. **Ninguém acerta por sorte.** O que é preciso para responder já está na cena antes da pergunta. Mostrar a prova só
+   depois da marcação foi erro (etapa "O ano todo", versão de 22/12/2026).
+4. Quando a resposta é um fato ("o Sol nasce mais para o norte"), a cena também mostra o porquê.
+5. Uma pergunta por cartão, 3 opções com o mesmo formato, caixas de marcar. Cada erro típico tem explicação própria,
+   que manda olhar um ponto da cena. O aluno tenta de novo.
+6. Frases curtas e diretas, com "você". No EM muda o vocabulário e entram contas; o tamanho das frases é o mesmo.
+7. Conceitos da aula em cor, com janela de explicação.
+
+## Tela
+
+1. Nada cobre o que se observa ou mede. Avisos de escala e fontes ficam no pé da janela.
+2. O pé da janela ("Comandos e referências") se retrai, e a escolha vale para todas as atividades.
+3. A janela se arrasta, muda de tamanho e se recolhe.
+4. A câmera se mexe em toda etapa. Se o aluno precisa se orientar, ele precisa poder olhar em volta.
+5. Animação com botão de acelerar. Valor numérico importante também se digita (dois cliques).
+
+## Fim
+
+Título "Você terminou", frase de conclusão do caderno em destaque e a cena livre para explorar. A página avisa o
+caderno com `{ lab, evento: 'acerto' }` e `{ lab, evento: 'fim', certas, total, erros }`.
+
+## Onde já vale
+
+Faça chover, Zoom de escalas, O Sol no céu, Anatomia da Terra e Projete o globo. Elementos da paisagem tem perguntas
+próprias, uma por vez, e nenhum pé de janela: fica como está até o professor pedir. No Luanti valem as regras de
+texto e a ordem ação e pergunta; as janelas são as do próprio jogo.
