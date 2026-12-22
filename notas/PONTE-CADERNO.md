@@ -1806,8 +1806,7 @@ Valem para as nove fichas abaixo:
 - **Chave e lab:** 6.7 / E8 · `coordenadas`
 - **Série e matéria do caderno:** 6º ano, Latitude, longitude e coordenadas geográficas; EM, Orientação e localização
 - **Ferramenta:** 3D no navegador
-- **Situação:** em construção. Todas as etapas estão programadas, com autorização do professor em 22/12/2026: quatro no 6º ano e cinco no
-  EM. Falta ele testar e aprovar. Não publicada.
+- **Situação:** aprovada pelo professor em 22/12/2026, com quatro etapas no 6º ano e cinco no EM. Não publicada.
 - **Versão e última mudança:** 22/12/2026. Entraram as etapas 3 (as letras), 4 (sozinho) e 5 (precisão, só no EM).
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `globo/index.html?etapa=coordenadas`; EM,
   `globo/index.html?etapa=coordenadas-m`. Link público: não tem.

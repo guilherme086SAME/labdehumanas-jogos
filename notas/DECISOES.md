@@ -431,3 +431,5 @@ Formato: data · decisão · por quê.
   duas estão prontas em `lab3d/web/experiencias/globo/` e esperam a avaliação do professor. As etapas 3 a 5 vêm depois.
 - 22/12/2026 · **Chamado no mar: etapas 3, 4 e 5 programadas**, com autorização do professor para testar as cinco de uma vez. Os números
   se marcam arrastando ou digitando, como ele pediu. A atividade espera o teste e a aprovação dele; o painel só muda depois.
+- 22/12/2026 · **Chamado no mar aprovado** (W3 e a versão EM do E8), depois do teste do professor. Painel e ficha atualizados. A próxima é
+  Da vista do alto ao mapa (P-6.8-W4 e E7), que começa pela página de design.

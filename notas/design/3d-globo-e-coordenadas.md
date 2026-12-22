@@ -1,8 +1,8 @@
 # Chamado no mar · página de design
 
 Pedido P-6.7-W3 e parte de localização do E8. Matéria: Latitude, longitude e coordenadas geográficas (6º ano) e
-Orientação e localização (EM). Escrita em 22/12/2026. **Aprovada pelo professor em 22/12/2026.** As cinco
-etapas estão programadas e esperam o teste dele.
+Orientação e localização (EM). Escrita em 22/12/2026. **Aprovada pelo professor em 22/12/2026.** A atividade
+pronta, com as cinco etapas, foi aprovada no mesmo dia.
 
 ## Em cinco frases
 
