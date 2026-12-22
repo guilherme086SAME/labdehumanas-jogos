@@ -2114,7 +2114,7 @@ Crédito da capa: "Cena 3D do Lab de Humanas. Barco: Kenney (CC0)."
 - **Situação:** desenho aprovado pelo professor em 22/12/2026. Todas as etapas estão prontas, quatro no 6º ano e cinco no EM, e
   esperam o teste dele. Não publicada.
 - **Versão e última mudança:** 22/12/2026. Entraram as etapas 3 (símbolos e legenda), 4 (norte e título) e 5 (três mapas, só no EM). A
-  etapa 2 tem a redação aprovada pelo professor.
+  etapa 2 tem a redação aprovada pelo professor. As perguntas foram refeitas com alternativas no nível de prova, também aprovadas.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `mapear/index.html?etapa=mapear`; EM,
   `mapear/index.html?etapa=mapear-m`. Link público: não tem.
 - **Duração (estimada, ainda sem medir com um aluno):** 13 a 16 minutos no 6º ano e 18 a 22 no EM.
@@ -2125,7 +2125,7 @@ Palavras da tela, nas duas séries: mapa, paisagem, vista, orla, lago, praça, t
 "Vertical" aparece depois da pergunta da chaminé. Também: símbolo, legenda, ponto, linha, área, norte, oeste, leste, título.
 
 Só no EM: frontal, escala, projeção, uso do mapa, generalização cartográfica, modos de implantação (pontual, linear e zonal), mapa temático,
-mapa de base e mapa físico.
+mapa de base, mapa político e densidade da população.
 
 A aula não deve contar antes: que a chaminé vista de cima vira um círculo; o que tirar do mapa; que carros e sombras atrapalham quem usa o
 mapa depois; que dois símbolos iguais confundem; no EM, que o mesmo lugar pede mapas diferentes.
@@ -2151,7 +2151,7 @@ Termos com janela de explicação na atividade:
 3. **Símbolos e legenda.** O aluno escolhe ponto, linha ou área para as ruas, o lago e a chaminé, e vê o resultado no mapa. Com dois
    pontos iguais, o Hu vai ao lugar errado. O aluno troca o símbolo e monta a legenda tocando em cada símbolo.
 4. **O norte e o título.** O mapa está aberto no chão da orla, virado. O aluno gira a folha até a Usina do mapa ficar do lado da Usina de
-   verdade. Depois aponta a seta do norte e dá o título. O mapa fica completo, com legenda, escala e fonte.
+   verdade. Depois localiza o leste e dá o título. O mapa fica completo, com legenda, escala e fonte.
 5. **Um lugar, três mapas (só EM).** O aluno faz o mapa do motorista do ônibus e o da equipe da enchente, e compara os dois com o do Hu.
 
 ### Perguntas
@@ -2181,34 +2181,26 @@ Abertura: O Hu chega hoje a Porto Alegre e vai encontrar você na orla do Gasôm
 - Recado na tela: Toque em "Subir". Depois, toque na chaminé.
 - Quando faz: Achou. A coisa mais alta da orla virou um círculo pequeno.
 
-Só 6º ano · **Por que a chaminé virou um círculo?**
+6º ano e EM · **Por que a chaminé virou um círculo?**
 
 - Recado na tela: Se quiser, volte às outras vistas e compare.
-- **[certa]** De cima só aparece o topo dela<br>Tela: Isso. Olhando reto para baixo, a altura some e fica só o contorno. Essa vista se chama vertical.
-- [errada] Ela ficou mais baixa · `altura-mudou`<br>Tela: Não. Ela continua com 117 metros. Quem mudou de lugar foi você.
-- [errada] Ela está longe demais · `distancia`<br>Tela: Não. De longe ela ficaria menor, mas ainda de pé. Compare com a vista de lado.
+- **[certa]** Porque a vista é vertical, e nela só aparece o topo das coisas<br>Tela: Isso. Olhando reto para baixo, a altura some e fica só o contorno.
+- [errada] Porque a vista é oblíqua, e nela as coisas altas perdem a altura · `obliqua-vertical`<br>Tela: Não. Na oblíqua, você ainda via a chaminé de pé.
+- [errada] Porque você está mais longe, e a distância esconde a altura · `distancia`<br>Tela: Não. A distância diminui o tamanho. O que escondeu a altura foi olhar reto para baixo.
 - Ordem embaralhada na tela.
 
-Só EM · **Por que a chaminé virou um círculo?**
+Só EM · **Por que o mapa usa a vista vertical, e não a oblíqua?**
 
-- Recado na tela: Se quiser, volte às outras vistas e compare.
-- **[certa]** De cima só aparece o topo dela<br>Tela: Isso. Olhando reto para baixo, a altura some e fica só o contorno.
-- [errada] Ela ficou mais baixa · `altura-mudou`<br>Tela: Não. Ela continua com 117 metros. Quem mudou de lugar foi você.
-- [errada] Ela está longe demais · `distancia`<br>Tela: Não. De longe ela ficaria menor, mas ainda de pé. Compare com a vista de lado.
+- **[certa]** Porque nela a escala é a mesma em toda a folha, e uma coisa não esconde a outra<br>Tela: Isso. Por isso dá para medir distâncias e achar a posição de cada coisa.
+- [errada] Porque nela dá para comparar a altura dos prédios · `altura-de-cima`<br>Tela: Não. Na vertical, a altura não aparece.
+- [errada] Porque na oblíqua as ruas não aparecem · `obliqua-ruas`<br>Tela: Não. Elas aparecem, mas as mais distantes ficam menores e podem ficar escondidas.
 - Ordem embaralhada na tela.
 
-Só EM · **Que vista o mapa usa?**
+6º ano e EM · **O que a vista de cima mostra melhor que a vista da calçada?**
 
-- **[certa]** Vertical<br>Tela: Isso. Na vista vertical, cada coisa aparece na posição certa, e nenhuma esconde a outra.
-- [errada] Oblíqua · `obliqua-vertical`<br>Tela: Não. Na vista oblíqua, o que está na frente esconde o que está atrás. Compare com "De lado".
-- [errada] Frontal · `frontal-vertical`<br>Tela: Não. Da calçada, a Usina esconde as ruas que ficam atrás dela.
-- Ordem embaralhada na tela.
-
-6º ano e EM · **O que ficou mais fácil de ver lá do alto?**
-
-- **[certa]** O desenho das ruas e da beira do lago<br>Tela: Isso. É disso que o Hu precisa para achar o caminho.
-- [errada] As janelas da Usina · `fachada-de-cima`<br>Tela: Não. De cima aparece o telhado. As janelas só aparecem da calçada ou de lado.
-- [errada] A altura dos prédios · `altura-de-cima`<br>Tela: Não. Olhando reto para baixo, um prédio alto e um baixo se parecem.
+- **[certa]** A posição de um lugar em relação aos outros<br>Tela: Isso. É disso que o Hu precisa para achar o caminho.
+- [errada] A altura e a largura dos prédios · `altura-largura`<br>Tela: Não. A largura aparece. A altura, não.
+- [errada] As subidas e as descidas do terreno · `relevo-de-cima`<br>Tela: Não. De cima, o terreno parece plano. O mapa precisa de cores ou curvas para mostrar o relevo.
 - Ordem embaralhada na tela.
 
 #### Etapa 2 · Faça um mapa para o Hu
@@ -2230,25 +2222,25 @@ Abertura: Um mapa mostra só o que a pessoa precisa saber do lugar. Faça um map
 - Recado na tela: Desmarque o que atrapalha. Depois, mande o Hu de novo.
 - Quando faz: O Hu chegou! O mapa mostrou o que ele precisava saber.
 
-6º ano e EM · **Por que os carros atrapalham no mapa?**
+6º ano e EM · **Por que os carros ficaram fora do mapa do Hu?**
 
-- **[certa]** Eles saem do lugar<br>Tela: Isso. Quando o Hu chegou, o carro já não estava lá.
-- [errada] Eles são pequenos · `tamanho`<br>Tela: Não. A chaminé também é pequena no mapa e ajuda o Hu.
-- [errada] Eles não aparecem de cima · `nao-aparece`<br>Tela: Não. Você viu os carros de cima.
+- **[certa]** Porque mudam de lugar, e o mapa precisa servir também depois<br>Tela: Isso. Quando o Hu chegou, o carro já não estava lá.
+- [errada] Porque são pequenos demais para aparecer no mapa · `tamanho`<br>Tela: Não. A chaminé também é pequena vista de cima e entrou, porque ajuda o Hu.
+- [errada] Porque o mapa mostra a natureza, e não o que as pessoas fizeram · `mapa-natureza`<br>Tela: Não. As ruas e a Usina foram feitas por pessoas e estão no mapa.
 - Ordem embaralhada na tela.
 
-6º ano e EM · **Outra pessoa vai chegar de barco. O que não pode faltar no mapa dela?**
+6º ano e EM · **Outra pessoa vai chegar de barco. Qual mapa ajuda mais?**
 
-- **[certa]** A beira do lago<br>Tela: Isso. Ela precisa saber onde pode parar o barco. Cada mapa mostra o que a pessoa precisa.
-- [errada] Os carros da rua · `finalidade-carros`<br>Tela: Não. Os carros saem do lugar e não ajudam quem vem pela água.
-- [errada] As sombras · `finalidade-sombras`<br>Tela: Não. As sombras mudam durante o dia.
+- **[certa]** Um que destaque a margem e os lugares para parar o barco<br>Tela: Isso. Cada mapa mostra o que a pessoa precisa.
+- [errada] O mesmo do Hu, porque o lugar é o mesmo · `mesmo-mapa`<br>Tela: Não. O lugar é o mesmo, mas o uso mudou.
+- [errada] Um com todas as ruas e prédios, porque é mais completo · `mapa-completo`<br>Tela: Não. Mais coisas não deixam o mapa mais útil. Falta destacar a margem.
 - Ordem embaralhada na tela.
 
-Só EM · **Que nome tem a escolha do que entra no mapa e a simplificação do desenho?**
+Só EM · **Num mapa de escala menor, as ruas pequenas somem e a margem do lago fica mais simples. Como se chama esse processo?**
 
 - **[certa]** Generalização cartográfica<br>Tela: Isso. Ela depende da escala e do uso do mapa.
 - [errada] Projeção cartográfica · `generalizacao-projecao`<br>Tela: Não. A projeção passa a superfície curva da Terra para o plano.
-- [errada] Escala cartográfica · `generalizacao-escala`<br>Tela: Não. A escala diz quantas vezes o lugar foi reduzido.
+- [errada] Redução da escala · `generalizacao-escala`<br>Tela: Não. A redução é a causa. Selecionar e simplificar tem outro nome.
 - Ordem embaralhada na tela.
 
 #### Etapa 3 · Símbolos e legenda
@@ -2292,12 +2284,12 @@ Só EM · **E a chaminé, como mostrar?**
 - Recado na tela: Um ponto preto é a chaminé. O outro é você. Toque em "Mandar o Hu".
 - Quando faz: O Hu foi até a chaminé. O mapa não diz o que é cada ponto.
 
-6º ano e EM · **Troque o símbolo do lugar onde você espera.**
+6º ano e EM · **Qual símbolo evita a confusão com a chaminé?**
 
-- Recado na tela: Ele não pode ser confundido com a chaminé.
+- Recado na tela: Troque o símbolo do lugar onde você espera.
 - **[certa]** Uma estrela roxa<br>Tela: Isso. A forma e a cor são diferentes das outras.
-- [errada] Um ponto preto maior · `simbolo-parecido`<br>Tela: Não. Ele ainda parece o ponto da chaminé.
-- [errada] Uma linha azul · `simbolo-linha`<br>Tela: Não. Uma linha azul parece um rio.
+- [errada] Um ponto preto maior · `simbolo-tamanho`<br>Tela: Não. A forma e a cor são as mesmas. O tamanho só faz parecer mais importante.
+- [errada] Um ponto azul · `simbolo-cor`<br>Tela: Não. A forma é a mesma da chaminé, e o azul já indica o lago.
 - Ordem embaralhada na tela.
 
 6º ano e EM · **Agora monte a legenda.** *(ação; não conta como pergunta)*
@@ -2312,16 +2304,16 @@ Só EM · **E a chaminé, como mostrar?**
 
 6º ano e EM · **Para que serve a legenda?**
 
-- **[certa]** Para dizer o que cada símbolo é<br>Tela: Isso. Sem ela, cada pessoa pode entender o símbolo de um jeito.
-- [errada] Para dizer onde fica o norte · `legenda-norte`<br>Tela: Não. Quem mostra o norte é a seta. Você vai usar a seta na próxima etapa.
-- [errada] Para contar a história do lugar · `legenda-historia`<br>Tela: Não. A legenda só explica os símbolos.
+- **[certa]** Para explicar o que os símbolos e as cores representam<br>Tela: Isso. Sem ela, cada pessoa pode entender o símbolo de um jeito.
+- [errada] Para informar o lugar e o assunto do mapa · `legenda-titulo`<br>Tela: Não. Isso é o título.
+- [errada] Para indicar quantas vezes o lugar foi reduzido · `legenda-escala`<br>Tela: Não. Isso é a escala.
 - Ordem embaralhada na tela.
 
-Só EM · **Um rio estreito aparece como linha. Que modo de implantação é esse?**
+Só EM · **Um mapa pinta cada município conforme a densidade da população. Qual é o modo de implantação?**
 
-- **[certa]** Linear<br>Tela: Isso. Serve para o que é comprido e estreito, como rios, ruas e limites.
-- [errada] Pontual · `implantacao-pontual`<br>Tela: Não. O modo pontual marca um lugar só, como a chaminé.
-- [errada] Zonal · `implantacao-zonal`<br>Tela: Não. O modo zonal pinta uma área, como o lago.
+- **[certa]** Zonal<br>Tela: Isso. A cor preenche a área de cada município.
+- [errada] Pontual · `implantacao-pontual`<br>Tela: Não. Seria pontual com um símbolo em cada cidade.
+- [errada] Linear · `implantacao-linear`<br>Tela: Não. O linear serve para rios, estradas e limites.
 - Ordem embaralhada na tela.
 
 #### Etapa 4 · O norte e o título
@@ -2333,20 +2325,19 @@ Abertura: O Hu quer ir da orla até a Usina. Para o mapa ajudar, ele precisa fic
 - Recado na tela: A Usina do mapa tem de ficar do lado da Usina de verdade. Arraste o mapa ou use os botões. Depois, toque em "Mandar o Hu".
 - Quando faz: Agora o mapa e o lugar combinam. A Usina está na frente, e o lago, à esquerda.
 
-6º ano e EM · **A Usina fica ao norte daqui. Para onde aponta a seta do norte?**
+6º ano e EM · **O Hu está de frente para a Usina, que fica ao norte. Para que lado dele fica o leste?**
 
-- Recado na tela: Toque numa opção e veja a seta no mapa.
-- **[certa]** Para a Usina<br>Tela: Isso. A seta mostra para que lado fica o norte. Com ela, qualquer pessoa vira o mapa do jeito certo.
-- [errada] Para o lago · `norte-lago`<br>Tela: Não. O lago fica a oeste daqui.
-- [errada] Para a avenida · `norte-avenida`<br>Tela: Não. A avenida fica a leste daqui.
+- **[certa]** À direita<br>Tela: Isso. De frente para o norte, o leste fica à direita. A seta do norte já está no mapa.
+- [errada] À esquerda · `leste-oeste`<br>Tela: Não. À esquerda fica o oeste, onde está o lago.
+- [errada] Atrás · `leste-sul`<br>Tela: Não. Atrás fica o sul, o lado contrário do norte.
 - Ordem embaralhada na tela.
 
-6º ano e EM · **Falta o título. Qual ajuda mais?**
+6º ano e EM · **Qual é o melhor título para este mapa?**
 
 - Recado na tela: O Hu tem outros mapas na mochila. Ele precisa saber qual é este.
-- **[certa]** Caminho até a orla do Gasômetro<br>Tela: Isso. O título diz o lugar e para que serve o mapa.
-- [errada] Mapa · `titulo-vago`<br>Tela: Não. Todos os outros também são mapas.
-- [errada] O passeio do Hu · `titulo-sem-lugar`<br>Tela: Não. Ele não diz qual é o lugar.
+- **[certa]** Caminho a pé até a orla do Gasômetro<br>Tela: Isso. O título diz o lugar e para que serve o mapa.
+- [errada] Mapa da cidade de Porto Alegre · `titulo-amplo`<br>Tela: Não. O mapa mostra só um trecho da cidade.
+- [errada] Pontos turísticos de Porto Alegre · `titulo-assunto`<br>Tela: Não. O assunto é outro: o mapa mostra um caminho.
 - Ordem embaralhada na tela.
 
 #### Etapa 5 · Um lugar, três mapas (só EM)
@@ -2363,26 +2354,26 @@ Só EM · **Faça o mapa da equipe que cuida da enchente.** *(ação; não conta
 - Recado na tela: Ela precisa saber de onde vem a água, onde há pessoas e por onde sair. Depois, toque em "Entregar o mapa".
 - Quando faz: A equipe vê a água, os prédios e as ruas de saída.
 
-Só EM · **Qual destes três mapas é o certo?**
+Só EM · **O lugar é o mesmo. Por que os três mapas são diferentes?**
 
 - Na tela: miniaturas dos mapas feitos pelo aluno (Quem anda a pé, Motorista do ônibus, Equipe da enchente).
-- **[certa]** Os três, cada um para um uso<br>Tela: Isso. O lugar é o mesmo. O que muda é a finalidade do mapa.
-- [errada] O que mostra mais coisas · `mapa-completo`<br>Tela: Não. Mais coisas podem atrapalhar. O Hu se perdeu com o mapa cheio.
-- [errada] O do Hu, que foi o primeiro · `mapa-unico`<br>Tela: Não. O mapa do Hu não mostra as paradas de que o motorista precisa.
+- **[certa]** Porque cada um tem uma finalidade<br>Tela: Isso. A finalidade decide o que entra no mapa.
+- [errada] Porque cada um está numa escala · `tres-escala`<br>Tela: Não. A escala dos três é a mesma.
+- [errada] Porque cada um usa uma projeção · `tres-projecao`<br>Tela: Não. A projeção não mudou. Mudou a escolha do que aparece.
 - Ordem embaralhada na tela.
 
-Só EM · **O mapa das paradas trata de um assunto só. Que tipo de mapa é esse?**
+Só EM · **Como se classifica o mapa das paradas de ônibus?**
 
-- **[certa]** Mapa temático<br>Tela: Isso. O mapa temático mostra um assunto sobre um mapa de base.
-- [errada] Mapa de base · `tematico-base`<br>Tela: Não. O mapa de base traz o que serve de apoio, como ruas e margem do lago. As paradas foram postas por cima.
-- [errada] Mapa físico · `tematico-fisico`<br>Tela: Não. O mapa físico mostra a natureza do lugar, como relevo e rios.
+- **[certa]** Temático, porque destaca um assunto sobre uma base<br>Tela: Isso. As paradas são o assunto. As ruas e o lago são a base.
+- [errada] De base, porque mostra ruas e o lago · `tematico-base`<br>Tela: Não. As ruas e o lago são o apoio. O assunto são as paradas.
+- [errada] Político, porque mostra o que as pessoas construíram · `tematico-politico`<br>Tela: Não. O mapa político mostra limites, como os de países, estados e municípios.
 - Ordem embaralhada na tela.
 
-Só EM · **Quem decide o que aparece num mapa?**
+Só EM · **Imagine um mapa oficial que deixa de fora uma comunidade da beira do lago, mas mostra os prédios vizinhos. O que isso indica?**
 
-- **[certa]** Quem faz o mapa<br>Tela: Isso. Por isso, ao ler um mapa, pergunte quem fez e para quê.
-- [errada] O próprio lugar · `mapa-neutro`<br>Tela: Não. O lugar era o mesmo, e você fez três mapas diferentes.
-- [errada] A foto tirada de cima · `mapa-foto`<br>Tela: Não. A foto mostra tudo o que está ali. Escolher é trabalho de quem faz o mapa.
+- **[certa]** Que a escolha do que aparece pode refletir interesses de quem fez o mapa<br>Tela: Isso. Por isso, ao ler um mapa, pergunte quem fez e para quê.
+- [errada] Que a escala não permite mostrar construções · `omissao-escala`<br>Tela: Não. Os prédios vizinhos aparecem na mesma escala.
+- [errada] Que o mapa é neutro, porque é oficial · `mapa-neutro`<br>Tela: Não. Todo mapa resulta de escolhas, também o oficial.
 - Ordem embaralhada na tela.
 <!-- /mapear:perguntas -->
 
@@ -2411,6 +2402,7 @@ carros aparecem cerca de três vezes maiores do que são.
 
 - **Etapas:** quatro no 6º ano; o EM tem a mais a etapa dos três mapas.
 - **Perguntas:** o EM tem a mais a da vista que o mapa usa, a da generalização, a do modo de implantação e as três da etapa 5.
+- **Alternativas erradas:** partem de confusões comuns, como título com legenda e projeção com generalização. A explicação diz qual foi a confusão.
 - **Termos:** generalização cartográfica, modos de implantação e mapa temático só têm janela no EM.
 - **Frase final:** a do 6º ano fala do que entra no mapa, dos símbolos e da legenda; a do EM, da seleção e da finalidade.
 
@@ -2429,7 +2421,7 @@ Exemplos reais, de um teste automático no 6º ano que errou de propósito:
 ```
 
 ```json
-{"lab":"mapear","evento":"fim","certas":5,"total":11,"erros":["chamine-de-cima","altura-mudou","fachada-de-cima","altura-de-cima","carro-no-mapa","sem-usina","sombra-no-mapa","arvores-no-mapa","tamanho","rua-area","rua-ponto","simbolo-linha","simbolo-parecido","mapa-virado","titulo-vago","titulo-sem-lugar"]}
+{"lab":"mapear","evento":"fim","certas":3,"total":11,"erros":["chamine-de-cima","relevo-de-cima","carro-no-mapa","sem-usina","sombra-no-mapa","arvores-no-mapa","tamanho","mapa-natureza","rua-ponto","lago-linha","chamine-linha","chamine-area","simbolo-cor","legenda-escala","legenda-titulo","mapa-virado","leste-sul"]}
 ```
 
 ### Capturas

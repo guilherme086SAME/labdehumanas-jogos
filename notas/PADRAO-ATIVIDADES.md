@@ -13,6 +13,8 @@ código: `lab3d/web/experiencias/sol/etapas.js` e os componentes `carrossel.js`,
 4. Quando a resposta é um fato ("o Sol nasce mais para o norte"), a cena também mostra o porquê.
 5. Uma pergunta por cartão, 3 opções com o mesmo formato, caixas de marcar. Cada erro típico tem explicação própria,
    que manda olhar um ponto da cena. O aluno tenta de novo.
+   As alternativas erradas ficam no nível de prova: partem de confusões reais de aluno ou de conceitos vizinhos (título e
+   legenda, projeção e generalização), sem opção absurda.
 6. Frases curtas e diretas, com "você". No EM muda o vocabulário e entram contas; o tamanho das frases é o mesmo.
 7. Conceitos da aula em cor, com janela de explicação.
 

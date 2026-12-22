@@ -442,3 +442,5 @@ Formato: data · decisão · por quê.
   depois a redação nova, com a missão antes da ação: um mapa mostra só o que a pessoa precisa saber do lugar.
 - 22/12/2026 · **Um mapa para o Hu: etapas 3, 4 e 5 programadas**, com autorização do professor. Textos no formato que ele aprovou na etapa
   2: a missão primeiro e uma instrução por tela. A atividade espera o teste e a aprovação; o painel só muda depois.
+- 22/12/2026 · **Alternativas erradas no nível de prova**: o professor achou bobas as de Um mapa para o Hu. A aula particular treina pontos
+  fracos e prepara para provas, então cada erro parte de uma confusão real. Ele aprovou as 17 perguntas refeitas. Vale para as próximas atividades.

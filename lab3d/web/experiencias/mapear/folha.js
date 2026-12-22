@@ -28,7 +28,7 @@ export function criarFolha({ palco, orla, naTela, estreita }) {
     ruas: { ponto: () => [[190, 142], [93, 101], [88, 82], [114, 15], [64, -70], [40, 40], [20, -20], [70, 110], [170, 30], [230, 60], [180, -90]].map(([x, y]) => disco(x, y, 6, CINZA)), linha: () => [], area: () => [mancha([[60, 125], [255, 195], [280, 190], [280, -60], [130, -170], [30, -170], [-5, -60]], CINZA)] },
     lago: { ponto: () => [disco(-150, 10, 9, AZUL)], linha: () => [linha([-160, 170], [-160, -170], 9, AZUL)], area: () => [] },
     chamine: { ponto: () => [disco(0, 0, 8, PRETO)], linha: () => [linha([0, 0], [95, -40], 8, PRETO)], area: () => [mancha(circulo(0, 0, 45), PRETO)] },
-    encontro: { ponto: () => [disco(...ENCONTRO, 8, PRETO)], maior: () => [disco(...ENCONTRO, 15, PRETO)], linha: () => [linha([ENCONTRO[0], ENCONTRO[1] - 35], [ENCONTRO[0], ENCONTRO[1] + 35], 9, AZUL)], estrela: () => [] },
+    encontro: { ponto: () => [disco(...ENCONTRO, 8, PRETO)], maior: () => [disco(...ENCONTRO, 15, PRETO)], azul: () => [disco(...ENCONTRO, 8, AZUL)], estrela: () => [] },
     paradas: { ponto: () => PARADAS.map(([x, y]) => disco(x, y, 7, AZUL)) },
   };
   function desenhar(coisa, como) {   // sem o segundo valor, apaga

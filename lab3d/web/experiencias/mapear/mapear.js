@@ -199,7 +199,7 @@ rotulo('Hu', 'eu', () => ponto.position, () => noAlto() && pode.mandar);
 rotulo('Você', 'meta', () => meta.position, () => noAlto() && est.nomes && pode.mandar);
 rotulo('Usina', 'lugar', () => V(-30, 14, -6), () => vista === 'folha');
 rotulo('Usina no mapa', 'nomapa', () => fl.papel.localToWorld(fl.noPapel(-30, -26)), () => vista === 'folha');
-rotulo('N', 'nomapa', () => fl.seta.localToWorld(V(0, 0, -1.1)), () => vista === 'folha' && fl.seta.visible);
+rotulo('N', 'nomapa', () => fl.seta.localToWorld(V(0, 0, -1.7)), () => vista === 'folha' && fl.seta.visible);
 const elPino = rotulo('', 'pino', () => ficouEm.em.clone().add(V(0, 0.62, 0)), () => vista === 'perto' && !!ficouEm);
 aoQuadro.push(() => {
   ponto.visible = borda.visible = pode.mandar && noAlto(); meta.visible = (pode.mandar || est.encontro) && noAlto() && est.simbolo === 'estrela'; if (trilha) trilha.visible = noAlto();
