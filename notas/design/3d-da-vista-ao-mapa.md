@@ -40,7 +40,8 @@ o Hu tenta de novo.
 ## 3. Etapas
 
 1. **De frente e de cima.** Sobe por três alturas, seguindo a chaminé. Pergunta: por que ela virou um círculo?
-2. **O que entra no mapa.** Escolhe o que fica e faz o primeiro teste com o Hu. Pergunta: o que o mapa tem de diferente da foto?
+2. **Faça um mapa para o Hu.** Manda o Hu com o mapa cheio, vê que ele se perde e tira o que atrapalha. Pergunta: o que não pode
+   faltar no mapa de quem chega de barco?
 3. **Símbolos e legenda.** Desenha com ponto, linha e área, vê o Hu se confundir e monta a legenda. Pergunta: qual símbolo
    serve para o lago?
 4. **O norte e o título.** Acerta o lado do mapa e dá o título. O Hu chega, e o mapa pronto aparece inteiro na tela.

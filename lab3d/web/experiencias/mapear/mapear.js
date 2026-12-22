@@ -83,12 +83,12 @@ const DESVIO = P([[-41, -51], [-56, -28], [-66, -17], [-90, -17]]);   // atrás 
 const parte = (i) => ROTA.slice(0, i + 1);
 // o que faz o Hu se perder, na ordem em que ele encontra
 const TROPECOS = [
-  { erro: 'sem-ruas', conserto: 'Sem as ruas, o Hu não sabe por onde andar. Ponha de volta.', se: (m) => !m.ruas, rota: ROTA.slice(0, 2), curta: 0.2, texto: 'O Hu nem saiu do lugar. O mapa não mostra as ruas, e ele não sabe por onde andar.', pino: 'Por onde eu vou?' },
-  { erro: 'carro-no-mapa', conserto: 'O carro já tinha ido embora. Tire do mapa o que não fica parado no lugar.', se: (m) => m.carros, rota: parte(2), texto: 'O Hu parou na esquina. O mapa mostrava um carro vermelho aqui, mas o carro já foi embora.', pino: 'Cadê o carro do mapa?' },
-  { erro: 'sem-usina', conserto: 'O Hu precisa de algo conhecido para saber onde está. Ponha de volta o prédio que ele vê de longe.', ver: [0, 0], se: (m) => !m.usina, rota: parte(8), texto: 'O Hu parou na avenida. Ele vê uma chaminé enorme, mas ela não está no mapa. Sem um ponto conhecido, ele não sabe onde está.', pino: 'Que lugar é este?' },
-  { erro: 'sombra-no-mapa', conserto: 'A sombra parecia um caminho, e o Sol a mudou de lugar. Tire do mapa o que confundiu o Hu.', ver: [-300, -40], se: (m) => m.sombras, rota: [...parte(10), ...DESVIO.slice(1)], tarde: true, texto: 'O Hu foi parar na beira do lago, atrás da Usina. No mapa, a sombra da chaminé parecia um caminho até lá. O Sol andou, e a sombra mudou de lugar.', pino: 'Cadê o caminho do mapa?' },
-  { erro: 'sem-lago', conserto: 'O Hu estranhou a água. Ponha de volta o que falta.', ver: [-300, -90], se: (m) => !m.lago, rota: parte(11), texto: 'O Hu parou na beira da água. O mapa não mostra o lago, e ele acha que errou o caminho.', pino: 'Lago? No mapa não tem.' },
-  { erro: 'arvores-no-mapa', conserto: 'As copas cobriam o caminho. Tire do mapa o que esconde o chão.', se: (m) => m.arvores, rota: parte(12), texto: 'O Hu está perto, mas se perdeu na orla. No mapa, as copas das árvores cobriam o caminho.', pino: 'Por onde eu sigo?' },
+  { erro: 'sem-ruas', conserto: 'Ponha as ruas de volta.', se: (m) => !m.ruas, rota: ROTA.slice(0, 2), curta: 0.2, texto: 'O Hu não sabe por onde andar.', pino: 'Por onde eu vou?' },
+  { erro: 'carro-no-mapa', conserto: 'Tire o que não fica sempre no mesmo lugar.', se: (m) => m.carros, rota: parte(2), texto: 'O Hu procurou o carro vermelho do mapa. O carro já foi embora.', pino: 'Cadê o carro do mapa?' },
+  { erro: 'sem-usina', conserto: 'Ponha a Usina de volta.', ver: [0, 0], se: (m) => !m.usina, rota: parte(8), texto: 'O Hu vê a Usina, mas não a acha no mapa. Ele não sabe onde está.', pino: 'Que lugar é este?' },
+  { erro: 'sombra-no-mapa', conserto: 'Tire o que parece caminho, mas não é.', ver: [-300, -40], se: (m) => m.sombras, rota: [...parte(10), ...DESVIO.slice(1)], tarde: true, texto: 'O Hu pensou que a sombra da chaminé era um caminho.', pino: 'Cadê o caminho do mapa?' },
+  { erro: 'sem-lago', conserto: 'Ponha o lago de volta.', ver: [-300, -90], se: (m) => !m.lago, rota: parte(11), texto: 'O Hu chegou ao lago, mas o mapa não mostra o lago. Ele acha que errou.', pino: 'Lago? No mapa não tem.' },
+  { erro: 'arvores-no-mapa', conserto: 'Tire o que esconde o caminho.', se: (m) => m.arvores, rota: parte(12), texto: 'As árvores cobriram o caminho no mapa.', pino: 'Por onde eu sigo?' },
 ];
 const ponto = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 1, 32), new THREE.MeshBasicMaterial({ color: 0xc4201a, toneMapped: false, depthTest: false, transparent: true })); ponto.renderOrder = 12;
 const borda = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 1, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, depthTest: false, transparent: true })); borda.renderOrder = 11;
@@ -131,7 +131,7 @@ const mandar = () => ocupar(async () => {
   if (t) { const s = V(-dir.z, 0, dir.x); for (const q of [1, -1]) { await hu.virar(hu.g.position.x + s.x * q + dir.x * 0.5, hu.g.position.z + s.z * q + dir.z * 0.5); await pausa(0.4); } }
   await hu.virar(cam.position.x, cam.position.z);
   resultado = t ? t.erro : 'chegou'; falha = t || null; mudou = false; tentou = true;
-  if (t) { som('error_006'); aviso(t.texto, 'errado'); aoErrar(t.erro); } else { som('confirmation_002'); aviso('O Hu chegou à orla usando o seu mapa.', 'certo'); chegou = true; }
+  if (t) { som('error_006'); aviso(t.texto, 'errado'); aoErrar(t.erro); } else { som('confirmation_002'); aviso('O Hu chegou à estrela.', 'certo'); chegou = true; }
 });
 function sombraPerto(p) {
   const c = palco.sol.shadow.camera, L = p ? 40 : 330, A = p ? 40 : 300, alvo = p || V(50, 0, 0), d = palco.sol.position.clone().sub(palco.sol.target.position);
@@ -156,7 +156,7 @@ function botoes() {
   b('subir', pode.subir && vista !== 'alto' && !mapa); b('virar', pode.virar && !mapa && vista !== 'perto'); b('mandar', pode.mandar && mapa, !!falha && !mudou); b('arrumar', vista === 'perto' && pode.mandar);
   $('vistas').hidden = !(pode.vistas && !mapa && vista !== 'perto'); document.querySelectorAll('[data-vista]').forEach((x) => { x.disabled = ocupado || !visitadas.has(x.dataset.vista); x.setAttribute('aria-pressed', x.dataset.vista === vista); });
   $('coisas').hidden = $('coisas-t').hidden = !(pode.coisas && mapa);
-  const agora = !pode.mandar || ocupado || !pode.coisas ? '' : vista === 'perto' ? (falha ? 'Toque em "Voltar ao mapa" para consertar.' : '') : mapa && falha && !mudou ? falha.conserto : mapa ? 'Agora toque em "Mandar o Hu".' : '';
+  const agora = !pode.mandar || ocupado || !pode.coisas ? '' : vista === 'perto' ? (falha ? 'Toque em "Voltar ao mapa".' : '') : mapa && falha && !mudou ? falha.conserto : mapa ? 'Agora toque em "Mandar o Hu".' : '';
   $('agora').textContent = agora; $('agora').hidden = !agora; document.querySelectorAll('[data-coisa]').forEach((x) => { x.disabled = ocupado; x.setAttribute('aria-pressed', orla.noMapa[x.dataset.coisa]); });
   $('selo').textContent = vista === 'perto' ? 'No lugar de verdade' : mapa ? 'Seu mapa' : { rua: 'Da calçada', lado: 'De cima e de lado', alto: 'Reto para baixo' }[vista]; 
 }

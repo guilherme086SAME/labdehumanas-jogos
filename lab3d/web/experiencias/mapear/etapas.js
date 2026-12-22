@@ -67,37 +67,37 @@ export function etapas({ EM, tocar, avisar, ate, aviso, cena, de = 1 }) {
 
   // ---------- 2: o que entra no mapa ----------
   async function oQueEntra() {
-    passo(2, 'O que entra no mapa', 'Você vai fazer o mapa e testar se o Hu consegue andar com ele.');
+    passo(2, 'Faça um mapa para o Hu', 'Um mapa mostra só o que a pessoa precisa saber do lugar. Faça um mapa que ajude o Hu a chegar até você.');
     cena.aoTocar(() => {}); cena.podeUsar({ subir: false, vistas: false, virar: true });
     await perguntar([
-      { t: 'Transforme a vista num mapa.', nota: 'Toque em "Virar mapa".',
+      { t: 'Primeiro, transforme a paisagem em mapa.', nota: 'Toque em "Virar mapa".',
         aguarda: async () => { await ate(() => cena.mapa() && cena.pronta()); cena.podeUsar({ virar: false }); },
-        feito: 'As cores ficaram lisas e as alturas sumiram. O mapa ainda tem tudo o que estava na vista.' },
-      { t: 'O Hu está no ponto vermelho. Você espera por ele na estrela.', nota: 'Toque em "Mandar o Hu" e veja se ele chega com este mapa.',
+        feito: 'Pronto. Este mapa ainda mostra tudo: ruas, prédios, carros e até sombras.' },
+      { t: 'Será que este mapa ajuda o Hu?', nota: 'O Hu é o ponto vermelho. Você é a estrela. Toque em "Mandar o Hu".',
         aoEntrar: () => { cena.aoErrar(anotar); cena.podeUsar({ mandar: true }); },
-        aguarda: async () => { await ate(() => cena.tentou() && cena.pronta()); cena.podeUsar({ mandar: false }); }, feito: 'Ele não chegou. O mapa precisa de conserto.', segue: 'Consertar o mapa ›' },
-      { t: 'Conserte o mapa até o Hu chegar à estrela.', nota: 'Ele pode parar mais de uma vez. A cada parada, conserte uma coisa e mande de novo.',
+        aguarda: async () => { await ate(() => cena.tentou() && cena.pronta()); cena.podeUsar({ mandar: false }); }, feito: 'O Hu se perdeu. O mapa mostra coisas que atrapalham.' },
+      { t: 'Deixe no mapa só o que ajuda o Hu a chegar.', nota: 'Desmarque o que atrapalha. Depois, mande o Hu de novo.',
         aoEntrar: async () => { cena.podeUsar({ coisas: true, mandar: true }); if (!cena.mapa()) await cena.voltarAoMapa(); },
-        aguarda: async () => { await ate(() => cena.chegou() && cena.pronta()); cena.podeUsar({ coisas: false, mandar: false }); }, feito: 'Seu mapa tinha o que ele precisava.' },
-      { t: 'Por que os carros não servem para o mapa?', opcoes: [
-        { t: 'Eles saem do lugar', certa: true, explica: 'Isso. O mapa guarda o que continua no mesmo lugar quando alguém vai usá-lo.' },
-        { t: 'Eles são pequenos demais', erro: 'tamanho', explica: 'Não. A chaminé também fica pequena de cima e ajuda muito, porque não sai do lugar.' },
-        { t: 'Eles não aparecem de cima', erro: 'nao-aparece', explica: 'Não. Eles apareciam na vista de cima. Só que depois foram embora.' }] },
-      { t: 'O que o mapa tem de diferente da vista do alto?', segue: EM ? undefined : 'Terminar ›', opcoes: [
-        { t: 'Mostra só o que interessa', certa: true, explica: 'Isso. A vista mostra tudo o que está ali. No mapa, alguém escolheu.' },
-        { t: 'Mostra tudo, em tamanho menor', erro: 'mapa-foto', explica: 'Não. Com tudo dentro, o Hu se perdeu. O mapa ficou útil quando você tirou coisas.' },
-        { t: 'Mostra o lugar de lado', erro: 'obliqua-vertical', explica: 'Não. Os dois mostram o lugar de cima, olhando reto para baixo.' }] },
-      ...(EM ? [{ t: 'Escolher o que entra e simplificar o desenho: como se chama esse processo?', segue: 'Terminar ›', opcoes: [
-        { t: 'Generalização cartográfica', certa: true, explica: 'Isso. Ela depende da escala e da finalidade do mapa. Aqui, a finalidade era guiar quem anda a pé.' },
+        aguarda: async () => { await ate(() => cena.chegou() && cena.pronta()); cena.podeUsar({ coisas: false, mandar: false }); }, feito: 'O Hu chegou! O mapa mostrou o que ele precisava saber.' },
+      { t: 'Por que os carros atrapalham no mapa?', opcoes: [
+        { t: 'Eles saem do lugar', certa: true, explica: 'Isso. Quando o Hu chegou, o carro já não estava lá.' },
+        { t: 'Eles são pequenos', erro: 'tamanho', explica: 'Não. A chaminé também é pequena no mapa e ajuda o Hu.' },
+        { t: 'Eles não aparecem de cima', erro: 'nao-aparece', explica: 'Não. Você viu os carros de cima.' }] },
+      { t: 'Outra pessoa vai chegar de barco. O que não pode faltar no mapa dela?', segue: EM ? undefined : 'Terminar ›', opcoes: [
+        { t: 'A beira do lago', certa: true, explica: 'Isso. Ela precisa saber onde pode parar o barco. Cada mapa mostra o que a pessoa precisa.' },
+        { t: 'Os carros da rua', erro: 'finalidade-carros', explica: 'Não. Os carros saem do lugar e não ajudam quem vem pela água.' },
+        { t: 'As sombras', erro: 'finalidade-sombras', explica: 'Não. As sombras mudam durante o dia.' }] },
+      ...(EM ? [{ t: 'Que nome tem a escolha do que entra no mapa e a simplificação do desenho?', segue: 'Terminar ›', opcoes: [
+        { t: 'Generalização cartográfica', certa: true, explica: 'Isso. Ela depende da escala e do uso do mapa.' },
         { t: 'Projeção cartográfica', erro: 'generalizacao-projecao', explica: 'Não. A projeção passa a superfície curva da Terra para o plano.' },
-        { t: 'Escala cartográfica', erro: 'generalizacao-escala', explica: 'Não. A escala diz quantas vezes o lugar foi reduzido. Ela influencia a escolha, mas não é a escolha.' }] }] : []),
+        { t: 'Escala cartográfica', erro: 'generalizacao-escala', explica: 'Não. A escala diz quantas vezes o lugar foi reduzido.' }] }] : []),
     ]);
   }
 
   return (async () => {
     for (const f of [deCima, oQueEntra].slice(de - 1)) await f();
     passo(TOTAL, 'Você terminou', 'Agora explore: mude o mapa e mande o Hu de novo.'); $('barra').style.width = '100%';
-    $('frase').innerHTML = marcar(EM ? 'O mapa usa a vista vertical e mostra só o que interessa. Quem faz o mapa seleciona e simplifica.' : 'O mapa mostra o lugar visto de cima, mas só com o que interessa.');
+    $('frase').innerHTML = marcar(EM ? 'O mapa mostra o lugar na vista vertical. Quem faz o mapa escolhe o que mostrar, conforme o uso.' : 'O mapa mostra o lugar visto de cima, só com o que a pessoa precisa saber.');
     cena.aoErrar(() => {}); cena.podeUsar({ coisas: true, mandar: true, vistas: false, virar: true });
     avisar('fim', { certas, total, erros });
   })();

@@ -2113,18 +2113,18 @@ Crédito da capa: "Cena 3D do Lab de Humanas. Barco: Kenney (CC0)."
 - **Ferramenta:** 3D no navegador
 - **Situação:** desenho aprovado pelo professor em 22/12/2026. Etapas 1 e 2 prontas, esperando o teste dele. Faltam as etapas 3 e 4 e, no
   EM, a 5. Não publicada.
-- **Versão e última mudança:** 22/12/2026. A etapa 2 foi reorganizada a pedido do professor: primeiro o aluno manda o Hu com o
-  mapa cheio, depois conserta uma coisa por vez.
+- **Versão e última mudança:** 22/12/2026. A etapa 2 foi reorganizada e reescrita a pedido do professor, que aprovou a redação nova. A
+  missão aparece antes da ação.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `mapear/index.html?etapa=mapear`; EM,
   `mapear/index.html?etapa=mapear-m`. Link público: não tem.
 - **Duração (estimada, ainda sem medir com um aluno):** as duas etapas, 6 a 8 minutos no 6º ano e 7 a 9 no EM. A atividade inteira: a definir.
 
 ### O que a aula precisa ensinar antes
 
-Palavras da tela, nas duas séries: mapa, vista, orla, lago, praça, topo, contorno. "Oblíqua" aparece quando o aluno sobe, com explicação.
+Palavras da tela, nas duas séries: mapa, paisagem, vista, orla, lago, praça, topo, contorno. "Oblíqua" aparece quando o aluno sobe, com explicação.
 "Vertical" aparece depois da pergunta da chaminé.
 
-Só no EM: frontal, escala, projeção, finalidade do mapa, generalização cartográfica.
+Só no EM: frontal, escala, projeção, uso do mapa, generalização cartográfica.
 
 A aula não deve contar antes: que a chaminé vista de cima vira um círculo; o que tirar do mapa; que carros e sombras atrapalham quem usa o
 mapa depois.
@@ -2140,7 +2140,7 @@ Termos com janela de explicação na atividade:
 
 1. **De frente e de cima.** O aluno acha a chaminé da Usina do Gasômetro da calçada, de cima e de lado, e olhando reto para baixo. A coisa
    mais alta da orla vira um círculo pequeno.
-2. **O que entra no mapa.** A vista vira mapa com tudo dentro. O aluno manda o Hu e vê que ele não chega. Depois conserta o mapa, tirando ou
+2. **Faça um mapa para o Hu.** A abertura diz que um mapa mostra só o que a pessoa precisa saber do lugar. A vista vira mapa com tudo dentro. O aluno manda o Hu e vê que ele não chega. Depois conserta o mapa, tirando ou
    pondo de volta oito coisas, e manda de novo até ele chegar. A tela diz o que deu errado em cada parada. O Hu se perde se faltarem ruas, Usina ou lago, e também se ficarem carros, sombras ou árvores. Praças e prédios não
    atrapalham nem são obrigatórios.
 
@@ -2203,44 +2203,44 @@ Só EM · **Que vista o mapa usa?**
 - [errada] A altura dos prédios · `altura-de-cima`<br>Tela: Não. Olhando reto para baixo, um prédio alto e um baixo se parecem.
 - Ordem embaralhada na tela.
 
-#### Etapa 2 · O que entra no mapa
+#### Etapa 2 · Faça um mapa para o Hu
 
-Abertura: Você vai fazer o mapa e testar se o Hu consegue andar com ele.
+Abertura: Um mapa mostra só o que a pessoa precisa saber do lugar. Faça um mapa que ajude o Hu a chegar até você.
 
-6º ano e EM · **Transforme a vista num mapa.** *(ação; não conta como pergunta)*
+6º ano e EM · **Primeiro, transforme a paisagem em mapa.** *(ação; não conta como pergunta)*
 
 - Recado na tela: Toque em "Virar mapa".
-- Quando faz: As cores ficaram lisas e as alturas sumiram. O mapa ainda tem tudo o que estava na vista.
+- Quando faz: Pronto. Este mapa ainda mostra tudo: ruas, prédios, carros e até sombras.
 
-6º ano e EM · **O Hu está no ponto vermelho. Você espera por ele na estrela.** *(ação; não conta como pergunta)*
+6º ano e EM · **Será que este mapa ajuda o Hu?** *(ação; não conta como pergunta)*
 
-- Recado na tela: Toque em "Mandar o Hu" e veja se ele chega com este mapa.
-- Quando faz: Ele não chegou. O mapa precisa de conserto.
+- Recado na tela: O Hu é o ponto vermelho. Você é a estrela. Toque em "Mandar o Hu".
+- Quando faz: O Hu se perdeu. O mapa mostra coisas que atrapalham.
 
-6º ano e EM · **Conserte o mapa até o Hu chegar à estrela.** *(ação; não conta como pergunta)*
+6º ano e EM · **Deixe no mapa só o que ajuda o Hu a chegar.** *(ação; não conta como pergunta)*
 
-- Recado na tela: Ele pode parar mais de uma vez. A cada parada, conserte uma coisa e mande de novo.
-- Quando faz: Seu mapa tinha o que ele precisava.
+- Recado na tela: Desmarque o que atrapalha. Depois, mande o Hu de novo.
+- Quando faz: O Hu chegou! O mapa mostrou o que ele precisava saber.
 
-6º ano e EM · **Por que os carros não servem para o mapa?**
+6º ano e EM · **Por que os carros atrapalham no mapa?**
 
-- **[certa]** Eles saem do lugar<br>Tela: Isso. O mapa guarda o que continua no mesmo lugar quando alguém vai usá-lo.
-- [errada] Eles são pequenos demais · `tamanho`<br>Tela: Não. A chaminé também fica pequena de cima e ajuda muito, porque não sai do lugar.
-- [errada] Eles não aparecem de cima · `nao-aparece`<br>Tela: Não. Eles apareciam na vista de cima. Só que depois foram embora.
+- **[certa]** Eles saem do lugar<br>Tela: Isso. Quando o Hu chegou, o carro já não estava lá.
+- [errada] Eles são pequenos · `tamanho`<br>Tela: Não. A chaminé também é pequena no mapa e ajuda o Hu.
+- [errada] Eles não aparecem de cima · `nao-aparece`<br>Tela: Não. Você viu os carros de cima.
 - Ordem embaralhada na tela.
 
-6º ano e EM · **O que o mapa tem de diferente da vista do alto?**
+6º ano e EM · **Outra pessoa vai chegar de barco. O que não pode faltar no mapa dela?**
 
-- **[certa]** Mostra só o que interessa<br>Tela: Isso. A vista mostra tudo o que está ali. No mapa, alguém escolheu.
-- [errada] Mostra tudo, em tamanho menor · `mapa-foto`<br>Tela: Não. Com tudo dentro, o Hu se perdeu. O mapa ficou útil quando você tirou coisas.
-- [errada] Mostra o lugar de lado · `obliqua-vertical`<br>Tela: Não. Os dois mostram o lugar de cima, olhando reto para baixo.
+- **[certa]** A beira do lago<br>Tela: Isso. Ela precisa saber onde pode parar o barco. Cada mapa mostra o que a pessoa precisa.
+- [errada] Os carros da rua · `finalidade-carros`<br>Tela: Não. Os carros saem do lugar e não ajudam quem vem pela água.
+- [errada] As sombras · `finalidade-sombras`<br>Tela: Não. As sombras mudam durante o dia.
 - Ordem embaralhada na tela.
 
-Só EM · **Escolher o que entra e simplificar o desenho: como se chama esse processo?**
+Só EM · **Que nome tem a escolha do que entra no mapa e a simplificação do desenho?**
 
-- **[certa]** Generalização cartográfica<br>Tela: Isso. Ela depende da escala e da finalidade do mapa. Aqui, a finalidade era guiar quem anda a pé.
+- **[certa]** Generalização cartográfica<br>Tela: Isso. Ela depende da escala e do uso do mapa.
 - [errada] Projeção cartográfica · `generalizacao-projecao`<br>Tela: Não. A projeção passa a superfície curva da Terra para o plano.
-- [errada] Escala cartográfica · `generalizacao-escala`<br>Tela: Não. A escala diz quantas vezes o lugar foi reduzido. Ela influencia a escolha, mas não é a escolha.
+- [errada] Escala cartográfica · `generalizacao-escala`<br>Tela: Não. A escala diz quantas vezes o lugar foi reduzido.
 - Ordem embaralhada na tela.
 <!-- /mapear:perguntas -->
 
@@ -2248,9 +2248,9 @@ Só EM · **Escolher o que entra e simplificar o desenho: como se chama esse pro
 
 Provisória, enquanto a atividade tem duas etapas.
 <!-- mapear:frase -->
-6º ano: "O mapa mostra o lugar visto de cima, mas só com o que interessa."
+6º ano: "O mapa mostra o lugar visto de cima, só com o que a pessoa precisa saber."
 
-EM: "O mapa usa a vista vertical e mostra só o que interessa. Quem faz o mapa seleciona e simplifica."
+EM: "O mapa mostra o lugar na vista vertical. Quem faz o mapa escolhe o que mostrar, conforme o uso."
 <!-- /mapear:frase -->
 
 ### Dados usados
@@ -2270,7 +2270,7 @@ carros aparecem cerca de três vezes maiores do que são.
 - **Etapas:** as mesmas duas, por enquanto.
 - **Perguntas:** o EM tem a mais a da vista que o mapa usa e a da generalização cartográfica.
 - **Termos:** generalização cartográfica só tem janela no EM.
-- **Frase final:** a do EM cita a vista vertical e diz que quem faz o mapa seleciona e simplifica.
+- **Frase final:** a do EM cita a vista vertical e diz que quem faz o mapa escolhe o que mostrar, conforme o uso.
 
 ### Mensagens para o caderno
 
@@ -2285,7 +2285,7 @@ Exemplos reais, de um teste automático no 6º ano que errou de propósito:
 ```
 
 ```json
-{"lab":"mapear","evento":"fim","certas":2,"total":4,"erros":["chamine-de-cima","fachada-de-cima","altura-de-cima","carro-no-mapa","sombra-no-mapa","arvores-no-mapa","nao-aparece","tamanho"]}
+{"lab":"mapear","evento":"fim","certas":1,"total":4,"erros":["chamine-de-cima","distancia","altura-mudou","altura-de-cima","fachada-de-cima","carro-no-mapa","sem-usina","sombra-no-mapa","arvores-no-mapa","nao-aparece","tamanho"]}
 ```
 
 ### Capturas
