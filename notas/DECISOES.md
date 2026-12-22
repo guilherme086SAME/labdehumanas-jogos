@@ -418,3 +418,8 @@ Formato: data · decisão · por quê.
   reais e inéditas no EM. Instruções em `notas/caderno/PROMPT-INTEGRACAO-2026-12-22.md`.
 - 22/12/2026 · **Chamado no mar (P-6.7-W3, latitude e longitude): página de design** em `notas/design/3d-globo-e-coordenadas.md`.
   Um resgate no Atlântico, com três decisões na seção 7, esperando o professor.
+- 22/12/2026 · **Envio para a main pública.** O professor autorizou enviar as atividades, inclusive as que ainda não aprovou. Elas não
+  vão para o site: `docs/` só muda com a aprovação dele. `notas/caderno/` tem textos de aula com gabarito e fica fora do
+  repositório público, nos arquivos e no histórico; a pasta existe só no computador dele e está no `.gitignore`.
+- 22/12/2026 · **Ficha de ponte.** `notas/PONTE-CADERNO.md` tem uma ficha por atividade e muda no mesmo commit em que mudar
+  pergunta, termo, número ou endereço.
