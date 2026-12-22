@@ -416,3 +416,5 @@ Formato: data · decisão · por quê.
 - 22/12/2026 · **Ponte entre o caderno e as atividades.** A aula teórica é dividida por conteúdo e tem um espaço de integração
   que abre a atividade; depois dela, o texto retoma o que o aluno viu. Nomes de matéria no lugar dos números; questões
   reais e inéditas no EM. Instruções em `notas/caderno/PROMPT-INTEGRACAO-2026-12-22.md`.
+- 22/12/2026 · **Chamado no mar (P-6.7-W3, latitude e longitude): página de design** em `notas/design/3d-globo-e-coordenadas.md`.
+  Um resgate no Atlântico, com três decisões na seção 7, esperando o professor.
