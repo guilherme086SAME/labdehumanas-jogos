@@ -16,6 +16,7 @@ Duração marcada como estimada vale até alguém medir com um aluno.
 | Projete o globo | 3D | pronta |
 | Elementos da paisagem | 3D | pronta |
 | Chamado no mar | 3D | pronta |
+| Um mapa para o Hu | 3D | etapas 1 e 2 |
 | Natural ou cultural | Luanti | pronta |
 | Os planos da paisagem | Luanti | pronta |
 | Linha do tempo do vale | Luanti | pronta |
@@ -2104,6 +2105,194 @@ Crédito da capa: "Cena 3D do Lab de Humanas. Barco: Kenney (CC0)."
 
 1. O 6º ano vai usar "paralelo" e "meridiano"? Hoje a tela dele diz "linha" e "linha de pé".
 2. O texto do 6º ano vai chamar o grau de ângulo antes da atividade ou prefere que a palavra apareça só aqui?
+
+## Um mapa para o Hu
+
+- **Chave e lab:** P-6.8-W4 / E7 · `mapear`
+- **Série e matéria do caderno:** 6º ano, Representações do espaço geográfico; EM, Fundamentos da cartografia
+- **Ferramenta:** 3D no navegador
+- **Situação:** desenho aprovado pelo professor em 22/12/2026. Etapas 1 e 2 prontas, esperando o teste dele. Faltam as etapas 3 e 4 e, no
+  EM, a 5. Não publicada.
+- **Versão e última mudança:** 22/12/2026, primeira versão, com as etapas 1 e 2.
+- **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `mapear/index.html?etapa=mapear`; EM,
+  `mapear/index.html?etapa=mapear-m`. Link público: não tem.
+- **Duração (estimada, ainda sem medir com um aluno):** as duas etapas, 6 a 8 minutos no 6º ano e 7 a 9 no EM. A atividade inteira: a definir.
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela, nas duas séries: mapa, vista, orla, lago, praça, topo, contorno. "Oblíqua" aparece quando o aluno sobe, com explicação.
+"Vertical" aparece depois da pergunta da chaminé.
+
+Só no EM: frontal, escala, projeção, finalidade do mapa, generalização cartográfica.
+
+A aula não deve contar antes: que a chaminé vista de cima vira um círculo; o que tirar do mapa; que carros e sombras atrapalham quem usa o
+mapa depois.
+
+Termos com janela de explicação na atividade:
+<!-- mapear:termos -->
+- **Vista oblíqua** (6º ano e EM): Vista de cima e de lado, como a de uma janela alta. Aparecem o topo e uma parte da frente das coisas.
+- **Vista vertical** (6º ano e EM): Vista de cima, olhando reto para baixo. Só o topo das coisas aparece. É a vista que o mapa usa.
+- **Generalização cartográfica** (só EM): Escolher o que entra no mapa e simplificar o desenho, conforme a escala e a finalidade do mapa.
+<!-- /mapear:termos -->
+
+### Etapas
+
+1. **De frente e de cima.** O aluno acha a chaminé da Usina do Gasômetro da calçada, de cima e de lado, e olhando reto para baixo. A coisa
+   mais alta da orla vira um círculo pequeno.
+2. **O que entra no mapa.** A vista vira mapa com tudo dentro. O aluno tira ou deixa oito coisas e manda o Hu, que anda com o mapa
+   recebido. O Hu se perde se faltarem ruas, Usina ou lago, e também se ficarem carros, sombras ou árvores. Praças e prédios não
+   atrapalham nem são obrigatórios.
+
+Ainda não programadas: símbolos e legenda; o norte e o título; no EM, um lugar e três mapas.
+
+### Perguntas
+
+Copiadas de `lab3d/web/experiencias/mapear/etapas.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de
+novo.
+<!-- mapear:totais -->
+6º ano: 4 perguntas. EM: 6 perguntas.
+<!-- /mapear:totais -->
+<!-- mapear:perguntas -->
+#### Etapa 1 · De frente e de cima
+
+Abertura: O Hu chega hoje a Porto Alegre e vai encontrar você na orla do Gasômetro. Ele não conhece o lugar. Você vai fazer um mapa para ele.
+
+6º ano e EM · **Ache a chaminé da Usina e toque nela.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Ela tem 117 metros. É a coisa mais alta da orla.
+- Quando faz: Daqui você vê a chaminé de frente, do pé até a ponta.
+
+6º ano e EM · **Suba e ache a chaminé de novo.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em "Subir". Depois, toque na chaminé.
+- Quando faz: Você vê os telhados e ainda um pouco das paredes. De cima e de lado, a vista se chama oblíqua.
+
+6º ano e EM · **Suba mais, até olhar reto para baixo. Cadê a chaminé?** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em "Subir". Depois, toque na chaminé.
+- Quando faz: Achou. A coisa mais alta da orla virou um círculo pequeno.
+
+Só 6º ano · **Por que a chaminé virou um círculo?**
+
+- Recado na tela: Se quiser, volte às outras vistas e compare.
+- **[certa]** De cima só aparece o topo dela<br>Tela: Isso. Olhando reto para baixo, a altura some e fica só o contorno. Essa vista se chama vertical.
+- [errada] Ela ficou mais baixa · `altura-mudou`<br>Tela: Não. Ela continua com 117 metros. Quem mudou de lugar foi você.
+- [errada] Ela está longe demais · `distancia`<br>Tela: Não. De longe ela ficaria menor, mas ainda de pé. Compare com a vista de lado.
+- Ordem embaralhada na tela.
+
+Só EM · **Por que a chaminé virou um círculo?**
+
+- Recado na tela: Se quiser, volte às outras vistas e compare.
+- **[certa]** De cima só aparece o topo dela<br>Tela: Isso. Olhando reto para baixo, a altura some e fica só o contorno.
+- [errada] Ela ficou mais baixa · `altura-mudou`<br>Tela: Não. Ela continua com 117 metros. Quem mudou de lugar foi você.
+- [errada] Ela está longe demais · `distancia`<br>Tela: Não. De longe ela ficaria menor, mas ainda de pé. Compare com a vista de lado.
+- Ordem embaralhada na tela.
+
+Só EM · **Que vista o mapa usa?**
+
+- **[certa]** Vertical<br>Tela: Isso. Na vista vertical, cada coisa aparece na posição certa, e nenhuma esconde a outra.
+- [errada] Oblíqua · `obliqua-vertical`<br>Tela: Não. Na vista oblíqua, o que está na frente esconde o que está atrás. Compare com "De lado".
+- [errada] Frontal · `frontal-vertical`<br>Tela: Não. Da calçada, a Usina esconde as ruas que ficam atrás dela.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **O que ficou mais fácil de ver lá do alto?**
+
+- **[certa]** O desenho das ruas e da beira do lago<br>Tela: Isso. É disso que o Hu precisa para achar o caminho.
+- [errada] As janelas da Usina · `fachada-de-cima`<br>Tela: Não. De cima aparece o telhado. As janelas só aparecem da calçada ou de lado.
+- [errada] A altura dos prédios · `altura-de-cima`<br>Tela: Não. Olhando reto para baixo, um prédio alto e um baixo se parecem.
+- Ordem embaralhada na tela.
+
+#### Etapa 2 · O que entra no mapa
+
+Abertura: Agora a vista vai virar mapa. O Hu vai andar só com o que você deixar nele.
+
+6º ano e EM · **Transforme a vista num mapa.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em "Virar mapa".
+- Quando faz: As cores ficaram lisas e as alturas sumiram. Mas o mapa ainda tem tudo o que estava na vista.
+
+6º ano e EM · **Escolha o que fica no mapa. Depois mande o Hu.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Ele sai do ponto vermelho e precisa chegar à estrela. Toque num nome para tirar ou pôr de volta.
+- Quando faz: Seu mapa tinha o que ele precisava.
+
+6º ano e EM · **Por que os carros não servem para o mapa?**
+
+- **[certa]** Eles saem do lugar<br>Tela: Isso. O mapa guarda o que continua no mesmo lugar quando alguém vai usá-lo.
+- [errada] Eles são pequenos demais · `tamanho`<br>Tela: Não. A chaminé também fica pequena de cima e ajuda muito, porque não sai do lugar.
+- [errada] Eles não aparecem de cima · `nao-aparece`<br>Tela: Não. Eles apareciam na vista de cima. Só que depois foram embora.
+- Ordem embaralhada na tela.
+
+6º ano e EM · **O que o mapa tem de diferente da vista do alto?**
+
+- **[certa]** Mostra só o que interessa<br>Tela: Isso. A vista mostra tudo o que está ali. No mapa, alguém escolheu.
+- [errada] Mostra tudo, em tamanho menor · `mapa-foto`<br>Tela: Não. Com tudo dentro, o Hu se perdeu. O mapa ficou útil quando você tirou coisas.
+- [errada] Mostra o lugar de lado · `obliqua-vertical`<br>Tela: Não. Os dois mostram o lugar de cima, olhando reto para baixo.
+- Ordem embaralhada na tela.
+
+Só EM · **Escolher o que entra e simplificar o desenho: como se chama esse processo?**
+
+- **[certa]** Generalização cartográfica<br>Tela: Isso. Ela depende da escala e da finalidade do mapa. Aqui, a finalidade era guiar quem anda a pé.
+- [errada] Projeção cartográfica · `generalizacao-projecao`<br>Tela: Não. A projeção passa a superfície curva da Terra para o plano.
+- [errada] Escala cartográfica · `generalizacao-escala`<br>Tela: Não. A escala diz quantas vezes o lugar foi reduzido. Ela influencia a escolha, mas não é a escolha.
+- Ordem embaralhada na tela.
+<!-- /mapear:perguntas -->
+
+### Frase final
+
+Provisória, enquanto a atividade tem duas etapas.
+<!-- mapear:frase -->
+6º ano: "O mapa mostra o lugar visto de cima, mas só com o que interessa."
+
+EM: "O mapa usa a vista vertical e mostra só o que interessa. Quem faz o mapa seleciona e simplifica."
+<!-- /mapear:frase -->
+
+### Dados usados
+
+| Dado | Valor na atividade | Fonte |
+|---|---|---|
+| Altura da chaminé | 117 m | a mesma de O Sol no céu |
+| Ruas, prédios, praças e margem | posição real | colaboradores do OpenStreetMap (ODbL) |
+| Caminho do Hu | da Rua dos Andradas à orla, pela Rua General Salustiano, Praça Júlio Mesquita e Avenida Presidente João Goulart | OpenStreetMap |
+| Horizonte | relevo e cor reais | SRTM, NASA; Sentinel-2 cloudless 2016, EOX |
+
+Ilustrativos: os carros, a maior parte das árvores, a hora do Sol e o ponto de encontro. O Centro aparece plano, sem a subida de verdade. No mapa, os
+carros aparecem cerca de três vezes maiores do que são.
+
+### Diferenças entre 6º ano e EM
+
+- **Etapas:** as mesmas duas, por enquanto.
+- **Perguntas:** o EM tem a mais a da vista que o mapa usa e a da generalização cartográfica.
+- **Termos:** generalização cartográfica só tem janela no EM.
+- **Frase final:** a do EM cita a vista vertical e diz que quem faz o mapa seleciona e simplifica.
+
+### Mensagens para o caderno
+
+A atividade envia por `postMessage`. `acerto` sai só quando o aluno acerta na primeira tentativa. `erros` traz também a procura da chaminé
+no lugar errado, vista de cima (`chamine-de-cima`), e o motivo de cada vez que o Hu se perdeu: `sem-ruas`, `carro-no-mapa`, `sem-usina`,
+`sombra-no-mapa`, `sem-lago` e `arvores-no-mapa`.
+
+Exemplos reais, de um teste automático no 6º ano que errou de propósito:
+
+```json
+{"lab":"mapear","evento":"acerto"}
+```
+
+```json
+{"lab":"mapear","evento":"fim","certas":2,"total":4,"erros":["chamine-de-cima","fachada-de-cima","altura-de-cima","carro-no-mapa","sombra-no-mapa","arvores-no-mapa","nao-aparece","tamanho"]}
+```
+
+### Capturas
+
+| Arquivo | O que mostra | Uso |
+|---|---|---|
+| `notas/ponte/mapear/orla.webp` | a orla do Gasômetro na vista oblíqua | capa do cartão |
+
+Crédito da capa: "Cena 3D do Lab de Humanas. Planta: © colaboradores do OpenStreetMap (ODbL). Árvores: Quaternius (CC0). Carros: Kenney (CC0)."
+
+### Dúvidas para o caderno
+
+1. O texto do 6º ano vai usar "vista oblíqua" e "vista vertical" ou "de cima e de lado" e "de cima para baixo"? A tela ensina os dois pares.
 
 ## Natural ou cultural
 

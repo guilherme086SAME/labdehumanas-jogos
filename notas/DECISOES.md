@@ -435,3 +435,5 @@ Formato: data · decisão · por quê.
   Da vista do alto ao mapa (P-6.8-W4 e E7), que começa pela página de design.
 - 22/12/2026 · **Um mapa para o Hu (P-6.8-W4 e E7): página de design** em `notas/design/3d-da-vista-ao-mapa.md`, com três decisões na
   seção 7, esperando o professor. Nada programado.
+- 22/12/2026 · **Um mapa para o Hu aprovado para programar**, com a história do Hu, a orla do Gasômetro e esse nome. As etapas 1 e 2 estão
+  prontas em `lab3d/web/experiencias/mapear/` e esperam o teste do professor. As etapas 3 a 5 vêm depois da avaliação dele.

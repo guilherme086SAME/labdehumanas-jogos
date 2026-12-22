@@ -1,7 +1,8 @@
 # Um mapa para o Hu · página de design
 
 Pedido P-6.8-W4 e E7, "Da vista do alto ao mapa". Matéria: Representações do espaço geográfico (6º ano) e Fundamentos da
-cartografia (EM). Escrita em 22/12/2026. **Espera a aprovação do professor. Nada foi programado.**
+cartografia (EM). Escrita em 22/12/2026. **Aprovada pelo professor em 22/12/2026, com as três
+recomendações da seção 7.** As etapas 1 e 2 estão prontas em `lab3d/web/experiencias/mapear/` e esperam o teste dele. As etapas 3 a 5 vêm depois.
 
 ## Em cinco frases
 
@@ -68,8 +69,8 @@ generalização, implantação pontual, linear e zonal, mapa de base e mapa tem�
 Formato de `notas/PADRAO-ATIVIDADES.md`. Pasta nova em `lab3d/web/experiencias/`, etapas `mapear` e `mapear-m`. Aproveita o modelo da
 orla e o Hu. Peso previsto: até 4 MB. Duração estimada: 10 minutos no 6º ano e 14 no EM. Primeira fatia: etapas 1 e 2.
 
-O trabalho novo é o caminhar do Hu, porque o modelo dele não tem esqueleto. De perto ele pode deslizar; a saída é mostrá-lo do alto
-enquanto anda e parado quando chega.
+O Hu anda de verdade nos últimos metros, com a caminhada já aprovada do modelo (`lab3d/web/modelos/hu-caminhada.glb`). O resto do
+caminho aparece do alto, como um ponto que deixa rastro.
 
 ## 7. Decisões do professor
 
