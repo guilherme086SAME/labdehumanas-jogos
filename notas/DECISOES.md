@@ -395,3 +395,7 @@ Formato: data · decisão · por quê.
   - O Sol tem quase o comprimento da Usina e anda por um arco inclinado para o norte. O aluno arrasta o próprio Sol; o
     rótulo avisa que ele está fora de escala, no bloco e na orla.
   - O pôr do sol começa do alto, com a chaminé no quadro, e termina na orla, entre duas palmeiras.
+- 22/12/2026 · **O Sol no céu: a vista da orla é a única vista.** Decisão do professor: o pôr do sol está aprovado, e o
+  bloco com o Sol num arco sai, porque o Sol parecia uma lamparina orbitando. O aluno observa como se estivesse no local.
+  - A câmera fica parada na orla, ao sul da Usina, e gira com o Sol, do Centro (leste) ao Guaíba (oeste), pelo norte.
+  - O aluno arrasta o Sol, usa a hora ou deixa o dia passar; arrastando fora do Sol, olha em volta.

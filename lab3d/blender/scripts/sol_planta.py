@@ -18,7 +18,7 @@ LON, LAT = -51.2407979, -30.0343010
 KX, KY = 111320 * math.cos(math.radians(LAT)), 110850
 xy = lambda n: ((N[n][0] - LON) * KX, (N[n][1] - LAT) * KY)
 linha = lambda w: [xy(n) for n in w["nodes"] if n in N]
-BLOCO = box(-270, -205, 215, 195)
+BLOCO = box(-430, -350, 450, 350)
 
 def limpa(g):
     g = g.buffer(0)
@@ -35,7 +35,7 @@ def rel(i):
 margens = [LineString(linha(W[m["ref"]])) for i in (87400, 86833, 3186353) for m in R[i]["members"]
            if m["type"] == "way" and m["ref"] in W and len(linha(W[m["ref"]])) > 1]
 faces = list(polygonize(unary_union(margens + [BLOCO.exterior])))
-pontos = [Point(0, 0), Point(190, 0), Point(60, -150)]
+pontos = [Point(0, 0), Point(300, 0), Point(60, -300)]
 terra = unary_union([f for f in faces if any(f.contains(p) for p in pontos)]).intersection(BLOCO)
 usina = rel(8440037)
 praia = rel(8440052).intersection(BLOCO)
@@ -92,11 +92,11 @@ json.dump({"origem": [LON, LAT], "bloco": BLOCO.bounds, "terra": sai(terra), "ru
 print("prédios", len(predios), "maior", max(q["h"] for q in predios), "árvores", mapeadas, len(arv), "terra", round(terra.area))
 if len(sys.argv) > 3:
     from PIL import Image, ImageDraw
-    im = Image.new("RGB", (485, 400), "#35566b"); g = ImageDraw.Draw(im); f = lambda p: [(a + 270, 195 - b) for a, b in p]
+    im = Image.new("RGB", (880, 700), "#35566b"); g = ImageDraw.Draw(im); f = lambda p: [(a + 430, 350 - b) for a, b in p]
     for geo, c in ((terra, "#bbb"), (grama, "#5a8a4a"), (passeios, "#ddc"), (ruas, "#444"), (praia, "#e8d090")):
         for p in limpa(geo):
             g.polygon(f(p.exterior.coords), fill=c)
             for i in p.interiors: g.polygon(f(i.coords), fill="#bbb")
     for q in predios: g.polygon(f(q["p"]), fill="#a55")
-    for a, b in arv: g.ellipse((a + 267, 192 - b, a + 273, 198 - b), fill="#274")
+    for a, b in arv: g.ellipse((a + 427, 347 - b, a + 433, 353 - b), fill="#274")
     im.save(sys.argv[3])

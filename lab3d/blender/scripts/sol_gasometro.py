@@ -1,4 +1,4 @@
-"""Bloco da Ponta do Gasômetro, em Porto Alegre, para O Sol no céu (lab3d/web/experiencias/sol).
+"""Ponta do Gasômetro, em Porto Alegre, para O Sol no céu (lab3d/web/experiencias/sol).
 
     D:\\blender.exe -b --factory-startup --python lab3d/blender/scripts/sol_gasometro.py
 
@@ -101,7 +101,7 @@ for k in "WESN":
         if u0 > t: quad(lado, t, u0, LEITO, LAGO); quad(solo, t, u0, SOLO, LEITO)
         quad(solo, max(u0, t), u1, SOLO, 0); t = max(t, u1)
     quad(rocha, a0, a1, BASE, SOLO)
-for m in (muro, solo, rocha, lado): m.grava()
+muro.grava()   # a cena é vista do chão: o corte do bloco (solo, rocha e lado do lago) não vai para o GLB
 
 # ---------- prédios do Centro ----------
 CORES = [(1, .97, .9), (.96, .9, .78), (.92, .92, .92), (1, .93, .82), (.86, .82, .76), (.97, .84, .74), (.8, .84, .88), (1, 1, 1), (.9, .8, .66)]

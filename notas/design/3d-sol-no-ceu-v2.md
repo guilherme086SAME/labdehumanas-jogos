@@ -1,9 +1,12 @@
 # O Sol no céu, do zero · página de design
 
-Situação (22/12/2026): **aprovado para a primeira cena**, já construída e à espera da avaliação
-da aparência. As perguntas (etapas 1 a 5) ainda não foram programadas. A versão anterior foi reprovada: Sol
-minúsculo num eixo, orla irreconhecível, Hu maior que o Sol. O conteúdo da aula, os números e os erros típicos
-continuam os de `3d-sol-no-ceu.md`; muda toda a cena.
+Situação (22/12/2026): primeira cena refeita com a **vista da orla o tempo todo**, por decisão do professor, e à espera
+da avaliação dele. O pôr do sol foi aprovado. O bloco visto de fora, com o Sol num arco, foi reprovado ("lamparina
+orbitando o céu"): onde o texto abaixo fala em bloco, arco ou câmera de fora, vale a vista da orla. As perguntas
+(etapas 1 a 5) ainda não foram programadas.
+
+O observador fica parado na orla, ao sul da Usina, e a vista gira com o Sol: nascer a leste, atrás do Centro; meio-dia
+ao norte, bem alto, com a Usina e a chaminé à direita; pôr a oeste, no Guaíba. As horas já passadas ficam marcadas no céu.
 
 ## Em cinco frases
 

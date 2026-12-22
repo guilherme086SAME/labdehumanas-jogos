@@ -1,6 +1,7 @@
-// O Sol no céu (P-6.6-W2 e E8), refeito. Primeira cena: a Ponta do Gasômetro em bloco, o Sol grande que o aluno arrasta
-// e o pôr do sol no Guaíba. Design: notas/design/3d-sol-no-ceu-v2.md. Modelo: blender/scripts/sol_gasometro.py.
-// Unidades: metros. Leste = +X, Norte = -Z; origem no pé da chaminé. O tamanho e a distância do Sol são os únicos fora de escala.
+// O Sol no céu (P-6.6-W2 e E8). Primeira cena: o aluno está parado na orla do Guaíba, ao sul da Usina do Gasômetro, e
+// acompanha o Sol do nascer, atrás do Centro, ao pôr, no lago. A vista gira no lugar, como quem vira a cabeça.
+// Design: notas/design/3d-sol-no-ceu-v2.md. Modelo: blender/scripts/sol_gasometro.py.
+// Unidades: metros. Leste = +X, Norte = -Z; origem no pé da chaminé. A direção do Sol é a real; só o tamanho está fora de escala.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
@@ -28,26 +29,24 @@ function direcao(t, v = V(0, 0, 0)) {
 }
 
 // ---------- palco ----------
-const palco = criarPalco($('palco'), { fundo: 0x6f8db0, lente: 38, camera: [-300, 500, 900] });
+const palco = criarPalco($('palco'), { fundo: 0x6f8db0, lente: 38, camera: [0, 10, 0] });
 const { cena, cam, controles, sol, renderer, aoQuadro } = palco;
-cam.near = 3; cam.far = 90000; cam.updateProjectionMatrix();
+cam.near = 1; cam.far = 90000; cam.updateProjectionMatrix();
 cena.background = null;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;   // a cena só se mexe quando o Sol anda
 const hemi = cena.children.find((o) => o.isHemisphereLight);
 const LAGO = -2.2;
 sol.shadow.mapSize.set(CELULAR ? 2048 : 4096, CELULAR ? 2048 : 4096);
-Object.assign(sol.shadow.camera, { left: -330, right: 330, top: 270, bottom: -270, near: 10, far: 1700 });
+Object.assign(sol.shadow.camera, { left: -260, right: 260, top: 230, bottom: -230, near: 10, far: 1700 });
 sol.shadow.camera.updateProjectionMatrix();
-sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.5;
+sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.4;
+const CENTRO_SOMBRA = V(-20, 0, 60);
+sol.target.position.copy(CENTRO_SOMBRA);
 cena.add(sol.target);
-controles.enablePan = false;
-controles.maxPolarAngle = 1.46;
-
-const quadro = enquadrar(palco);
-const BLOCO = new THREE.Box3(V(-270, -34, -195), V(215, 140, 205));
-const DIR = CELULAR ? V(-0.18, 0.72, 1) : V(-0.34, 0.5, 1);
-const ORLA = { pos: V(190, 64, 128), alvo: V(-700, 78, -60), fim: V(-100, 6.5, 122), fimAlvo: V(-700, 52, 122) };
+controles.enabled = false; controles.enableDamping = false;   // a câmera não sai do lugar: só gira
+enquadrar(palco);
+const OLHO = V(-100, 6.5, 122);   // o ponto da orla de onde se vê tudo
 
 // ---------- céu, com as cores da hora ----------
 const cor = (h) => new THREE.Color(h);
@@ -70,7 +69,7 @@ function climaEm(alt) {
 }
 const U = {   // valem para o céu e para a água, que reflete o mesmo céu
   uZen: { value: clima.zen }, uHor: { value: clima.hor }, uLuz: { value: clima.luz }, uSol: { value: V(0, 1, 0) }, uPosSol: { value: V(0, 0, 0) },
-  uAlt: { value: 0 }, uNoite: { value: 0 }, uModo: { value: 0 }, uT: { value: 0 },
+  uAlt: { value: 0 }, uNoite: { value: 0 }, uT: { value: 0 },
 };
 const RUIDO = `
   float ale(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -78,7 +77,7 @@ const RUIDO = `
     return mix(mix(ale(i), ale(i+vec2(1,0)), f.x), mix(ale(i+vec2(0,1)), ale(i+vec2(1,1)), f.x), f.y); }
   float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * ru(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= 0.5; } return s; }`;
 const CEU = `
-  uniform vec3 uZen, uHor, uLuz, uSol; uniform float uAlt, uNoite, uModo, uT;` + RUIDO + `
+  uniform vec3 uZen, uHor, uLuz, uSol; uniform float uAlt, uNoite, uT;` + RUIDO + `
   vec3 corCeu(vec3 d, float nuvens){
     float y = max(d.y, 0.0);
     vec3 c = mix(uHor, uZen, pow(smoothstep(0.0, 0.75, y), 0.62));
@@ -101,7 +100,6 @@ const ceu = new THREE.Mesh(new THREE.SphereGeometry(80000, 48, 32), new THREE.Sh
   fragmentShader: CEU + `varying vec3 vD; void main(){
     vec3 d = normalize(vD);
     vec3 c = corCeu(d, 1.0);
-    if (d.y < 0.0) c = mix(c, mix(uHor * 0.34, uZen * 0.55, 1.0 - smoothstep(5.0, 24.0, uAlt)) + uZen * 0.1, smoothstep(-0.02, 0.42, -d.y) * (1.0 - uModo));   // o bloco fica solto no ar
     vec2 g = vec2(atan(d.z, d.x) * 90.0, d.y * 110.0); vec2 q = fract(g) - 0.5; float r = ale(floor(g));
     c += step(0.985, r) * smoothstep(0.16, 0.0, length(q)) * smoothstep(0.7, 1.0, uNoite) * smoothstep(-4.0, -12.0, uAlt) * smoothstep(0.05, 0.3, d.y);
     gl_FragColor = vec4(c, 1.0);
@@ -138,11 +136,9 @@ const matAgua = new THREE.ShaderMaterial({
     #include <colorspace_fragment>
   }`,
 });
-const aguaBloco = new THREE.Mesh(new THREE.PlaneGeometry(485, 400).rotateX(-Math.PI / 2), matAgua);
-aguaBloco.position.set(-27.5, LAGO, 5);
-const aguaLonge = new THREE.Mesh(new THREE.CircleGeometry(60000, 96).rotateX(-Math.PI / 2), matAgua);
-aguaLonge.position.y = LAGO; aguaLonge.visible = false;
-cena.add(aguaBloco, aguaLonge);
+const agua = new THREE.Mesh(new THREE.CircleGeometry(60000, 96).rotateX(-Math.PI / 2), matAgua);
+agua.position.y = LAGO;
+cena.add(agua);
 
 // ---------- texturas e materiais ----------
 const tl = new THREE.TextureLoader();
@@ -165,9 +161,6 @@ const MATERIAL = {
   Passeio: M({ map: reboco, color: cor(0xf2ecdf).multiplyScalar(1.3) }),
   Areia: M({ map: reboco, color: 0xe2c48e }),
   Muro: M({ map: reboco, color: 0xc2bbae }),
-  Solo: M({ map: textura('solo.webp', 14), color: 0xffe0c8, emissive: 0xffffff }),
-  Rocha: M({ map: textura('rocha.webp', 22), color: 0xffffff, emissive: 0xffffff }),
-  LagoLado: M({ color: 0x5d93a4, roughness: 0.35, emissive: 0x2d5a68 }),
   Predios: M({  map: textura('fachada.webp'), emissiveMap: textura('fachada-luz.webp'), emissive: 0xffd9a0, emissiveIntensity: 0, roughness: 0.8, color: cor(0xfff4e6).multiplyScalar(1.35) }),
   Telhados: M({ map: textura('reboco.webp', 9) }),
   UsinaParede: M({ map: reboco, color: cor(0xffb48c).multiplyScalar(1.5), emissive: 0xff9a4a, emissiveIntensity: 0 }),
@@ -180,8 +173,7 @@ const MATERIAL = {
   PalmeiraTronco: M({ color: 0x8a7a68 }),
   PalmeiraFolha: M({ color: 0x5d7f35, side: THREE.DoubleSide }),
 };
-MATERIAL.Solo.emissiveMap = MATERIAL.Solo.map; MATERIAL.Rocha.emissiveMap = MATERIAL.Rocha.map;   // o corte do bloco fica sempre do lado da sombra: ganha um pouco de luz própria
-const CHAO = ['Calcada', 'Grama', 'Asfalto', 'Passeio', 'Areia', 'Solo', 'Rocha', 'LagoLado'];
+const CHAO = ['Calcada', 'Grama', 'Asfalto', 'Passeio', 'Areia'];
 
 const gl = new GLTFLoader();
 gl.setDRACOLoader(new DRACOLoader().setDecoderPath('../../vendor/three-0.170.0/addons/libs/draco/gltf/'));
@@ -197,15 +189,16 @@ glb.scene.traverse((o) => {
 });
 cena.add(glb.scene);
 
-// ---------- árvores: três planos cruzados com fotos renderizadas dos modelos da Poly Haven ----------
+// ---------- árvores: imagens renderizadas dos modelos da Poly Haven ----------
+// O observador não sai do lugar, então cada árvore é um plano virado para ele. A sombra vem de três planos cruzados invisíveis.
 let semente = 5;
 const sorte = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
-function geoArvore(w, h, zb) {
+function geoPlanos(w, h, zb, giros, faixa = (k) => k) {
   const p = [], uv = [], n = [], ix = [];
-  [0, 60, 120].forEach((g, k) => {
-    const dx = Math.cos(rad(g)) * w / 2, dz = Math.sin(rad(g)) * w / 2, b = p.length / 3;
+  giros.forEach((g, k) => {
+    const dx = Math.cos(rad(g)) * w / 2, dz = Math.sin(rad(g)) * w / 2, b = p.length / 3, f = faixa(k);
     p.push(-dx, zb, dz, dx, zb, -dz, dx, zb + h, -dz, -dx, zb + h, dz);
-    uv.push(k / 3, 0, (k + 1) / 3, 0, (k + 1) / 3, 1, k / 3, 1);
+    uv.push(f / 3, 0, (f + 1) / 3, 0, (f + 1) / 3, 1, f / 3, 1);
     for (let i = 0; i < 4; i++) n.push(0, 1, 0);
     ix.push(b, b + 1, b + 2, b, b + 2, b + 3);
   });
@@ -217,18 +210,26 @@ function geoArvore(w, h, zb) {
 const eixoY = V(0, 1, 0), mtx = new THREE.Matrix4(), giroQ = new THREE.Quaternion();
 const PALMEIRAS = [[-84, -60], [-76, -88], [-68, -112], [-62, -136], [-66, -160], [-72, -182], [-24, -62], [-14, -92],
   [-8, -122], [-96, 96], [-84, 118], [-70, 84], [22, -34], [34, -66], [-124, -131], [-134, -109]];
-const semVista = plantas.filter(([x, y]) => !(x < -60 && y < -92 && y > -150));   // vista livre no ponto do pôr do sol
+// clareiras: perto do observador, e nas direções em que ele precisa ver o lago e a Usina
+const livres = plantas.filter(([x, y]) => {
+  const dx = x - OLHO.x, dz = -y - OLHO.z, d = Math.hypot(dx, dz), az = (grau(Math.atan2(dx, -dz)) + 360) % 360;
+  return d > 26 && !(az > 225 && az < 335) && !(az > 8 && az < 48 && d < 130);
+});
 [['arvore-01.webp', 4.917, 5.128, -0.05, 1.55, 0], ['arvore-02.webp', 4.292, 3.47, -0.03, 2.1, 1]].forEach(([arq, w, h, zb, base, par]) => {
-  const lista = semVista.filter((_, i) => i % 2 === par);
-  const m = new THREE.InstancedMesh(geoArvore(w, h, zb), new THREE.MeshLambertMaterial({
-    map: textura(arq, 1, { glb: false }), alphaTest: 0.3, side: THREE.DoubleSide, color: 0xffffff }), lista.length);
-  lista.forEach(([x, y], i) => {
-    const e = base * (0.8 + sorte() * 0.75);
-    m.setMatrixAt(i, mtx.compose(V(x, 0, -y), giroQ.setFromAxisAngle(eixoY, sorte() * 6.28), V(e, e * (0.9 + sorte() * 0.25), e)));
-    m.setColorAt(i, cor(0xffffff).multiplyScalar(0.95 + sorte() * 0.5));
-  });
-  m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
-  cena.add(m);
+  const mapa = textura(arq, 1, { glb: false });
+  const lista = livres.filter((_, i) => i % 2 === par).map(([x, y]) => ({ x, z: -y, e: base * (0.8 + sorte() * 0.75), v: Math.floor(sorte() * 3), s: 0.95 + sorte() * 0.5 }));
+  for (let v = 0; v < 3; v++) {
+    const l = lista.filter((a) => a.v === v);
+    const m = new THREE.InstancedMesh(geoPlanos(w, h, zb, [0], () => v), new THREE.MeshLambertMaterial({ map: mapa, alphaTest: 0.4, side: THREE.DoubleSide }), l.length);
+    l.forEach((a, i) => {
+      m.setMatrixAt(i, mtx.compose(V(a.x, 0, a.z), giroQ.setFromAxisAngle(eixoY, Math.atan2(OLHO.x - a.x, OLHO.z - a.z)), V(a.e, a.e, a.e)));
+      m.setColorAt(i, new THREE.Color(0.55, 0.78, 0.33).multiplyScalar(a.s));
+    });
+    m.frustumCulled = false; cena.add(m);
+  }
+  const s = new THREE.InstancedMesh(geoPlanos(w, h, zb, [0, 60, 120]), new THREE.MeshBasicMaterial({ map: mapa, alphaTest: 0.4, side: THREE.DoubleSide, colorWrite: false, depthWrite: false }), lista.length);
+  lista.forEach((a, i) => s.setMatrixAt(i, mtx.compose(V(a.x, 0, a.z), giroQ.setFromAxisAngle(eixoY, a.s * 9), V(a.e, a.e, a.e))));
+  s.castShadow = true; s.frustumCulled = false; cena.add(s);
 });
 for (const n of ['PalmeiraTronco', 'PalmeiraFolha']) {
   const o = pecas[n]; o.visible = false;
@@ -242,8 +243,8 @@ const luzesUsina = [[-40, 6, 34], [10, 6, 14], [-86, 6, -6]].map(([x, y, z]) => 
   const p = new THREE.PointLight(0xffa850, 0, 90, 1.4); p.position.set(x, y, z); cena.add(p); return p;
 });
 
-// ---------- longe: as ilhas do delta e a outra margem, com relevo SRTM e imagem Sentinel-2 (só na vista da orla) ----------
-const longe = new THREE.Group(); longe.visible = false; cena.add(longe);
+// ---------- longe: as ilhas do delta e a outra margem, com relevo SRTM e imagem Sentinel-2 ----------
+const longe = new THREE.Group(); cena.add(longe);
 {
   const LADO = 40000, G = 257;   // quadrado centrado 210 m ao sul e 39 m a oeste da chaminé (blender/scripts/sol_horizonte.py)
   const img = await createImageBitmap(await (await fetch('dados/relevo.png')).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
@@ -253,10 +254,10 @@ const longe = new THREE.Group(); longe.visible = false; cena.add(longe);
   const geo = new THREE.PlaneGeometry(LADO, LADO, G - 1, G - 1).rotateX(-Math.PI / 2), p = geo.attributes.position;
   const mata = [];
   for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i) - 39, z = p.getZ(i) + 210, r = Math.hypot(x, z), agua = d[i * 4 + 2] > 127;
+    const x = p.getX(i) - 39, z = p.getZ(i) + 210, r = Math.hypot(x, z), molhado = d[i * 4 + 2] > 127;
     const alt = (d[i * 4] * 256 + d[i * 4 + 1]) / 10 - 5;
-    p.setY(i, agua || r < 750 ? LAGO - 6 : r < 5000 && x < 0 ? LAGO + 0.8 : Math.max(alt, LAGO + 0.6));   // as ilhas do delta são rasas; o SRTM soma a mata
-    if (!agua && x < -200 && r > 750 && r < 9000 && alt < 40) {
+    p.setY(i, molhado || (x > -440 && x < 460 && Math.abs(z) < 360) ? LAGO - 6 : r < 5000 && x < -200 ? LAGO + 0.8 : Math.max(alt, LAGO + 0.6));   // as ilhas do delta são rasas; o SRTM soma a mata
+    if (!molhado && (x < -200 || (z < -900 && x < 900)) && r > 750 && r < 9000 && alt < 40) {
       for (let k = 0; k < (r < 4500 ? 9 : 3); k++) mata.push([x + (sorte() - 0.5) * 156, r < 5000 ? LAGO + 0.8 : Math.max(alt, LAGO), z + (sorte() - 0.5) * 156, r]);
     }
   }
@@ -264,7 +265,7 @@ const longe = new THREE.Group(); longe.visible = false; cena.add(longe);
   const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: textura('horizonte.webp', 1, { glb: false }) }));
   m.material.map.wrapS = m.material.map.wrapT = THREE.ClampToEdgeWrapping;
   m.position.set(-39, 0, 210); longe.add(m);
-  const copas = new THREE.InstancedMesh(geoArvore(4.917, 5.128, -0.05), new THREE.MeshLambertMaterial({
+  const copas = new THREE.InstancedMesh(geoPlanos(4.917, 5.128, -0.05, [0, 60, 120]), new THREE.MeshLambertMaterial({
     map: textura('arvore-01.webp', 1, { glb: false }), alphaTest: 0.3, side: THREE.DoubleSide, color: 0x9aa889 }), mata.length);
   mata.forEach(([x, y, z, r], i) => {
     const e = 2.6 + sorte() * 2.2, l = e * (1.8 + r / 3000);
@@ -274,200 +275,183 @@ const longe = new THREE.Group(); longe.visible = false; cena.add(longe);
 }
 cena.fog = new THREE.Fog(0xffffff, 600, 15000);
 
-// ---------- o Sol, o arco do dia e as horas ----------
-const RAIO_ARCO = 200, RAIO_SOL = 34;
+// ---------- o Sol ----------
+const LONGE_SOL = 30000, RAIO_SOL = LONGE_SOL * Math.tan(rad(4.4));   // 8,8° de largura no céu; o real tem 0,5°
 const bola = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({
   toneMapped: false, uniforms: U,
   vertexShader: `varying vec3 vN, vV; void main(){ vec4 m = modelViewMatrix * vec4(position, 1.0);
     vN = normalize(normalMatrix * normal); vV = normalize(-m.xyz); gl_Position = projectionMatrix * m; }`,
   fragmentShader: `varying vec3 vN, vV; uniform float uAlt; void main(){
     float k = pow(clamp(dot(vN, vV), 0.0, 1.0), 0.55), alto = smoothstep(0.0, 18.0, uAlt);
-    vec3 centro = mix(vec3(1.0, 0.5, 0.12), vec3(1.0, 0.95, 0.74), alto), borda = mix(vec3(1.0, 0.27, 0.04), vec3(1.0, 0.72, 0.2), alto);
+    vec3 centro = mix(vec3(1.0, 0.8, 0.3), vec3(1.0, 0.99, 0.93), alto), borda = mix(vec3(1.0, 0.5, 0.13), vec3(1.0, 0.95, 0.72), alto);
     gl_FragColor = vec4(mix(borda, centro, k), 1.0);
     #include <colorspace_fragment>
   }`,
 }));
 const halo = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
-  toneMapped: false, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...U, uForca: { value: 1 } },
+  toneMapped: false, transparent: true, depthTest: false, depthWrite: false, uniforms: { ...U, uForca: { value: 1 } },
   vertexShader: 'varying vec2 vU; void main(){ vU = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: `varying vec2 vU; uniform vec3 uLuz; uniform float uForca; void main(){
+  fragmentShader: `varying vec2 vU; uniform vec3 uLuz; uniform float uForca, uAlt; void main(){
     float r = length(vU), b = max(0.0, 1.0 - r);
-    gl_FragColor = vec4(uLuz * (0.55 * pow(b, 3.0) + 0.35 * exp(-r * r * 22.0) * step(r, 1.0)) * uForca, 1.0); }`,
+    float dia = smoothstep(4.0, 25.0, uAlt), nucleo = smoothstep(0.205, 0.17, r);
+    vec3 c = mix(uLuz * 1.1, vec3(1.0, 0.95, 0.8), dia);                         // claridade em volta do disco
+    float a = (0.62 * pow(b, 3.2) + 0.95 * dia * exp(-r * r * 13.0) * b) * uForca * (1.0 - 0.75 * nucleo);
+    gl_FragColor = vec4(c, clamp(a, 0.0, 1.0));
+    #include <colorspace_fragment>
+  }`,
 }));
 halo.renderOrder = 5;
 cena.add(bola, halo);
 
-const arco = new THREE.Group(); cena.add(arco);
-const pontoDoArco = (t) => direcao(t).multiplyScalar(RAIO_ARCO).add(V(0, LAGO, 0));
-class Curva extends THREE.Curve { getPoint(u, v = V(0, 0, 0)) { return v.copy(pontoDoArco(lerp(6, 18, u))); } }
-const uFeito = { value: 0 };
-const fita = new THREE.Mesh(new THREE.TubeGeometry(new Curva(), 160, 2.6, 10), new THREE.ShaderMaterial({
-  toneMapped: false, transparent: true, uniforms: { uFeito, uAlfa: { value: 1 } },
-  vertexShader: 'varying float vX; varying vec3 vN; void main(){ vX = uv.x; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: `varying float vX; varying vec3 vN; uniform float uFeito, uAlfa; void main(){
-    vec3 c = vX < uFeito ? vec3(1.0, 0.45, 0.04) : vec3(1.0, 0.88, 0.62);
-    gl_FragColor = vec4(c * (0.62 + 0.38 * vN.y), uAlfa * (vX < uFeito ? 1.0 : 0.85));
-    #include <colorspace_fragment>
-  }`,
-}));
-arco.add(fita);
-const contas = [];
-for (let h = 6; h <= 18; h++) {
-  const c = new THREE.Mesh(new THREE.SphereGeometry(h % 3 ? 4.6 : 7.5, 20, 14), new THREE.MeshBasicMaterial({ color: 0xfff0cf, toneMapped: false, transparent: true }));
-  c.position.copy(pontoDoArco(h)); arco.add(c); contas.push(c);
-}
+const lugarDoSol = (t, v = V(0, 0, 0)) => direcao(t, v).multiplyScalar(LONGE_SOL).add(OLHO);
+bola.scale.setScalar(RAIO_SOL); halo.scale.setScalar(RAIO_SOL * 5.2);
 
 // ---------- estado e atualização ----------
-let hora = 8.5, modo = 0, alturaSol = 0, mudou = true, tempo = 0;
-
+let hora = 7, alturaSol = 0, mudou = true, tempo = 0;
 const rotulos = [];
-function rotulo(texto, pos, classe, vale) {
+function rotulo(texto, pos, classe, vale = () => true) {
   const el = document.createElement('div'); el.className = 'rotulo ' + classe; el.textContent = texto; $('rotulos').appendChild(el);
   rotulos.push({ el, pos, vale });
 }
-const noBloco = () => modo < 0.05;
-rotulo('Usina do Gasômetro', () => V(0, 122, 0), 'lugar', noBloco);
-rotulo('Guaíba', () => V(-165, 4, 135), 'agua', noBloco);
-rotulo('Centro', () => V(150, 44, 110), 'lugar', noBloco);
-[6, 9, 12, 15, 18].forEach((h) => rotulo(h + 'h', () => pontoDoArco(h).add(V(0, 12, 0)), 'hora', () => noBloco() && Math.abs(hora - h) > 1.05));
-rotulo('Sol fora de escala', () => bola.position.clone().addScaledVector(cam.up, bola.scale.x * 1.15), 'sol', () => (modo < 0.05 || modo === 1) && alturaSol > 1 && $('dica').hidden);
+const daqui = (az, alt) => V(Math.sin(rad(az)) * 1000, Math.tan(rad(alt)) * 1000, -Math.cos(rad(az)) * 1000).add(OLHO);
+rotulo('Usina do Gasômetro', () => V(-38, 45, -20), 'lugar');
+rotulo('Guaíba', () => daqui(285, -2.2), 'agua');
+rotulo('Centro', () => daqui(101, 10), 'lugar');
+rotulo('Sol fora de escala', () => bola.position.clone().addScaledVector(cima, RAIO_SOL * 1.12), 'sol', () => alturaSol > 1 && $('dica').hidden);
+// por onde o Sol já passou: uma marca pequena no céu a cada hora
+for (let h = 6; h <= 18; h++) rotulo(h + 'h', () => lugarDoSol(h), 'passou', () => hora - h > 0.62 && direcao(h).y > 0.02);
 
-const dir = V(0, 1, 0), chaoOrla = ORLA.fim.clone().setY(LAGO);
+const dir = V(0, 1, 0), cima = V(0, 1, 0);
 const relogio = (t) => { const m = Math.round(t * 60); return Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0'); };
 function parte(t) {
   if (t < 5.8 || t > 18.35) return 'O Sol está abaixo do horizonte. As luzes da cidade estão acesas.';
-  if (t < 6.6) return 'O Sol nasce atrás dos prédios do Centro.';
+  if (t < 7) return 'O Sol nasce atrás dos prédios do Centro.';
   if (t < 11.5) return 'Manhã. O Sol sobe.';
   if (t <= 12.5) return 'Meio-dia solar. O Sol está no ponto mais alto do dia.';
   if (t < 17.4) return 'Tarde. O Sol desce para o lado do Guaíba.';
   return 'O Sol se põe no Guaíba.';
 }
-function lugarDoSol(t, v = V(0, 0, 0)) {
-  const R = Math.exp(lerp(Math.log(RAIO_ARCO), Math.log(30000), modo));
-  return direcao(t, v).multiplyScalar(R).add(V(0, LAGO, 0).lerp(chaoOrla, modo));
-}
 function acertar() {
   direcao(hora, dir); alturaSol = grau(Math.asin(dir.y));
   climaEm(alturaSol);
-  lugarDoSol(hora, bola.position);
-  const R = Math.exp(lerp(Math.log(RAIO_ARCO), Math.log(30000), modo));
-  bola.scale.setScalar(R * lerp(RAIO_SOL / RAIO_ARCO, Math.tan(rad(4.4)), modo));
+  lugarDoSol(hora, bola.position); halo.position.copy(bola.position);
   bola.visible = alturaSol > -12;
-  halo.position.copy(bola.position); halo.scale.setScalar(bola.scale.x * 5.2);
-  halo.material.uniforms.uForca.value = smoothstep(alturaSol, -7, 2) * lerp(0.5, 0.42, smoothstep(alturaSol, 2, 20));
-  U.uSol.value.copy(dir); U.uPosSol.value.copy(bola.position); U.uAlt.value = alturaSol; U.uNoite.value = clima.noite; U.uModo.value = modo;
-  sol.position.copy(dir).multiplyScalar(850).setY(Math.max(dir.y, 0.03) * 850); sol.color.copy(clima.luz); sol.intensity = clima.forca * 1.5;
+  halo.material.uniforms.uForca.value = smoothstep(alturaSol, -7, 2) * lerp(0.75, 1, smoothstep(alturaSol, 4, 25));
+  U.uSol.value.copy(dir); U.uPosSol.value.copy(bola.position); U.uAlt.value = alturaSol; U.uNoite.value = clima.noite;
+  sol.position.copy(dir).multiplyScalar(850).setY(Math.max(dir.y, 0.03) * 850).add(CENTRO_SOMBRA); sol.color.copy(clima.luz); sol.intensity = clima.forca * 1.5;
   hemi.color.copy(clima.amb); hemi.groundColor.copy(clima.hor).multiplyScalar(0.85); hemi.intensity = clima.fAmb * 2.3;
   cena.fog.color.copy(clima.hor).lerp(clima.zen, 0.25);
   const n = clima.noite;
   MATERIAL.Predios.emissiveIntensity = n * 1.5; MATERIAL.Lampadas.emissiveIntensity = n * 4; MATERIAL.UsinaJanela.emissiveIntensity = n * 1.1;
   MATERIAL.UsinaPilastra.emissiveIntensity = n * 0.16; MATERIAL.UsinaParede.emissiveIntensity = n * 0.07;
-  for (const k of ['Solo', 'Rocha', 'LagoLado']) MATERIAL[k].emissiveIntensity = lerp(0.75, 0.14, n);
   luzesUsina.forEach((p) => { p.intensity = n * 900; });
-  uFeito.value = (hora - 6) / 12;
-  contas.forEach((c, i) => c.material.color.set(i + 6 <= hora ? 0xff9c1f : 0xfff0cf));
-  const alfa = clamp(1 - modo * 6, 0, 1);
-  arco.visible = alfa > 0; fita.material.uniforms.uAlfa.value = alfa; contas.forEach((c) => { c.material.opacity = alfa; });
-  const l = modo > 0.02;
-  longe.visible = aguaLonge.visible = l; aguaBloco.visible = !l;
-  for (const k of ['Solo', 'Rocha', 'LagoLado']) pecas[k].visible = !l;
   $('hora-txt').textContent = relogio(hora); $('hora').value = hora;
   const frase = parte(hora); if ($('conta').textContent !== frase) $('conta').textContent = frase;
   renderer.shadowMap.needsUpdate = true;
 }
 const porHora = (t) => { hora = clamp(t, H0, H1); mudou = true; };
 
-// ---------- câmera ----------
-let viagem = 0;
-const suave = (k) => k * k * (3 - 2 * k);
-function animar(seg, passo) {
-  const eu = ++viagem; let t = 0;
-  return new Promise((fim) => {
-    const f = (dt) => {
-      if (eu === viagem) { t = Math.min(1, t + dt / seg); passo(t); if (t < 1) return; }
-      queueMicrotask(() => aoQuadro.splice(aoQuadro.indexOf(f), 1)); fim(eu === viagem);
-    };
-    aoQuadro.push(f);
-  });
+// ---------- o olhar: gira no lugar e acompanha o Sol ----------
+const olhar = { az: 90, alt: 6, fov: 40 };   // graus; azimute a partir do norte, para leste
+let seguindo = true, zoom = 1;
+const volta = (a) => ((a + 540) % 360) - 180;
+// o olhar certo para cada hora: no computador o horizonte continua embaixo do quadro mesmo com o Sol alto; no celular,
+// com menos altura livre, a vista sobe junto com o Sol
+function olharDaHora(t) {
+  const d = direcao(t), a = Math.max(0, grau(Math.asin(d.y)));
+  return { az: grau(Math.atan2(d.x, -d.z)), alt: innerWidth < 900 ? Math.max(4, a - 11) : 4 + a * 0.47, fov: lerp(40, 77, smoothstep(a, 0, 58)) };
 }
-const vistaBloco = () => quadro.vista(DIR, BLOCO, 1.0);
-function porCam(v) { cam.position.copy(v.pos); controles.target.copy(v.alvo); }
-function limites() {
-  const b = modo < 0.5;
-  controles.enabled = b; controles.minDistance = b ? 180 : 1; controles.maxDistance = b ? (CELULAR ? 3600 : 2200) : 5000;
-  controles.maxPolarAngle = b ? 1.46 : 3;
+function virar(k) {
+  const o = olharDaHora(hora);
+  olhar.az += volta(o.az - olhar.az) * k; olhar.alt += (o.alt - olhar.alt) * k; olhar.fov += (o.fov - olhar.fov) * k;
 }
-function botoes() {
-  $('por').textContent = modo > 0.5 ? 'Voltar ao bloco' : 'Ver o pôr do sol da orla';
-  $('vista').hidden = modo > 0.5;
+function porOlhar() {
+  const a = rad(olhar.az), e = rad(olhar.alt);
+  cam.position.copy(OLHO);
+  controles.target.set(OLHO.x + Math.sin(a) * Math.cos(e), OLHO.y + Math.sin(e), OLHO.z - Math.cos(a) * Math.cos(e));
+  const f = clamp(olhar.fov * zoom * (innerWidth < 900 ? 1.12 : 1), 18, 88);
+  if (Math.abs(f - cam.fov) > 0.01) { cam.fov = f; cam.updateProjectionMatrix(); }
+  cam.lookAt(controles.target); cam.updateMatrixWorld();
+  cima.set(0, 1, 0).applyQuaternion(cam.quaternion);
 }
-async function irAoBloco() {
-  const p0 = cam.position.clone(), a0 = controles.target.clone(), m0 = modo, h0 = hora, v = vistaBloco();
-  controles.enabled = false; controles.maxDistance = 1e5; controles.minDistance = 1;
-  const ok = await animar(2.6, (k) => {
-    k = suave(k); modo = m0 * (1 - k); if (m0) hora = lerp(h0, Math.min(h0, 16.5), k);
-    cam.position.lerpVectors(p0, v.pos, k); controles.target.lerpVectors(a0, v.alvo, k); mudou = true;
-  });
-  if (ok) { modo = 0; limites(); botoes(); mudou = true; }
+const area = () => {   // a parte da tela que o painel não cobre
+  const w = tela.clientWidth, h = tela.clientHeight;
+  return w < 900 ? { x0: 0, x1: w, y0: 60, y1: h * 0.56 } : { x0: 0, x1: w - ($('painel').classList.contains('solto') ? 0 : 386), y0: 60, y1: h };
+};
+
+// ---------- o dia passando ----------
+let passando = false;
+function passar(sim) {
+  passando = sim;
+  if (sim) { seguindo = true; $('dica').hidden = true; if (hora > 18.6) { porHora(5.4); } }
+  $('por').textContent = sim ? 'Parar' : 'Ver o dia passar';
 }
-async function porDoSol() {
-  const p0 = cam.position.clone(), a0 = controles.target.clone(), h0 = hora;
-  controles.enabled = false; controles.maxDistance = 1e5; controles.minDistance = 1; controles.maxPolarAngle = 3;
-  const ok = await animar(4.2, (k) => {
-    k = suave(k); modo = k; hora = lerp(h0, 17.05, k); mudou = true;
-    cam.position.lerpVectors(p0, ORLA.pos, k); controles.target.lerpVectors(a0, ORLA.alvo, k);
-  });
-  if (!ok) return;
-  modo = 1; limites(); botoes();
-  await animar(19, (k) => {
-    hora = lerp(17.05, 18.62, k); mudou = true;
-    const c = suave(clamp((k - 0.12) / 0.5, 0, 1));
-    cam.position.lerpVectors(ORLA.pos, ORLA.fim, c); controles.target.lerpVectors(ORLA.alvo, ORLA.fimAlvo, c);
-  });
-}
+// mais devagar no nascer e no pôr, que é quando a cena mais muda
+const passo = (t) => (t < 6.8 || t > 17 ? 0.13 : 0.42);
 
 // ---------- arrastar o próprio Sol ----------
 const tela = renderer.domElement, proj = V(0, 0, 0);
-let pega = null;
+let pega = null, gira = null;
 const naTela = (p) => { proj.copy(p).project(cam); return [(proj.x + 1) / 2 * tela.clientWidth, (1 - proj.y) / 2 * tela.clientHeight]; };
 function noSol(ev) {
   if (!bola.visible) return false;
-  const [x, y] = naTela(bola.position), b = naTela(bola.position.clone().addScaledVector(V(0, 1, 0).applyQuaternion(cam.quaternion), bola.scale.x));
-  return Math.hypot(ev.offsetX - x, ev.offsetY - y) < Math.max(34, Math.hypot(b[0] - x, b[1] - y) * 1.35);
+  const [x, y] = naTela(bola.position); if (proj.z > 1) return false;
+  const b = naTela(bola.position.clone().addScaledVector(cima, RAIO_SOL));
+  return Math.hypot(ev.offsetX - x, ev.offsetY - y) < Math.max(34, Math.hypot(b[0] - x, b[1] - y) * 1.25);
 }
-const palcoEl = $('palco');   // escuta antes da câmera, que está presa ao canvas
-palcoEl.addEventListener('pointerdown', (ev) => {
-  if (!noSol(ev)) return;
-  ev.stopPropagation(); ev.preventDefault();
-  viagem++;
-  const [x, y] = naTela(bola.position);
-  pega = { id: ev.pointerId, dx: x - ev.offsetX, dy: y - ev.offsetY };
-  try { tela.setPointerCapture(ev.pointerId); } catch { /* ponteiro simulado */ }
-  tela.style.cursor = 'grabbing'; $('dica').hidden = true;
-}, true);
-palcoEl.addEventListener('pointermove', (ev) => {
-  if (!pega) { tela.style.cursor = noSol(ev) ? 'grab' : ''; return; }
-  if (ev.pointerId !== pega.id) return;
-  ev.stopPropagation();
-  const x = ev.offsetX + pega.dx, y = ev.offsetY + pega.dy;
+function solNoDedo() {   // a hora em que o Sol passa mais perto do dedo
+  const x = pega.x + pega.dx, y = pega.y + pega.dy;
   let melhor = hora, menor = Infinity;
-  for (let t = Math.max(H0, hora - 2.5); t <= Math.min(H1, hora + 2.5); t += 0.025) {   // o ponto do arco mais perto do dedo
-    const [a, b] = naTela(lugarDoSol(t)), q = (a - x) ** 2 + (b - y) ** 2;
+  for (let t = Math.max(H0, hora - 1.5); t <= Math.min(H1, hora + 1.5); t += 0.02) {
+    const [a, b] = naTela(lugarDoSol(t)); if (proj.z > 1) continue;
+    const q = (a - x) ** 2 + (b - y) ** 2;
     if (q < menor) { menor = q; melhor = t; }
   }
-  porHora(melhor);
-}, true);
-const largar = (ev) => { if (pega && ev.pointerId === pega.id) { pega = null; tela.style.cursor = ''; } };
-palcoEl.addEventListener('pointerup', largar, true); palcoEl.addEventListener('pointercancel', largar, true);
+  if (Math.abs(melhor - hora) > 0.012) porHora(melhor);
+}
+tela.addEventListener('pointerdown', (ev) => {
+  if (pega || gira) return;
+  ev.preventDefault();
+  try { tela.setPointerCapture(ev.pointerId); } catch { /* ponteiro simulado */ }
+  passar(false);
+  if (noSol(ev)) {
+    const [x, y] = naTela(bola.position);
+    pega = { id: ev.pointerId, x: ev.offsetX, y: ev.offsetY, dx: x - ev.offsetX, dy: y - ev.offsetY };
+    seguindo = false; $('dica').hidden = true;
+  } else { gira = { id: ev.pointerId, x: ev.offsetX, y: ev.offsetY }; seguindo = false; }
+  tela.style.cursor = 'grabbing';
+});
+tela.addEventListener('pointermove', (ev) => {
+  if (pega?.id === ev.pointerId) { pega.x = ev.offsetX; pega.y = ev.offsetY; solNoDedo(); return; }
+  if (gira?.id === ev.pointerId) {
+    const g = cam.fov / tela.clientHeight;
+    olhar.az -= (ev.offsetX - gira.x) * g; olhar.alt = clamp(olhar.alt + (ev.offsetY - gira.y) * g, -12, 75);
+    gira.x = ev.offsetX; gira.y = ev.offsetY; return;
+  }
+  if (!pega && !gira) tela.style.cursor = noSol(ev) ? 'grab' : '';
+});
+const largar = (ev) => {
+  if (pega?.id === ev.pointerId) { pega = null; seguindo = true; }
+  if (gira?.id === ev.pointerId) gira = null;
+  tela.style.cursor = '';
+};
+tela.addEventListener('pointerup', largar); tela.addEventListener('pointercancel', largar);
+tela.addEventListener('wheel', (ev) => { ev.preventDefault(); zoom = clamp(zoom * Math.exp(ev.deltaY * 0.0008), 0.5, 1.15); }, { passive: false });
+// com o Sol na mão, a vista só vira quando ele chega perto da borda; assim ele não foge do dedo
+function virarNaBorda(dt) {
+  const a = area(), [x, y] = naTela(bola.position), mx = (a.x1 - a.x0) * 0.24, my = (a.y1 - a.y0) * 0.24;
+  const fora = Math.max((a.x0 + mx - x) / mx, (x - a.x1 + mx) / mx, (a.y0 + my - y) / my, (y - a.y1 + my) / my, 0);
+  if (fora > 0) { virar(1 - Math.exp(-dt * 1.3 * Math.min(fora, 1.5))); porOlhar(); solNoDedo(); }
+}
 
 // ---------- controles do painel ----------
 painelMovel({
-  pc: '<b>Sol:</b> clique nele e arraste. <b>Girar a vista:</b> arraste fora do Sol. <b>Aproximar:</b> roda do mouse.',
-  celular: '<b>Sol:</b> arraste com um dedo. <b>Girar a vista:</b> arraste fora do Sol. <b>Aproximar:</b> dois dedos.',
+  pc: '<b>Sol:</b> clique nele e arraste. <b>Olhar em volta:</b> arraste fora do Sol. <b>Aproximar:</b> roda do mouse.',
+  celular: '<b>Sol:</b> arraste com um dedo. <b>Olhar em volta:</b> arraste fora do Sol.',
 });
-$('hora').addEventListener('input', (e) => { if (modo > 0.5) viagem++; porHora(+e.target.value); $('dica').hidden = true; });
-$('por').addEventListener('click', () => { $('dica').hidden = true; if (modo > 0.5) irAoBloco(); else porDoSol(); });
-$('vista').addEventListener('click', irAoBloco);
+$('hora').addEventListener('input', (e) => { passar(false); seguindo = true; porHora(+e.target.value); $('dica').hidden = true; });
+$('por').addEventListener('click', () => passar(!passando));
+$('vista').addEventListener('click', () => { seguindo = true; zoom = 1; });
 $('recolher').addEventListener('click', () => { const r = document.body.classList.toggle('recolhido'); $('recolher').textContent = r ? 'Abrir ▴' : 'Recolher ▾'; });
 const sons = [['rio.mp3', 0.16], ['vento.mp3', 0.1]].map(([n, v]) => { const a = new Audio('media/sons/' + n); a.loop = true; a.volume = v; return a; });
 let comSom = true;
@@ -481,24 +465,24 @@ $('som').addEventListener('click', () => {
 
 aoQuadro.push((dt) => {
   tempo += dt; U.uT.value = tempo;
+  if (passando) { porHora(hora + passo(hora) * dt); if (hora > 18.65) passar(false); }
   if (mudou) { mudou = false; acertar(); }
+  if (pega) virarNaBorda(dt); else if (seguindo) virar(1 - Math.exp(-dt * 2.6));
+  porOlhar();
   ceu.position.copy(cam.position); halo.quaternion.copy(cam.quaternion);
   const w = tela.clientWidth, h = tela.clientHeight;
   for (const r of rotulos) {
-    const [x, y] = naTela(r.pos()), ver = r.vale() && proj.z < 1 && y > 60 && y < h;
+    const [x, y] = naTela(r.pos()), ver = r.vale() && proj.z < 1 && y > 40 && y < h && x > -80 && x < w + 80;
     r.el.style.opacity = ver ? 1 : 0;
-    if (ver) r.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
+    if (ver) r.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, ${r.el.classList.contains('passou') ? -50 : -100}%)`;
   }
   if (!$('dica').hidden) { const [x, y] = naTela(bola.position); $('dica').style.transform = `translate(${clamp(x, 90, w - 90)}px, ${y}px) translate(-50%, ${CELULAR ? 30 : 46}px)`; }
 });
 
 await Promise.all(espera);
-porCam(vistaBloco()); limites(); botoes();
-addEventListener('resize', () => { if (modo === 0 && !pega) porCam(vistaBloco()); });
-// ?cena=bloco|orla&hora=17.8: abre já num momento, para conferência
-if (params.has('hora')) hora = +params.get('hora');
-if (params.get('cena') === 'orla') { modo = 1; limites(); botoes(); porCam(params.has('drone') ? ORLA : { pos: ORLA.fim, alvo: ORLA.fimAlvo }); $('dica').hidden = true; }
-if (params.has('cam')) { cam.position.set(...params.get('cam').split(',').map(Number)); controles.target.set(...params.get('alvo').split(',').map(Number)); }
-if (params.has('depurar')) window.__sol = { porHora, porDoSol, irAoBloco, get hora() { return hora; }, get modo() { return modo; }, naTela: () => naTela(bola.position), renderer };
+// ?cena=orla&hora=17.8: abre já num momento, para conferência
+if (params.has('hora')) { hora = clamp(+params.get('hora'), H0, H1); $('dica').hidden = true; }
+if (params.has('depurar')) window.__sol = { porHora, passar, olhar, get hora() { return hora; }, naTela: () => naTela(bola.position), renderer };
+acertar(); virar(1); porOlhar();
 acertar();
 setTimeout(() => { window.pronto = true; $('carga').remove(); }, 60);
