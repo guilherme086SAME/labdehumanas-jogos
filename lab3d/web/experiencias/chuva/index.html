@@ -20,7 +20,7 @@
   .lado { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); display: flex; gap: 8px; z-index: 3; }
   .lado button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto);
     font: 700 18px system-ui, sans-serif; cursor: pointer; padding: 0 12px; }
-  .lado button#som { font-size: 14px; font-weight: 600; }
+  .lado button#som, .lado button#vista { font-size: 14px; font-weight: 600; }
 
   #painel { position: absolute; right: calc(16px + env(safe-area-inset-right)); top: 68px; width: 370px; max-height: calc(100% - 84px); overflow: auto;
     background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 12px 16px 14px; box-sizing: border-box; }
@@ -44,32 +44,34 @@
   button.bt:disabled { opacity: .45; cursor: default; }
   button.bt.chama { animation: pulsa 1.2s infinite; }
   @keyframes pulsa { 50% { box-shadow: 0 0 0 6px rgba(127, 224, 255, .25); } }
-    background: #0b1422; color: var(--texto); font: inherit; text-align: center; }
   #palco canvas#hidro { width: 100%; height: auto; }   /* a regra do canvas da cena não vale para o gráfico */
   #hidro { width: 100%; height: auto; background: #0b1422; border: 1px solid #26324a; border-radius: 8px; margin: 4px 0 6px; }
   .fonte { font-size: 12px; line-height: 1.4; color: var(--suave); margin: 0 0 8px; }
   .fonte:empty { display: none; }
-  .rotulo.pote { background: #d8ecff; font-size: 12px; padding: 2px 6px; transform: translate(-50%, 4px); }   /* embaixo do pote: o nível da água fica à vista */
   .rotulo.parcela { background: #fff3d6; }
   /* cada cobertura com a sua cor, no nome da parcela e nos dois potes dela */
   .rotulo[data-cob="mata"] { background: #8fdc9a; }
   .rotulo[data-cob="terra"] { background: #f0bf86; }
   .rotulo[data-cob="asfalto"] { background: #c9ced6; }
   .rotulo[data-cob="parque"] { background: #d6f29a; }
-  .rotulo.pote { border: 2px solid rgba(16, 21, 31, .35); }
   /* a parte que o aluno escolheu: o nome ganha moldura amarela, como a moldura no chão */
   .rotulo.escolhida { outline: 3px solid #ffd27a; outline-offset: 2px; box-shadow: 0 0 0 7px rgba(255, 210, 122, .35); }
-  .rotulo.aposta { background: #ffd27a; color: #10151f; font-size: 13px; }
-  @media (max-width: 600px) { .rotulo.pote { font-size: 10px; padding: 1px 4px; } }
-  .rotulo.pote.esq { transform: translate(calc(-100% + 6px), 4px); }
-  .rotulo.pote.dir { transform: translate(-6px, 4px); }
-  .rotulo.bueiro { transform: translate(-50%, 4px); }
-  .rotulo.apagado { opacity: 0; }
+  /* medidas dos potes: barra amarela = escorreu, azul = absorveu, como os anéis dos potes */
+  #medidas { margin: 0 0 10px; }
+  .medida { display: grid; grid-template-columns: 96px 1fr; gap: 3px 8px; align-items: center; margin-bottom: 7px; }
+  .medida b { grid-row: span 2; justify-self: start; font-size: 13px; line-height: 1.2; color: #10151f; padding: 3px 7px; border-radius: 7px; background: #fff3d6; }
+  .medida b[data-cob="mata"] { background: #8fdc9a; } .medida b[data-cob="terra"] { background: #f0bf86; }
+  .medida b[data-cob="asfalto"] { background: #c9ced6; } .medida b[data-cob="parque"] { background: #d6f29a; }
+  .medida span { position: relative; display: flex; justify-content: space-between; align-items: center; height: 17px; border-radius: 5px; background: #0b1422; border: 1px solid #2b3956; overflow: hidden; }
+  .medida i { position: absolute; inset: 0 auto 0 0; width: 0; } .medida .esc i { background: #a87f00; } .medida .abs i { background: #1f6fc4; }
+  .medida .esc { border-left: 5px solid #ffd23f; } .medida .abs { border-left: 5px solid #3f9bff; }
+  .medida em, .medida u { position: relative; font: 600 12px system-ui, sans-serif; text-decoration: none; padding: 0 6px; color: #fff; }
   .frase { font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--amarelo); margin: 6px 0 10px; }
   .frase:empty { display: none; }
   .creditos { font-size: 11px; color: var(--suave); margin: 12px 0 0; line-height: 1.4; }
   body.recolhido #painel .corpo { display: none; }
   @media (max-width: 899px) {
+    .medida { grid-template-columns: 78px 1fr 1fr; gap: 0 6px; margin-bottom: 4px; } .medida b { grid-row: auto; font-size: 12px; padding: 1px 6px; }
     #painel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 44%; border-radius: 14px 14px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
     .topo h1 { font-size: 20px; margin-bottom: 6px; }
     #passo-t { font-size: 17px; }
@@ -88,11 +90,12 @@
 <div class="topo">
   <small>GEOGRAFIA · PAISAGEM</small>
   <h1>Faça chover</h1>
-  <span class="selo" id="selo">Encosta com três coberturas</span>
+  <span class="selo" id="selo">Três pedaços de morro</span>
 </div>
 <div class="lado">
   <button id="mais" type="button" aria-label="Aproximar">+</button>
   <button id="menos" type="button" aria-label="Afastar a vista">−</button>
+  <button id="vista" type="button">Ver tudo</button>
   <button id="som" type="button" aria-pressed="true">Som ligado</button>
 </div>
 
@@ -103,12 +106,12 @@
     <h2 id="passo-t"></h2>
     <p id="passo-i"></p>
     <p id="conta" class="conta"></p>
+    <div id="medidas" hidden></div>
     <p id="retorno" class="retorno"></p>
     <p id="frase" class="frase"></p>
     <div class="botoes" id="opcoes"></div>
     <div class="botoes">
       <button class="bt" id="bt-acao" type="button" hidden></button>
-      <button class="bt prim chama" id="bt-proxima" type="button" hidden>Próxima etapa</button>
     </div>
     <canvas id="hidro" width="640" height="300" hidden aria-label="Hidrograma: água que chega a cada córrego ao longo da chuva"></canvas>
     <p id="fonte" class="fonte"></p>

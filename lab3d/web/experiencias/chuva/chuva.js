@@ -6,6 +6,8 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { criarPalco, carregarModelo, CELULAR } from '../../componentes/visualizador.js';
 import { painelMovel } from '../../componentes/painel.js';
 import { termos } from '../../componentes/termos.js';
+import { carrossel } from '../../componentes/carrossel.js';
+import { enquadrar } from '../../componentes/enquadrar.js';
 
 const params = new URLSearchParams(location.search);
 if (params.has('cena')) {
@@ -23,7 +25,7 @@ const marcar = termos({
     texto: EM
       ? 'Entrada da água da chuva no solo. Depende da cobertura, do tipo de solo e de quanto ele já está encharcado. A água infiltrada recarrega o lençol freático e chega aos rios devagar, pelas nascentes.'
       : 'É a água da chuva que entra no chão. Ela vai descendo pelo solo, enche o lençol freático e chega aos rios aos poucos, pelas nascentes.' },
-  escoamento: { nome: 'Escoamento', cor: '#5fe0c8', formas: ['escoamento superficial', 'escoamento', 'escoa'],
+  escoamento: { nome: 'Escoamento', cor: '#ffe066', formas: ['escoamento superficial', 'escoamento', 'escoa'],
     texto: EM
       ? 'Escoamento superficial: a parte da chuva que não infiltra e corre sobre o terreno, encosta abaixo, até a rede de drenagem e os rios. Cresce com a impermeabilização e com a chuva intensa.'
       : 'É a água da chuva que não entra no chão e corre por cima dele, morro abaixo, até a rua, o córrego e o rio.' },
@@ -68,18 +70,30 @@ const BUEIRO = { normal: 0.8, largo: 1.6 };                             // o que
 const NOME = { mata: 'Mata', terra: 'Terra nua', asfalto: 'Asfalto', parque: 'Parque gramado' };
 const DE = { mata: 'da mata', terra: 'da terra nua', asfalto: 'do asfalto', parque: 'do parque gramado' };
 const CENTROS = [-8.6, 0, 8.6];
+const XB = 13.2;   // meia largura do bloco-diagrama
+// as três parcelas de teste são iguais em tudo menos na cobertura: cada uma tem o seu trecho de rua, o seu bueiro
+// e o seu córrego, separados pelas muretas que descem até a borda do bloco
+const FAIXAS = [[-XB, -4.3], [-4.3, 4.3], [4.3, XB]];
+const BUEIRO_X = [-12.4, -3.2, 5.4];   // meio da grelha de cada faixa
 const POTE = { r: 0.39, h: 1.15, base: -2.85 + 0.04, z: 0.5, dx: [-1.5, 1.5], bica: -1.53 };
 
 // ---------- palco ----------
-const palco = CELULAR
-  ? criarPalco($('palco'), { fundo: 0x8fa9c2, camera: [-38, 60, 70], alvo: [-7, -10, 9], lente: 40 })
-  : criarPalco($('palco'), { fundo: 0x8fa9c2, camera: [-24, 14, 32], alvo: [1, -2.5, -1], lente: 40 });
+const palco = criarPalco($('palco'), { fundo: 0x8fa9c2, camera: [-20, 20, 40], alvo: [0, -2, 0], lente: 35 });
 const { cena, cam, controles, sol, renderer } = palco;
 if (params.has('cam')) {   // ?cam=x,y,z&alvo=x,y,z: só para ajustar o enquadramento
   cam.position.set(...params.get('cam').split(',').map(Number));
   controles.target.set(...(params.get('alvo') || '0,0,0').split(',').map(Number));
 }
-const CAM0 = { pos: cam.position.clone(), alvo: controles.target.clone() };
+// o bloco inteiro cabe no espaço livre ao lado do painel (no celular, acima dele)
+const quadro = enquadrar(palco);
+const caixa = (x0, x1, y0, y1, z0, z1) => new THREE.Box3(new THREE.Vector3(x0, y0, z0), new THREE.Vector3(x1, y1, z1));
+const DIR = CELULAR ? new THREE.Vector3(-0.22, 0.95, 1) : new THREE.Vector3(-0.42, 0.62, 1);
+const VISTA = {
+  tudo: () => quadro.vista(DIR, caixa(-13.2, 13.2, -5, 6.5, -18.6, 17), 0.93),
+  faixa: (k) => quadro.vista(new THREE.Vector3(-0.25, 0.75, 1), caixa(FAIXAS[k][0], FAIXAS[k][1], -4.6, 0.5, -5, 17)),
+  bueiro: (k) => quadro.vista(new THREE.Vector3(-0.2, 1, 1), caixa(BUEIRO_X[k] - 2, BUEIRO_X[k] + 3, -3, -1.6, 0.3, 4)),
+};
+if (!params.has('cam')) { const w = VISTA.tudo(); cam.position.copy(w.pos); controles.target.copy(w.alvo); }
 // luz de dia nublado: o céu (HDRI da Poly Haven) ilumina e dá reflexo; o sol fraco só marca a sombra
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -214,6 +228,11 @@ const parcelas = CENTROS.map((cx, k) => {
     fio.position.set(dx, POTE.bica, dx < 0 ? 0.25 : 0.3);
     fio.visible = false;
     grupo.add(fio);
+    // anel na boca do pote: amarelo para a água que escorreu, azul para a que o chão absorveu, como as barras do painel
+    const anel = new THREE.Mesh(new THREE.TorusGeometry(POTE.r + 0.05, 0.075, 12, 36).rotateX(Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: dx < 0 ? 0xffd23f : 0x3f9bff, toneMapped: false }));
+    anel.position.set(dx, POTE.base + POTE.h, POTE.z);
+    grupo.add(anel);
     return { m, fio, nivel: 0 };
   });
   return { k, cx, grupo, cob: null, tipo: null, lamina, frente, potes, sulcos: 0, ultima: null };
@@ -234,7 +253,8 @@ function cobrir(p, tipo) {
   p.potes.forEach((q) => { q.nivel = 0; q.m.scale.y = 0.0001; });
   p.frente.material.uniforms.uF.value = 0;
   if (p.rotulo) p.rotulo.el.textContent = NOME[tipo];
-  for (const r of [p.rotulo, ...(p.rotPotes || [])]) if (r) r.el.dataset.cob = tipo;
+  if (p.rotulo) p.rotulo.el.dataset.cob = tipo;
+  if (p.medida) nomearMedida(p);
 }
 function malhasSulcos(p) {   // a terra nua vem em três partes (superfície, crosta, solo), todas com a forma-chave
   const ms = [];
@@ -279,11 +299,6 @@ function materialAgua(cor) {   // água parada ou correndo: cor, transparência 
       }`,
   });
 }
-const XB = 13.2;   // meia largura do bloco-diagrama
-// as três parcelas de teste são iguais em tudo menos na cobertura: cada uma tem o seu trecho de rua, o seu bueiro
-// e o seu córrego, separados pelas muretas que descem até a borda do bloco
-const FAIXAS = [[-XB, -4.3], [-4.3, 4.3], [4.3, XB]];
-const BUEIRO_X = [-12.4, -3.2, 5.4];   // meio da grelha de cada faixa
 const FUNDO_CORREGO = -4.6;
 const chaoZ = (z) => (z > 10.5 && z < 14.5 ? -3 - 1.6 * Math.sin(Math.PI * (14.5 - z) / 4) ** 0.7 : -3);
 function perfilLeito(nivel) {   // o leito visto no corte, preenchido do fundo até o nível
@@ -401,19 +416,25 @@ palco.aoQuadro.push(() => {
     v.copy(r.pos).project(cam);
     r.el.style.left = ((v.x + 1) / 2 * w) + 'px';
     r.el.style.top = ((1 - v.y) / 2 * h) + 'px';
-    r.el.style.display = v.z > 1 ? 'none' : '';
+    const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;
+    r.el.style.display = v.z > 1 || (x < 260 && y < 120) ? 'none' : '';   // não passa por cima do título
   }
 });
 parcelas.forEach((p) => { p.rotulo = rotulo(NOME[p.tipo], new THREE.Vector3(p.cx, 4.2, -10), 'parcela'); });
-const rotPotes = parcelas.map((p) => (p.rotPotes = POTE.dx.map((dx, i) =>
-  // o rótulo pende da borda de baixo do pote, sem tapar a água; no celular cada um sai para o seu lado, com texto curto
-  rotulo(i === 0 ? 'escorreu' : 'absorveu',
-    new THREE.Vector3(p.cx + dx, POTE.base, POTE.z + POTE.r), 'pote' + (i === 0 ? ' esq' : ' dir')))));
-// cada parcela tem a sua cor: o nome dela e os dois potes da frente
-parcelas.forEach((p) => { for (const r of [p.rotulo, ...p.rotPotes]) r.el.dataset.cob = p.tipo; });
-// um rótulo por bueiro, logo abaixo da grelha, na rua, longe dos potes
-const rotBueiros = BUEIRO_X.map((x) => rotulo('bueiro', new THREE.Vector3(x, -2.9, 2.6), 'apagado bueiro'));
-const acenderBueiros = () => rotBueiros.forEach((r) => r.el.classList.remove('apagado'));
+parcelas.forEach((p) => { p.rotulo.el.dataset.cob = p.tipo; });
+// as medidas dos potes ficam no painel, onde nada passa na frente: uma linha por parcela, duas barras
+function nomearMedida(p) {
+  p.medida.nome.textContent = NOME[p.tipo]; p.medida.nome.dataset.cob = p.tipo;
+  p.medida.barras.forEach((b) => { b.val.textContent = ''; });
+}
+parcelas.forEach((p) => {
+  const el = document.createElement('div'); el.className = 'medida';
+  el.innerHTML = '<b></b><span class="esc"><i></i><em>escorreu</em><u></u></span><span class="abs"><i></i><em>absorveu</em><u></u></span>';
+  $('medidas').appendChild(el);
+  p.medida = { nome: el.querySelector('b'), barras: [...el.querySelectorAll('span')].map((s) => ({ cheia: s.querySelector('i'), val: s.querySelector('u') })) };
+  nomearMedida(p);
+});
+palco.aoQuadro.push(() => parcelas.forEach((p) => p.potes.forEach((q, i) => { p.medida.barras[i].cheia.style.width = (Math.min(1, q.nivel) * 100).toFixed(1) + '%'; })));
 
 // ---------- som ----------
 const sons = {};
@@ -450,9 +471,11 @@ palco.aoQuadro.push((dt) => {
 const esperar = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 
 // ---------- câmera ----------
+let viagem = 0;   // só o último movimento pedido mexe na câmera
 function irPara(pos, alvo, dur = 1.0) {
+  const esta = ++viagem;
   const p0 = cam.position.clone(), a0 = controles.target.clone();
-  return animar(dur, (s) => { cam.position.lerpVectors(p0, pos, s); controles.target.lerpVectors(a0, alvo, s); });
+  return animar(dur, (s) => { if (esta !== viagem) return; cam.position.lerpVectors(p0, pos, s); controles.target.lerpVectors(a0, alvo, s); });
 }
 const dolly = (f) => {
   const d = cam.position.clone().sub(controles.target);
@@ -461,6 +484,10 @@ const dolly = (f) => {
 };
 $('mais').onclick = () => dolly(0.8);
 $('menos').onclick = () => dolly(1.25);
+const verVista = (w, dur = 1.2) => irPara(w.pos, w.alvo, dur);
+$('vista').onclick = () => verVista(VISTA.tudo(), 0.8);
+let largura = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== largura) { largura = innerWidth; verVista(VISTA.tudo(), 0.3); } });
 
 // ---------- a chuva ----------
 const historico = [];   // curvas do hidrograma (EM), uma por córrego em cada chuva
@@ -532,9 +559,7 @@ async function chover(tipo, nomeCurva) {
   if (chovendo) return;
   chovendo = true;
   const R = resultado(tipo);
-  if (tipo !== 'fraca') {   // as porcentagens medidas valem só para a chuva comum; nas fortes, os potes falam por si
-    rotPotes.forEach((par) => par.forEach((r, i) => { r.el.textContent = i === 0 ? 'escorreu' : 'absorveu'; }));
-  }
+  parcelas.forEach(nomearMedida);
   // potes esvaziam e a chuva começa
   await Promise.all(parcelas.map((p) => animar(0.4, (s) => p.potes.forEach((q) => { q.m.scale.y = Math.max(0.0001, q.nivel * (1 - s)); }))));
   parcelas.forEach((p) => { p.potes.forEach((q) => { q.nivel = 0; }); p.frente.material.uniforms.uF.value = 0; });
@@ -597,46 +622,8 @@ function secar() {
   });
 }
 
-// ---------- tocar no mundo ----------
-const ray = new THREE.Raycaster(), ponteiro = new THREE.Vector2();
-const pegaBueiros = BUEIRO_X.map((x, k) => {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.6, 1.6), new THREE.MeshBasicMaterial({ visible: false }));
-  m.position.set(x, -2.8, 1.7); m.userData.k = k;
-  cena.add(m); return m;
-});
-let aoTocar = null;   // (o que foi tocado: {parcela} ou {bueiro: a parcela dona do bueiro})
-const chave = (a) => (a ? (a.bueiro ? 'bueiro' + a.bueiro.k : a.parcela) : null);
-function alvoEm(ev) {
-  const r = renderer.domElement.getBoundingClientRect();
-  ponteiro.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
-  ray.setFromCamera(ponteiro, cam);
-  const objs = [...parcelas.map((p) => p.cob), ...pegaBueiros];
-  const hit = ray.intersectObjects(objs, true)[0];
-  if (!hit) return null;
-  if (pegaBueiros.includes(hit.object)) return { bueiro: parcelas[hit.object.userData.k] };
-  const p = parcelas.find((q) => { let o = hit.object; while (o) { if (o === q.cob) return true; o = o.parent; } return false; });
-  return p ? { parcela: p } : null;
-}
-let inicioToque = null;
-renderer.domElement.addEventListener('pointerdown', (ev) => { inicioToque = [ev.clientX, ev.clientY]; });
-renderer.domElement.addEventListener('pointerup', (ev) => {
-  if (!inicioToque || !aoTocar) return;
-  const moveu = Math.hypot(ev.clientX - inicioToque[0], ev.clientY - inicioToque[1]) > 8;
-  inicioToque = null;
-  if (moveu) return;
-  const a = alvoEm(ev);
-  if (a) aoTocar(a);
-});
-renderer.domElement.addEventListener('pointermove', (ev) => {
-  if (!aoTocar || ev.buttons) { if (!aoTocar) realce(null); return; }
-  const a = alvoEm(ev);
-  renderer.domElement.style.cursor = a ? 'pointer' : '';
-  realce(chave(a));
-});
-
 // ---------- destaque do que o aluno escolheu ----------
-// moldura amarela nas bordas da parcela (ou da grelha do bueiro) e um preenchimento que pulsa por cima do chão;
-// antes do toque, passar o mouse acende só o preenchimento, mais fraco
+// moldura amarela nas bordas da parcela (ou da grelha do bueiro) e um preenchimento que pulsa por cima do chão
 const COR_ESCOLHA = 0xffd27a;
 const matMoldura = new THREE.MeshBasicMaterial({ color: COR_ESCOLHA, toneMapped: false });
 function moldura(cantos, esp = 0.24) {
@@ -678,20 +665,11 @@ BUEIRO_X.forEach((bx, k) => {
   g.add(mol, ench);
   g.visible = false;
   cena.add(g);
-  destaques.set('bueiro' + k, { g, mol, ench, rot: () => rotBueiros[k] });
+  destaques.set('bueiro' + k, { g, mol, ench, rot: () => null });
 });
-let escolhido = null, sobre = null;
-function atualizarDestaques() {
-  for (const [alvo, d] of destaques) {
-    const esc = alvo === escolhido, por = alvo === sobre && !esc;
-    d.g.visible = esc || por;
-    d.mol.visible = esc;
-    d.ench.userData.alvo = esc ? 1 : por ? 0.4 : 0;
-    d.rot()?.el.classList.toggle('escolhida', esc);
-  }
+function destacar(alvo) {
+  for (const [a, d] of destaques) { d.g.visible = a === alvo; d.ench.userData.alvo = 1; d.rot()?.el.classList.toggle('escolhida', a === alvo); }
 }
-function destacar(alvo) { escolhido = alvo; sobre = null; atualizarDestaques(); }
-function realce(alvo) { if (alvo !== sobre) { sobre = alvo; atualizarDestaques(); } }
 let relogioDestaque = 0;
 palco.aoQuadro.push((dt) => {
   relogioDestaque += dt;
@@ -710,249 +688,221 @@ function passo(n, titulo, texto) {
   $('passo-t').textContent = titulo;
   $('passo-i').innerHTML = marcar(texto);
   retorno(''); $('frase').textContent = ''; $('conta').textContent = ''; $('fonte').textContent = '';
-  $('opcoes').innerHTML = ''; $('bt-acao').hidden = true; $('bt-proxima').hidden = true;
+  $('opcoes').innerHTML = ''; $('bt-acao').hidden = true;
 }
-const instrucao = (t) => { $('passo-i').innerHTML = marcar(t); };
 function retorno(t, tipo = '') { const r = $('retorno'); r.innerHTML = marcar(t); r.className = 'retorno ' + tipo; }
 const fonte = (t) => { $('fonte').innerHTML = marcar(t); };
 function acao(texto, f) {
   const b = $('bt-acao'); b.textContent = texto; b.hidden = false; b.disabled = false; b.classList.add('chama');
   b.onclick = () => { b.hidden = true; b.classList.remove('chama'); f(); };
 }
-function proxima(f, texto = 'Próxima etapa') {
-  const b = $('bt-proxima'); b.textContent = texto; b.hidden = false; b.onclick = () => { b.hidden = true; f(); };
-}
 function avisar(evento, extra = {}) { window.parent?.postMessage({ lab: LAB, evento, ...extra }, '*'); }
-function botoes(lista) {   // [{t, f}]: botões simples no painel
-  const caixa = $('opcoes'); caixa.innerHTML = '';
-  for (const o of lista) {
-    const b = document.createElement('button');
-    b.className = 'bt'; b.type = 'button'; b.textContent = o.t; b.onclick = o.f;
-    caixa.appendChild(b);
-  }
-}
-function opcoes(lista, aoAcertar) {
-  const caixa = $('opcoes'); caixa.innerHTML = '';
-  let errou = false; total++;
-  for (const o of [...lista].sort(() => Math.random() - 0.5)) {
-    const b = document.createElement('button');
-    b.className = 'bt'; b.type = 'button'; b.textContent = o.t;
-    b.onclick = () => {
-      if (o.certa) {
-        b.classList.add('certo'); tocar('confirmation_002');
-        caixa.querySelectorAll('button').forEach((x) => { x.disabled = true; });
-        if (!errou) { certas++; avisar('acerto'); }
-        retorno(o.explica, 'certo'); aoAcertar?.();
-      } else {
-        errou = true; b.classList.add('errado'); b.disabled = true; tocar('error_006');
-        if (!erros.includes(o.erro)) erros.push(o.erro);
-        retorno(o.explica, 'errado');
-      }
-    };
-    caixa.appendChild(b);
-  }
-}
+const perguntar = carrossel($('opcoes'), {
+  marcar, som: tocar,
+  aoResponder: (certa, { primeira, erro }) => {
+    if (primeira) total++;
+    if (certa && primeira) { certas++; avisar('acerto'); }
+    if (!certa && erro && !erros.includes(erro)) erros.push(erro);
+  },
+});
+const botao = (texto) => new Promise((ok) => acao(texto, ok));
 $('recolher').onclick = () => {
   document.body.classList.toggle('recolhido');
   $('recolher').textContent = document.body.classList.contains('recolhido') ? 'Abrir ▴' : 'Recolher ▾';
 };
 const pct = (x) => `${Math.round(x * 100)}%`;
 
-// ---------- etapa 1: prever ----------
+// ---------- etapa 1: apostar ----------
 let aposta = null;
-function etapaPrever() {
-  passo(1, 'Prever', 'Estas são três parcelas de teste, iguais em tudo menos na cobertura do chão. Cada uma tem o seu trecho de rua, o seu bueiro e o seu córrego. A água que não entra no chão desce para a rua. Toque na parcela que, para você, vai mandar mais água para a rua.');
-  aoTocar = (a) => {
-    if (!a.parcela) return;
-    aposta = a.parcela.tipo;
-    aoTocar = null;
-    renderer.domElement.style.cursor = '';
-    destacar(a.parcela);
-    rotulo('sua aposta', new THREE.Vector3(a.parcela.cx, 6.4, -10), 'aposta');
-
-    tocar('select_001');
-    retorno(`Você apostou na parcela de ${NOME[aposta].toLowerCase()}. Vamos ver.`, 'aviso');
-    proxima(etapaChover, 'Ir para a chuva');
-  };
+const mostrar = (s) => { $('medidas').hidden = !s; };
+async function etapaPrever() {
+  passo(1, 'Qual manda mais água?', 'São três pedaços de morro iguais. Só muda o que cobre o chão.');
+  mostrar(false);
+  await perguntar([{
+    t: 'Vai chover. De qual deles vai descer mais água para a rua?', livre: true, segue: 'Ver a chuva ›',
+    opcoes: parcelas.map((p) => ({ t: NOME[p.tipo], explica: 'Boa. Vamos ver se é isso mesmo.', ao: () => { aposta = p.tipo; destacar(p); } })),
+  }]);
+  destacar(null);
+  etapaChover();
 }
 
-// ---------- etapa 2: chuva fraca ----------
-function etapaChover() {
-  passo(2, 'Chover', 'Na frente de cada parcela há dois potes: o da esquerda recolhe a água que escorreu por cima do chão; o da direita, a água que o solo absorveu. Toque em "Chover".');
-  acao('Chover', async () => {
-    destacar(null);
-    $('selo').textContent = 'Chuva fraca';
-    await chover('fraca');
-    retorno('Na mata, o solo absorveu quase toda a água: o corte escureceu fundo e o pote da esquerda quase não encheu. No asfalto foi o contrário: a água escorreu, desceu para o trecho de rua dele e fez o córrego dele subir mais. A terra nua ficou no meio. A água que o solo absorve é a infiltração; a que corre por cima é o escoamento.', 'certo');
-    if (EM) {
-      const fr = FRACAO.fraca;
-      rotPotes[0][0].el.textContent = `escorreu ${pct(fr.mata[0])}`; rotPotes[0][1].el.textContent = `absorveu ${pct(fr.mata[1])}`;
-      rotPotes[2][0].el.textContent = `escorreu ${pct(fr.asfalto[0])}`; rotPotes[2][1].el.textContent = `absorveu ${pct(fr.asfalto[1])}`;
-      fonte('Mata e asfalto: proporções médias de uma bacia com cobertura natural e com 75 a 100% de superfície impermeável. O que falta para 100% volta ao ar pela evapotranspiração (40% e 30%). Fonte: FISRWG, Stream Corridor Restoration, 1998, fig. 3.21. A terra nua fica entre as duas; a figura não traz esse caso.');
-    }
-    await secar();
-    proxima(etapaForte);
-  });
+// ---------- etapa 2: chuva comum ----------
+async function etapaChover() {
+  passo(2, 'Chover', 'Cada pedaço enche dois potes: o amarelo guarda a água que escorreu, e o azul, a água que o chão absorveu.');
+  mostrar(true);
+  await botao('Chover');
+  $('selo').textContent = 'Chuva comum';
+  await chover('fraca');
+  if (EM) {
+    for (const p of [parcelas[0], parcelas[2]]) p.medida.barras.forEach((b, i) => { b.val.textContent = pct(FRACAO.fraca[p.tipo][i]); });
+    fonte('Mata: média de áreas com vegetação natural. Asfalto: média de áreas com 75 a 100% do chão coberto. O que falta para 100% volta ao ar pela evapotranspiração. Fonte: FISRWG, Stream Corridor Restoration, 1998, fig. 3.21. Essa figura não traz a terra nua.');
+  }
+  await perguntar([
+    { t: 'Onde o chão absorveu mais água?', fixa: true, opcoes: [
+      { t: 'Mata', certa: true, explica: 'Isso. Folhas e raízes ajudam a água a entrar no chão.' },
+      { t: 'Terra nua', erro: 'absorveu-terra', explica: 'Compare as barras azuis. Uma delas é maior que a da terra nua.' },
+      { t: 'Asfalto', erro: 'absorveu-asfalto', explica: 'A barra azul do asfalto é a menor das três.' }] },
+    { t: 'De onde escorreu mais água?', fixa: true, opcoes: [
+      { t: 'Mata', erro: 'escorreu-mata', explica: 'A barra amarela da mata é a menor das três.' },
+      { t: 'Terra nua', erro: 'escorreu-terra', explica: 'Foi bastante, mas outra barra amarela é maior.' },
+      { t: 'Asfalto', certa: true, explica: (aposta === 'asfalto' ? 'Isso, e você acertou a aposta. ' : `Isso. Você tinha apostado em ${NOME[aposta].toLowerCase()}. `) + 'A água quase não entra no asfalto.' }] },
+    { t: 'Guarde estes dois nomes', nota: 'Água que entra no chão: infiltração. Água que corre por cima do chão: escoamento.', segue: 'Próxima etapa ›' },
+  ]);
+  secar();
+  etapaForte();
 }
 
 // ---------- etapa 3: chuva forte ----------
-function etapaForte() {
-  passo(3, 'Chover forte', 'Agora uma chuva forte, daquelas de verão. Toque em "Chover forte" e olhe a terra nua, o córrego e a rua.');
-  acao('Chover forte', async () => {
-    $('selo').textContent = 'Chuva forte';
-    await irPara(CELULAR ? new THREE.Vector3(-40, 68, 80) : new THREE.Vector3(-20, 11, 33), CELULAR ? new THREE.Vector3(-7, -14, 12) : new THREE.Vector3(2, -2.5, 1.5));
-    const R = await chover('forte', 'chuva forte');
-    acenderBueiros();
-    retorno('Na terra nua a enxurrada abriu sulcos e levou terra: a água do pote saiu marrom, e o córrego dessa parcela ficou barrento, com lama no fundo. É a erosão, e a terra que chega ao córrego vai enchendo o fundo dele (assoreamento). No asfalto a água desceu de uma vez, mais do que o bueiro dá conta: aquele trecho de rua alagou e o córrego dele subiu primeiro. O córrego da mata quase não mudou.', 'aviso');
-    if (EM) {
-      fonte('Perda de solo medida em talhões de pesquisa no estado de São Paulo, por ano: mata, 0,004 t/ha; lavoura de algodão, com o solo descoberto entre as fileiras, 26,6 t/ha. Fonte: Bertoni e Lombardi Neto, Conservação do solo.');
-      instrucao('O gráfico mostra a água chegando a cada córrego ao longo da chuva, uma linha por parcela (modelo simplificado). Agora toque em "Chuva muito forte".');
-      acao('Chuva muito forte', async () => {
-        $('selo').textContent = 'Chuva muito forte';
-        await secar();
-        await chover('muito', 'muito forte');
-        retorno('Com o solo encharcado, até a mata escoa: a infiltração tem limite. Mesmo assim, ela solta menos água e mais devagar que a terra nua e o asfalto.', 'aviso');
-        await secar();
-        proxima(etapaConsertar);
-      });
-      return R;
-    }
-    proxima(etapaConsertar);
-    return R;
-  });
+async function etapaForte() {
+  passo(3, 'Chover forte', 'Agora vem um temporal. Olhe a rua e o córrego de cada pedaço.');
+  await botao('Chover forte');
+  $('selo').textContent = 'Chuva forte';
+  await chover('forte', 'chuva forte');
+  if (EM) fonte('Terra perdida por ano, medida em São Paulo: na mata, 4 kg por hectare; na lavoura de algodão, com o solo descoberto entre as fileiras, 26 600 kg. Fonte: Bertoni e Lombardi Neto, Conservação do solo.');
+  await perguntar([
+    { t: 'Qual córrego ficou marrom?', fixa: true, opcoes: [
+      { t: 'O da mata', erro: 'barro-mata', explica: 'Na mata, as raízes seguram a terra. Olhe o córrego do meio.' },
+      { t: 'O da terra nua', certa: true, explica: 'Isso. A enxurrada arrancou terra do morro. É a erosão.' },
+      { t: 'O do asfalto', erro: 'barro-asfalto', explica: 'A água do asfalto desceu sem terra. Olhe o córrego do meio.' }] },
+    { t: 'Onde essa terra vai parar?', opcoes: [
+      { t: 'No fundo do córrego', certa: true, explica: 'Isso. O córrego fica mais raso. É o assoreamento.' },
+      { t: 'Ela some na água', erro: 'terra-some', explica: 'A terra não some. Quando a água fica mais lenta, a terra desce e se junta em algum lugar.' },
+      { t: 'Ela fica no alto do morro', erro: 'terra-morro', explica: 'A enxurrada corre morro abaixo e leva a terra junto.' }] },
+    { t: 'Qual rua alagou?', fixa: true, opcoes: [
+      { t: 'A da mata', erro: 'alaga-mata', explica: 'Essa rua não alagou. Procure a rua coberta de água.' },
+      { t: 'A da terra nua', erro: 'alaga-terra', explica: 'Essa rua não alagou. Procure a rua coberta de água.' },
+      { t: 'A do asfalto', certa: true, explica: 'Isso. Desceu muita água de uma vez, e o bueiro não deu conta.' }] },
+    ...(EM ? [{ t: 'Olhe o gráfico. Qual linha sobe primeiro e chega mais alto?', fixa: true, nota: 'O gráfico mostra a água que chega a cada córrego. O ponto mais alto da linha é o pico da cheia.', opcoes: [
+      { t: 'Mata', erro: 'pico-mata', explica: 'A linha da mata é a mais baixa: a água chega aos poucos.' },
+      { t: 'Terra nua', erro: 'pico-terra', explica: 'Ela fica no meio. Há uma linha que sobe antes e passa mais alto.' },
+      { t: 'Asfalto', certa: true, explica: 'Isso. Com mais escoamento, o pico é maior e chega mais cedo.' }] }] : []),
+  ]);
+  if (EM) {
+    passo(3, 'Chuva muito forte', 'E se chover ainda mais? Será que a mata dá conta?');
+    await botao('Chuva muito forte');
+    $('selo').textContent = 'Chuva muito forte';
+    await secar();
+    await chover('muito', 'muito forte');
+    await perguntar([{ t: 'O que aconteceu com a mata?', opcoes: [
+      { t: 'Escorreu mais água do que antes', certa: true, explica: 'Isso. O solo encharcou: a infiltração tem limite. Mesmo assim, desceu menos água da mata que dos outros dois.' },
+      { t: 'Ela absorveu toda a chuva', erro: 'mata-absorve-tudo', explica: 'Olhe a barra amarela da mata: ela cresceu.' },
+      { t: 'Escorreu mais água que no asfalto', erro: 'mata-escoa-mais', explica: 'Compare as barras amarelas. A do asfalto continua maior.' }] }]);
+  }
+  etapaConsertar();
 }
 
 // ---------- etapa 4: consertar a rua ----------
-const MOTIVO = {
-  'asfaltou-terra': 'Sumiu o barro, mas agora são duas parcelas de asfalto e dois trechos de rua alagados. Asfaltar tira a lama e também tira a infiltração.',
-  'trocou-mata': 'A mata era a parcela que mais segurava a chuva. Sem ela, mais água desce para o trecho de rua dela, e a rua do asfalto continua alagada.',
-  'asfalto-terra': 'A rua desse trecho secou, mas agora a enxurrada leva terra: o córrego ficou barrento e o fundo dele começou a encher de lama. Troque por uma cobertura que segure o solo.',
-  'bueiro': 'A rua do asfalto secou, mas toda aquela água foi de uma vez para o córrego daquele trecho, que subiu depressa e saiu da margem. O bueiro maior só mandou o problema mais depressa para outro lugar, rio abaixo.',
-  'bueiro-outro': 'Esse trecho de rua não alagava, e a rua do asfalto continua cheia de água. O bueiro maior só manda mais água de uma vez para o córrego.',
-  'terra-limpa': 'O córrego da terra nua parou de receber lama, mas a rua do asfalto continua alagada: a água dela vem da parcela de asfalto, encosta acima.',
-  'pouco': 'Mudou pouco: a rua do asfalto ainda passa da sarjeta. Procure a troca que faz mais água entrar no chão.',
-};
-let tentativas = 0;
-function etapaConsertar() {
-  passo(4, 'Consertar a rua', 'O trecho de rua do asfalto alaga na chuva forte. Toque numa parcela para trocar a cobertura, ou toque num bueiro, na beira da rua. Depois faça chover forte de novo.');
+// a grelha maior, que aparece quando o aluno escolhe essa obra
+const grelhaLarga = new THREE.Group();
+{
+  const ferro = new THREE.MeshStandardMaterial({ color: 0x24272b, roughness: 0.5, metalness: 0.6 });
+  const fundo = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.01, 1.1), new THREE.MeshBasicMaterial({ color: 0x050607 }));
+  grelhaLarga.add(fundo);
+  for (let n = 0; n < 15; n++) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.03, 1.1), ferro);
+    b.position.set(-1.4 + n * 0.2, 0.02, 0); grelhaLarga.add(b);
+  }
+  grelhaLarga.position.set(BUEIRO_X[2] + 1.0, -2.955, 2.0);
+  grelhaLarga.visible = false;
+  cena.add(grelhaLarga);
+}
+async function refazer() {   // cada obra é testada sozinha, a partir da encosta do começo
+  trechos.forEach((t) => { t.largo = false; t.agua.lodo = Math.min(t.agua.lodo, 0.12); });
+  grelhaLarga.visible = false;
+  parcelas.forEach((p, k) => { if (p.tipo !== ORIGINAL[k]) cobrir(p, ORIGINAL[k]); });
+  await secar();
+}
+async function trocarCobertura(k, tipo, nome) {
+  await refazer();
+  destacar(parcelas[k]);
+  await verVista(VISTA.tudo(), 1.0);
+  await esperar(0.5);
+  cobrir(parcelas[k], tipo); tocar('open_002');
+  await esperar(1.2);
+  destacar(null);
+  await chover('forte', nome);
+}
+async function alargarBueiro() {
+  await refazer();
+  destacar('bueiro2');
+  await verVista(VISTA.bueiro(2), 1.4);
+  await esperar(0.8);
+  trechos[2].largo = true; grelhaLarga.visible = true; tocar('open_002');
+  destacar(null);
+  await esperar(1.4);
+  await verVista(VISTA.faixa(2), 1.2);
+  await chover('forte', 'bueiro maior');
+}
+async function etapaConsertar() {
+  passo(4, 'Consertar a rua', 'A rua do asfalto alaga quando chove forte.');
   $('selo').textContent = 'Chuva forte';
-  if (EM) instrucao('O trecho de rua do asfalto alaga na chuva forte. Mude uma coisa: toque numa parcela para trocar a cobertura, ou toque num bueiro. Depois faça chover forte de novo e compare o gráfico.');
-  acenderBueiros();
-  const original = () => parcelas.every((p, k) => p.tipo === ORIGINAL[k]) && trechos.every((t) => !t.largo);
-  const testar = () => acao('Chover forte', async () => {
-    aoTocar = null; $('opcoes').innerHTML = '';
-    tentativas++;
-    const mudou = parcelas.find((p, k) => p.tipo !== ORIGINAL[k]);
-    const largo = trechos.find((t) => t.largo);
-    const R = await chover('forte', largo ? `bueiro maior na rua ${DE[ORIGINAL[largo.k]]}` : mudou ? `${NOME[mudou.tipo].toLowerCase()} no lugar de ${NOME[ORIGINAL[mudou.k]].toLowerCase()}` : 'chuva forte');
-    let erro = null;
-    if (largo) erro = ORIGINAL[largo.k] === 'asfalto' ? 'bueiro' : 'bueiro-outro';
-    else if (mudou && mudou.tipo === 'asfalto' && ORIGINAL[mudou.k] === 'terra') erro = 'asfaltou-terra';
-    else if (mudou && ORIGINAL[mudou.k] === 'mata') erro = 'trocou-mata';
-    else if (mudou && ORIGINAL[mudou.k] === 'asfalto' && mudou.tipo === 'terra') erro = 'asfalto-terra';
-    else if (R.alaga) erro = mudou && ORIGINAL[mudou.k] === 'terra' ? 'terra-limpa' : 'pouco';
-    if (erro) {
-      tocar('error_006');
-      if (!erros.includes(erro)) erros.push(erro);
-      retorno(MOTIVO[erro], 'errado');
-      acao('Desfazer e tentar outra', async () => {
-        $('opcoes').innerHTML = '';
-        destacar(null);
-        trechos.forEach((t) => { t.largo = false; });
-        parcelas.forEach((p, k) => { if (p.tipo !== ORIGINAL[k]) cobrir(p, ORIGINAL[k]); });
-        await secar();
-        etapaConsertar();
-      });
-      return;
-    }
-    tocar('confirmation_002');
-    if (tentativas === 1) certas++;
-    total++;
-    avisar('acerto');
-    const qual = `${NOME[mudou.tipo].toLowerCase()} no lugar de ${NOME[ORIGINAL[mudou.k]].toLowerCase()}`;
-    retorno(`Com ${qual}, o solo absorveu mais água e a que escorreu chegou mais devagar: a rua desse trecho ficou na sarjeta e o córrego dele quase não subiu. A solução não estava na rua, mas na encosta, de onde a água vem.`, 'certo');
-    if (EM) fonte('Parques e matas na cidade são chamados de soluções baseadas na natureza: aumentam a infiltração e baixam o pico da cheia.');
-    proxima(etapaPergunta);
-  });
-  aoTocar = (a) => {
-    if (chovendo || !original()) return;
-    tocar('select_001');
-    destacar(chave(a));
-    if (a.bueiro) {
-      instrucao(`Bueiro da rua ${DE[a.bueiro.tipo]}. Ele engole a água desse trecho de rua. Quer trocar por um bueiro maior?`);
-      botoes([{ t: 'Alargar o bueiro', f: () => { trechos[a.bueiro.k].largo = true; aoTocar = null; $('opcoes').innerHTML = ''; retorno('Bueiro alargado. Agora faça chover forte.', 'aviso'); testar(); } }]);
-      return;
-    }
-    const p = a.parcela;
-    instrucao(`Parcela de ${NOME[p.tipo].toLowerCase()}. Trocar por:`);
-    botoes(['mata', 'parque', 'asfalto', 'terra'].filter((t) => t !== p.tipo).map((t) => ({
-      t: NOME[t],
-      f: () => {
-        cobrir(p, t); tocar('open_002'); aoTocar = null; $('opcoes').innerHTML = '';
-        retorno(`A parcela agora é de ${NOME[t].toLowerCase()}. Faça chover forte para testar.`, 'aviso');
-        testar();
-      },
-    })));
-  };
+  verVista(VISTA.tudo());
+  const espera = 'Fazendo a obra e testando com chuva forte…';
+  await perguntar([{ t: 'Você cuida da obra. O que fazer?', nota: 'Marque uma ideia e veja o que acontece.', opcoes: [
+    { t: 'Trocar o asfalto por um parque', certa: true, espera, ao: () => trocarCobertura(2, 'parque', 'parque no lugar do asfalto'),
+      explica: 'Funcionou. O chão do parque absorveu mais água, e a rua não alagou.' + (EM ? ' Obras assim são chamadas de soluções baseadas na natureza.' : '') },
+    { t: 'Fazer um bueiro maior', erro: 'bueiro', espera, ao: alargarBueiro,
+      explica: 'A rua secou, mas a água foi toda para o córrego, que transbordou. O problema só mudou de lugar.' },
+    { t: 'Asfaltar a terra nua', erro: 'asfaltou-terra', espera, ao: () => trocarCobertura(1, 'asfalto', 'asfalto na terra nua'),
+      explica: 'O barro sumiu, mas agora são duas ruas alagadas.' },
+    { t: 'Plantar mata na terra nua', erro: 'terra-limpa', espera, ao: () => trocarCobertura(1, 'mata', 'mata na terra nua'),
+      explica: 'O córrego do meio ficou limpo, o que é bom. Só que a rua do asfalto continua alagada: a água dela vem do asfalto.' },
+  ] }]);
+  etapaPergunta();
 }
 
-// ---------- etapa 5: pergunta ----------
-function etapaPergunta() {
-  destacar(null);
-  passo(5, 'Pergunta', EM
-    ? 'Na chuva forte, qual cobertura teve o maior escoamento superficial?'
-    : 'Uma cidade cobriu quase todo o chão com asfalto e concreto. Por que as enchentes aumentaram?');
-  if (EM) {
-    opcoes([
-      { t: 'O asfalto', certa: true, explica: 'Certo. A superfície impermeável quase não deixa infiltrar: o escoamento é maior e chega antes ao bueiro, e o pico da cheia fica maior e antecipado.' },
-      { t: 'A terra nua', erro: 'terra-escoa-mais', explica: 'A terra nua escoa muito e perde solo, mas ainda deixa uma parte da água infiltrar. O asfalto deixa bem menos.' },
-      { t: 'A mata, quando a chuva é muito forte', erro: 'mata-escoa-mais', explica: 'Com o solo encharcado a mata também escoa, mas menos e mais devagar que o asfalto. Ela atrasa e achata o pico da cheia.' },
-    ], terminar);
-  } else {
-    opcoes([
-      { t: 'A água da chuva não entra no solo e escorre toda de uma vez para os rios', certa: true, explica: 'Certo. Sem chão para infiltrar, a água corre pelas ruas e chega junta aos rios, que transbordam.' },
-      { t: 'A água fica empoçada sobre o asfalto e só some quando evapora', erro: 'empoca-evapora', explica: 'Você viu: a água não ficou parada no asfalto. Ela correu para a rua na hora, e é por isso que a rua alagou.' },
-      { t: 'A água que fica embaixo da cidade sobe e inunda as ruas por baixo', erro: 'sobe-por-baixo', explica: 'No corte, a água quase não entrou embaixo do asfalto. A enchente veio de cima, da água que escorreu.' },
-    ], terminar);
-  }
+// ---------- etapa 5: na cidade ----------
+async function etapaPergunta() {
+  passo(5, 'Na cidade', 'Agora pense numa cidade quase toda coberta de asfalto e concreto.');
+  verVista(VISTA.tudo());
+  await perguntar([
+    { t: 'Quando chove forte nessa cidade, a água…', opcoes: [
+      { t: 'corre toda junta para os rios', certa: true, explica: EM ? 'Isso. O chão impermeável aumenta o escoamento, e o pico da cheia chega mais cedo e mais alto.' : 'Isso. O rio recebe muita água de uma vez e transborda.' },
+      { t: 'fica parada até secar no sol', erro: 'empoca-evapora', explica: 'Você viu: a água não ficou parada no asfalto. Ela correu para a rua.' },
+      { t: 'sobe de debaixo da terra', erro: 'sobe-por-baixo', explica: 'Quase nenhuma água entrou embaixo do asfalto. Ela veio de cima.' }] },
+    { t: 'O que ajuda a diminuir as enchentes?', opcoes: [
+      { t: 'Parques e árvores no lugar de parte do asfalto', certa: true, explica: 'Isso. Assim uma parte da chuva entra no chão.', },
+      { t: 'Asfaltar os terrenos vazios', erro: 'asfaltar-vazios', explica: 'Com mais asfalto, desce ainda mais água para a rua.' },
+      { t: 'Tirar a mata dos morros', erro: 'tirar-mata', explica: 'Sem a mata, escorre mais água, e a terra desce junto.' }], segue: 'Terminar ›' },
+  ]);
+  terminar();
 }
 
 function terminar() {
+  passo(5, 'Você terminou', '');
   $('barra').style.width = '100%';
-  const ap = aposta ? `Você tinha apostado na parcela ${DE[aposta]}${aposta === 'asfalto' ? ', e acertou' : '; quem mandou mais água para a rua foi o asfalto'}. ` : '';
-  $('frase').innerHTML = marcar(ap + (EM
-    ? 'A retirada da vegetação e a impermeabilização reduzem a infiltração, aumentam o escoamento superficial e antecipam o pico da cheia. Quando a mata sai, a chuva não entra no chão.'
-    : 'Quando a mata sai, a chuva não entra no chão: a terra vai embora com a enxurrada, e a água desce toda de uma vez para a rua e para o rio.'));
+  $('frase').innerHTML = marcar(EM
+    ? 'Sem vegetação e com o chão impermeável, a infiltração diminui, o escoamento superficial aumenta e o pico da cheia chega mais cedo.'
+    : 'Quando a mata sai, a chuva não entra no chão: a terra vai embora com a enxurrada, e a água desce de uma vez para a rua e para o rio.');
   avisar('fim', { certas, total, erros, aposta });
 }
 
 etapaPrever();
 
-// ?cena=<nome>: faz sozinho as ações até um ponto, para os quadros de revisão
+// ?cena=<nome>: responde sozinho até um ponto, para conferência
 async function simular(ate) {
-  const clicar = (texto) => [...document.querySelectorAll('#opcoes button')].find((b) => b.textContent === texto).click();
-  const acaoBt = () => $('bt-acao').click(), prox = () => $('bt-proxima').click();
-  const fim = () => new Promise((ok) => { const f = () => (chovendo || animacoes.length ? setTimeout(f, 100) : ok()); setTimeout(f, 200); });
+  const quando = (f) => new Promise((ok) => { const g = () => (f() ? ok() : setTimeout(g, 80)); g(); });
+  const parado = () => quando(() => !chovendo && !animacoes.length);
+  const bt = async () => { await quando(() => !$('bt-acao').hidden); $('bt-acao').click(); };
+  const marca = async (texto) => {
+    const acha = () => [...document.querySelectorAll('.carrossel label')].find((l) => l.textContent === texto && !l.querySelector('input').disabled);
+    await quando(acha); acha().querySelector('input').click();
+    await quando(() => document.querySelector('.explica.certo, .explica.errado, .carrossel .segue-bt:not(.some)')); await parado();
+  };
+  const segue = async () => { await quando(() => document.querySelector('.segue-bt:not(.some)')); document.querySelector('.segue-bt').click(); };
   const passos = [
-    ['prever', async () => { aoTocar({ parcela: parcelas[1] }); }],
-    ['fraca', async () => { prox(); acaoBt(); await esperar(4.5); }],
-    ['fraca-fim', async () => { await fim(); }],
-    ['forte', async () => { prox(); acaoBt(); await esperar(6.5); }],
-    ['forte-fim', async () => { await fim(); }],
-    ...(EM ? [['muito', async () => { acaoBt(); await fim(); }]] : []),
-    ['asfaltar', async () => { prox(); aoTocar({ parcela: parcelas[1] }); clicar('Asfalto'); acaoBt(); await fim(); }],
-    ['bueiro', async () => { acaoBt(); await fim(); aoTocar({ bueiro: parcelas[2] }); clicar('Alargar o bueiro'); acaoBt(); await fim(); }],
-    ['consertado', async () => { acaoBt(); await fim(); aoTocar({ parcela: parcelas[2] }); clicar('Parque gramado'); acaoBt(); await fim(); }],
-    ['fim', async () => { prox(); clicar(EM ? 'O asfalto' : 'A água da chuva não entra no solo e escorre toda de uma vez para os rios'); await esperar(0.3); }],
+    ['aposta', () => marca('Terra nua')],
+    ['fraca', async () => { await segue(); await bt(); await quando(() => $('opcoes').children.length); }],
+    ['nomes', async () => { await marca('Mata'); await segue(); await marca('Asfalto'); await segue(); }],
+    ['forte', async () => { await segue(); await bt(); await quando(() => $('opcoes').children.length); }],
+    ['cartoes', async () => { await marca('O da terra nua'); await segue(); await marca('No fundo do córrego'); await segue(); await marca('A do asfalto'); }],
+    ...(EM ? [['muito', async () => { await segue(); await marca('Asfalto'); await segue(); await bt(); await marca('Escorreu mais água do que antes'); }]] : []),
+    ['obra', async () => { await segue(); await quando(() => $('passo-n').textContent.startsWith('4')); await parado(); }],
+    ['bueiro', () => marca('Fazer um bueiro maior')],
+    ['parque', async () => { await quando(() => document.querySelector('.explica.errado')); await marca('Trocar o asfalto por um parque'); await quando(() => document.querySelector('.explica.certo')); }],
+    ['fim', async () => { await segue(); await marca('corre toda junta para os rios'); await segue(); await marca('Parques e árvores no lugar de parte do asfalto'); await segue(); await esperar(0.3); }],
   ];
-  const ordem = passos.map((p) => p[0]);
-  const ultimo = ordem.indexOf(ate);
-  for (const [nome, f] of passos) {
-    if (ordem.indexOf(nome) > ultimo) break;
-    if (nome === 'fraca' && ate === 'fraca') { await f(); break; }
-    if (nome === 'forte' && ate === 'forte') { await f(); break; }
-    await f();
-  }
+  for (const [nome, f] of passos) { await f(); if (nome === ate) break; }
 }
 if (params.get('cena')) await simular(params.get('cena'));
 painelMovel();

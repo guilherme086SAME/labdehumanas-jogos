@@ -14,12 +14,13 @@
   #rotulos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .rotulo { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 14px; font-weight: 700; color: #10151f; background: #ffd27a;
     padding: 3px 8px; border-radius: 7px; transform: translate(-50%, -130%); transition: opacity .25s; }
+  .rotulo.acima { transform: translate(-50%, calc(-100% - 34px)); } .rotulo.abaixo { transform: translate(-50%, 30px); }
   .rotulo.verde { background: #7ee2a0; }
   .rotulo.lugar { background: #fff3d6; font-size: 13px; }
   .rotulo.amarelo { background: #ffd75a; font-size: 12px; }
   .rotulo.regiao { background: rgba(16,21,31,.72); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
   .rotulo[hidden] { display: none; }
-  .lado button#terreno { font-size: 14px; font-weight: 600; }
+  .lado button#terreno, .lado button#cima { font-size: 14px; font-weight: 600; }
   .topo { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); pointer-events: none; max-width: calc(100% - 140px); }
   .topo small { display: block; font-size: 11px; letter-spacing: .12em; color: #d9c9b8; }
   .topo h1 { margin: 2px 0 8px; font-size: 24px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; }
@@ -51,12 +52,8 @@
   button.bt:disabled { opacity: .45; cursor: default; }
   button.bt.chama { animation: pulsa 1.2s infinite; }
   @keyframes pulsa { 50% { box-shadow: 0 0 0 6px rgba(127, 224, 255, .25); } }
-  .lacunas { font: 700 16px ui-monospace, Consolas, monospace; color: var(--ciano); line-height: 2.6; }
-  .lacunas input { width: 6.2em; min-height: 40px; box-sizing: border-box; padding: 0 6px; border-radius: 8px; border: 1px solid #3b4a66;
-    background: #0b1422; color: var(--texto); font: inherit; text-align: center; }
-  .lacunas input#l-cm, .lacunas input#l-km { width: 3.6em; }
-  .lacunas input.errado { border-color: #e0675a; background: #3a1d1b; }
-  .lacunas input.certo { border-color: #3f9d63; background: #173726; color: var(--verde); opacity: 1; }
+  .troca { display: flex; align-items: center; gap: 12px; font-size: 22px; padding: 8px 12px; border-radius: 10px; background: #0b1422; }
+  .troca s { color: #ff9b8a; text-decoration-thickness: 3px; } .troca i { font-style: normal; color: var(--ciano); }
   .frase { font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--amarelo); margin: 6px 0 10px; }
   .frase:empty { display: none; }
   .creditos { font-size: 11px; color: var(--suave); margin: 12px 0 0; line-height: 1.4; }
@@ -68,7 +65,7 @@
     .topo { max-width: calc(100% - 200px); }
     .topo small { display: none; }
     .topo h1 { font-size: 18px; }
-    .lado { gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 168px; }
+    .lado { gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 210px; }
     .lado button { padding: 0 10px; }
   }
 </style>
@@ -80,11 +77,12 @@
 <div class="topo">
   <small>GEOGRAFIA · CARTOGRAFIA</small>
   <h1>Zoom de escalas</h1>
-  <span class="selo" id="selo">Folha 1:50 000</span>
+  <span class="selo" id="selo">Mapa 1:50 000</span>
 </div>
 <div class="lado">
   <button id="mais" type="button" aria-label="Aproximar">+</button>
   <button id="menos" type="button" aria-label="Afastar a vista">−</button>
+  <button id="cima" type="button">De cima</button>
   <button id="terreno" type="button" aria-pressed="false" hidden>Terreno</button>
   <button id="som" type="button" aria-pressed="true">Som ligado</button>
 </div>
@@ -101,7 +99,6 @@
     <div class="botoes" id="opcoes"></div>
     <div class="botoes">
       <button class="bt" id="bt-acao" type="button" hidden></button>
-      <button class="bt prim chama" id="bt-proxima" type="button" hidden>Próxima etapa</button>
     </div>
     <p class="creditos">Mapas: folhas topográficas do IBGE (Florianópolis 1:50 000, 1981; Florianópolis 1:250 000; Curitiba 1:1 000 000,
       2004), recortadas sem retoque. Terreno: imagem Sentinel-2 cloudless 2016, EOX IT Services (CC BY 4.0, dados Copernicus modificados); relevo SRTM, NASA. Mesa: madeira Fine Grained Wood, bússola Seadogs Compass e luminária Desk Lamp Arm 01, Poly Haven (CC0). Sons: Kenney (CC0).</p>

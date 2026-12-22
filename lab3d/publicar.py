@@ -17,6 +17,8 @@ ARQUIVOS = [
     "componentes/visualizador.js",
     "componentes/painel.js",
     "componentes/termos.js",
+    "componentes/carrossel.js",
+    "componentes/enquadrar.js",
     "modelos/anatomia-da-terra.glb",
     "modelos/paisagem-moveis.glb",
     "experiencias/anatomia-da-terra/index.html",

@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { criarPalco, carregarModelo, CELULAR } from '../../componentes/visualizador.js';
 import { painelMovel, AJUDA_GIRAR } from '../../componentes/painel.js';
+import { carrossel } from '../../componentes/carrossel.js';
 
 const params = new URLSearchParams(location.search);
 if (params.has('cena')) {   // erros visíveis para a ferramenta de quadros
@@ -27,10 +28,10 @@ const palco = criarPalco($('palco'), { fundo: 0x14100d, camera: VISTA.toArray(),
 const { cena, cam, controles, sol, renderer } = palco;
 // papel e madeira com as cores da foto: sem o tom de cinema do visualizador
 renderer.toneMapping = THREE.NoToneMapping;
-controles.enableRotate = false;
+controles.maxPolarAngle = 1.3;
 controles.screenSpacePanning = true;
-controles.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
-controles.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN };
+controles.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
+controles.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
 controles.minDistance = 0.05;
 controles.maxDistance = 1.5;
 cam.near = 0.005; cam.far = 20; cam.updateProjectionMatrix();
@@ -189,7 +190,6 @@ function encostarRegua(r = regua, ps = pinos) {
   r.visible = true;
   return a.distanceTo(b) * 100;   // centímetros de papel
 }
-const cm1 = (x) => x.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 let linhaCerta = null, circulo = null;
 function apagarMarcas() {
   for (const m of [linhaCerta, circulo]) if (m) { cena.remove(m); m.geometry.dispose(); }
@@ -209,15 +209,37 @@ function desenharCirculo(raio) {
   cena.add(circulo);
 }
 
-// ---------- câmera ----------
-function irPara(alvoNovo, dist, dur = 0.8) {
-  const de = controles.target.clone(), dirCam = cam.position.clone().sub(controles.target);
-  const dist0 = dirCam.length(); dirCam.normalize();
-  return animar(dur, (s) => {
-    controles.target.lerpVectors(de, alvoNovo, s);
-    cam.position.copy(controles.target).addScaledVector(dirCam, dist0 + (dist - dist0) * s);
-  });
+// blocos de 1 cm, do lado de baixo da linha, um para cada centímetro que a régua marca
+let blocos = null;
+function apagarBlocos() {
+  if (!blocos) return;
+  cena.remove(blocos); blocos.children.forEach((m) => { m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); }); blocos = null;
 }
+function etiqueta(texto, cor) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 160;
+  const g = c.getContext('2d'); g.fillStyle = cor; g.fillRect(0, 0, 256, 160);
+  g.strokeStyle = '#10151f'; g.lineWidth = 6; g.strokeRect(3, 3, 250, 154);
+  g.fillStyle = '#10151f'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `800 ${texto.length > 2 ? 74 : 118}px system-ui, sans-serif`; g.fillText(texto, 128, 86);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+}
+async function porBlocos(n, texto, pausa = 0.35) {
+  apagarBlocos();
+  const [i, j] = ordemPinos(), a = pinos[i].position, b = pinos[j].position, lado = a.distanceTo(b) / n;
+  const g = new THREE.Group(); blocos = g;
+  g.position.set(a.x, 0.0013, a.z); g.rotation.y = Math.atan2(-(b.z - a.z), b.x - a.x); cena.add(g);
+  const alt = n === 3 ? lado * 0.4 : lado * 0.625;
+  for (let k = 0; k < n; k++) {
+    if (blocos !== g) return;   // outra medida começou
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(alt * 1.6, alt).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ map: etiqueta(texto(k), k % 2 ? '#ffffff' : '#ffd23f'), toneMapped: false }));
+    m.scale.x = lado / (alt * 1.6);
+    m.position.set((k + 0.5) * lado, 0, alt / 2 + (n === 3 ? 0.0055 : 0.0006)); g.add(m);
+    if (pausa) { tocar('select_001'); await esperar(pausa); }
+  }
+}
+
+// ---------- câmera ----------
 const dolly = (f) => {
   const d = cam.position.clone().sub(controles.target);
   const n = THREE.MathUtils.clamp(d.length() * f, controles.minDistance, controles.maxDistance);
@@ -225,6 +247,17 @@ const dolly = (f) => {
 };
 $('mais').onclick = () => dolly(0.75);
 $('menos').onclick = () => dolly(1.33);
+// vista de cima (azimutal): a câmera fica a pino sobre a folha, com o norte para o alto da tela
+const DE_CIMA = new THREE.Vector3(0, 1, 0.0005).normalize();
+const DE_LADO = new THREE.Vector3(0.035, 0.135, 0.165).normalize();
+const PERTO = CENTRO.clone().multiplyScalar(0.62);   // para medir: os alfinetes enchem o espaço livre
+let porCima = false;
+const marcarVista = (cima) => { porCima = cima; $('cima').textContent = cima ? 'Inclinar' : 'De cima'; };
+function virarPara(cima, alvoNovo = CENTRO, dist = DIST, dur = 0.9) {
+  marcarVista(cima);
+  return irParaVista(alvoNovo.clone().addScaledVector(cima ? DE_CIMA : noTerreno ? DE_LADO : DIR_CAM, dist), alvoNovo.clone(), dur);
+}
+$('cima').onclick = () => virarPara(!porCima, controles.target, cam.position.distanceTo(controles.target));
 
 // ---------- arrastar ----------
 const ray = new THREE.Raycaster(), ponteiro = new THREE.Vector2(), chao = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -275,7 +308,7 @@ function passo(n, titulo, instrucao) {
   $('passo-t').textContent = titulo;
   $('passo-i').textContent = instrucao;
   retorno(''); $('frase').textContent = ''; $('conta').textContent = '';
-  $('opcoes').innerHTML = ''; $('bt-acao').hidden = true; $('bt-proxima').hidden = true;
+  $('opcoes').innerHTML = ''; $('bt-acao').hidden = true;
 }
 const instrucao = (t) => { $('passo-i').textContent = t; };
 function retorno(t, tipo = '') { const r = $('retorno'); r.textContent = t; r.className = 'retorno ' + tipo; }
@@ -283,31 +316,16 @@ function acao(texto, f) {
   const b = $('bt-acao'); b.textContent = texto; b.hidden = false; b.disabled = false; b.classList.add('chama');
   b.onclick = () => { b.hidden = true; b.classList.remove('chama'); f(); };
 }
-function proxima(f, texto = 'Próxima etapa') {
-  const b = $('bt-proxima'); b.textContent = texto; b.hidden = false; b.onclick = () => { b.hidden = true; f(); };
-}
 function avisar(evento, extra = {}) { window.parent?.postMessage({ lab: LAB, evento, ...extra }, '*'); }
-// escolha entre opções: cada uma {t, certa, explica, ao?}
-function opcoes(lista, aoAcertar) {
-  const caixa = $('opcoes'); caixa.innerHTML = '';
-  let errou = false; total++;
-  for (const o of [...lista].sort(() => Math.random() - 0.5)) {
-    const b = document.createElement('button');
-    b.className = 'bt'; b.type = 'button'; b.textContent = o.t;
-    b.onclick = () => {
-      if (o.certa) {
-        b.classList.add('certo'); tocar('confirmation_002');
-        caixa.querySelectorAll('button').forEach((x) => { x.disabled = true; });
-        if (!errou) { certas++; avisar('acerto'); }
-        retorno(o.explica, 'certo'); aoAcertar?.();
-      } else {
-        errou = true; b.classList.add('errado'); b.disabled = true; tocar('error_006');
-        erros.push(o.erro); retorno(o.explica, 'errado'); o.ao?.();
-      }
-    };
-    caixa.appendChild(b);
-  }
-}
+const perguntar = carrossel($('opcoes'), {
+  som: tocar,
+  aoResponder: (certa, { primeira, erro }) => {
+    if (primeira) total++;
+    if (certa && primeira) { certas++; avisar('acerto'); }
+    if (!certa && erro && !erros.includes(erro)) erros.push(erro);
+  },
+});
+const botao = (texto) => new Promise((ok) => acao(texto, ok));
 $('recolher').onclick = () => {
   document.body.classList.toggle('recolhido');
   $('recolher').textContent = document.body.classList.contains('recolhido') ? 'Abrir ▴' : 'Recolher ▾';
@@ -396,8 +414,8 @@ function fioNoChao(t, de, ate, raio, cor) {
   cena.add(m); return m;
 }
 const AJUDA_MESA = {
-  celular: '<b>Mover a vista:</b> arraste com um dedo. <b>Aproximar:</b> dois dedos, ou os botões + e −.',
-  pc: '<b>Mover a vista:</b> arraste o fundo com o mouse. <b>Aproximar:</b> roda do mouse, ou os botões + e −.',
+  celular: '<b>Mover:</b> um dedo. <b>Aproximar e girar:</b> dois dedos. <b>De cima:</b> o botão no alto da tela.',
+  pc: '<b>Mover:</b> arraste com o botão esquerdo. <b>Girar:</b> botão direito. <b>Aproximar:</b> roda do mouse. <b>De cima:</b> o botão no alto da tela.',
 };
 let trocarAjuda = () => {};
 let noTerreno = false, guardado = null;
@@ -409,9 +427,11 @@ const hastes = pinos.map((p, k) => {
     new THREE.MeshStandardMaterial({ color: COR_PINO[k], roughness: 0.5 }));
   h.visible = false; h.castShadow = true; cena.add(h); return h;
 });
+let viagem = 0;   // só o último movimento pedido mexe na câmera
 function irParaVista(pos, alvoNovo, dur) {
+  const esta = ++viagem;
   const p0 = cam.position.clone(), a0 = controles.target.clone();
-  return animar(dur, (s) => { cam.position.lerpVectors(p0, pos, s); controles.target.lerpVectors(a0, alvoNovo, s); });
+  return animar(dur, (s) => { if (esta !== viagem) return; cam.position.lerpVectors(p0, pos, s); controles.target.lerpVectors(a0, alvoNovo, s); });
 }
 async function verTerreno() {
   if (noTerreno) return;
@@ -419,8 +439,10 @@ async function verTerreno() {
   const t = await terreno(iFolha), den = t.f.denominador;
   guardado = {
     cam: cam.position.clone(), alvo: controles.target.clone(), arr: arrastaveis, rot: rotulos.splice(0),
-    pinos: pinos.map((p) => p.position.clone()), faixa: faixa.visible, regua: regua.visible, linha: linhaCerta?.visible,
+    pinos: pinos.map((p) => p.position.clone()), faixa: faixa.visible, regua: regua.visible, linha: linhaCerta?.visible, cima: porCima, blocos,
   };
+  if (blocos) blocos.visible = false;
+  marcarVista(false);
   guardado.rot.forEach((r) => { r.el.hidden = true; });
   arrastaveis = []; faixa.visible = false; regua.visible = false; if (linhaCerta) linhaCerta.visible = false;
   $('terreno').textContent = 'Folha'; $('terreno').setAttribute('aria-pressed', 'true');
@@ -466,7 +488,6 @@ async function verTerreno() {
     rotulo('Ilha de Santa Catarina', mundo([14.4, 5.6]).setY(0.006), 'regiao');
     rotulo('Continente', mundo([1.6, 5.2]).setY(0.006), 'regiao');
   }
-  controles.enableRotate = true;
   controles.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
   controles.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   controles.maxPolarAngle = 1.4; controles.minDistance = 0.02;
@@ -476,9 +497,9 @@ async function voltarMesa() {
   if (!noTerreno || !guardado) return;
   const t = terrenos[iFolha];
   limparRotulos(); fios.splice(0).forEach((m) => { cena.remove(m); m.geometry.dispose(); });
-  controles.enableRotate = false; controles.maxPolarAngle = Math.PI; controles.minDistance = 0.05;
-  controles.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
-  controles.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN };
+  controles.maxPolarAngle = 1.3; controles.minDistance = 0.05;
+  controles.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
+  controles.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
   trocarAjuda(AJUDA_MESA);
   const pin0 = pinos.map((p) => p.position.clone());
   irParaVista(guardado.cam, guardado.alvo, 1.6);
@@ -496,30 +517,45 @@ async function voltarMesa() {
   arrastaveis = guardado.arr; faixa.visible = guardado.faixa; regua.visible = guardado.regua;
   if (linhaCerta) linhaCerta.visible = guardado.linha;
   guardado.rot.forEach((r) => { r.el.hidden = false; rotulos.push(r); });
+  if (guardado.blocos && guardado.blocos === blocos) blocos.visible = true;
+  marcarVista(guardado.cima);
   guardado = null; noTerreno = false;
   $('terreno').textContent = 'Terreno'; $('terreno').setAttribute('aria-pressed', 'false');
 }
-$('terreno').onclick = () => (noTerreno ? voltarMesa() : verTerreno());
+let virando = false;   // um toque de cada vez: a maquete leva alguns segundos para subir ou descer
+$('terreno').onclick = async () => { if (virando) return; virando = true; await (noTerreno ? voltarMesa() : verTerreno()); virando = false; };
 palco.aoQuadro.push(() => {   // as marcas pulsam devagar, para o olho achar
   const s = 1 + 0.18 * Math.sin(performance.now() / 260);
   for (const m of marcas) if (m) m.scale.set(s, 1, s);
 });
+// nomes dos lugares: a ponte em cima e a capela embaixo, longe da linha entre as duas
+function nomearLugares() {
+  rotulo(LUGAR[0], alvo(0), 'lugar acima'); rotulo(LUGAR[1], alvo(1), 'lugar abaixo');
+}
 function etapaMedir() {
-  passo(1, 'Medir no mapa', 'Esta é uma folha de mapa do IBGE, de Florianópolis. As duas marcas mostram a Ponte Hercílio Luz e a Capela do Bom Jesus. Arraste o alfinete vermelho até a marca vermelha.');
-  LUGAR.forEach((nome, k) => { marcarLugar(k); rotulo(nome, alvo(k), 'lugar'); });
-  const dicas = [
-    'Solte o alfinete vermelho dentro da marca vermelha, na ponte.',
-    'Solte o alfinete azul dentro da marca azul, na capela.',
-  ];
-  const fim = () => {
+  passo(1, 'Medir no mapa', 'Leve o alfinete vermelho até a marca vermelha: é a Ponte Hercílio Luz, em Florianópolis.');
+  LUGAR.forEach((nome, k) => marcarLugar(k));
+  nomearLugares();
+  const dicas = ['Solte o alfinete bem dentro da marca vermelha.', 'Solte o alfinete bem dentro da marca azul.'];
+  const fim = async () => {
     arrastaveis = [];
-    instrucao('Os dois alfinetes estão no lugar. Toque em "Encostar a régua".');
-    acao('Encostar a régua', () => {
-      const cm = encostarRegua();
-      tocar('open_002');
-      retorno(`A régua marca ${cm1(cm)} cm de papel entre a ponte e a capela.`, 'certo');
-      proxima(etapaGrafica);
-    });
+    instrucao('Agora vamos medir a distância entre os dois alfinetes no mapa.');
+    await botao('Encostar a régua');
+    limparRotulos();
+    await virarPara(true, PERTO, DIST * 0.62);
+    encostarRegua(); tocar('open_002');
+    instrucao('Cada bloco colorido tem 1 centímetro (1 cm).');
+    await porBlocos(6, (k) => String(k + 1));
+    await perguntar([
+      { t: 'Quantos centímetros há entre os alfinetes?', opcoes: [
+        { t: '6 cm', certa: true, explica: 'Isso. No mapa, da ponte até a capela são 6 cm.' },
+        { t: '7 cm', erro: 'leitura-regua', explica: 'Conte os blocos coloridos de novo, do 1 até o último.' },
+        { t: '30 cm', erro: 'leitura-regua', explica: '30 cm é a régua inteira. Conte só os blocos entre os alfinetes.' }] },
+      { t: 'No lugar de verdade, a distância também é de 6 cm?', fixa: true, segue: 'Próxima etapa ›', opcoes: [
+        { t: 'Sim', erro: 'mapa-tamanho-real', explica: '6 cm é menos que um lápis. Uma ponte e uma capela não cabem aí.' },
+        { t: 'Não, é muito maior', certa: true, explica: 'Isso. O mapa é o lugar encolhido. A escala diz quanto ele encolheu.' }] },
+    ]);
+    etapaGrafica();
   };
   const pino = (k) => ({
     obj: pinos[k], pega: pega[k],
@@ -530,7 +566,7 @@ function etapaMedir() {
         animar(0.15, (s) => pinos[k].position.lerpVectors(fim0, destino, s));
         fixo[k] = true; tocar('confirmation_002'); retorno(''); apagarMarca(k);
         if (k === 0) {
-          instrucao('Agora arraste o alfinete azul até a marca azul, na capela.');
+          instrucao('Agora leve o alfinete azul até a marca azul: é a Capela do Bom Jesus.');
           arrastaveis = [pino(1)];
         } else fim();
       } else retorno(dicas[k], 'aviso');
@@ -550,17 +586,12 @@ function encaixarFaixa() {
     faixa.rotation.y = r0 + (r1 - r0) * t;
   });
 }
-function pontoNaFaixa(xcm) {   // um traço da barra, em coordenadas do mundo
-  const e = F().escala;
-  const d = (xcm - e.zero_cm[0]) / 100, s = THREE.MathUtils.degToRad(e.inclinacao);
-  const p = new THREE.Vector3(d * Math.cos(s), 0.001, d * Math.sin(s));
-  faixa.updateMatrixWorld(true);
-  return faixa.localToWorld(p);
-}
+const trechosKm = (pausa) => porBlocos(3, (k) => `${k + 1} km`, pausa);   // a barra de 3 km, um bloco por quilômetro
 function etapaGrafica() {
-  passo(2, 'Escala gráfica', 'Embaixo da folha está a escala gráfica, recortada da mesma folha. Arraste a barra para cima da linha entre os alfinetes.');
-  regua.visible = false;
-  limparRotulos();   // os alfinetes já marcam os lugares; os nomes sairiam por cima dos quilômetros
+  passo(2, 'A barra do mapa', 'Todo mapa bem feito traz uma barra que mostra as distâncias: a escala gráfica. Arraste a barra até a linha verde.');
+  regua.visible = false; apagarBlocos(); limparRotulos();
+  desenharLinha();
+  virarPara(true);
   faixa.visible = true;
   arrastaveis = [{
     obj: faixa, pega: faixaMalha,
@@ -568,69 +599,91 @@ function etapaGrafica() {
       const zero = grupo.localToWorld(faixa.position.clone());
       const meio = pinos[0].position.clone().add(pinos[1].position).multiplyScalar(0.5);
       const perto = pinos.some((p) => zero.distanceTo(p.position) < 0.035);
-      if (!perto && zero.distanceTo(meio) > 0.045) {
-        retorno('Solte a barra mais perto da linha entre os dois alfinetes.', 'aviso'); return;
-      }
-      arrastaveis = [];
+      if (!perto && zero.distanceTo(meio) > 0.045) { retorno('Chegue mais perto da linha verde.', 'aviso'); return; }
+      arrastaveis = []; retorno('');
       await encaixarFaixa();
+      apagarMarcas();
       tocar('confirmation_002');
-      const [i, j] = ordemPinos();
-      instrucao(`O zero da barra ficou no alfinete ${NOME_PINO[i]}. Conte os trechos até o ${NOME_PINO[j]}.`);
-      const tracos = F().escala.tracos;
-      for (const t of tracos) {
-        await esperar(0.6);
-        rotulo(`${t.metros / 1000} km`, pontoNaFaixa(t.x_cm), 'verde');
-        tocar('select_001');
-      }
-      retorno(`Cabem ${tracos.length} trechos de 1 000 m entre os alfinetes: 3 km em linha reta.`, 'certo');
-      await esperar(0.8);
-      instrucao('Agora veja o lugar que esta folha representa.');
-      acao('Ver o terreno', async () => {
-        await verTerreno();
-        $('terreno').hidden = false;
-        instrucao(EM
-          ? 'A mesma área da folha, com imagem de satélite e relevo, na escala da folha. Os alfinetes ficaram na ponte e na capela. Gire a vista para olhar o terreno.'
-          : 'Este é o lugar que a folha mostra, numa foto de satélite com o relevo. Os alfinetes ficaram na ponte e na capela. Gire a vista para olhar.');
-        retorno(EM
-          ? 'A linha verde mede 3 km no terreno e 6 cm na folha. O relevo tem exagero vertical de 3 vezes.'
-          : 'A linha verde tem 3 km no terreno e 6 cm na folha. O relevo está 3 vezes mais alto que o real, para aparecer melhor.', 'certo');
-        acao('Voltar à mesa', async () => {
-          await voltarMesa();
-          instrucao('O botão "Terreno", no alto da tela, mostra o lugar de novo quando você quiser.');
-          retorno('');
-          proxima(EM ? etapaNumericaEM : etapaNumerica);
-        });
-      });
+      await virarPara(true, PERTO, DIST * 0.62);
+      instrucao('Cada pedaço da barra vale 1 quilômetro (1 km) no lugar de verdade.');
+      await trechosKm(0.6);
+      await perguntar([{ t: 'Qual é a distância de verdade da ponte até a capela?', segue: 'Ver o lugar ›', opcoes: [
+        { t: '3 km', certa: true, explica: 'Isso: 3 pedaços de 1 km. A pé, 3 km levam uns 45 minutos.' },
+        { t: '1 km', erro: 'um-trecho', explica: '1 km é só um pedaço da barra. Conte quantos há entre os alfinetes.' },
+        { t: '6 km', erro: 'cm-por-km', explica: '6 eram os centímetros da régua. Agora conte os pedaços de 1 km.' }] }]);
+      apagarBlocos();
+      instrucao('Este é o lugar de verdade, numa foto de satélite. Gire a vista para olhar.');
+      await verTerreno();
+      $('terreno').hidden = false;
+      await perguntar([{ t: '6 cm no mapa, 3 km no lugar de verdade', nota: 'A linha verde é a mesma. O relevo está 3 vezes mais alto que o real, para aparecer melhor.', segue: 'Voltar ao mapa ›' }]);
+      await voltarMesa();
+      etapaNumerica();
     },
   }];
 }
 
 // ---------- etapa 3: escala numérica ----------
-function etapaNumerica() {
-  passo(3, 'Escala numérica', 'No canto da folha está escrito "Escala 1:50 000": 1 cm no papel vale 50 000 cm no terreno. A régua marcou 6 cm. Qual é a distância real da ponte até a capela?');
+// Ninguém precisa lembrar de conversão: cada cartão troca uma medida só e diz como se troca.
+const corta = (inteiro, zeros, de, resultado, para) => `<span class="troca"><b>${inteiro}<s>${zeros}</s> ${de}</b><i>→</i><b>${resultado} ${para}</b></span>`;
+async function etapaNumerica() {
+  passo(3, 'Os números do mapa', 'No canto do mapa está escrito 1:50 000. Vamos descobrir o que isso quer dizer.');
   limparRotulos();
   faixa.visible = false;
   encostarRegua();
+  virarPara(true, PERTO, DIST * 0.62);
+  porBlocos(6, (k) => String(k + 1), 0);
   const papel = (km) => km * 100000 / 50000 / 100;   // raio no papel, em metros
-  opcoes([
-    { t: '3 km', certa: true, explica: 'Certo. A reta verde mede 3 km no terreno.' },
-    { t: '300 m', erro: 'zero-a-menos', explica: '300 m seriam só 0,6 cm nesta folha: o círculo nem chega à capela. Faltou um zero: 6 × 50 000 = 300 000 cm, e 300 000 cm são 3 000 m.',
-      ao: () => { apagarMarcas(); desenharCirculo(papel(0.3)); } },
-    { t: '30 km', erro: 'zero-a-mais', explica: '30 km seriam 60 cm nesta folha: o círculo passa da borda da mesa. 300 000 cm são 3 000 m, ou 3 km.',
-      ao: () => { apagarMarcas(); desenharCirculo(papel(30)); irPara(CENTRO.clone().multiplyScalar(2), CELULAR ? 1.4 : 1.05); } },
-    { t: '300 km', erro: 'sem-converter', explica: '300 km nem cabem na mesa: seriam 6 metros de papel. 300 000 é a conta em centímetros; ainda falta passar para metros e quilômetros.',
-      ao: () => { apagarMarcas(); } },
-  ], () => {
-    apagarMarcas(); desenharLinha();
-    irPara(CENTRO, DIST);
-    $('conta').textContent = '6 cm × 50 000 = 300 000 cm = 3 000 m = 3 km';
-    proxima(etapaAfastar);
-  });
+  const verCirculo = (km) => () => {
+    apagarMarcas(); desenharCirculo(papel(km));
+    return km > 3 ? virarPara(true, CENTRO.clone().multiplyScalar(2), CELULAR ? 1.4 : 1.05) : virarPara(true, PERTO, DIST * 0.62);
+  };
+  const chegou = () => {
+    apagarMarcas(); $('conta').textContent = EM ? '6 cm × 0,5 km = 3 km' : '6 cm no mapa = 3 km de verdade';
+    return virarPara(true, PERTO, DIST * 0.62);
+  };
+  await perguntar(EM ? [
+    { t: '1:50 000 quer dizer:', opcoes: [
+      { t: '1 cm no mapa vale 50 000 cm no terreno', certa: true, explica: 'Isso. Os dois números estão sempre na mesma unidade.' },
+      { t: '1 cm no mapa vale 50 000 km no terreno', erro: 'unidade-escala', explica: '50 000 km é mais que uma volta na Terra. A escala usa a mesma unidade dos dois lados: centímetro com centímetro.' },
+      { t: 'O mapa tem 50 000 cm', erro: 'denominador', explica: 'O mapa cabe na mesa. O 50 000 diz quantas vezes o terreno é maior que o mapa.' }] },
+    { t: '50 000 cm são quantos metros?', nota: 'Lembrete: 1 m tem 100 cm. Para passar de cm para m, corte dois zeros.', opcoes: [
+      { t: '500 m', certa: true, explica: 'Isso: 50 000 cm viram 500 m.' },
+      { t: '5 000 m', erro: 'zero-a-mais', explica: 'Aqui saiu só um zero. São dois, porque 1 m tem 100 cm.' },
+      { t: '50 m', erro: 'zero-a-menos', explica: 'Aqui saíram três zeros. São só dois.' }] },
+    { t: '500 m são quantos quilômetros?', nota: 'Lembrete: 1 km tem 1 000 m.', opcoes: [
+      { t: '0,5 km', certa: true, explica: 'Isso: 500 m é metade de 1 000 m, ou seja, meio quilômetro.' },
+      { t: '5 km', erro: 'zero-a-mais', explica: '5 km são 5 000 m. Aqui são só 500 m, menos de 1 km.' },
+      { t: '0,05 km', erro: 'zero-a-menos', explica: '0,05 km são 50 m. Pense: 500 m é metade de 1 000 m.' }] },
+    { t: 'Cada 1 cm vale 0,5 km. Quanto valem os 6 cm?', nota: 'A conta é 6 × 0,5 km.', aoEntrar: () => porBlocos(6, () => '0,5 km', 0.3), opcoes: [
+      { t: '3 km', certa: true, explica: 'Isso: 6 metades formam 3 inteiros. A barra do mapa tinha dado o mesmo.', ao: chegou },
+      { t: '30 km', erro: 'zero-a-mais', explica: 'O círculo vermelho tem 30 km de raio: ele sai do mapa. 6 metades não chegam a 30.', ao: verCirculo(30) },
+      { t: '12 km', erro: 'dividiu', explica: 'Esse é o resultado de 6 dividido por 0,5. Aqui é vezes: 6 pedaços de meio quilômetro.', ao: verCirculo(12) }] },
+    { t: 'Atalho para a prova', nota: 'De centímetro direto para quilômetro, corte cinco zeros: dois até o metro e mais três até o quilômetro.', visual: corta('3', '00 000', 'cm', '3', 'km'), segue: 'Próxima etapa ›' },
+  ] : [
+    { t: '1:50 000 quer dizer:', nota: '1 cm no mapa vale 50 000 cm no lugar de verdade. O mapa encolheu tudo 50 mil vezes.' },
+    { t: '50 000 cm é um número grande demais. Vamos trocar por metros.', nota: 'Um metro tem 100 centímetros. Por isso, para trocar cm por m, corte dois zeros. Veja um exemplo:', visual: corta('5', '00', 'cm', '5', 'm'), segue: 'Agora eu ›' },
+    { t: 'Corte dois zeros: 50 000 cm são quantos metros?', opcoes: [
+      { t: '500 m', certa: true, explica: 'Isso. É como andar 5 quadras.' },
+      { t: '5 000 m', erro: 'zero-a-mais', explica: 'Você cortou um zero só. Corte dois.' },
+      { t: '50 m', erro: 'zero-a-menos', explica: 'Você cortou três zeros. Corte só dois.' }] },
+    { t: 'Então cada 1 cm do mapa vale 500 m. Quanto valem os 6 cm?', nota: 'Olhe o mapa: são 6 blocos de 500 m.', aoEntrar: () => porBlocos(6, () => '500 m', 0.3), opcoes: [
+      { t: '3 000 m', certa: true, explica: 'Isso. Cada dois blocos dão 1 000 m, e há três pares de blocos.' },
+      { t: '506 m', erro: 'somou', explica: 'Aí você somou 6 com 500. Some os 6 blocos: 500 + 500 + 500…' },
+      { t: '1 000 m', erro: 'so-dois', explica: '1 000 m são só 2 blocos. No mapa há 6.' }] },
+    { t: 'Falta trocar metros por quilômetros.', nota: 'Um quilômetro tem 1 000 metros, umas 10 quadras. Para trocar m por km, corte três zeros. Veja um exemplo:', visual: corta('5', ' 000', 'm', '5', 'km'), segue: 'Agora eu ›' },
+    { t: 'Corte três zeros: 3 000 m são quantos quilômetros?', segue: 'Próxima etapa ›', opcoes: [
+      { t: '3 km', certa: true, explica: 'Isso! A barra do mapa tinha dado o mesmo: 3 km.', ao: chegou },
+      { t: '30 km', erro: 'zero-a-mais', explica: 'O círculo vermelho mostra 30 km: ele sai do mapa. Corte três zeros.', ao: verCirculo(30) },
+      { t: '300 km', erro: 'zero-a-mais', explica: 'Você cortou um zero só. 300 km é mais que a distância de Florianópolis a Curitiba em linha reta.' }] },
+  ]);
+  $('conta').textContent = '';
+  etapaAfastar();
 }
 
 // ---------- etapa 4: afastar ----------
 async function trocarFolha(i) {
   if (noTerreno) await voltarMesa();
+  apagarBlocos(); apagarMarcas(); regua.visible = false;
   matFolha.opacity = 1;
   await animar(0.25, (s) => { matFolha.opacity = 1 - s * 0.85; });
   iFolha = i; matFolha.map = texFolha[i]; matFolha.needsUpdate = true;
@@ -641,177 +694,93 @@ async function trocarFolha(i) {
     matFolha.opacity = 0.15 + 0.85 * s;
     pinos.forEach((p, k) => p.position.lerpVectors(de[k], para[k], s));
   });
-  $('selo').textContent = 'Folha 1:' + F().denominador.toLocaleString('pt-BR').replace(/\./g, ' ');
-  return encostarRegua();
+  $('selo').textContent = 'Mapa 1:' + F().denominador.toLocaleString('pt-BR').replace(/\./g, ' ');
 }
-function etapaAfastar() {
-  passo(4, 'Afastar', 'Toque em "Afastar" para trocar a folha por outra, do mesmo lugar, em escala menor.');
-  apagarMarcas();
-  const textos = [
-    null,
-    (cm) => `Folha 1:250 000. A mesma reta mede ${cm1(cm)} cm. A ponte virou um traço, e aparecem as cidades vizinhas. Toque em "Terreno" para ver quanto lugar cabe nesta folha.`,
-    (cm) => `Folha 1:1 000 000. A mesma reta mede ${cm1(cm)} cm. Florianópolis virou uma mancha amarela. Toque em "Terreno" e procure a folha 1:250 000 dentro desta.`,
-  ];
-  const afastar = async () => {
-    if (noTerreno) await voltarMesa();
-    const cm = await trocarFolha(iFolha + 1);
-    retorno(textos[iFolha](cm), 'aviso');
-    if (iFolha < 2) acao('Afastar', afastar);
-    else pergunta();
-  };
-  acao('Afastar', afastar);
-  const pergunta = () => {
-    instrucao('As três folhas têm o mesmo tamanho de papel. Qual destas escalas é maior?');
-    opcoes([
-      { t: '1:50 000', certa: true, explica: 'Certo. Na 1:50 000 a reta tem 6 cm e cabe muito detalhe. Escala grande mostra pouca área com muito detalhe; escala pequena mostra muita área com pouco detalhe.' },
-      { t: '1:1 000 000', erro: 'numero-maior', explica: '1 000 000 é o número maior, mas a escala é uma fração: 1/1 000 000 é bem menor que 1/50 000. Veja a primeira folha de novo: lá a mesma reta tinha 6 cm.',
-        ao: async () => { await trocarFolha(0); } },
-      { t: 'São iguais, só muda o papel', erro: 'escalas-iguais', explica: 'O papel tem o mesmo tamanho, mas a mesma reta mediu 6 cm, 1,2 cm e 0,3 cm. A escala é a relação entre o papel e o terreno, e ela mudou de uma folha para outra.' },
-    ], async () => {
-      if (iFolha !== 0) await trocarFolha(0);
-      proxima(etapaAmpliar);
-    });
-  };
-}
-
-// ---------- EM, etapa 3: a conta com lacunas ----------
-const numero = (t) => Number(String(t).trim().replace(/[\s.]/g, '').replace(',', '.'));
-function etapaNumericaEM() {
-  passo(3, 'Escala numérica', 'No canto da folha está escrito "Escala 1:50 000". Complete a conta da distância real entre a ponte e a capela e toque em "Conferir".');
-  limparRotulos();
-  faixa.visible = false;
-  encostarRegua();
-  const campo = (id, rot) => `<input id="${id}" inputmode="decimal" autocomplete="off" aria-label="${rot}">`;
-  $('opcoes').innerHTML = `<div class="lacunas">${campo('l-cm', 'Centímetros na folha')} cm × ${campo('l-den', 'Denominador da escala')}
-    = ${campo('l-res', 'Resultado em centímetros')} cm = ${campo('l-km', 'Distância em quilômetros')} km</div>`;
-  total++;
-  let errou = false;
-  const papel = (km) => km * 100000 / 50000 / 100;
-  const errar = (id, codigo, texto, ao) => {
-    errou = true; if (!erros.includes(codigo)) erros.push(codigo);
-    $(id).classList.add('errado'); $(id).focus(); tocar('error_006'); retorno(texto, 'errado'); ao?.();
-  };
-  const b = $('bt-acao'); b.textContent = 'Conferir'; b.hidden = false; b.classList.add('chama');
-  b.onclick = () => {
-    document.querySelectorAll('.lacunas input').forEach((x) => x.classList.remove('errado'));
-    const cm = numero($('l-cm').value), den = numero($('l-den').value), res = numero($('l-res').value), km = numero($('l-km').value);
-    if (Math.abs(cm - 6) > 0.05) return errar('l-cm', 'leitura-regua', 'Comece pela régua: ela marca 6,0 cm de papel entre os alfinetes.');
-    if (den !== 50000) return errar('l-den', 'denominador', 'Na escala 1:50 000, o número depois dos dois-pontos é o denominador: 1 cm da folha vale 50 000 cm do terreno.');
-    if (res !== 300000) return errar('l-res', 'multiplicacao', 'Confira a multiplicação: 6 × 50 000 = 300 000.');
-    if (km === 3) {
-      b.hidden = true; b.classList.remove('chama');
-      document.querySelectorAll('.lacunas input').forEach((x) => { x.disabled = true; x.classList.add('certo'); });
-      tocar('confirmation_002');
-      if (!errou) { certas++; avisar('acerto'); }
-      apagarMarcas(); desenharLinha();
-      irPara(CENTRO, DIST);
-      retorno('Certo. A reta verde mede 3 km no terreno.', 'certo');
-      $('conta').textContent = '6 cm × 50 000 = 300 000 cm = 3 000 m = 3 km';
-      proxima(etapaAfastarEM);
-      return;
-    }
-    if (km === 0.3) return errar('l-km', 'zero-a-menos', '0,3 km são 300 m, que nesta folha dariam só 0,6 cm: o círculo nem chega à capela. 100 000 cm formam 1 km, então 300 000 cm são 3 km.',
-      () => { apagarMarcas(); desenharCirculo(papel(0.3)); });
-    if (km === 30) return errar('l-km', 'zero-a-mais', '30 km dariam 60 cm nesta folha: o círculo passa da borda da mesa. 300 000 cm ÷ 100 000 = 3 km.',
-      () => { apagarMarcas(); desenharCirculo(papel(30)); irPara(CENTRO.clone().multiplyScalar(2), CELULAR ? 1.4 : 1.05); });
-    if (km === 300 || km === 3000 || km === 300000) return errar('l-km', 'sem-converter', 'Esse número ainda não está em quilômetros. Divida os centímetros por 100 para ter metros e os metros por 1 000 para ter quilômetros.', () => apagarMarcas());
-    return errar('l-km', 'conversao', 'Para passar de centímetros a quilômetros, divida por 100 000 (100 cm em 1 m, 1 000 m em 1 km).');
-  };
-}
-
-// ---------- EM, etapa 4: duas folhas lado a lado ----------
-const grupo2 = new THREE.Group();
-const matFolha2 = new THREE.MeshStandardMaterial({ map: texFolha[1], roughness: 0.92, transparent: true, opacity: 0 });
-const folha2 = new THREE.Mesh(folha.geometry, matFolha2);
-folha2.receiveShadow = true;
-grupo2.add(folha2);
-grupo2.position.copy(CELULAR ? new THREE.Vector3(0, 0.0004, A / 100 + 0.035) : new THREE.Vector3(L / 100 + 0.025, 0.0004, 0));
-grupo2.visible = false;
-cena.add(grupo2);
-const pinos2 = pinos.map((p) => { const c = p.clone(); c.visible = false; cena.add(c); return c; });
-const regua2 = regua.clone(); regua2.visible = false; cena.add(regua2);
-function etapaAfastarEM() {
-  passo(4, 'Duas folhas', 'Toque em "Abrir a outra folha" para pôr ao lado uma folha do mesmo lugar, em escala 1:250 000.');
-  apagarMarcas();
-  acao('Abrir a outra folha', async () => {
-    if (noTerreno) await voltarMesa();
-    $('terreno').hidden = true;
-    tocar('open_002');
-    const f2 = dados.folhas[1];
-    grupo2.visible = true;
-    pinos2.forEach((p, k) => { p.visible = true; p.position.copy(grupo2.localToWorld(local(k === 0 ? f2.ponte_cm : f2.capela_cm)).setY(0)); });
-    // as duas folhas à esquerda do painel (no celular, acima dele)
-    const meio = grupo2.position.clone().setY(0).multiplyScalar(0.5).add(CELULAR ? new THREE.Vector3(0, 0, 0.12) : new THREE.Vector3(0.1, 0, 0.01));
-    irPara(meio, CELULAR ? 1.05 : 0.6, 1.0);
-    await animar(1.0, (s) => { matFolha2.opacity = s; });
-    rotulo('1:50 000', mundo([1.6, 0.4]));
-    rotulo('1:250 000', grupo2.localToWorld(local([1.8, 0.4])));
-    const cm2 = encostarRegua(regua2, pinos2);
-    retorno(`Na folha 1:250 000 a mesma reta mede ${cm1(cm2)} cm: 1,2 cm × 250 000 = 300 000 cm = 3 km. A distância real é a mesma; no papel ela ocupa um quinto do espaço.`, 'aviso');
-    instrucao('Qual das duas folhas está na escala maior?');
-    opcoes([
-      { t: '1:50 000', certa: true, explica: 'Certo: 1/50 000 é uma fração maior que 1/250 000. A escala grande cobre área pequena com mais detalhe. Na escala pequena o IBGE simplifica o desenho, apaga ruas e junta quadras: é a generalização cartográfica.' },
-      { t: '1:250 000', erro: 'numero-maior', explica: '250 000 é o número maior, mas a escala é a fração 1/250 000, menor que 1/50 000. A mesma reta ocupa 6 cm numa folha e 1,2 cm na outra.' },
-      { t: 'As duas, porque a distância real é a mesma', erro: 'escalas-iguais', explica: 'A distância real é a mesma, 3 km, mas ocupa 6 cm numa folha e 1,2 cm na outra. Escala é essa relação entre o papel e o terreno, e ela muda de uma folha para outra.' },
-    ], () => proxima(() => {
-      grupo2.visible = false; regua2.visible = false; pinos2.forEach((p) => { p.visible = false; });
-      limparRotulos();
-      irPara(CENTRO, DIST);
-      etapaAmpliar();
-    }));
-  });
+async function etapaAfastar() {
+  passo(4, 'Outras escalas', 'Este mapa é 1:50 000. Vamos trocar por outro, do mesmo tamanho de papel.');
+  virarPara(true);
+  await botao('Trocar para 1:250 000');
+  await trocarFolha(1);
+  desenharLinha();
+  instrucao('Mapa 1:250 000. Os alfinetes continuam na ponte e na capela.');
+  await perguntar([{ t: 'O que mudou no mapa?', segue: 'Mais um mapa ›', opcoes: [
+    { t: 'Cabe mais lugar, com menos detalhe', certa: true, explica: 'Isso. Apareceram as cidades vizinhas, e as ruas sumiram.' },
+    { t: 'A ponte e a capela ficaram mais perto de verdade', erro: 'distancia-mudou', explica: 'Elas não saíram do lugar: ainda são 3 km. Só o desenho encolheu.' }] }]);
+  await trocarFolha(2);
+  desenharLinha();
+  instrucao('Mapa 1:1 000 000 (um milhão). Florianópolis virou uma mancha. O botão "Terreno" mostra o quanto coube.');
+  await perguntar([
+    { t: 'Em qual mapa dá para ver as ruas?', fixa: true, opcoes: [
+      { t: '1:50 000', certa: true, explica: 'Isso. Ele mostra um lugar pequeno, com muito detalhe.' },
+      { t: '1:250 000', erro: 'detalhe', explica: 'Nele as ruas já tinham sumido.' },
+      { t: '1:1 000 000', erro: 'detalhe', explica: 'Olhe a mesa: neste mapa a cidade inteira é uma mancha.' }] },
+    { t: 'Pense numa pizza', nota: 'Dividida em 4, cada pedaço é grande. Dividida em 100, cada pedaço é um farelo. Com a escala é igual: quanto maior o número depois dos dois-pontos, menor o desenho.' },
+    { t: 'Qual escala é maior, a que deixa o desenho maior?', fixa: true, segue: 'Próxima etapa ›', opcoes: [
+      { t: '1:50 000', certa: true, explica: 'Isso. O lugar foi dividido por um número menor, e o desenho ficou maior.' + (EM ? ' Escala grande: área pequena, muito detalhe. Na escala pequena o desenho é simplificado: é a generalização cartográfica.' : '') },
+      { t: '1:1 000 000', erro: 'numero-maior', explica: 'O número é maior, mas ele divide. É a pizza cortada em um milhão de pedaços.' },
+      { t: 'São iguais', erro: 'escalas-iguais', explica: 'O papel é do mesmo tamanho, mas o desenho mudou muito.' }] },
+  ]);
+  await trocarFolha(0);
+  etapaAmpliar();
 }
 
 // ---------- etapa 5: ampliar a folha ----------
 async function etapaAmpliar() {
-  if (noTerreno) await voltarMesa();
   $('terreno').hidden = true;
-  passo(5, 'Ampliar a folha', 'Uma cópia a 200% dobra o tamanho de tudo o que está impresso na folha, a escala gráfica também. Toque em "Ampliar a folha".');
+  passo(5, 'Ampliar o mapa', 'Vamos copiar este mapa com zoom de 200%. Tudo o que está no papel dobra de tamanho.');
   regua.visible = false;
   faixa.visible = true;
+  virarPara(true);
   encaixarFaixa();
-  acao('Ampliar a folha', async () => {
-    tocar('open_002');
-    irPara(CENTRO.clone().multiplyScalar(1.9).add(new THREE.Vector3(-0.01, 0, 0.01)), CELULAR ? 0.9 : 0.62, 1.0);
-    const b0 = bussola.position.clone(), b1 = b0.clone().add(new THREE.Vector3(-0.03, 0, -0.1));
-    await animar(1.0, (s) => {
-      bussola.position.lerpVectors(b0, b1, s);   // a cópia cresce e a bússola sai de cima dela
-      grupo.scale.setScalar(1 + s);
-      pinos.forEach((p, k) => p.position.copy(alvo(k).setY(0)));
-    });
-    const cm = encostarRegua();
-    retorno(`A régua agora marca ${cm1(cm)} cm. No canto da cópia continua escrito "Escala 1:50 000".`, 'aviso');
-    // a régua sai de cima da barra, e os trechos da barra ampliada aparecem
-    await esperar(2.5);
-    regua.visible = false;
-    for (const t of F().escala.tracos) { rotulo(`${t.metros / 1000} km`, pontoNaFaixa(t.x_cm), 'verde'); }
-    if (EM) {
-      instrucao('A cópia tem o dobro do tamanho da folha. Qual é a escala numérica da cópia?');
-      opcoes([
-        { t: '1:25 000', certa: true, explica: 'Certo. Os 12 cm da cópia valem os mesmos 3 km, ou 300 000 cm, e 300 000 ÷ 12 = 25 000. Ampliar o mapa aumenta a escala: o denominador cai pela metade.' },
-        { t: '1:100 000', erro: 'denominador-dobrado', explica: 'O mapa dobrou, mas o denominador vai no sentido contrário. Com 1:100 000, os 12 cm dariam 12 km. Se 3 km cabem em 12 cm, 1 cm vale 25 000 cm.' },
-        { t: '1:50 000', erro: 'numerica-na-copia', explica: '12 cm × 50 000 = 600 000 cm = 6 km, o dobro dos 3 km reais. O "1:50 000" impresso só vale no tamanho original da folha; a barra, sim, cresceu junto.' },
-      ], () => { $('conta').textContent = '300 000 cm ÷ 12 cm = 25 000 → 1:25 000'; terminar(); });
-      return;
-    }
-    instrucao('Qual escala ainda dá a distância certa da ponte até a capela?');
-    opcoes([
-      { t: 'A escala gráfica (a barra)', certa: true, explica: 'Certo. A barra cresceu junto com o mapa: entre os alfinetes ainda cabem 3 trechos de 1 000 m, 3 km.' },
-      { t: 'A escala numérica (1:50 000)', erro: 'numerica-na-copia', explica: 'Pela numérica: 12 cm × 50 000 = 600 000 cm = 6 km, o dobro dos 3 km de verdade. O "1:50 000" só vale no tamanho em que a folha foi impressa.' },
-      { t: 'As duas', erro: 'numerica-na-copia', explica: 'A barra continua certa, mas a numérica não: 12 cm × 50 000 dá 6 km, o dobro da distância real.' },
-    ], terminar);
+  await botao('Ampliar o mapa');
+  tocar('open_002');
+  virarPara(true, CENTRO.clone().multiplyScalar(1.7), CELULAR ? 0.95 : 0.6, 1.0);
+  const b0 = bussola.position.clone(), b1 = b0.clone().add(new THREE.Vector3(-0.03, 0, -0.1));
+  await animar(1.0, (s) => {
+    bussola.position.lerpVectors(b0, b1, s);   // a cópia cresce e a bússola sai de cima dela
+    grupo.scale.setScalar(1 + s);
+    pinos.forEach((p, k) => p.position.copy(alvo(k).setY(0)));
   });
+  instrucao('Mapa ampliado: o dobro do tamanho.');
+  const medir = () => { faixa.visible = false; encostarRegua(); return porBlocos(12, (k) => String(k + 1), 0.12); };
+  const barra = () => { regua.visible = false; faixa.visible = true; return trechosKm(0.3); };
+  await perguntar([
+    { t: 'A régua marca 12 cm agora. De verdade, a capela ficou mais longe da ponte?', aoEntrar: medir, fixa: true, opcoes: [
+      { t: 'Sim, dobrou', erro: 'distancia-mudou', explica: 'Só o papel aumentou. A ponte e a capela não saíram do lugar.' },
+      { t: 'Não, continua 3 km', certa: true, explica: 'Isso. Mudou o papel; o lugar, não.' }] },
+    { t: 'A barra cresceu junto com o mapa. Ela ainda mostra 3 km?', aoEntrar: barra, fixa: true, opcoes: [
+      { t: 'Sim, 3 km', certa: true, explica: 'Isso. A barra é parte do desenho, então cresce com ele.' },
+      { t: 'Não', erro: 'grafica-na-copia', explica: 'Conte os pedaços entre os alfinetes: 1, 2, 3 km.' }] },
+    ...(EM ? [
+      { t: 'No papel ainda está escrito 1:50 000. Esse número serve para a cópia?', fixa: true, opcoes: [
+        { t: 'Sim, está impresso no mapa', erro: 'numerica-na-copia', explica: 'Faça a conta: 12 cm × 0,5 km = 6 km. A distância real é 3 km.' },
+        { t: 'Não, ele daria 6 km', certa: true, explica: 'Isso. 12 cm × 0,5 km = 6 km, o dobro da distância real.' }] },
+      { t: 'Qual é a escala numérica da cópia?', nota: 'Agora 12 cm valem 3 km, que são 300 000 cm. Para saber quanto vale 1 cm, divida 300 000 por 12.', segue: 'Terminar ›', opcoes: [
+        { t: '1:25 000', certa: true, explica: 'Isso: 300 000 ÷ 12 = 25 000. O desenho dobrou, e o denominador caiu pela metade.' },
+        { t: '1:100 000', erro: 'denominador-dobrado', explica: 'O denominador vai no sentido contrário: quanto maior o desenho, menor ele é.' },
+        { t: '1:50 000', erro: 'numerica-na-copia', explica: 'Essa era a escala antes de ampliar. O desenho agora é maior.' }] },
+    ] : [
+      { t: 'No papel ainda está escrito 1:50 000. Com 1 cm valendo 500 m, 12 cm dariam 6 km. Está certo?', fixa: true, opcoes: [
+        { t: 'Sim, 6 km', erro: 'numerica-na-copia', explica: 'A distância de verdade é 3 km. Os números deram o dobro.' },
+        { t: 'Não, são 3 km', certa: true, explica: 'Isso. O 1:50 000 só vale no tamanho original do mapa.' }] },
+      { t: 'Num mapa ampliado, em qual escala dá para confiar?', fixa: true, segue: 'Terminar ›', opcoes: [
+        { t: 'Na barra', certa: true, explica: 'Isso. A barra cresce junto com o mapa.' },
+        { t: 'Nos números (1:50 000)', erro: 'numerica-na-copia', explica: 'Os números continuam iguais, mas o mapa mudou de tamanho.' }] },
+    ]),
+  ]);
+  terminar();
 }
 
 function terminar() {
+  passo(5, 'Você terminou', '');
   $('barra').style.width = '100%';
   $('frase').textContent = EM
-    ? 'Escala é a razão entre o papel e o terreno. Quanto menor o denominador, maior a escala e mais detalhe numa área menor. Numa cópia ampliada ou reduzida, só a escala gráfica acompanha o mapa.'
-    : 'Escala é a relação entre o tamanho no papel e o tamanho no terreno. A régua mede a linha reta; o caminho pelas ruas é mais longo, como no vale.';
+    ? 'A escala diz quantas vezes o terreno foi reduzido para caber no papel. Denominador menor, escala maior e mais detalhe. Numa cópia ampliada ou reduzida, só a escala gráfica continua certa.'
+    : 'A escala diz quanto o lugar encolheu para caber no papel. Neste mapa, 1 cm vale 500 m. Se o mapa mudar de tamanho, confie na barra.';
   avisar('fim', { certas, total, erros });
 }
 
-if (EM) $('selo').textContent = 'Folha 1:50 000 · EM';
+if (EM) $('selo').textContent = 'Mapa 1:50 000 · EM';
 etapaMedir();
 
 // ?cena=<nome>: faz sozinho as ações até um ponto da experiência, para os quadros de revisão
@@ -819,51 +788,45 @@ etapaMedir();
 const quando = (f, max = 30) => new Promise((ok) => { const t0 = performance.now(); const v = () => (f() || performance.now() - t0 > max * 1000 ? ok() : setTimeout(v, 100)); v(); });
 const visivel = (id) => quando(() => !$(id).hidden);
 async function simular(ate) {
-  const ordem = ['medida', 'grafica', 'terreno', 'mesa', 'erro30', 'numerica', 'afastar1', 'terreno250', 'afastar2', 'terreno1m', 'ampliar', 'fim'];
   const soltarEm = (obj, pos) => { const a = arrastaveis.find((x) => x.obj === obj); obj.position.copy(pos); return a.solto(); };
-  const clicar = (texto) => [...document.querySelectorAll('#opcoes button')].find((b) => b.textContent === texto).click();
+  const bt = async () => { await quando(() => !$('bt-acao').hidden); $('bt-acao').click(); };
+  const marca = async (texto) => {
+    const acha = () => [...document.querySelectorAll('.carrossel label')].find((l) => l.textContent === texto && !l.querySelector('input').disabled);
+    await quando(acha, 60); const l = acha(); l.querySelector('input').click();
+    await quando(() => l.matches('.certa, .errada')); await esperar(0.2);
+  };
+  const segue = async () => { await quando(() => document.querySelector('.segue-bt:not(.some)'), 60); document.querySelector('.segue-bt').click(); await esperar(0.1); };
+  const cartao = () => quando(() => $('opcoes').children.length, 60);
   const passos = [
+    ['alfinetes', async () => {}],
     ['medida', async () => {
       soltarEm(pinos[0], alvo(0).add(new THREE.Vector3(0.001, 0, 0.001))); await esperar(0.3);
-      soltarEm(pinos[1], alvo(1)); await esperar(0.3); $('bt-acao').click(); await esperar(0.3);
+      soltarEm(pinos[1], alvo(1)); await bt(); await cartao(); await esperar(0.5);
     }],
     ['grafica', async () => {
-      $('bt-proxima').click();
-      const l = grupo.worldToLocal(pinos[0].position.clone()); faixa.position.set(l.x + 0.01, 0.0006, l.z + 0.008);
-      await arrastaveis[0].solto(); await esperar(1.0);
+      await marca('6 cm'); await segue(); await marca('Não, é muito maior'); await segue(); await quando(() => arrastaveis.length);
+      const l = grupo.worldToLocal(pinos[1].position.clone()); faixa.position.set(l.x + 0.01, 0.0006, l.z + 0.008);
+      arrastaveis[0].solto(); await cartao(); await esperar(0.5);
     }],
-    ['terreno', async () => { await visivel('bt-acao'); $('bt-acao').click(); await visivel('bt-acao'); await esperar(0.3); }],
-    ['mesa', async () => { $('bt-acao').click(); await visivel('bt-proxima'); }],
-    ['erro30', async () => { $('bt-proxima').click(); clicar('30 km'); await esperar(1.0); }],
-    ['numerica', async () => { $('bt-proxima').click(); clicar('3 km'); await esperar(1.0); }],
-    ['afastar1', async () => { $('bt-proxima').click(); $('bt-acao').click(); await quando(() => iFolha === 1 && !$('bt-acao').hidden); await esperar(0.5); }],
-    ['terreno250', async () => { $('terreno').click(); await quando(() => noTerreno && fios.length); await esperar(0.3); }],
-    ['afastar2', async () => { $('bt-acao').click(); await quando(() => iFolha === 2 && $('opcoes').children.length); await esperar(0.5); }],
-    ['terreno1m', async () => { $('terreno').click(); await quando(() => noTerreno && fios.length); await esperar(0.3); }],
-    ['ampliar', async () => { clicar('1:50 000'); await visivel('bt-proxima'); $('bt-proxima').click(); await visivel('bt-acao'); $('bt-acao').click(); await quando(() => $('opcoes').children.length); await esperar(0.5); }],
-    ['fim', async () => { clicar('A escala gráfica (a barra)'); await esperar(0.3); }],
+    ['terreno', async () => { await marca('3 km'); await segue(); await quando(() => noTerreno && fios.length); await esperar(1); }],
+    ['numeros', async () => { await segue(); await quando(() => $('passo-n').textContent.startsWith('3')); await cartao(); await esperar(1.2); if (!EM) await segue(); }],
+    ['quinhentos', async () => {
+      if (EM) { await marca('1 cm no mapa vale 50 000 cm no terreno'); await segue(); await marca('500 m'); await segue(); await marca('0,5 km'); await segue(); }
+      else { await segue(); await marca('500 m'); await segue(); }
+      await esperar(2.8);
+    }],
+    ['erro30', async () => { if (!EM) { await marca('3 000 m'); await segue(); await segue(); } await marca('30 km'); }],
+    ['numerica', async () => { await marca('3 km'); if (EM) await segue(); }],
+    ['afastar1', async () => { await segue(); await bt(); await cartao(); await esperar(0.5); }],
+    ['afastar2', async () => { await marca('Cabe mais lugar, com menos detalhe'); await segue(); await marca('1:50 000'); await segue(); await segue(); await marca('1:50 000'); }],
+    ['ampliar', async () => { await segue(); await bt(); await quando(() => blocos?.children.length === 12, 60); await esperar(0.5); }],
+    ['barra', async () => { await marca('Não, continua 3 km'); await segue(); await quando(() => blocos?.children.length === 3); await esperar(0.6); }],
+    ['fim', async () => {
+      await marca('Sim, 3 km'); await segue(); await marca(EM ? 'Não, ele daria 6 km' : 'Não, são 3 km'); await segue();
+      await marca(EM ? '1:25 000' : 'Na barra'); await segue(); await esperar(0.4);
+    }],
   ];
-  if (EM) {
-    const preencher = (km) => {
-      [['l-cm', '6'], ['l-den', '50 000'], ['l-res', '300 000'], ['l-km', km]].forEach(([i, x]) => { $(i).value = x; });
-      $('bt-acao').click();
-    };
-    ordem.splice(4, ordem.length - 4, 'lacunas30', 'numerica', 'lado', 'ampliar', 'fim');
-    passos.splice(4, passos.length - 4,
-      ['lacunas30', async () => { $('bt-proxima').click(); preencher('30'); await esperar(1.0); }],
-      ['numerica', async () => { $('bt-proxima').click(); preencher('3'); await esperar(1.0); }],
-      ['lado', async () => { $('bt-proxima').click(); $('bt-acao').click(); await quando(() => $('opcoes').children.length); await esperar(0.8); }],
-      ['ampliar', async () => { clicar('1:50 000'); await visivel('bt-proxima'); $('bt-proxima').click(); await visivel('bt-acao'); $('bt-acao').click(); await quando(() => $('opcoes').children.length); await esperar(0.5); }],
-      ['fim', async () => { clicar('1:25 000'); await esperar(0.3); }]);
-  }
-  const ultimo2 = ordem.indexOf(ate);
-  for (const [nome, f] of passos) {
-    if (ordem.indexOf(nome) > ultimo2) continue;
-    if (nome === 'lacunas30' && ate !== 'lacunas30') continue;
-    if (nome === 'erro30' && ate !== 'erro30') continue;
-    if (['terreno250', 'terreno1m'].includes(nome) && ate !== nome) continue;
-    await f();
-  }
+  for (const [nome, f] of passos) { await f(); if (nome === ate) break; }
 }
 trocarAjuda = painelMovel(AJUDA_MESA);
 // abertura: a câmera começa baixa, do lado de quem senta à mesa, e desce até a vista de trabalho

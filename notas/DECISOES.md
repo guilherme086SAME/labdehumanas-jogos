@@ -377,3 +377,14 @@ Formato: data · decisão · por quê.
   rua do asfalto continua alagada). Bueiro maior no asfalto: a rua seca e o córrego dele sai da margem. Hidrograma
   do EM com uma curva por córrego, na cor da cobertura, e a chuva anterior tracejada. O caminho 2 (terreno real com
   coberturas misturadas e corte) fica em página de design, para o professor avaliar depois.
+- 22/12/2026 · **Faça chover e Zoom de escalas: escolhas no painel, em carrossel.** Teste do professor: o bueiro era
+  difícil de achar, os rótulos dos potes apareciam cobertos, os nomes tapavam a régua e a conversão de medidas vinha
+  como se o aluno já soubesse. Agora as perguntas são cartões curtos com caixas de marcar, um por vez, que passam em
+  ordem (`componentes/carrossel.js`), e nada mais se escolhe tocando na encosta.
+  - Chover: as medidas saíram da cena e viraram barras no painel (amarela, escorreu; azul, absorveu), com anéis das
+    mesmas cores nos potes. Na etapa 4 o aluno marca uma obra, e a câmera vai sozinha até ela. O bloco inteiro cabe
+    ao lado do painel (`componentes/enquadrar.js`); o botão "Ver tudo" volta à vista inicial.
+  - Escalas: vista de cima ao medir e botão "De cima"; blocos numerados de 1 cm ao lado da régua. A conversão ensina
+    uma troca por cartão (corte dois zeros, corte três zeros), e os blocos passam a valer 500 m. O EM tem lembretes e
+    a mesma escada, no lugar da conta com lacunas.
+- 22/12/2026 · **O Sol no céu: reprovado, refazer do zero.** Sol minúsculo, lugar irreconhecível, Hu maior que o Sol.
