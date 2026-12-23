@@ -460,3 +460,6 @@ Formato: data · decisão · por quê.
   ficha. O Sol no céu continua fora do site até o professor autorizar.
 - 23/12/2026 · **Que horas são lá? (fusos horários, E9): página de design** em `notas/design/3d-que-horas-sao-la.md`, com três decisões na seção 7,
   esperando o professor. Nada programado.
+- 23/12/2026 · **Matemática com espaço**, pedido do professor: fusos, cartografia e escala são matérias vitais, e o aluno precisa sair sabendo a
+  lógica das contas. Regras em `notas/PADRAO-ATIVIDADES.md`. O desenho de Que horas são lá? foi refeito em duas partes, com uma régua de graus e
+  horas. Escala ganhou uma proposta de revisão em `notas/design/3d-zoom-de-escalas-matematica.md`. Os dois esperam aprovação; nada programado.

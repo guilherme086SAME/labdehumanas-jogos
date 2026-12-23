@@ -36,3 +36,15 @@ caderno com `{ lab, evento: 'acerto' }` e `{ lab, evento: 'fim', certas, total, 
 Faça chover, Zoom de escalas, O Sol no céu, Anatomia da Terra e Projete o globo. Elementos da paisagem tem perguntas
 próprias, uma por vez, e nenhum pé de janela: fica como está até o professor pedir. No Luanti valem as regras de
 texto e a ordem ação e pergunta; as janelas são as do próprio jogo.
+
+## Matemática (pedido do professor em 23/12/2026)
+
+Vale para toda atividade com conta. Fusos, cartografia e escala são as matérias mais importantes neste ponto.
+
+1. **O aluno sai sabendo a lógica, e não só a regra.** Todo atalho, como cortar zeros, vem depois do motivo.
+2. **Cinco passos:** ver na cena, montar com um objeto, escrever a conta, completar uma com lacunas, fazer outra sozinho.
+3. **Retomada:** cada etapa abre com uma conta curta do que veio antes.
+4. **Números pequenos primeiro.** Uma operação por tela, com o nome da medida em cada número.
+5. **Erro com endereço:** a tela diz em que passo a conta falhou e volta a esse passo.
+6. **Teste do resultado:** o aluno confere na cena se a resposta faz sentido.
+7. **Teoria completa:** listar o que as provas cobram do assunto e conferir se cada item tem lugar na atividade.
