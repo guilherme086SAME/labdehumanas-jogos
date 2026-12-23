@@ -2,7 +2,8 @@
 
 Matéria: fusos horários, no EM (E9). O 6º ano (6.11) fica para depois. Escrita em 23/12/2026 e refeita no mesmo dia, a pedido do
 professor: a teoria precisa estar completa, e o aluno precisa sair sabendo a lógica da matemática.
-**Aprovada em 23/12/2026 e programada em `lab3d/web/experiencias/fusos/`. Espera o teste do professor.**
+**Aprovada em 23/12/2026 e programada em `lab3d/web/experiencias/fusos/`. No mesmo dia, o professor reprovou a cena (o Sol estava colado na
+Terra), e ela foi refeita. Espera o teste do professor.**
 
 ## Em cinco frases
 
@@ -80,8 +81,9 @@ A alternativa certa vem primeiro aqui; na tela, a ordem é embaralhada. As longi
    *Recado:* Em Recife é meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.
 2. **Ação:** Continue girando até o meio-dia chegar a Rio Branco.
    *Recado:* O Sol ficou parado. Quem girou foi a Terra, de oeste para leste.
-3. **Ação:** Volte a Recife e olhe a sombra do Hu.
-   *Recado:* Em Recife, a sombra já cresceu: a tarde começou. Em Rio Branco, é meio-dia.
+3. **Ação:** Compare a sombra do Hu nas duas cidades, vistas do chão no mesmo instante.
+   *Recado:* Em Rio Branco é meio-dia: o Sol está quase em cima, e a sombra quase some. Em Recife o Sol já desceu para o oeste, e a sombra
+   cresceu para o leste: é de tarde.
 4. **Pergunta:** É meio-dia em Rio Branco. Por que em Recife já é de tarde?
    - Recife fica a leste e passou diante do Sol antes. → Isso. A leste é sempre mais tarde.
    - Recife fica a leste, e o Sol ainda vai chegar lá. → Não. Você girou a Terra: Recife passou primeiro.
@@ -261,8 +263,9 @@ O meio-dia solar varia até 16 minutos ao longo do ano; a atividade usa a média
 - **Antes desta atividade:** longitude e meridiano (Chamado no mar) e meio-dia solar (O Sol no céu). O texto da aula de fusos ainda não chegou do
   caderno e precisa ser comparado com esta página.
 - **BNCC (só para o professor):** EM13CHS106.
-- **Cena:** o globo do lab, com o Sol fixo, a noite do outro lado e o Hu na cidade escolhida. A régua fica no pé da tela. O trem e o avião
-  são modelos CC0.
+- **Cena:** o globo do lab, com a noite do outro lado. O Sol não é desenhado, porque fica a 11 700 diâmetros da Terra: um aviso diz de que lado
+  vem a luz. As sombras aparecem em duas vistas do chão, com o Hu em tamanho de gente (1,20 m) e o Sol na altura calculada (80° em Rio Branco
+  e 56° em Recife). Trem e avião são símbolos de mapa. A luz de Portugal é a de julho, e a de Samoa, a de 30 de dezembro.
 - **Tempo:** cerca de 20 minutos por parte, estimados.
 - **Celular:** um dedo gira a Terra; a régua ocupa a largura da tela; todo número se arrasta ou se digita.
 

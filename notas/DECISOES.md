@@ -469,3 +469,7 @@ Formato: data · decisão · por quê.
   novas servem a outras atividades de conta: `componentes/regua-dupla.js` e `componentes/contas.js`. Espera o teste do professor.
 - 23/12/2026 · **Que horas são lá? e Zoom de escalas (matemática) programadas.** As duas usam `componentes/regua-dupla.js` e `componentes/contas.js`:
   régua com duas medidas e conta em passos, com erro explicado e ajuda em três toques. Esperam o teste do professor.
+- 23/12/2026 · **Que horas são lá?: cena reprovada e refeita.** O professor viu o Sol colado na Terra e pediu senso de realidade. Saíram o Sol
+  desenhado, o Hu, o trem e o avião gigantes, as estrelas sorteadas e a atmosfera grossa. Entraram a vista do chão com sombra calculada
+  (`fusos/chao.js`) e a luz conforme a data. As regras gerais estão em `PADRAO-ATIVIDADES.md`, "Senso de realidade".
+- 23/12/2026 · **Jogos instalados (Luanti, OpenTTD):** o aluno joga no computador dele. Se não quiser instalar, assiste ao professor jogando na aula.

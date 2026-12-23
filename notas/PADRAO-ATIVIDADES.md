@@ -26,6 +26,16 @@ código: `lab3d/web/experiencias/sol/etapas.js` e os componentes `carrossel.js`,
 4. A câmera se mexe em toda etapa. Se o aluno precisa se orientar, ele precisa poder olhar em volta.
 5. Animação com botão de acelerar. Valor numérico importante também se digita (dois cliques).
 
+## Senso de realidade (pedido do professor em 23/12/2026)
+
+O professor abriu Que horas são lá? e viu o Sol colado na Terra. Escrever "fora de escala" no pé da janela não resolve.
+
+1. Astro nunca aparece perto da Terra. Se não cabe na cena, não se desenha: a luz mostra a direção, e um aviso diz de que lado ela vem.
+2. Nenhum objeto ou personagem fica em pé sobre o globo. Para ver sombra, pessoa ou prédio, a cena desce ao chão, em tamanho real.
+3. No mapa e no globo, trem, avião e cidade são símbolos: ponto e nome.
+4. Luz, sombra e altura do Sol saem do dia, da hora e da latitude da situação contada.
+5. Antes de entregar, abrir a primeira tela e perguntar: um aluno aprenderia algo errado só de olhar?
+
 ## Fim
 
 Título "Você terminou", frase de conclusão do caderno em destaque e a cena livre para explorar. A página avisa o

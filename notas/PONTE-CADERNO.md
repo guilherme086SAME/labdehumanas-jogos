@@ -1699,7 +1699,7 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA. Contorno
 - **Série e matéria do caderno:** 6º ano, não tem (a versão do 6.11 fica para depois); EM, Fusos horários
 - **Ferramenta:** 3D no navegador
 - **Situação:** pronta, esperando o teste do professor. Perguntas e termos ainda podem mudar. Não publicada.
-- **Versão e última mudança:** 23/12/2026. Primeira versão, com duas partes de três etapas e um treino opcional.
+- **Versão e última mudança:** 23/12/2026. Cena refeita: sem Sol desenhado, e sombra do Hu vista do chão nas duas cidades. Perguntas e números iguais.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: EM, `fusos/index.html?etapa=fusos-m`. Parte 2 direto:
   `fusos/index.html?etapa=fusos-m&parte=2`. Só o treino: `fusos/index.html?etapa=fusos-m&treino`. Link público: não tem.
 - **Duração (estimada, ainda sem medir com um aluno):** cerca de 20 minutos por parte. O treino não tem duração fixa.
@@ -1760,7 +1760,7 @@ Abertura: Descubra por que, na mesma hora, os relógios do mundo marcam horas di
 
 **Gire a Terra até o Sol ficar no ponto mais alto em Recife.** *(ação; não conta como pergunta)*
 
-- Recado na tela: A linha amarela mostra onde o Sol está no ponto mais alto. Arraste a Terra, ou segure o botão.
+- Recado na tela: A linha amarela mostra onde o Sol está no ponto mais alto. O Sol não cabe na tela: até ele, daria para enfileirar quase 12 mil Terras. Arraste a Terra, ou segure o botão.
 - Quando faz: Em Recife é meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.
 
 **Continue girando até o meio-dia chegar a Rio Branco.** *(ação; não conta como pergunta)*
@@ -1769,8 +1769,8 @@ Abertura: Descubra por que, na mesma hora, os relógios do mundo marcam horas di
 
 **Compare a sombra do Hu nas duas cidades.** *(ação; não conta como pergunta)*
 
-- Recado na tela: O Hu está de pé em Recife e em Rio Branco, no mesmo instante. Aproxime e gire a câmera para ver melhor.
-- Quando faz: Em Recife, a sombra já cresceu: a tarde começou. Em Rio Branco, é meio-dia, e a sombra quase some.
+- Recado na tela: O Hu está nas duas cidades no mesmo instante. Você olha para o norte: o oeste fica à esquerda, e o leste, à direita.
+- Quando faz: Em Rio Branco é meio-dia: o Sol está quase em cima, e a sombra quase some. Em Recife o Sol já desceu para o oeste, e a sombra cresceu para o leste: é de tarde.
 
 **É meio-dia em Rio Branco. Por que em Recife já é de tarde?**
 
@@ -2158,7 +2158,8 @@ EM: "A Terra gira 15° por hora: a leste é mais tarde, a oeste é mais cedo, e 
 | Meio-dia solar em Uruguaiana e em Kashgar | 12h48 e 14h56 | conta; varia até 16 minutos no ano |
 | Limites dos estados e países, linha da data | contornos na cena | IBGE e Natural Earth |
 
-Ilustrativo: o tamanho e a distância do Sol, do Hu, do trem e do avião. A cena mostra um dia de equinócio. A duração dos voos é um número redondo
+O Sol não aparece na cena: um aviso diz de que lado vem a luz. A luz é a de um equinócio; em Portugal, a de julho, e em Samoa, a de 30 de
+dezembro. As sombras do Hu são calculadas para cada cidade. Trem e avião são símbolos de mapa. Ilustrativo: o lado da noite, clareado. A duração dos voos é um número redondo
 para a conta. A viagem de trem de 12 horas é exemplo. A linha da data antes de 2011 é aproximada perto de Samoa.
 
 ### Diferenças entre 6º ano e EM

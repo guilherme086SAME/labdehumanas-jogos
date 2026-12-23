@@ -12,11 +12,16 @@
   #rotulos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .rotulo { position: absolute; left: 0; top: 0; white-space: nowrap; font: 700 13px system-ui, sans-serif; padding: 3px 8px; border: 0; border-radius: 7px; will-change: transform; }
   .rotulo.cidade { background: #10151f; color: #fff; border: 1px solid #5a6c8e; text-align: center; padding: 3px 10px 4px; } .rotulo.cidade small { display: block; font-size: 12px; font-weight: 600; color: #c9d4e8; } .rotulo.cidade b { font-size: 18px; } .rotulo.cidade b:empty { display: none; }
-  .rotulo.meiodia { background: #ffd23f; color: #10151f; } .rotulo.meianoite { background: #8fa6ff; color: #10151f; } .rotulo.sol { color: #ffe9a8; text-shadow: 0 0 4px #000; } .rotulo.zero { background: #4fd8ff; color: #10151f; }
+  .rotulo.meiodia { background: #ffd23f; color: #10151f; } .rotulo.meianoite { background: #8fa6ff; color: #10151f; } .rotulo.zero { background: #4fd8ff; color: #10151f; }
   .rotulo.numero { color: #fff; font-size: 16px; font-weight: 800; text-shadow: 0 0 4px #000, 0 1px 3px #000; padding: 0; } .rotulo.lugar { color: #fff; font-size: 14px; text-shadow: 0 0 4px #000, 0 1px 3px #000; }
   .rotulo.dado { background: #fff; color: #10151f; font-size: 15px; } .rotulo.dia1 { background: #4d6bd9; color: #fff; font-size: 15px; } .rotulo.dia2 { background: #ff9a2e; color: #10151f; font-size: 15px; }
   button.rotulo { pointer-events: auto; cursor: pointer; min-width: 52px; min-height: 44px; font-size: 18px; font-weight: 800; color: #10151f; border: 2px solid #fff; } button.rotulo.visto { outline: 3px solid #7ee2a0; }
   #regua { position: absolute; left: calc(14px + env(safe-area-inset-left)); right: 402px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 92px; }
+  .rotulo.viagem { padding: 0; } .rotulo.viagem i { display: block; width: 14px; height: 14px; box-sizing: border-box; margin: auto; border-radius: 50%; background: #fff; border: 3px solid #10151f; box-shadow: 0 0 0 2px #fff; } .rotulo.viagem span { position: absolute; left: 24px; top: -4px; padding: 2px 7px; border-radius: 6px; background: #fff; color: #10151f; }
+  #luz { position: absolute; left: 0; top: 0; pointer-events: none; display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 8px; background: #10151f; color: #ffe08a; border: 1px solid #6b5a24; font: 700 13px system-ui, sans-serif; white-space: nowrap; } #luz svg { width: 26px; height: 12px; }
+  #chao { position: absolute; left: calc(14px + env(safe-area-inset-left)); right: 402px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 40%; margin: 0; border-radius: 12px; overflow: hidden; background: #10151f; } #chao canvas { display: block; width: 100%; height: 100%; }
+  #chao figcaption { position: absolute; top: 8px; padding: 4px 9px; border-radius: 7px; background: #10151f; color: #fff; font-size: 13px; } #chao figcaption b { display: block; font-size: 15px; } #chao .a { left: 8px; } #chao .b { left: calc(50% + 10px); }
+  #chao span { position: absolute; bottom: 8px; padding: 2px 8px; border-radius: 6px; background: #10151f; color: #fff; font-size: 12px; font-weight: 700; } #chao .o1 { left: 8px; } #chao .l1 { right: calc(50% + 10px); } #chao .o2 { left: calc(50% + 10px); } #chao .l2 { right: 8px; }
   #recado { margin: 0 0 8px; } #giro { margin: 0 0 10px; } #giro button { touch-action: none; user-select: none; -webkit-user-select: none; }
   #veloz[aria-pressed="true"], #olhar[aria-pressed="true"] { border-color: var(--amarelo); color: var(--amarelo); }
   .trens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; } .trens button { min-height: 44px; border-radius: 8px; border: 1px solid #3b4a66; background: #18233a; color: #eef2f8; font: 700 14px system-ui, sans-serif; cursor: pointer; padding: 0; } .trens button.ok { background: #173726; border-color: #3f9d63; } .trens button.nao { background: #3a1d1b; border-color: #a5493f; }
@@ -67,6 +72,8 @@
     .lado { gap: 6px; }
     .lado button { padding: 0 10px; }
     #regua { left: 8px; right: 8px; bottom: calc(44% + 8px); height: 84px; }
+    #luz { font-size: 11px; padding: 2px 8px; }
+    #chao { left: 8px; right: 8px; bottom: calc(44% + 8px); height: 23%; } body.recolhido #chao { bottom: 84px; } #chao figcaption { font-size: 12px; padding: 3px 7px; }
     body.recolhido #regua { bottom: 84px; }
     .rotulo.cidade b { font-size: 16px; }
   }
@@ -82,6 +89,8 @@
 </div>
 <div class="lado"><button id="som" type="button" aria-pressed="true">Som ligado</button></div>
 <div id="regua" role="img" aria-label="Régua com graus em cima e horas embaixo" hidden></div>
+<div id="luz" hidden><svg viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6h20M16 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b></b></div>
+<figure id="chao" hidden><figcaption class="a"></figcaption><figcaption class="b"></figcaption><span class="o1">Oeste</span><span class="l1">Leste</span><span class="o2">Oeste</span><span class="l2">Leste</span></figure>
 
 <section id="painel">
   <div class="cab"><span id="cab-etapa">Etapa <b id="passo-n">1 de 6</b></span><button id="recolher" type="button">Recolher ▾</button></div>
@@ -94,9 +103,9 @@
     <div class="botoes" id="giro" hidden><button class="bt" id="gira-o" type="button" aria-label="Girar a Terra para oeste">◀</button><button class="bt prim" id="gira-l" type="button">Girar a Terra ▶</button><button class="bt" id="olhar" type="button" aria-pressed="false">Só olhar em volta</button></div>
     <p id="frase" class="frase"></p>
     <div class="botoes"><button class="bt" id="veloz" type="button" aria-pressed="false" aria-label="Velocidade da animação">Acelerar 1×</button></div>
-    <p class="fonte">A cena mostra um dia de equinócio, com o Sol sobre o Equador. O Sol, o Hu, o trem e o avião estão fora de escala. O meio-dia solar varia até 16 minutos durante o ano; as contas usam a média.</p>
+    <p class="fonte">A luz é a de um equinócio, com o Sol a pino sobre o Equador; em Portugal, a de julho, e em Samoa, a de 30 de dezembro. O lado da noite foi clareado para o mapa aparecer. Cidades, trem e avião são símbolos. O meio-dia solar varia até 16 minutos durante o ano; as contas usam a média.</p>
     <p class="creditos">Fusos do Brasil: Decreto 2.784/1913 e Lei 12.876/2013. Horário de verão: Decreto 9.772/2019. Greenwich: atas da Conferência Internacional do Meridiano, Washington, 1884. Estados: IBGE. Países e linha da data: Natural Earth.
-      Terra: Blue Marble, NASA. Trem feito para esta atividade. Avião com as medidas do C-295. Sons: Kenney e BigSoundBank (CC0).</p>
+      Terra: Blue Marble, NASA. Árvores e grama: Poly Haven e ambientCG (CC0). Sons: Kenney e BigSoundBank (CC0).</p>
   </div>
 </section>
 <div id="carga">Acertando os relógios…</div>

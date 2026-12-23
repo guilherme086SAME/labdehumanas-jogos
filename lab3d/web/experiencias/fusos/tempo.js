@@ -59,3 +59,9 @@ function linha(de, para) { return para >= 24 ? `${hora(para)} do dia seguinte` :
 // aceita 45 O, 45° oeste, 30 L, 0, 180
 export function lerLon(s) { const m = String(s).trim().match(/^(\d{1,3}(?:[.,]\d+)?)\s*(?:°|º|graus)?\s*(?:a)?\s*(l|e|leste|o|w|oeste)?$/i); if (!m) return null; const n = +m[1].replace(',', '.'); if (n === 0 || n === 180) return n; return m[2] ? (/^[le]/i.test(m[2]) ? n : -n) : null; }
 export function lerFuso(s) { const m = String(s).trim().match(/^([+−-])?\s*(\d{1,2})$/); return m && (m[1] || +m[2] === 0) ? (m[1] === '+' ? 1 : -1) * +m[2] + 0 : null; }
+// Posição do Sol no céu de um lugar: altura em graus e direção (x leste, y para cima, z sul). decl: 0 no equinócio, -23,2 em 30 de dezembro.
+export function solNoCeu(lat, lon, utc, decl = 0) {
+  const g = Math.PI / 180, f = lat * g, d = decl * g, H = (horaSol(lon, utc) - 12) * GRAUS_POR_HORA * g;
+  const y = Math.sin(f) * Math.sin(d) + Math.cos(f) * Math.cos(d) * Math.cos(H), x = -Math.cos(d) * Math.sin(H), n = Math.cos(f) * Math.sin(d) - Math.sin(f) * Math.cos(d) * Math.cos(H);
+  return { altura: Math.asin(y) / g, x, y, z: -n };
+}
