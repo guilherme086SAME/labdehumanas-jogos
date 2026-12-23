@@ -65,6 +65,13 @@ const LABS = {
     const f = new Function('document', 'window', 'carrossel', 'termos', src.replace(/^import .*$/gm, '').replace('export function etapas', 'return function etapas'))({ getElementById: G.$ }, {}, () => (c) => G.cartoes(c.map((x) => ({ ...x, visual: undefined }))), G.guardarTermos);
     await f({ EM, tocar: nada, avisar: nada, cena: cena3d() });
   } },
+  fusos: { arquivo: 'fusos/etapas.js', soEM: true, async rodar(src, EM, G) {
+    if (!EM) return;
+    const T = await import('../web/experiencias/fusos/tempo.js'), corpo = src.slice(0, src.indexOf('// ---------- treino')).replace(/^import .*$/gm, '').replace('export async function etapas', 'return async function etapas');
+    const f = new Function('document', 'carrossel', 'contas', 'termos', ...Object.keys(T), corpo)({ getElementById: (id) => (id === 'trens' ? { children: [], appendChild: nada } : G.$(id)), createElement: () => ({}) }, () => async (c) => { for (const x of c) await x.aoEntrar?.(); G.cartoes(c.map((x) => ({ ...x, visual: undefined }))); }, () => (c) => ({ ...c, conta: true }), G.guardarTermos, ...Object.values(T));
+    const cena = cena3d(), R = cena3d();
+    await f({ tocar: nada, avisar: nada, de: 1, cena: new Proxy({}, { get: (_, k) => (k === 'escrito' ? (l) => l.map(() => ({ el: { style: {}, classList: { add: nada }, setAttribute: nada } })) : ['olhar', 'passar', 'deLado', 'animar', 'ate'].includes(k) ? vazio : k === 'regua' ? R : cena[k]) }) });
+  } },
   paisagem: { arquivo: 'paisagem/panorama.js', async rodar(src, EM, G) {
     const corpo = trecho(src, 'const PLANOS = EM', 'const CORP', false) + trecho(src, 'const PERGUNTAS = [', '\n];') + trecho(src, 'function tituloDe(P) {', '\n}') + '\n' + trecho(src, 'function textoCachoeira()', '\n// -----', false)
       + '\nreturn { PLANOS, PERGUNTAS, tituloDe, textoCachoeira, textoPonte, frase: `' + trecho(src, "${EM ? 'Paisagem é", "'}") + '` };';
@@ -81,15 +88,21 @@ const LABS = {
 };
 
 const json = (c) => JSON.stringify({ ...c, segue: undefined });   // o texto do botão não muda a pergunta
-const conta = (c) => c.opcoes && !c.livre;
+const conta = (c) => (c.opcoes && !c.livre) || (c.conta && !c.acao);
+// conta em passos (componentes/contas.js): cada linha com a resposta, os erros previstos e a frase da tela
+const mostra = (p, v) => (p.opcoes ? p.opcoes.find((o) => o[0] === v)?.[1] : p.fmt ? p.fmt(v) : String(v));
+const linhaConta = (p) => (p.pronto ? `- ${p.p} ${p.pronto}` : [`- ${p.p}${p.conta ? ` ${p.conta}` : ''} **${mostra(p, p.certo)}**${p.ok ? `<br>Tela: ${p.ok}` : ''}`,
+  ...(p.erros || []).map((e) => `  - [errada] ${mostra(p, e.v)} · \`${e.erro}\`<br>Tela: ${e.t}`)].join('\n'));
 function cartao(c) {
   if (c.aviso) return `**${c.t}:** ${c.aviso}`;
-  const tipo = c.acao || c.aguarda ? ' *(ação; não conta como pergunta)*' : c.livre ? ' *(aposta; qualquer resposta vale e não conta)*' : c.opcoes ? '' : ' *(só leitura)*';
+  const tipo = c.conta ? (c.acao ? ' *(ação com números; não conta como pergunta)*' : ' *(conta)*') : c.acao || c.aguarda ? ' *(ação; não conta como pergunta)*' : c.livre ? ' *(aposta; qualquer resposta vale e não conta)*' : c.opcoes ? '' : ' *(só leitura)*';
   const l = [`**${c.t}**${tipo}`, ''];
   if (c.id) l.push(`- Pergunta \`${c.id}\`; ${c.como}.`);
   if (c.nota) l.push(`- Recado na tela: ${c.nota}`);
   if (/<img/.test(c.visual)) l.push(`- Na tela: miniaturas dos mapas feitos pelo aluno (${[...c.visual.matchAll(/alt="">([^<]+)</g)].map((m) => m[1]).join(', ')}).`);
   else if (c.visual) l.push(`- ${/class="radio"/.test(c.visual) ? 'Rádio' : 'Exemplo na tela'}: ${c.visual.replace(/^<p class="radio"><b>Rádio<\/b> (.*)<\/p>$/, '$1')}`);
+  if (c.conta) l.push(...c.passos.map(linhaConta));
+  if (c.ajuda?.length) l.push(`- Me ajude: ${c.ajuda.map((a, i) => `(${i + 1}) ${a.t}`).join(' ')}`);
   if (c.feito) l.push(`- Quando faz: ${c.feito}`);
   for (const o of c.opcoes || []) l.push(`- ${c.livre ? '' : o.certa ? '**[certa]** ' : '[errada] '}${o.t}${o.erro ? ` · \`${o.erro}\`` : ''}${o.explica ? `<br>Tela: ${o.explica}` : ''}`);
   if (c.falta) l.push(`- Se faltar uma certa: ${c.falta}`);
@@ -109,23 +122,23 @@ for (const [lab, L] of Object.entries(LABS)) {
   for (const em of titulos) {
     if (em.titulo === 'Você terminou') continue;
     const fu = F.etapas.find((e) => chave(e) === chave(em));
-    sai += `\n#### Etapa ${em.n} · ${em.titulo}${fu ? '' : ' (só EM)'}\n\n`;
+    sai += `\n#### Etapa ${em.n} · ${em.titulo}${fu || L.soEM ? '' : ' (só EM)'}\n\n`;
     sai += fu && fu.texto !== em.texto ? `Abertura, 6º ano: ${fu.texto}\n\nAbertura, EM: ${em.texto}\n` : `Abertura: ${em.texto}\n`;
     const A = fu ? fu.cartoes : [], B = em.cartoes; let a = 0, b = 0;
     while (a < A.length || b < B.length) {
       if (a < A.length && b < B.length && json(A[a]) === json(B[b])) { sai += `\n6º ano e EM · ${cartao(A[a])}\n`; a++; b++; continue; }
       if (a < A.length && !B.some((y, k) => k >= b && json(y) === json(A[a]))) { sai += `\nSó 6º ano · ${cartao(A[a])}\n`; a++; continue; }
-      sai += `\nSó EM · ${cartao(B[b])}\n`; b++;
+      sai += `\n${L.soEM ? '' : 'Só EM · '}${cartao(B[b])}\n`; b++;
     }
   }
   const T = M.termos.map((t) => { const f = F.termos.find((x) => x.k === t.k);
-    return !f ? `- **${t.nome}** (só EM): ${t.texto}` : f.texto === t.texto ? `- **${t.nome}** (6º ano e EM): ${t.texto}` : `- **${t.nome}** (6º ano): ${f.texto}\n- **${t.nome}** (EM): ${t.texto}`; });
-  const ff = F.etapas.at(-1).frase, fm = M.etapas.at(-1).frase;
-  const partes = { termos: `\n${T.join('\n') || 'Não tem.'}\n`, totais: `\n6º ano: ${total(F)} perguntas. EM: ${total(M)} perguntas.\n`, perguntas: sai,
-    frase: ff === fm ? `\n6º ano e EM: "${ff}"\n` : `\n6º ano: "${ff}"\n\nEM: "${fm}"\n` };
+    return !f ? `- **${t.nome}**${L.soEM ? '' : ' (só EM)'}: ${t.texto}` : f.texto === t.texto ? `- **${t.nome}** (6º ano e EM): ${t.texto}` : `- **${t.nome}** (6º ano): ${f.texto}\n- **${t.nome}** (EM): ${t.texto}`; });
+  const ff = F.etapas.at(-1)?.frase, fm = M.etapas.at(-1).frase;
+  const partes = { termos: `\n${T.join('\n') || 'Não tem.'}\n`, totais: L.soEM ? `\nEM: ${total(M)} perguntas, contando as contas.\n` : `\n6º ano: ${total(F)} perguntas. EM: ${total(M)} perguntas.\n`, perguntas: sai,
+    frase: L.soEM ? `\nEM: "${fm}"\n` : ff === fm ? `\n6º ano e EM: "${ff}"\n` : `\n6º ano: "${ff}"\n\nEM: "${fm}"\n` };
   // todo código de erro do arquivo precisa ter saído em alguma pergunta
   const naFicha = new Set([...sai.matchAll(/ · `([\w-]+)`/g)].map((m) => m[1]));
-  const falta = [...new Set([...src.matchAll(/(?:erro|cod): '([\w-]+)'/g)].map((m) => m[1]))].filter((c) => !/_\d/.test(c) && !naFicha.has(c));   // nomes de som não são códigos
+  const falta = [...new Set([...src.matchAll(/(?:erro|cod): '([\w-]+)'/g)].map((m) => m[1]))].filter((c) => !/_\d|^treino/.test(c) && !naFicha.has(c));   // nomes de som não são códigos
   if (falta.length) { console.error(lab, 'códigos sem pergunta:', falta); process.exit(1); }
   const eu = depois;
   for (const [nome, txt] of Object.entries(partes)) {

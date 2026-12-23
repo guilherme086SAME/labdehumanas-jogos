@@ -2,7 +2,7 @@
 
 Matéria: fusos horários, no EM (E9). O 6º ano (6.11) fica para depois. Escrita em 23/12/2026 e refeita no mesmo dia, a pedido do
 professor: a teoria precisa estar completa, e o aluno precisa sair sabendo a lógica da matemática.
-**Esperando a aprovação do professor. Nada programado.**
+**Aprovada em 23/12/2026 e programada em `lab3d/web/experiencias/fusos/`. Espera o teste do professor.**
 
 ## Em cinco frases
 
@@ -252,7 +252,7 @@ O meio-dia solar varia até 16 minutos ao longo do ano; a atividade usa a média
 |---|---|
 | Fusos do Brasil | Decreto 2.784/1913, alterado pela Lei 12.876/2013 |
 | Fim do horário de verão | Decreto 9.772/2019 |
-| Votação de 1884: 22 a favor, 1 contra, 2 abstenções | Conferência Internacional do Meridiano; conferir nas atas ao programar |
+| Votação de 1884: 22 a favor, 1 contra, 2 abstenções | atas da Conferência Internacional do Meridiano (Projeto Gutenberg, 17759) |
 | Fleming, Harrison e Samoa | conferir em fonte de referência ao programar |
 | Longitudes das cidades | conferir no IBGE e no Natural Earth ao programar |
 

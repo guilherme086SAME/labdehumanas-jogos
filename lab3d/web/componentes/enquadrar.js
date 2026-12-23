@@ -1,12 +1,12 @@
 // Deixa a cena no espaço livre ao lado do painel (no celular, acima dele) e calcula a distância em que uma caixa cabe inteira.
 import * as THREE from 'three';
 
-export function enquadrar({ cam, renderer }, painel = document.getElementById('painel')) {
+export function enquadrar({ cam, renderer }, painel = document.getElementById('painel'), pe = () => 0) {   // pe: pixels ocupados no pé do espaço livre
   const TOPO = 56, FOLGA = 14;
   function livre() {
     const W = renderer.domElement.clientWidth, H = renderer.domElement.clientHeight;
-    if (W < 900) return { W, H, x0: 0, x1: W, y0: TOPO, y1: H * 0.56 };
-    return { W, H, x0: 0, x1: W - (painel?.classList.contains('solto') ? 0 : 370 + 16), y0: TOPO, y1: H };
+    if (W < 900) return { W, H, x0: 0, x1: W, y0: TOPO, y1: H * 0.56 - pe() };
+    return { W, H, x0: 0, x1: W - (painel?.classList.contains('solto') ? 0 : 370 + 16), y0: TOPO, y1: H - pe() };
   }
   function aplicar() {
     const l = livre();

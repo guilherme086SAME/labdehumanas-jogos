@@ -463,3 +463,7 @@ Formato: data · decisão · por quê.
 - 23/12/2026 · **Matemática com espaço**, pedido do professor: fusos, cartografia e escala são matérias vitais, e o aluno precisa sair sabendo a
   lógica das contas. Regras em `notas/PADRAO-ATIVIDADES.md`. O desenho de Que horas são lá? foi refeito em duas partes, com uma régua de graus e
   horas. Escala ganhou uma proposta de revisão em `notas/design/3d-zoom-de-escalas-matematica.md`. Os dois esperam aprovação; nada programado.
+- 23/12/2026 · **Que horas são lá? e a revisão de matemática do Zoom de escalas aprovadas para programar**, nessa ordem, só na página de teste. O site
+  não muda.
+- 23/12/2026 · **Que horas são lá? programada por inteiro** em `lab3d/web/experiencias/fusos/`: seis etapas em duas partes e o treino. Duas peças
+  novas servem a outras atividades de conta: `componentes/regua-dupla.js` e `componentes/contas.js`. Espera o teste do professor.

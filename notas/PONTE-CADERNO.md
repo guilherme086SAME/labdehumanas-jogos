@@ -14,6 +14,7 @@ Duração marcada como estimada vale até alguém medir com um aluno.
 | Zoom de escalas | 3D | pronta |
 | Anatomia da Terra | 3D | pronta |
 | Projete o globo | 3D | pronta |
+| Que horas são lá? | 3D | pronta |
 | Elementos da paisagem | 3D | pronta |
 | Chamado no mar | 3D | pronta |
 | Um mapa para o Hu | 3D | pronta |
@@ -1544,6 +1545,508 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA. Contorno
 ### Dúvidas para o caderno
 
 1. O texto do EM já ensina cosseno antes desta aula? A tela usa 1 ÷ cos(latitude) num recado, sem cobrar a conta.
+
+## Que horas são lá?
+
+- **Chave e lab:** E9 · `fusos`
+- **Série e matéria do caderno:** 6º ano, não tem (a versão do 6.11 fica para depois); EM, Fusos horários
+- **Ferramenta:** 3D no navegador
+- **Situação:** pronta, esperando o teste do professor. Perguntas e termos ainda podem mudar. Não publicada.
+- **Versão e última mudança:** 23/12/2026. Primeira versão, com duas partes de três etapas e um treino opcional.
+- **Endereço por série**, a partir de `lab3d/web/experiencias/`: EM, `fusos/index.html?etapa=fusos-m`. Parte 2 direto:
+  `fusos/index.html?etapa=fusos-m&parte=2`. Só o treino: `fusos/index.html?etapa=fusos-m&treino`. Link público: não tem.
+- **Duração (estimada, ainda sem medir com um aluno):** cerca de 20 minutos por parte. O treino não tem duração fixa.
+
+### O que a aula precisa ensinar antes
+
+Palavras da tela: norte, sul, leste e oeste; Equador; grau; meridiano; estado; divisa; Polo. A tela explica longitude e Greenwich numa janela,
+mas a atividade pressupõe que o aluno já leu coordenadas (Chamado no mar) e já viu o meio-dia solar (O Sol no céu). Contas: divisão exata,
+soma e subtração, hora com 60 minutos.
+
+A aula não deve contar antes: que a leste é mais tarde e por quê; que 1 hora são 15° e 1° são 4 minutos; quando se somam as longitudes; que o
+meridiano fica no meio do fuso; por que o limite do fuso faz curva; o que acontece com o calendário na linha da data.
+
+Termos com janela de explicação na atividade:
+<!-- fusos:termos -->
+- **Meio-dia solar**: O momento do dia em que o Sol está mais alto no céu de um lugar. Cada longitude tem o seu.
+- **Longitude**: Quantos graus um lugar está a leste ou a oeste de Greenwich. Vai de 0° a 180° para cada lado.
+- **Greenwich**: Bairro de Londres por onde passa o meridiano de 0°. As longitudes e os fusos são contados a partir dele.
+- **Meridiano central**: A linha no meio de um fuso. É sempre um múltiplo de 15°. A faixa vai 7,5° para cada lado.
+- **Fuso teórico**: Faixa reta de 15°, de polo a polo, em que todos usariam a mesma hora.
+- **Fuso legal**: A hora que vale de verdade. O governo decide por lei, e o limite costuma seguir as divisas.
+- **UTC**: A hora mundial, igual à do fuso zero. UTC é o nome atual. GMT é a hora média de Greenwich, o nome antigo, que ainda aparece em provas.
+- **Horário de verão**: O relógio adiantado em 1 hora durante uma parte do ano. O fuso do lugar continua o mesmo.
+- **Linha internacional da data**: Linha combinada entre os países, perto do meridiano de 180°. De um lado dela é um dia; do outro, o dia seguinte.
+<!-- /fusos:termos -->
+
+### Etapas
+
+Parte 1, a lógica da hora:
+
+1. **O meio-dia anda.** O aluno gira a Terra até o meio-dia chegar a Recife e a Rio Branco e compara a sombra do Hu nas duas cidades.
+2. **A régua das horas.** Ele dá uma volta na Terra e divide a volta até chegar a 15° por hora e 4 minutos por grau. Vê uma conta resolvida,
+   completa outra e faz a terceira sozinho.
+3. **Um relógio para cada faixa.** O trem do Rio a São Paulo mostra o problema dos relógios. Ele pinta uma faixa de 1 hora, encaixa em
+   Greenwich, numera e acha o fuso de Porto Alegre.
+
+Parte 2, a hora dos mapas e das viagens:
+
+4. **A linha que faz curva.** Ele puxa o limite do fuso no Rio Grande do Sul, vê os quatro fusos legais do Brasil e calcula o meio-dia solar em
+   Uruguaiana e em Kashgar. Passa pela meia hora da Índia e pelo horário de verão.
+5. **A que horas o avião chega?** Ele calcula ida, volta, duração de um voo e a longitude de um barco pela hora.
+6. **O dia que sumiu.** Ele segue a meia-noite, chega à linha da data pelos dois lados e muda a linha em Samoa.
+
+Treino opcional: cinco tipos de conta (hora pela longitude, hora pelo fuso, chegada de um voo, duração de um voo e longitude pela hora), com
+números sorteados e ajuda em três toques.
+
+### Perguntas
+
+Copiadas de `lab3d/web/experiencias/fusos/etapas.js` por `node lab3d/ferramentas/ficha.mjs`. Todo número se arrasta ou se digita. Depois de um
+erro, o aluno tenta de novo na mesma linha da conta. Quem usa "Me ajude" e acerta de primeira conta como certo.
+<!-- fusos:totais -->
+EM: 24 perguntas, contando as contas.
+<!-- /fusos:totais -->
+<!-- fusos:perguntas -->
+#### Etapa 1 · O meio-dia anda
+
+Abertura: Descubra por que, na mesma hora, os relógios do mundo marcam horas diferentes.
+
+**Gire a Terra até o Sol ficar no ponto mais alto em Recife.** *(ação; não conta como pergunta)*
+
+- Recado na tela: A linha amarela mostra onde o Sol está no ponto mais alto. Arraste a Terra, ou segure o botão.
+- Quando faz: Em Recife é meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.
+
+**Continue girando até o meio-dia chegar a Rio Branco.** *(ação; não conta como pergunta)*
+
+- Quando faz: O Sol ficou parado. Quem girou foi a Terra, de oeste para leste.
+
+**Compare a sombra do Hu nas duas cidades.** *(ação; não conta como pergunta)*
+
+- Recado na tela: O Hu está de pé em Recife e em Rio Branco, no mesmo instante. Aproxime e gire a câmera para ver melhor.
+- Quando faz: Em Recife, a sombra já cresceu: a tarde começou. Em Rio Branco, é meio-dia, e a sombra quase some.
+
+**É meio-dia em Rio Branco. Por que em Recife já é de tarde?**
+
+- Recado na tela: Pense em qual das duas passou primeiro pela linha amarela.
+- **[certa]** Recife fica a leste e passou diante do Sol antes<br>Tela: Isso. A leste é sempre mais tarde.
+- [errada] Recife fica a leste, e o Sol ainda vai chegar lá · `leste-mais-cedo`<br>Tela: Não. Você girou a Terra: Recife passou primeiro.
+- [errada] Recife fica mais perto do Equador, e lá o Sol anda mais depressa · `latitude-muda-hora`<br>Tela: Não. As duas ficam quase à mesma distância do Equador. O que muda a hora é estar a leste ou a oeste.
+- Ordem embaralhada na tela.
+
+#### Etapa 2 · A régua das horas
+
+Abertura: Monte uma régua que transforma graus em horas.
+
+**Gire a Terra uma volta inteira.** *(ação; não conta como pergunta)*
+
+- Recado na tela: A régua enche enquanto ela gira. O botão "Dar a volta" faz o giro por você.
+- Quando faz: Uma volta tem 360° e leva 24 horas. Esta é a sua régua: em cima, os graus; embaixo, as horas.
+
+**Marque meia volta na régua.** *(ação com números; não conta como pergunta)*
+
+- Quantos graus tem meia volta? **180°**
+- Quantas horas leva meia volta? **12 horas**<br>Tela: Dividiu os graus por 2, dividiu as horas por 2.
+
+**Agora marque um quarto de volta.** *(ação com números; não conta como pergunta)*
+
+- Quantos graus? **90°**
+- Quantas horas? **6 horas**<br>Tela: Os graus e as horas diminuem juntos, na mesma proporção.
+
+**Quantos graus a Terra gira em 1 hora?** *(conta)*
+
+- Recado na tela: Você já sabe: ela gira 90° em 6 horas.
+- De 6 horas para 1 hora, divide-se por quanto? **6**
+- Faça o mesmo com os graus. 90 ÷ 6 = **15°**<br>Tela: 15° em 1 hora. É o mesmo que 360 ÷ 24.
+  - [errada] 30° · `dividiu-por-12`<br>Tela: 30° seria a volta dividida por 12. O relógio de ponteiros dá duas voltas por dia; a Terra leva 24 horas para dar uma.
+- Me ajude: (1) Na régua, 90° ficam em cima de 6 horas. (2) Reparta esse pedaço em 6 partes iguais. Cada parte é 1 hora. (3) 6 × 10 = 60. Faltam 30 para chegar a 90. 6 × 5 = 30.
+
+**Por que se divide 360 por 24?**
+
+- **[certa]** Para repartir a volta inteira pelas 24 horas que ela leva<br>Tela: Isso. Cada hora fica com 15°.
+- [errada] Para descobrir quantas horas a Terra leva em cada grau · `divisao-trocada`<br>Tela: Não. Essa conta seria 24 ÷ 360. Aqui queremos os graus de uma hora.
+- [errada] Porque o globo tem 24 meridianos desenhados · `meridianos-desenhados`<br>Tela: Não. O desenho muda de um globo para outro. O giro é sempre o mesmo.
+- Ordem embaralhada na tela.
+
+**Quantos minutos a Terra leva para girar 1°?** *(conta)*
+
+- Recado na tela: A régua foi aproximada: 1 hora tem 60 minutos e ocupa 15°.
+- Reparta 60 minutos por 15 graus. 60 ÷ 15 = **4 min**<br>Tela: 4 minutos para cada grau. 15 × 4 = 60.
+  - [errada] 1 min · `um-minuto-por-grau`<br>Tela: Com 1 minuto por grau, 15° levariam 15 minutos. Eles levam 60.
+- Me ajude: (1) A régua tem 15 espaços. Cada um é 1°. (2) Os 15 espaços juntos somam 60 minutos. (3) 15 × 2 = 30. Dobre: 15 × ? = 60.
+
+**Veja uma conta inteira.** *(ação com números; não conta como pergunta)*
+
+- Recado na tela: São 12h a 30° O. Que horas são a 75° O, pelo Sol?
+- Quantos graus? De 30 até 75 são 45°. Conta: 75 − 30 = 45.
+- Quantas horas? Cada 15° é 1 hora. 45 ÷ 15 = 3 horas.
+- Mais tarde ou mais cedo? 75° O fica a oeste. O Sol ainda não chegou lá: é mais cedo.
+- Que horas são lá? 12 − 3 = 9h.
+- Quando faz: Toda conta de fuso usa essas perguntas: quantos graus, quantas horas, mais tarde ou mais cedo.
+
+**Complete a conta.** *(conta)*
+
+- Recado na tela: São 9h a 60° O. Que horas são a 75° L, pelo Sol?
+- Quantos graus? Ande de 60° O até Greenwich e continue até 75° L. 60 + 75 = **135°**
+  - [errada] 15° · `longe-greenwich`<br>Tela: 75 − 60 deixa um buraco no caminho. Você precisa ir de 60° O até 0° e depois até 75° L.
+- Quantas horas? 135 ÷ 15 = **9 horas**
+- A 75° L é mais tarde ou mais cedo? **Mais tarde**
+  - [errada] Mais cedo · `lado-trocado`<br>Tela: 75° L fica a leste. Quem está a leste passa pelo Sol primeiro.
+- Que horas são a 75° L? 9 + 9 = **18h**<br>Tela: Confira no globo: a 75° L o Sol já está baixo.
+  - [errada] 0h · `lado-trocado`<br>Tela: Você tirou 9 horas. A leste é mais tarde: some.
+  - [errada] 10h · `longe-greenwich`<br>Tela: Você contou só 15° de caminho. São 135°, ou 9 horas.
+
+**Quando se somam as duas longitudes?**
+
+- **[certa]** Quando Greenwich fica no meio do caminho<br>Tela: Isso. Você anda até 0° e continua do outro lado.
+- [errada] Quando o segundo lugar fica a leste do primeiro · `somou-mesmo-lado`<br>Tela: Não. De 75° O para 30° O também se vai para leste, e a distância é 45°.
+- [errada] Quando os dois lugares ficam a oeste · `somou-mesmo-lado`<br>Tela: Não. Aí um pedaço do caminho se repete, e é preciso subtrair.
+- Ordem embaralhada na tela.
+
+**Quanto tempo o meio-dia levou de Recife a Rio Branco?** *(conta)*
+
+- Recado na tela: Recife: 35° O. Rio Branco: 68° O. Agora é com você. Se precisar, peça ajuda.
+- Horas e minutos **2h12**<br>Tela: 33° são duas vezes 15°, mais 3°. Duas horas, mais 3 × 4 minutos: 2h12. Veja no globo.
+  - [errada] 2h20 · `decimal-minuto`<br>Tela: 33 ÷ 15 dá 2,2 horas. Esse 0,2 é um pedaço de hora: 0,2 × 60 = 12 minutos.
+  - [errada] 2h03 · `um-minuto-por-grau`<br>Tela: As 2 horas estão certas. Sobram 3°, e cada grau leva 4 minutos.
+  - [errada] 6h52 · `somou-mesmo-lado`<br>Tela: Você somou as longitudes. As duas ficam a oeste: subtraia.
+- Me ajude: (1) No globo, conte o caminho entre as duas cidades. (2) Na régua, o caminho vai de 35 a 68: são 33°. (3) 33 = 15 + 15 + 3. Cada 15° é 1 hora, e cada grau que sobra são 4 minutos.
+
+#### Etapa 3 · Um relógio para cada faixa
+
+Abertura: A hora do Sol funcionava bem até surgirem os trens. Descubra o problema e conserte.
+
+**Quantos minutos de diferença há entre Rio e São Paulo, pelo Sol?** *(conta)*
+
+- Recado na tela: Para lembrar: 15° são 1 hora, e 1° são 4 minutos. Rio: 43° O. São Paulo: 47° O.
+- Diferença em minutos **16 min**<br>Tela: 4° × 4 minutos = 16 minutos.
+  - [errada] 4 min · `um-minuto-por-grau`<br>Tela: 4 é o número de graus. Cada grau leva 4 minutos.
+  - [errada] 360 min · `somou-mesmo-lado`<br>Tela: As duas cidades ficam a oeste: subtraia as longitudes.
+- Me ajude: (1) Veja no globo como as duas cidades ficam perto. (2) De 43 a 47 são 4 graus. (3) 4 graus × 4 minutos.
+
+**Marque a chegada do trem nos dois relógios.** *(ação com números; não conta como pergunta)*
+
+- Recado na tela: Por volta de 1880, cada cidade acertava o relógio pelo próprio Sol. O trem sai do Rio às 8h e viaja 12 horas.
+- Na chegada, o relógio do Rio marca **20h**
+- No mesmo instante, o de São Paulo marca **19h44**<br>Tela: O trem não atrasou: cada cidade usava o próprio Sol.
+  - [errada] 20h · `mesmo-relogio`<br>Tela: Cada cidade segue o próprio Sol. São Paulo fica 4° a oeste do Rio.
+  - [errada] 20h16 · `lado-trocado`<br>Tela: São Paulo fica a oeste: lá é mais cedo. Tire os 16 minutos.
+
+**O trem passa por 20 cidades. Escolha o relógio que vai para a tabela de horários.** *(ação; não conta como pergunta)*
+
+- Recado na tela: É meio-dia numa das pontas da linha. Cada botão é o relógio de uma cidade.
+- Quando faz: Nenhum relógio serve para todas. As ferrovias precisavam de uma hora combinada.
+
+**Pinte uma faixa em que todos usem a mesma hora.** *(conta)*
+
+- Recado na tela: Quantos graus ela precisa ter para valer 1 hora?
+- Largura da faixa **15°**<br>Tela: 15°, ou 1 hora.
+  - [errada] 30° · `dividiu-por-12`<br>Tela: Uma faixa de 30° vale 2 horas. O dia tem 24 horas, não 12.
+  - [errada] 24° · `graus-por-hora`<br>Tela: 24 é o número de faixas. A largura é 360 ÷ 24.
+- Quando faz: Sandford Fleming, engenheiro de ferrovias no Canadá, defendeu essa ideia a partir de 1876: 24 faixas de uma hora.
+
+**De onde começar a contar as faixas?** *(aposta; qualquer resposta vale e não conta)*
+
+- Recado na tela: Toque num lugar e veja a régua mudar. Pode trocar.
+- Greenwich, em Londres<br>Tela: A conta funciona com qualquer um. Em 1884, representantes de 25 países se reuniram em Washington para decidir, e 22 escolheram Greenwich, em Londres. O Brasil e a França não votaram nem a favor nem contra.
+- Paris<br>Tela: A conta funciona com qualquer um. Em 1884, representantes de 25 países se reuniram em Washington para decidir, e 22 escolheram Greenwich, em Londres. O Brasil e a França não votaram nem a favor nem contra.
+- Rio de Janeiro<br>Tela: A conta funciona com qualquer um. Em 1884, representantes de 25 países se reuniram em Washington para decidir, e 22 escolheram Greenwich, em Londres. O Brasil e a França não votaram nem a favor nem contra.
+- Ordem fixa na tela.
+
+**Encaixe a primeira faixa em Greenwich.** *(conta)*
+
+- Recado na tela: Londres fica em cima da linha de 0°. A cidade inteira precisa ter uma hora só, com espaço igual dos dois lados.
+- Onde a faixa de 15° começa? **7,5° O**<br>Tela: 7,5° para cada lado.
+  - [errada] 0° · `comeca-no-meridiano`<br>Tela: Se a faixa começa em 0°, metade de Londres fica nela e metade na vizinha.
+  - [errada] 15° O · `comeca-no-meridiano`<br>Tela: Se a faixa termina em 0°, metade de Londres fica nela e metade na vizinha.
+- Quando faz: O meridiano fica no meio da faixa. Ele é o meridiano central do fuso.
+
+**Repita a faixa em volta da Terra.** *(ação com números; não conta como pergunta)*
+
+- São 24 faixas de 15°. Para leste, os números sobem: +1, +2, +3. Lá é mais tarde.
+- Para oeste, como ficam os números? **−1, −2, −3**<br>Tela: O −3 quer dizer 3 horas a menos que a faixa zero.
+  - [errada] +1, +2, +3 · `lado-trocado`<br>Tela: A oeste o Sol chega depois. Lá é mais cedo: o relógio tem horas a menos.
+- Quando faz: A hora da faixa zero é a hora mundial, chamada UTC. Nas provas, ela também aparece como GMT.
+
+**Em que fuso cai Porto Alegre, a 51° O?** *(conta)*
+
+- Qual meridiano central está mais perto de 51° O? **45° O**
+  - [errada] 60° O · `meridiano-errado`<br>Tela: De 51 a 60 são 9°. De 51 a 45 são 6°.
+  - [errada] 30° O · `meridiano-errado`<br>Tela: De 51 a 30 são 21°. Há outro mais perto.
+- Então o fuso é **−3**<br>Tela: 45 ÷ 15 = 3. O fuso é −3 e vai de 37,5° O a 52,5° O.
+  - [errada] +3 · `lado-trocado`<br>Tela: O número está certo. A oeste de Greenwich o fuso é negativo.
+  - [errada] −4 · `meridiano-errado`<br>Tela: O −4 é contado de 60° O. O meridiano mais perto é 45° O.
+- Me ajude: (1) No globo, veja em que faixa a cidade está. (2) Os meridianos centrais são 0°, 15°, 30°, 45°, 60°. (3) O fuso é o meridiano central dividido por 15, com o sinal do lado.
+
+**O que mudou quando as cidades passaram a usar o fuso?**
+
+- **[certa]** Cidades da mesma faixa ganharam a mesma hora, mesmo com o Sol em posições um pouco diferentes<br>Tela: Isso. O relógio ficou prático e deixou de seguir o Sol de cada rua.
+- [errada] O meio-dia solar passou a acontecer junto na faixa toda · `sol-segue-relogio`<br>Tela: Não. O Sol continua passando de leste para oeste. Só o relógio foi combinado.
+- [errada] Cada cidade passou a usar a hora de Greenwich · `todos-greenwich`<br>Tela: Não. Greenwich é o zero da contagem. Cada faixa soma ou subtrai a partir dele.
+- Ordem embaralhada na tela.
+
+**Fim da parte 1.** *(só leitura)*
+
+- Recado na tela: Você pode parar aqui e voltar outro dia: a atividade abre direto na parte 2. Leve as três perguntas: quantos graus? Quantas horas? Mais tarde ou mais cedo?
+
+#### Etapa 4 · A linha que faz curva
+
+Abertura: Ponha os fusos sobre o Brasil e descubra por que os limites do mapa são tortos.
+
+**São 15h na faixa −3. Que horas são na faixa −5?** *(conta)*
+
+- Recado na tela: Para lembrar: cada faixa é 1 hora.
+- Hora na faixa −5 **13h**<br>Tela: Duas faixas a oeste: 15 − 2 = 13h.
+  - [errada] 17h · `lado-trocado`<br>Tela: A faixa −5 fica a oeste da −3. Lá é mais cedo.
+  - [errada] 10h · `sinal-do-fuso`<br>Tela: Você tirou 5 horas. Conte só de −3 até −5.
+  - [errada] 7h · `sinal-do-fuso`<br>Tela: Você tirou 8 horas. Conte só de −3 até −5.
+- Me ajude: (1) No globo, a faixa −5 fica mais a oeste. (2) De −3 a −5 são duas faixas. (3) 15 − ? = 13.
+
+**Toque num estado cortado por uma linha entre duas faixas.** *(ação; não conta como pergunta)*
+
+- Recado na tela: As linhas brancas grossas são os limites das faixas retas.
+- Quando faz: Esse estado é cortado. O Rio Grande do Sul também: a linha de 52,5° O passa por ele. Porto Alegre e Uruguaiana teriam horas diferentes.
+
+**Puxe o limite até o Rio Grande do Sul inteiro ficar com uma hora só.** *(ação com números; não conta como pergunta)*
+
+- Limite dentro do estado **58° O**<br>Tela: Agora o estado inteiro usa −3.
+- Quando faz: A faixa reta é o fuso teórico. A que segue as divisas é o fuso legal, decidido por lei.
+
+**Toque nos quatro fusos legais do Brasil.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque nos números sobre o mapa.
+- Quando faz: Os limites seguem as divisas quase sempre. No Amazonas, uma linha reta separa o sudoeste do resto do estado.
+
+**A que horas, pelo relógio, o Sol chega ao ponto mais alto em Uruguaiana?** *(conta)*
+
+- Recado na tela: Ela fica a 57° O e usa a hora do meridiano de 45° O.
+- Quantos graus até o meridiano da hora? 57 − 45 = **12°**
+  - [errada] 102° · `somou-mesmo-lado`<br>Tela: Os dois ficam a oeste: subtraia.
+- Quantos minutos? 12 × 4 = **48 min**
+  - [errada] 12 min · `um-minuto-por-grau`<br>Tela: Cada grau leva 4 minutos, não 1.
+- O Sol está no ponto mais alto quando o relógio marca **12h48**<br>Tela: O Sol chega depois: 12h48. Esse é o valor médio; ele varia até 16 minutos durante o ano.
+  - [errada] 11h12 · `lado-trocado`<br>Tela: Uruguaiana fica a oeste do meridiano. O Sol chega depois, não antes.
+  - [errada] 12h12 · `um-minuto-por-grau`<br>Tela: São 48 minutos: 12 graus vezes 4.
+- Me ajude: (1) Às 12h do relógio, a linha amarela está em 45° O. Ela ainda vai chegar a Uruguaiana. (2) Na régua, de 45 a 57 são 12°. (3) 12h mais 12 × 4 minutos.
+
+**A China usa uma hora só, a do meridiano de 120° L. A que horas o Sol fica no ponto mais alto em Kashgar?** *(ação com números; não conta como pergunta)*
+
+- Recado na tela: Kashgar fica a 76° L, no oeste do país.
+- Hora no relógio de Kashgar **14h56**<br>Tela: 44° × 4 = 176 minutos, ou 2h56. O Sol chega ao ponto mais alto perto das 15h.
+  - [errada] 9h04 · `lado-trocado`<br>Tela: Kashgar fica a oeste do meridiano de 120° L. O Sol chega depois.
+  - [errada] 12h44 · `um-minuto-por-grau`<br>Tela: 44 são os graus. Cada grau leva 4 minutos.
+- Me ajude: (1) Às 12h do relógio, a linha amarela está em 120° L. Kashgar fica longe dela, a oeste. (2) De 76 a 120 são 44°. (3) 44° são duas vezes 15°, mais 14°. Duas horas, mais 14 × 4 minutos.
+
+**O meridiano da Índia é 82,5° L. Que fuso dá?** *(ação com números; não conta como pergunta)*
+
+- Divida por 15 82,5 ÷ 15 = **5,5**
+- O que é 5,5 horas? **5h30**<br>Tela: +5h30. Alguns países usam fusos de meia hora.
+  - [errada] 5h50 · `decimal-minuto`<br>Tela: O 0,5 é meia hora, e meia hora tem 30 minutos.
+  - [errada] 5h05 · `decimal-minuto`<br>Tela: O 0,5 é metade de uma hora, não 5 minutos.
+
+**Ligue o horário de verão em Portugal.** *(ação com números; não conta como pergunta)*
+
+- Recado na tela: Pela longitude, quase todo o país fica na faixa −1. Por lei, ele usa a hora da faixa 0.
+- Olhe o relógio de Lisboa. O relógio andou 1 hora para a frente. Isso se faz nos meses de verão, para usar melhor a luz do fim da tarde.
+- A faixa saiu do lugar? **Não**<br>Tela: Só o relógio andou. O Brasil deixou de usar o horário de verão em 2019.
+  - [errada] Sim · `verao-muda-fuso`<br>Tela: Olhe o globo: a faixa e o Sol estão no mesmo lugar. Só o relógio mudou.
+
+**Recife fica a 35° O, na faixa teórica −2, mas usa −3. O que isso mostra?**
+
+- **[certa]** O governo pode juntar lugares de faixas vizinhas na mesma hora<br>Tela: Isso. A longitude dá a base, e a lei decide o limite.
+- [errada] A conta de 15° por hora não vale perto do Equador · `latitude-muda-hora`<br>Tela: Não. A Terra inteira gira junta: são 15° por hora em qualquer latitude.
+- [errada] Recife usa horário de verão o ano inteiro · `verao-muda-fuso`<br>Tela: Não. No horário de verão o relógio se adianta. Aqui, ele está atrasado em relação à faixa teórica.
+- Ordem embaralhada na tela.
+
+#### Etapa 5 · A que horas o avião chega?
+
+Abertura: Você vai buscar uma pessoa no aeroporto. O bilhete mostra a hora da saída, e você precisa achar a da chegada.
+
+**São 22h de segunda em São Paulo. Que horas são em Lisboa?** *(conta)*
+
+- Recado na tela: São Paulo usa o fuso −3, e Lisboa, o 0.
+- Hora em Lisboa **1h**<br>Tela: 22 + 3 = 25, e 25 − 24 = 1.
+  - [errada] 19h · `lado-trocado`<br>Tela: Lisboa fica a leste. Lá é mais tarde: some 3 horas.
+- De que dia? **Terça**<br>Tela: 1h de terça.
+  - [errada] Segunda · `esqueceu-meia-noite`<br>Tela: A conta passou de 24h. Depois da meia-noite, o dia é outro.
+- Me ajude: (1) No globo, Lisboa fica a leste de São Paulo. (2) Na régua, são três faixas de −3 a 0. (3) 22 + 3 = 25. O dia tem 24 horas.
+
+**Leve o avião até Lisboa.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Ele sai às 22h, hora de São Paulo, e voa 10 horas. Olhe os dois relógios.
+- Quando faz: O avião pousou. Passaram 10 horas nos dois relógios.
+
+**Agora faça a conta sem ver os relógios.** *(conta)*
+
+- Recado na tela: Saída às 22h de São Paulo. Voo de 10 horas. Que horas são em Lisboa na chegada?
+- Quanto tempo passou? Some o voo, no relógio de São Paulo. 22 + 10 = **32**
+- Passou de 24. Que horas são em São Paulo? 32 − 24 = **8h**<br>Tela: 8h de terça, em São Paulo.
+- Que horas são em Lisboa? 8 + 3 = **11h**
+  - [errada] 8h · `esqueceu-fuso`<br>Tela: Essa é a hora de São Paulo. Falta trocar de fuso.
+  - [errada] 5h · `lado-trocado`<br>Tela: Lisboa fica a leste: some as 3 horas.
+- De que dia? **Terça**<br>Tela: Chegada às 11h de terça, em Lisboa.
+  - [errada] Segunda · `esqueceu-meia-noite`<br>Tela: O avião saiu às 22h de segunda e voou 10 horas. A meia-noite ficou no caminho.
+
+**Confira na outra ordem: primeiro o fuso, depois o voo.** *(ação com números; não conta como pergunta)*
+
+- Na saída, são 22h em São Paulo. Em Lisboa são **1h**
+  - [errada] 19h · `lado-trocado`<br>Tela: Lisboa fica a leste: some 3 horas.
+- Some as 10 horas de voo 1 + 10 = **11h**<br>Tela: Deu 11h outra vez. Use uma ordem para conferir a outra.
+
+**Na volta, o avião sai de Lisboa às 12h e voa 10 horas. Que horas são em São Paulo na chegada?** *(conta)*
+
+- Hora da chegada, em São Paulo **19h**<br>Tela: 12 + 10 = 22h em Lisboa. 22 − 3 = 19h em São Paulo.
+  - [errada] 22h · `esqueceu-fuso`<br>Tela: 22h é a hora de Lisboa. Falta passar para a de São Paulo.
+  - [errada] 1h · `lado-trocado`<br>Tela: São Paulo fica a oeste: tire as 3 horas.
+  - [errada] 9h · `esqueceu-voo`<br>Tela: Você trocou de fuso, mas esqueceu as 10 horas de voo.
+- Me ajude: (1) No globo, São Paulo fica a oeste de Lisboa. (2) Na régua, são três faixas para a esquerda. (3) 12 + 10 = 22. Agora o fuso.
+
+**Pelos relógios, a ida parece durar 13 horas e a volta, 7. Por quê?**
+
+- Recado na tela: Ida: das 22h às 11h. Volta: das 12h às 19h.
+- **[certa]** Na ida o fuso soma 3 horas; na volta, tira 3<br>Tela: Isso. 10 + 3 = 13 e 10 − 3 = 7. Os dois voos duraram 10 horas.
+- [errada] Na ida o avião voa contra o giro da Terra · `giro-muda-voo`<br>Tela: Não. Para Lisboa ele vai para leste, o mesmo sentido do giro. A diferença vem dos relógios.
+- [errada] Na volta o avião acompanha o Sol e ganha tempo de voo · `giro-muda-voo`<br>Tela: Não. O tempo de voo foi o mesmo. Só a hora do lugar mudou.
+- Ordem embaralhada na tela.
+
+**Um voo sai de Manaus às 14h e chega a Brasília às 18h. Quanto durou?** *(conta)*
+
+- Recado na tela: Manaus usa −4, e Brasília, −3.
+- Duração do voo **3 horas**<br>Tela: 18h em Brasília são 17h em Manaus. De 14h a 17h são 3 horas.
+  - [errada] 4 horas · `nao-trocou-relogio`<br>Tela: Você comparou dois relógios diferentes. Ponha os dois horários no relógio de Manaus.
+  - [errada] 5 horas · `fuso-ao-contrario`<br>Tela: Quando são 18h em Brasília, em Manaus é mais cedo.
+- Me ajude: (1) No globo, Brasília fica a leste de Manaus. (2) Na régua, há uma faixa entre elas. (3) 18h em Brasília são 18 − 1 em Manaus.
+
+**Você está num barco. Para você é meio-dia solar, e o relógio com a hora de Greenwich marca 15h. Qual é a sua longitude?** *(conta)*
+
+- Longitude do barco **45° O**<br>Tela: 15 − 12 = 3 horas. 3 × 15 = 45°. Em Greenwich é mais tarde, então você está a oeste: 45° O.
+  - [errada] 45° L · `lado-trocado`<br>Tela: Os graus estão certos. Em Greenwich é mais tarde: você está a leste ou a oeste dele?
+  - [errada] 3° O · `horas-sem-graus`<br>Tela: 3 é a diferença em horas. Cada hora são 15°.
+  - [errada] 225° O · `multiplicou-relogio`<br>Tela: Você multiplicou 15 por 15h. Use só a diferença entre os relógios: 3 horas.
+  - [errada] 225° L · `multiplicou-relogio`<br>Tela: Você multiplicou 15 por 15h. Use só a diferença entre os relógios: 3 horas.
+- Me ajude: (1) No seu barco são 12h. Em Greenwich, 15h. (2) São 3 horas de diferença. Na régua, 3 pedaços de 15°. (3) 3 × 15 = 45. Falta o lado: a oeste é mais cedo.
+- Quando faz: John Harrison, relojoeiro inglês do século XVIII, fez um relógio que funcionava no balanço do mar. Com ele, os navios passaram a achar a longitude assim.
+
+#### Etapa 6 · O dia que sumiu
+
+Abertura: Em Samoa, um país de ilhas no Pacífico, a sexta-feira 30 de dezembro de 2011 não existiu. Descubra como.
+
+**São 22h de segunda em Brasília. Que dia e que hora são em Tóquio?** *(conta)*
+
+- Recado na tela: Brasília usa −3, e Tóquio, +9.
+- Quantas horas há de −3 a +9? 3 + 9 = **12 horas**
+  - [errada] 6 horas · `longe-greenwich`<br>Tela: 9 − 3 esquece um pedaço. Vá de −3 até 0 e depois de 0 até +9.
+- Hora em Tóquio 22 + 12 = **10h**<br>Tela: 34 − 24 = 10h.
+- De que dia? **Terça**<br>Tela: 10h de terça.
+  - [errada] Segunda · `esqueceu-meia-noite`<br>Tela: A conta passou de 24h: é o dia seguinte.
+  - [errada] Domingo · `lado-trocado`<br>Tela: Tóquio fica a leste: lá o dia novo chega antes.
+
+**Siga a meia-noite: gire a Terra até metade dela estar na terça.** *(ação; não conta como pergunta)*
+
+- Recado na tela: A linha azul-clara é a meia-noite. O laranja é onde já é terça.
+- Quando faz: A meia-noite traz o dia novo para um lugar depois do outro. Mas o laranja para de repente numa linha. Onde esse dia começou?
+
+**Saia de Greenwich pelos dois lados e pare onde os caminhos se encontram.** *(ação com números; não conta como pergunta)*
+
+- Para leste, somando. Em 180° o fuso é **+12**
+- Para oeste, subtraindo. Em 180° o fuso é **−12**
+  - [errada] +12 · `lado-trocado`<br>Tela: Para oeste as horas diminuem: o sinal é menos.
+- De −12 a +12, quantas horas há? **24 horas**<br>Tela: Um dia inteiro. O relógio marca a mesma hora dos dois lados, em dias diferentes.
+  - [errada] 0 minutos · `mesma-hora-mesmo-dia`<br>Tela: O relógio marca a mesma hora, mas um lado somou 12 e o outro tirou 12.
+  - [errada] 12 horas · `longe-greenwich`<br>Tela: De −12 até 0 são 12. Falta ir de 0 até +12.
+
+**Atravesse a linha e acerte o calendário.** *(ação com números; não conta como pergunta)*
+
+- Recado na tela: No avião são 10h de segunda. Você vai para oeste.
+- De leste para oeste Você cruzou a linha.
+- O calendário agora marca **Terça**<br>Tela: Terça. Para oeste, o calendário avança um dia.
+  - [errada] Domingo · `data-trocada`<br>Tela: Do lado oeste da linha ficam os fusos +12, que somaram horas. Lá o dia está adiantado.
+  - [errada] Segunda · `so-a-hora`<br>Tela: Entre os dois lados há 24 horas. O dia precisa mudar.
+- Agora volte para leste Você cruzou de novo.
+- Era terça. O calendário marca **Segunda**<br>Tela: Segunda. Para leste, volta um dia.
+  - [errada] Quarta · `data-trocada`<br>Tela: Desse lado ficam os fusos −11 e −12, que tiraram horas. O dia está atrasado.
+  - [errada] Terça · `so-a-hora`<br>Tela: Entre os dois lados há 24 horas. O dia precisa mudar.
+- Quando faz: Essa é a linha internacional da data.
+
+**Para leste o relógio se adianta. Por que, ao cruzar a linha para leste, o calendário volta um dia?**
+
+- **[certa]** Para descontar as 24 horas somadas numa volta completa<br>Tela: Isso. Sem a linha, quem desse a volta chegaria com um dia a mais.
+- [errada] Porque o Sol passa a nascer mais tarde nos lugares a leste · `leste-mais-cedo`<br>Tela: Não. A leste ele nasce sempre antes. O dia volta por acordo, para fechar a conta da volta.
+- [errada] Porque a meia-noite sempre acontece em cima da linha · `meia-noite-na-linha`<br>Tela: Não. A meia-noite passa pela Terra toda. A linha fica parada.
+- Ordem embaralhada na tela.
+
+**Passe Samoa para o outro lado da linha.** *(ação com números; não conta como pergunta)*
+
+- Recado na tela: Samoa fazia mais negócios com a Austrália e a Nova Zelândia. Mas lá já era sábado quando em Samoa ainda era sexta.
+- Era quinta, 29 de dezembro de 2011. Samoa trocou o fuso −11 pelo +13.
+- De −11 a +13, quantas horas são? 11 + 13 = **24 horas**<br>Tela: 24 horas: um dia inteiro.
+  - [errada] 2 horas · `longe-greenwich`<br>Tela: De −11 até 0 são 11 horas. Depois, mais 13.
+- Depois da quinta, 29, o calendário foi para **Sábado, 31**<br>Tela: Sábado, 31. A sexta-feira 30 não existiu lá.
+  - [errada] Sexta, 30 · `so-a-hora`<br>Tela: Sexta seria o normal. Mas Samoa pulou 24 horas à meia-noite.
+  - [errada] Quarta, 28 · `data-trocada`<br>Tela: Samoa foi para o lado adiantado da linha: o calendário avança.
+
+**Por que a linha da data faz curvas?**
+
+- **[certa]** Para um país não ficar com dois dias ao mesmo tempo<br>Tela: Isso. É o motivo do limite no Rio Grande do Sul.
+- [errada] Porque o meridiano de 180° muda de lugar conforme a estação · `meridiano-anda`<br>Tela: Não. O meridiano é fixo. Quem se desvia é a linha.
+- [errada] Porque ela marca onde o Sol nasce primeiro · `sol-na-linha`<br>Tela: Não. O nascer do Sol passa por todos os lugares. A linha é um acordo.
+- Ordem embaralhada na tela.
+<!-- /fusos:perguntas -->
+
+### Frase final
+<!-- fusos:frase -->
+EM: "A Terra gira 15° por hora: a leste é mais tarde, a oeste é mais cedo, e cada governo decide os limites do seu fuso."
+<!-- /fusos:frase -->
+
+### Dados usados
+
+| Dado | Valor na atividade | Fonte |
+|---|---|---|
+| Giro da Terra | 360° em 24 horas; 15° por hora; 4 minutos por grau | conta |
+| Longitudes | Recife 35° O, Rio Branco 68° O, Rio de Janeiro 43° O, São Paulo 47° O, Porto Alegre 51° O, Uruguaiana 57° O, Kashgar 76° L | Natural Earth 1:10m, arredondadas para o grau |
+| Fusos legais do Brasil | −2, −3, −4, −5 | Decreto 2.784/1913 e Lei 12.876/2013 |
+| Horário de verão no Brasil | acabou em 2019 | Decreto 9.772/2019 |
+| Escolha de Greenwich | 25 países, 22 votos a favor, 1 contra (São Domingos), Brasil e França se abstiveram | atas da Conferência Internacional do Meridiano, Washington, 1884 (Projeto Gutenberg, 17759) |
+| Faixas de uma hora | Sandford Fleming, a partir de 1876 | *Terrestrial Time*, 1876 |
+| Samoa | sem a sexta-feira 30/12/2011; de −11 para +13 | notícias de dezembro de 2011 e base de fusos da IANA |
+| Meio-dia solar em Uruguaiana e em Kashgar | 12h48 e 14h56 | conta; varia até 16 minutos no ano |
+| Limites dos estados e países, linha da data | contornos na cena | IBGE e Natural Earth |
+
+Ilustrativo: o tamanho e a distância do Sol, do Hu, do trem e do avião. A cena mostra um dia de equinócio. A duração dos voos é um número redondo
+para a conta. A viagem de trem de 12 horas é exemplo. A linha da data antes de 2011 é aproximada perto de Samoa.
+
+### Diferenças entre 6º ano e EM
+
+Só existe a versão do EM.
+
+### Mensagens para o caderno
+
+`acerto` sai só quando o aluno acerta na primeira tentativa e leva `passo`, o número da etapa. Uma conta com várias linhas vale uma pergunta.
+`total` é o número de perguntas, `certas` conta as certas de primeira, e `erros` traz cada código uma vez só. Quem abre direto na parte 2 recebe
+o total só da parte 2. `fim` sai no fim da etapa 6, antes do treino.
+
+```json
+{"lab":"fusos","evento":"acerto","passo":2}
+```
+
+```json
+{"lab":"fusos","evento":"fim","certas":15,"total":24,"erros":["longe-greenwich","lado-trocado"]}
+```
+
+O treino manda uma mensagem à parte, que não entra na nota. `tipo` é `longitude`, `fuso`, `chegada`, `duracao` ou `lugar`. Além dos códigos das
+perguntas, ele usa `treino-outro`, para um erro sem explicação própria.
+
+```json
+{"lab":"fusos","evento":"treino","tipo":"chegada","certa":false,"erro":"esqueceu-fuso"}
+```
+
+### Capturas
+
+A definir, depois do teste do professor.
+
+### Dúvidas para o caderno
+
+1. O texto da aula de fusos ainda não chegou. Ele usa UTC, GMT ou os dois? A tela usa UTC e explica GMT.
+2. O caderno chama a faixa reta de fuso teórico e a que segue as divisas de fuso legal, como a tela?
 
 ## Elementos da paisagem
 
