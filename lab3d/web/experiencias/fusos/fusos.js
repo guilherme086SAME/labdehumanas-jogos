@@ -36,10 +36,11 @@ async function olhar(lat, lon, dist = 0, seg = 1.4) {   // dist: 0 mostra a Terr
   const de = daBola(cam.position), d0 = cam.position.length(), d1 = dist ? Math.min(longe(), innerWidth < 900 ? R + (dist - R) * 2.1 : dist) : longe(), dl = volta180(lon - de.lon), alvo0 = controles.target.clone();   // na tela estreita, sobe mais para caber a mesma largura
   controles.minDistance = 118; controles.maxDistance = longe() * 1.4; await animar(seg, (k) => { k = suave(k); porCam(lerp(de.lat, lat, k), de.lon + dl * k, lerp(d0, d1, k)); if (alvo0.lengthSq() > 1) { controles.target.copy(alvo0).multiplyScalar(1 - k); cam.lookAt(controles.target); } });
 }
-// a câmera fica 62° a oeste do meio-dia: o Sol vem da direita, e a noite e o amanhecer ficam à esquerda. A Terra gira da esquerda para a direita
+// a câmera fica a oeste do meio-dia: o Sol vem da direita, e a noite e o amanhecer ficam à esquerda. A Terra gira da esquerda para a direita
+// com a cidade no escuro, ela olha mais de lado (62°); quando a cidade chega ao meio-dia, 45°: metade do caminho entre a cidade e a noite, para as duas aparecerem
 // lente longa: a câmera vai para trás e enxerga quase metade da Terra, com a noite e o meio-dia na mesma vista
 const lente = (g) => { if (cam.fov === g) return; cam.fov = g; cam.updateProjectionMatrix(); quadro.aplicar(); controles.maxDistance = longe() * 1.4; cam.position.setLength(longe()); };
-const LADO = 62, deLado = (lat = -4, seg = 1.4) => olhar(lat, lonDoSol(utc) - LADO, 0, seg);
+const lado = () => (alvo ? 45 + 17 * suave(clamp(volta180(lonDoSol(utc) - alvo.lon) / 95, 0, 1)) : 54), deLado = (lat = -4, seg = 1.4) => olhar(lat, lonDoSol(utc) - lado(), 0, seg);
 const porHora = (h) => { utc = h; terra.hora(utc); };
 // leva a hora mundial até h; com junto, a câmera acompanha o Sol e a Terra é que parece girar
 async function passar(h, seg = 2.5, { junto = false, durante } = {}) {
@@ -89,7 +90,7 @@ let alvo = null; const rAlvo = rotulo('', 'alvo', () => alvo && naBola(alvo.lat,
 const mirar = (c, ok = false) => { alvo = c; terra.mirar(c && !ok ? c.lon : null); rAlvo.el.classList.toggle('ok', ok); relogios.forEach((o) => { o.r.noAlvo = !!c; }); };
 // dia, noite e amanhecer escritos na Terra
 let comLuz = false; const latLuz = () => clamp(daBola(cam.position).lat - 34, -50, 40);
-for (const [t, d, classe] of [['Dia', 24, 'dia'], ['Amanhecer', -90, 'aurora'], ['Noite', -120, 'noite'], ['Noite', 180, 'noite'], ['Noite', 120, 'noite'], ['Anoitecer', 90, 'aurora']]) rotulo(t, classe, () => naBola(latLuz() + (classe === 'noite' ? -9 : 9), lonDoSol(utc) + d, R * 1.01), { vale: () => comLuz });
+for (const [t, d, classe] of [['Dia', 24, 'dia'], ['Amanhecer', -90, 'aurora'], ['Noite', -112, 'noite'], ['Noite', 180, 'noite'], ['Noite', 120, 'noite'], ['Anoitecer', 90, 'aurora']]) rotulo(t, classe, () => naBola(latLuz() + (classe === 'noite' ? -9 : 9), lonDoSol(utc) + d, R * 1.01), { vale: () => comLuz });
 // símbolo de mapa que anda numa rota: um ponto e o nome
 let viagem = null; const rViagem = rotulo('', 'viagem', () => viagem && terra.entre(viagem.a, viagem.b, viagem.k).multiplyScalar(R * 1.004), { vale: () => !!viagem }); rViagem.el.innerHTML = '<i></i><span></span>';
 const andar = (nome, a, b, k) => { viagem = nome ? { a, b, k } : null; if (nome) rViagem.el.lastChild.textContent = nome; };
@@ -132,7 +133,9 @@ aoQuadro.push((dt) => {
   if (cam.position.length() < 110) cam.position.setLength(110);
   const lon = daBola(cam.position).lon, dl = volta180(lon - ultimaLon); ultimaLon = lon;
   if (girando && !soOlhar && !animando && dl) {   // girar a Terra com o Sol parado é o mesmo que andar com a câmera e o Sol juntos
-    utc -= dl / GRAUS_POR_HORA; girado -= dl; deVolta = dl > 0 ? deVolta + dl : Math.max(0, deVolta + dl * 2);
+    const lado0 = lado(); utc -= dl / GRAUS_POR_HORA;
+    if (comLuz && alvo) { cam.position.applyAxisAngle(V(0, 1, 0), THREE.MathUtils.degToRad(lado0 - lado())); cam.lookAt(controles.target); ultimaLon = daBola(cam.position).lon; }
+    girado -= dl; deVolta = dl > 0 ? deVolta + dl : Math.max(0, deVolta + dl * 2);
     const passou = destino === null ? 0 : -volta180(lonDoSol(utc) - destino);
     if (passou > 5 && passou < 60) aviso('O alvo passou da linha. Volte um pouco.'); else if ($('recado').textContent.startsWith('O alvo passou')) aviso();
     if (deVolta > 12 && !(passou > 0 && passou < 60)) { aviso('Assim o Sol nasceria no oeste. A Terra gira de oeste para leste: arraste para a direita.'); deVolta = 12; } else if (deVolta === 0 && $('recado').textContent.startsWith('Assim')) aviso();
@@ -142,7 +145,7 @@ aoQuadro.push((dt) => {
   for (const r of rotulos) {
     const p = r.vale() && r.pos(); let ver = !!p;
     if (ver) { const f = p.dot(cam.position); ver = f > R * R * 1.01; }
-    if (ver && /^(dia|noite|aurora)$/.test(r.classe)) ver = p.dot(cam.position) > (r.classe === 'aurora' ? 0.4 : 0.34) * p.length() * cam.position.length();   // na beirada ficariam por cima do contorno
+    if (ver && /^(dia|noite|aurora)$/.test(r.classe)) ver = p.dot(cam.position) > (r.classe === 'aurora' ? 0.4 : 0.24) * p.length() * cam.position.length();   // na beirada ficariam por cima do contorno
     if (ver && r.classe === 'numero') ver = p.dot(cam.position) > 0.5 * p.length() * cam.position.length();   // na beirada os números se amontoam
     if (ver) { proj.copy(p).project(cam); const x = (proj.x + 1) / 2 * w, y = (1 - proj.y) / 2 * h; ver = proj.z < 1 && y > 24 && y < h - 6 && x > -40 && x < w + 40; if (ver) { const m = r.el.offsetWidth / 2 + 4; r.el.style.transform = `translate(${clamp(x, m, w - m).toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, ${/desce/.test(r.el.className) ? (r.noAlvo ? '34px' : '10px') : /cidade/.test(r.el.className) ? `calc(-100% - ${r.noAlvo ? 34 : 9}px)` : '-50%'})`; } }
     if (r.ver !== ver) { r.ver = ver; r.el.style.visibility = ver ? 'visible' : 'hidden'; }
@@ -177,14 +180,14 @@ painelMovel({ pc: '<b>Girar:</b> arraste a Terra. <b>Aproximar:</b> roda do mous
 const chao = await criarChao(caixaChao, { tl, gl });
 const doChao = (l) => { chao.mostrar(l, utc); quadro.aplicar(); };
 const cena = {
-  olhar, deLado, mirar, passar, andar, doChao, diaNoite: (s) => { comLuz = s; terra.U.uNoite.value = s ? 0.09 : 0.3; lente(s ? 17 : 38); }, animar, girar, cidades, escrito, faixas, regua: naRegua, terra, aviso, som, corDoFuso, lerp,
+  olhar, deLado, mirar, passar, andar, doChao, diaNoite: (s) => { comLuz = s; terra.grupos.brasil.visible = terra.grupos.nordeste.visible = s; terra.U.uNoite.value = s ? 0.09 : 0.3; lente(s ? 17 : 38); }, animar, girar, cidades, escrito, faixas, regua: naRegua, terra, aviso, som, corDoFuso, lerp,
   get utc() { return utc; }, porHora, relogio: (n) => relogios.find((c) => c.nome === n), girado: () => girado, solto: () => !mexendo && !animando,
   ate, tocar: (f) => { aoTocar = f; }, zero: (lon, nome) => { terra.zero.visible = lon !== null; if (lon !== null) { lonZero = lon; rZero.el.textContent = nomeZero = nome; } },
   faixa: (de, larg, alfa = 0.5) => terra.U.uFaixa.value.set(de, larg, alfa), destaque: (f) => { terra.U.uDest.value = f ?? 99; }, dia: (a) => { terra.U.uDia.value = a; terra.linhaMeiaNoite.visible = a > 0; },
   noite: (v) => { terra.U.uNoite.value = v; }, meioDia: (s) => { terra.linhaMeioDia.visible = s; semLuz = !s; }, lonMeioDia: () => lonDoSol(utc), semRota: () => { andar(null); terra.trilho(null); },
-  limpar() { girar(false); aoTocar = null; cidades([]); escrito([]); faixas(0); cena.faixa(0, 0, 0); cena.destaque(null); cena.dia(0); cena.zero(null); cena.noite(0.14); cena.meioDia(true); terra.declinacao(0); doChao(null); mirar(null); comLuz = false; lente(38); cena.semRota(); terra.caminhos([]); terra.manta.visible = false; for (const g in terra.grupos) terra.grupos[g].visible = false; aviso(); regua.caminhos([]); },
+  limpar() { girar(false); aoTocar = null; cidades([]); escrito([]); faixas(0); cena.faixa(0, 0, 0); cena.destaque(null); cena.dia(0); cena.zero(null); cena.noite(0.14); cena.meioDia(true); terra.declinacao(0); doChao(null); mirar(null); comLuz = terra.grupos.brasil.visible = terra.grupos.nordeste.visible = false; lente(38); cena.semRota(); terra.caminhos([]); terra.manta.visible = false; for (const g in terra.grupos) terra.grupos[g].visible = false; aviso(); regua.caminhos([]); },
 };
-porHora(7.65); porCam(-4, lonDoSol(utc) - LADO, longe()); naRegua.mostrar(false);
+porHora(7.65); porCam(-4, lonDoSol(utc) - 62, longe()); naRegua.mostrar(false);
 addEventListener('resize', () => { if (!animando) quadro.aplicar(); });
 const guarda = { ler: () => { try { return localStorage.getItem('lab3d-fusos') === '2'; } catch { return false; } }, por: () => { try { localStorage.setItem('lab3d-fusos', '2'); } catch { /* sem armazenamento */ } } };
 const avisar = (evento, extra = {}) => window.parent?.postMessage({ lab: 'fusos', evento, ...extra }, '*');

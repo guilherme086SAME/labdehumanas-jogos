@@ -33,7 +33,7 @@ export async function criarTerra({ tl, lugares }) {
         float f = mod(lon - uFaixa.x, 360.0); if (f < uFaixa.y) c = mix(c, vec3(1.0, 0.45, 0.30), uFaixa.z);
         float dia = floor((uUtc + lon / 15.0) / 24.0); c = mix(c, dia < 0.5 ? vec3(0.30, 0.42, 0.85) : vec3(1.0, 0.60, 0.18), uDia * 0.55);
         float claro = smoothstep(-0.10, 0.10, d), escura = 1.0 - smoothstep(0.2, 0.4, uNoite);   // o crepúsculo civil acaba com o Sol 6° abaixo do horizonte
-        c *= mix(mix(vec3(uNoite), vec3(0.75, 0.9, 1.35) * uNoite, escura), vec3(mix(0.58 + 0.62 * sqrt(max(d, 0.0)), 0.20 + 1.10 * max(d, 0.0), escura)), claro);
+        c *= mix(mix(vec3(uNoite), vec3(0.75, 0.9, 1.35) * uNoite, escura), vec3(mix(0.58 + 0.62 * sqrt(max(d, 0.0)), 0.12 + 1.18 * max(d, 0.0), escura)), claro);
         c += vec3(1.0, 0.76, 0.42) * texture2D(uLuzes, vU).r * 1.1 * escura * (1.0 - smoothstep(-0.10, 0.02, d));   // cidades acesas, só onde é noite
         c = mix(c, vec3(0.35, 0.62, 1.0), pow(1.0 - max(dot(n, v), 0.0), 4.0) * 0.32 * smoothstep(-0.15, 0.35, d));
         gl_FragColor = vec4(c, 1.0);
@@ -67,6 +67,9 @@ export async function criarTerra({ tl, lugares }) {
   const pares = (a) => { const p = []; for (let i = 0; i < a.length; i += 2) p.push([a[i] / 100, a[i + 1] / 100]); return p; };
   const UF = Object.fromEntries(Object.entries(lugares.uf).map(([k, v]) => [k, v.map(pares)])), PAIS = Object.fromEntries(Object.entries(lugares.pais).map(([k, v]) => [k, v.map(pares)]));
   linhas('estados', Object.values(UF).flat(), 0xffffff, 1.4); grupos.estados.visible = false;
+  // contorno de um conjunto de estados: só os trechos que pertencem a um estado só
+  const volta = (ufs) => { const c = new Map(); for (const u of ufs) for (const a of UF[u]) a.forEach((p, i) => { const q = a[(i + 1) % a.length], k = [p, q].map(String).sort().join(); if (String(p) !== String(q)) c.set(k, c.has(k) ? null : [p, q]); }); return [...c.values()].filter(Boolean); };
+  linhas('brasil', volta(Object.keys(UF)), 0xffffff, 1.6, R * 1.0045); linhas('nordeste', volta(['MA', 'PI', 'CE', 'RN', 'PB', 'PE', 'AL', 'SE', 'BA']), 0xffffff, 3.2, R * 1.0045); grupos.brasil.visible = grupos.nordeste.visible = false;
   for (const [k, v] of Object.entries(PAIS)) { linhas(k, v, 0xffffff, 2.2); grupos[k].visible = false; }
   const dentro = (aneis, lon, lat) => aneis.some((a) => { let d = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if ((a[i][1] > lat) !== (a[j][1] > lat) && lon < (a[j][0] - a[i][0]) * (lat - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) d = !d; return d; });
   const estadoEm = (lat, lon) => Object.keys(UF).find((k) => dentro(UF[k], lon, lat)) || null;

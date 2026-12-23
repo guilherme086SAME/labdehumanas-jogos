@@ -1700,7 +1700,7 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA. Contorno
 - **Ferramenta:** 3D no navegador
 - **Situação:** pronta, esperando o teste do professor. Perguntas e termos ainda podem mudar. Não publicada.
 - **Versão e última mudança:** 23/12/2026. A luz e a sombra mostram o giro da Terra: a cidade sai da noite, amanhece e chega ao meio-dia. Alvo grande em
-  Recife e em Rio Branco. Recados das duas primeiras ações reescritos. Perguntas e números iguais.
+  Recife e em Rio Branco. Contorno do Brasil e do Nordeste no globo. Recados das duas primeiras ações reescritos. Perguntas e números iguais.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: EM, `fusos/index.html?etapa=fusos-m`. Parte 2 direto:
   `fusos/index.html?etapa=fusos-m&parte=2`. Só o treino: `fusos/index.html?etapa=fusos-m&treino`. Link público: não tem.
 - **Duração (estimada, ainda sem medir com um aluno):** cerca de 20 minutos por parte. O treino não tem duração fixa.

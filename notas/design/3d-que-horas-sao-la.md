@@ -78,7 +78,8 @@ A alternativa certa vem primeiro aqui; na tela, a ordem é embaralhada. As longi
 *Missão:* descubra por que, na mesma hora, os relógios do mundo marcam horas diferentes.
 
 1. **Ação:** Gire a Terra até o Sol ficar no ponto mais alto em Recife.
-   *Cena:* a câmera fica de lado, 62° a oeste do meio-dia. Recife começa na noite, com as cidades acesas, amanhece e chega à linha amarela. Um alvo
+   *Cena:* a câmera começa 62° a oeste do meio-dia e chega a 45° quando a cidade chega à linha, para o Nordeste e a noite aparecerem juntos. O
+   contorno do Brasil e, mais grosso, o do Nordeste ficam visíveis até no escuro. Recife começa na noite, com as cidades acesas, amanhece e chega à linha amarela. Um alvo
    vermelho marca a cidade e o meridiano dela.
    *Recado:* Recife saiu da noite, viu o Sol nascer e chegou ao meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.
 2. **Ação:** Continue girando até o meio-dia chegar a Rio Branco.
