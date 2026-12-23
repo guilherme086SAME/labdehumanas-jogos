@@ -453,3 +453,5 @@ Formato: data · decisão · por quê.
   Os círculos de Tissot ficam só no EM. Desenho: `notas/design/3d-projete-o-globo-2.md`.
 - 23/12/2026 · **Projete o globo**, etapas 1 e 2 refeitas depois do teste do professor: vãos pintados e medidos, elástico no globo, rota com
   dois pontos, frase que muda de cor e um quadrado de mar com seta para explicar os ângulos. Personagem histórico sempre apresentado.
+- 23/12/2026 · **Projete o globo**, etapas 3 a 5 programadas; o professor testa tudo depois. A segunda versão completa assumiu o endereço
+  `projecoes/index.html`, e a antiga saiu (fica no histórico do Git). O site publicado não mudou.

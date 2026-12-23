@@ -1,4 +1,4 @@
-// Projete o globo, segunda versão: a cena. O globo é cortado em tiras, achatado, esticado e vira mapa pelas contas de molde.js.
+// Projete o globo: a cena. O globo é cortado em tiras, achatado, esticado e vira mapa pelas contas de molde.js.
 // Duas vistas no mesmo desenho: a grande (globo, tiras ou mapa) e a janela "No globo", para comparar.
 import * as THREE from 'three';
 import { painelMovel, AJUDA_GIRAR } from '../../componentes/painel.js';
@@ -28,7 +28,7 @@ const dados = await (await fetch('./dados/mundo.json')).json();
 
 // ---------- valores da deformação ----------
 const valores = () => ({ uA: { value: 0 }, uS: { value: 0 }, uM: { value: 0 }, uC: { value: 0 }, uT: { value: 0 },
-  uE: { value: 0 }, uQ: { value: 0 }, uTipo: { value: 1 }, uD: { value: 0 }, uLat0: { value: g(50) }, uLN: { value: 2 }, uLS: { value: -2 } });
+  uE: { value: 0 }, uQ: { value: 0 }, uTipo: { value: 1 }, uD: { value: 0 }, uLat0: { value: g(50) }, uLN: { value: 2 }, uLS: { value: -2 }, uJan: { value: 0 } });
 const U = valores(), UG = valores();   // UG fica sempre em zero: é o globo da janela
 const forma = () => ({ a: U.uA.value, s: U.uS.value, m: U.uM.value, c: U.uC.value, e: U.uE.value, q: U.uQ.value, tipo: U.uTipo.value, d: U.uD.value, lat0: U.uLat0.value });
 const RES = { value: new THREE.Vector2(1, 1) };
@@ -39,7 +39,7 @@ void main() { vLL = aLL; vec3 p = molde(aLL, aC); vP = p; vec4 mv = modelViewMat
 const FRAG_TERRA = `${GLSL}
 uniform sampler2D uMapa; uniform float uVeu; varying vec2 vLL; varying vec3 vP;
 void main() {
-  if (cortado(vLL.x)) discard;
+  if (cortado(vLL)) discard;
   vec3 c = texture2D(uMapa, vec2((vLL.y + PI_) / (2.0 * PI_), (vLL.x + PI_ / 2.0) / PI_)).rgb;
   vec3 v = normalize(cameraPosition - vP), n = normalize(cross(dFdx(vP), dFdy(vP)));
   if (dot(n, v) < 0.0) n = -n;
@@ -52,7 +52,7 @@ void main() {
 }`;
 const FRAG_COR = `${GLSL}
 uniform vec3 uCor; uniform float uOpac; varying vec2 vLL;
-void main() { if (cortado(vLL.x)) discard; gl_FragColor = vec4(uCor, uOpac);
+void main() { if (cortado(vLL)) discard; gl_FragColor = vec4(uCor, uOpac);
   #include <colorspace_fragment>
 }`;
 // faixa de largura fixa em pixels, para as linhas que o aluno precisa enxergar
@@ -186,7 +186,7 @@ function montar(onde, u) {
   for (const [n, c, op] of [['africa', 0xff9b3d, 0.5], ['groen', 0x7fe0ff, 0.6], ['artico', 0x7ee2a0, 0.45], ['europa', 0x7ee2a0, 0.45], ...CARIMBOS.map((la) => ['c' + la, 0xff6b5a, 0.55])])
     por(n, THREE.Mesh, GEO[n], VERT, FRAG_COR, cor(c, op), 0.04, n === 'groen' ? 4 : 3).visible = false;
   fita('beira', GEO.beira, 0xffffff, 2, 5);
-  fita('contato', GEO.p60, 0xff4a3d, 5, 7);
+  fita('contato', GEO.p60, 0xff4a3d, 5, 7).material.uniforms.uJan = { value: 0 };   // a linha de contato passa inteira pela janela
   fita('roda', GEO.p60, 0xffffff, 2.5, 6);
   fita('volta', GEO.p60, 0xffd23d, 5, 6);
   fita('lados', GEO.p60, 0xffffff, 2.5, 5);
@@ -631,7 +631,7 @@ const cenaAluno = {
     // o mapa aberto e o cilindro aberto são o mesmo desenho: daqui em diante manda o papel
     Object.assign(U.uTipo, { value: 1 }); U.uD.value = U.uQ.value = 1; U.uA.value = U.uS.value = U.uM.value = U.uE.value = 0; U.uLN.value = g(85); U.uLS.value = -g(85);
     dentro.visible = true; modoMapa(false); irPara(POSES.cilindro, 3); trocarFita(M.contato, [paralelo(0)]);
-    animar(U.uLN, g(72), 3); animar(U.uLS, -g(72), 3); await animar(U.uD, 0, 3); veu(0.5);
+    animar(U.uLN, g(72), 3); animar(U.uLS, -g(72), 3); await animar(U.uD, 0, 3); U.uJan.value = 1;
   },
   papeis: (id) => `<div class="controle papeis"><div class="grupo" role="group" aria-label="Papéis">${['Cilindro', 'Cone', 'Plano'].map((n, i) => `<button type="button" class="bt" data-p="${i + 1}" aria-pressed="false">${n}</button>`).join('')}</div>
     <p class="leitura" id="v-${id}" role="status"></p><div id="cone-${id}" hidden><label for="c-${id}">Onde o cone encosta</label><input type="range" id="c-${id}" min="25" max="75" step="1" value="30"></div>
@@ -639,7 +639,7 @@ const cenaAluno = {
   async pedido(id) {   // id: artico ou europa
     const art = id === 'artico', faixa = art ? [66.5, 90] : [35, 70], nome = art ? 'o Ártico' : 'a Europa', bts = [...document.querySelectorAll('.papeis .grupo button')].filter((b) => b.closest('.cartao')?.querySelector('#v-' + id)), usar = $('b-' + id), dica = $('d-' + id), barra = $('c-' + id);
     let tipo = 0, ocupado = false, lat0 = 30;
-    esconder('artico', 'europa'); M[id].visible = true; dentro.visible = true; modoMapa(false); if (U.uD.value > 0) { await animar(U.uD, 0, 1); } veu(0.5);
+    esconder('artico', 'europa'); M[id].visible = true; dentro.visible = true; modoMapa(false); if (U.uD.value > 0) { await animar(U.uD, 0, 1); }
     const ler = () => {
       const k = esticaAte(tipo, ...faixa, lat0), nivel = k <= 1.1 ? 'certo' : k <= 1.5 ? 'perto' : 'longe';
       leitura(id, k > 50 ? `Neste papel, ${nome} estica sem limite no polo` : `Neste papel, ${nome} estica até ${k.toFixed(2).replace('.', ',')} vezes`, nivel);
@@ -650,7 +650,7 @@ const cenaAluno = {
       if (ocupado || t === tipo) return; ocupado = true; tipo = t; dica.textContent = ''; tocar('select_001'); usar.disabled = true;
       bts.forEach((b) => b.setAttribute('aria-pressed', +b.dataset.p === t)); $('cone-' + id).hidden = t !== 2;
       irPara(POSES[['', 'cilindro', 'cone', 'plano'][t]], 1.6); await animar(U.uQ, 0, 0.7);
-      U.uTipo.value = t; U.uD.value = 0; U.uLN.value = t === 1 ? g(72) : 2; U.uLS.value = t === 1 ? -g(72) : t === 2 ? g(5) : 0; encostar(); ler(); veu(t === 1 ? 0.5 : 0.8);
+      U.uTipo.value = t; U.uD.value = 0; U.uLN.value = t === 1 ? g(72) : 2; U.uLS.value = t === 1 ? -g(72) : t === 2 ? g(5) : 0; encostar(); ler(); U.uJan.value = t === 1 ? 1 : 0; veu(t === 1 ? 1 : 0.8);
       await animar(U.uQ, 1, 1.1); ocupado = false; usar.disabled = false;
     };
     bts.forEach((b) => { b.onclick = () => trocar(+b.dataset.p); });
@@ -669,7 +669,7 @@ const cenaAluno = {
   // ---------- etapa 5 (EM) ----------
   async globoCarimbo() {
     esconder('artico', 'europa', 'contato'); limparRotulos(); veu(1); dentro.visible = false; modoMapa(false); verGlobinho(false);
-    U.uA.value = U.uS.value = U.uM.value = U.uE.value = 0; U.uLN.value = 2; U.uLS.value = -2; irPara(POSES.carimbo, 1.8); await animar(U.uQ, 0, 1.6);
+    U.uA.value = U.uS.value = U.uM.value = U.uE.value = 0; U.uLN.value = 2; U.uLS.value = -2; U.uJan.value = 0; irPara(POSES.carimbo, 1.8); await animar(U.uQ, 0, 1.6);
     for (const la of CARIMBOS) rotulo(la ? `${la}° N` : 'Equador', { lat: la, lon: OESTE }, '#ff6b5a');
     rotulos.forEach((r) => r.el.classList.add('chama'));
   },

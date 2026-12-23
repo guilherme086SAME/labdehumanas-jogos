@@ -61,17 +61,9 @@ const LABS = {
     const F = { $: G.$, EM, KOLA_KM, fmt, termos: G.guardarTermos, perguntar: G.cartoes, mostrarPasso: (n, ti, tx) => G.passo(n + 1, ti, tx), avisaPai: nada, esperar: vazio, certas: 0, total: 0, erros: [] };
     await new Function(...Object.keys(F), corpo)(...Object.values(F));
   } },
-  projecoes: { arquivo: 'projecoes/projecoes.js', async rodar(src, EM, G) {
-    const { adensar, areaEsfera, areaPlana, mercator, gallPeters } = await import('../web/experiencias/projecoes/projecao.js');
-    const dados = JSON.parse(ler(EXP + 'projecoes/dados/mundo.json'));
-    const corpo = trecho(src, 'const AREA = {};', 'AREA.africa[k];') + '\n' + trecho(src, 'const pctMerc', '\nconst FONTE_HIST', false) + '\nreturn { T, PERG, HIST };';
-    const { T, PERG, HIST } = new Function('EM', 'fmt', 'dados', 'adensar', 'areaEsfera', 'areaPlana', 'mercator', 'gallPeters', corpo)(EM, fmt, dados, adensar, areaEsfera, areaPlana, mercator, gallPeters);
-    // ordem em que os recados aparecem em cada etapa
-    const ORDEM = [['a', 'b', 'c', '=fim'], ['a', 'b', '=aviso', 'c', '=fim'], ['a', '=merc', 'b', '=gp', 'c', '=tissot', 'd'], ['a', 'b', 'c', '=aviso', 'd', '=fim'], ['a', 'b', '=fim']];
-    ORDEM.forEach((o, i) => { const p = T['p' + i]; G.passo(i + 1, p.t, 'não tem');
-      for (const k of o) if (k[0] === '=') G.recado(p[k.slice(1)]); else G.cartoes([{ t: p[k], acao: true }]);
-      G.cartoes(PERG[i]); });
-    G.passo(5, 'Você terminou', T.livre); G.$('frase').innerHTML = T.frase; G.historias = HIST;
+  projecoes: { arquivo: 'projecoes/oficina-etapas.js', async rodar(src, EM, G) {
+    const f = new Function('document', 'window', 'carrossel', 'termos', src.replace(/^import .*$/gm, '').replace('export function etapas', 'return function etapas'))({ getElementById: G.$ }, {}, () => (c) => G.cartoes(c.map((x) => ({ ...x, visual: undefined }))), G.guardarTermos);
+    await f({ EM, tocar: nada, avisar: nada, cena: cena3d() });
   } },
   paisagem: { arquivo: 'paisagem/panorama.js', async rodar(src, EM, G) {
     const corpo = trecho(src, 'const PLANOS = EM', 'const CORP', false) + trecho(src, 'const PERGUNTAS = [', '\n];') + trecho(src, 'function tituloDe(P) {', '\n}') + '\n' + trecho(src, 'function textoCachoeira()', '\n// -----', false)

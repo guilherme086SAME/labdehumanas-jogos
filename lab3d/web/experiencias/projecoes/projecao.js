@@ -1,5 +1,5 @@
 // Fórmulas das projeções (Snyder, J. P. Map Projections: A Working Manual. USGS PP 1395, 1987), na esfera.
-// As mesmas contas existem em JavaScript (testes, conectores, rótulos) e em GLSL (deformação na placa de vídeo).
+// Usadas pela cena (áreas e círculos na esfera) e pelos testes. As contas da deformação estão em molde.js.
 // Ângulos em radianos. Eixos do palco: polo Norte em +Y, longitude 0° em +X, 90° L em −Z.
 
 export const R = 6.371; // 1 unidade = 1.000 km
@@ -90,71 +90,3 @@ export function areaPlana(aneis, f, r = 6371) {
   }
   return total;
 }
-
-// ---- GLSL: mesmo cálculo, com a animação ----
-// uSup: 0 cilindro, 1 cone, 2 plano. uP: 0 globo → 1 na superfície. uD: 0 enrolada → 1 aberta.
-// uPeters: 0 Mercator → 1 cilíndrica equivalente com paralelos padrão ±φs (uCosS = cos φs; 45° é Gall-Peters).
-// Cone: uCN = n, uCF = F, uCLat = |φ0|, uCSul = 1 se o cone encosta no hemisfério sul.
-export const GLSL = /* glsl */ `
-uniform float uSup, uP, uD, uPeters, uCosS, uCN, uCF, uCLat, uCSul;
-const float RT = ${R.toFixed(4)};
-const float PI_ = 3.141592653589793;
-const float LAT_MERC = ${LAT_MERC.toFixed(6)};
-const float CLATMAX = ${CONE_LAT_MAX.toFixed(8)};
-const float PLATMIN = ${PLANO_LAT_MIN.toFixed(8)};
-
-vec3 naEsfera(float lat, float lon, float r) { return vec3(r*cos(lat)*cos(lon), r*sin(lat), -r*cos(lat)*sin(lon)); }
-
-// cilindro: raio rc, altura y, arco s = rc·lon; curvatura (1 − uD)/rc com o meridiano 0° parado
-float raioCilindro() { return mix(RT, RT*uCosS, uPeters); }
-vec3 cilindroXY(float lon, float y) {
-  float rc = raioCilindro();
-  float s = rc*lon, k = 1.0 - uD;
-  if (k < 1e-4) return vec3(rc, y, -s);
-  float rho = rc/k, a = s/rho;
-  return vec3(rc - rho + rho*cos(a), y, -rho*sin(a));
-}
-vec3 cilindro(float lat, float lon) {
-  float la = clamp(lat, -LAT_MERC, LAT_MERC);
-  return cilindroXY(lon, mix(RT*log(tan(PI_/4.0 + la/2.0)), RT*sin(lat)/uCosS, uPeters));
-}
-
-// cone tangente no paralelo φ0, ápice além do polo do mesmo hemisfério; abrir = seno do semiângulo de n até 1
-// rho: distância ao ápice ao longo da geratriz (a mesma no leque aberto)
-vec3 coneRL(float rho, float lon) {
-  float L0 = RT*cos(uCLat)/uCN;
-  float s = mix(uCN, 1.0, uD), c = sqrt(max(0.0, 1.0 - s*s));
-  float psi = uCN*lon/s;
-  vec3 T0 = vec3(RT*cos(uCLat), RT*sin(uCLat), 0.0);
-  vec3 A = T0 - L0*vec3(s, -c, 0.0);
-  vec3 p = A + rho*vec3(s*cos(psi), -c, -s*sin(psi));
-  if (uCSul > 0.5) p.y = -p.y;                         // cone sul: espelha
-  return p;
-}
-float latCone(float lat) { return uCSul > 0.5 ? -lat : lat; }   // φ' (conta como cone norte)
-float coneRho(float lat) {
-  float lp = clamp(latCone(lat), -CLATMAX, 1.5533);
-  return RT*uCF/pow(tan(PI_/4.0 + lp/2.0), uCN);
-}
-vec3 cone(float lat, float lon) { return coneRL(coneRho(lat), lon); }
-
-// plano tangente no Polo Norte, ponto de vista no Polo Sul
-vec3 plano(float lat, float lon) {
-  float rho = 2.0*RT*tan(PI_/4.0 - max(lat, PLATMIN - 0.2)/2.0);
-  return vec3(rho*cos(lon), RT, -rho*sin(lon));
-}
-
-vec3 projetar(float lat, float lon, float r) {
-  vec3 p0 = naEsfera(lat, lon, r);
-  vec3 p1 = uSup < 0.5 ? cilindro(lat, lon) : (uSup < 1.5 ? cone(lat, lon) : plano(lat, lon));
-  return mix(p0, p1, uP);
-}
-
-// some o que a projeção não alcança (Mercator acima de 85°, cone além de 45° no outro hemisfério, plano abaixo de 20° S)
-float foraDoMapa(float lat) {
-  float f = uSup < 0.5 ? smoothstep(LAT_MERC - 0.01, LAT_MERC + 0.01, abs(lat)) * (1.0 - uPeters)
-          : (uSup < 1.5 ? smoothstep(CLATMAX - 0.01, CLATMAX + 0.01, -latCone(lat)) + smoothstep(1.48, 1.50, latCone(lat))
-          : smoothstep(-PLATMIN - 0.01, -PLATMIN + 0.01, -lat));
-  return clamp(f, 0.0, 1.0) * smoothstep(0.0, 0.25, uP);
-}
-`;

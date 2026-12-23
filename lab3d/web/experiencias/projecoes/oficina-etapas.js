@@ -1,4 +1,4 @@
-// Projete o globo, segunda versão: as telas, em carrossel. A cena vem de oficina.js. Desenho: notas/design/3d-projete-o-globo-2.md
+// Projete o globo: as telas, em carrossel. A cena vem de oficina.js. Desenho: notas/design/3d-projete-o-globo-2.md
 import { carrossel } from '../../componentes/carrossel.js';
 import { termos } from '../../componentes/termos.js';
 

@@ -1209,265 +1209,328 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA."
 - **Chave e lab:** E11 · `projecoes`
 - **Série e matéria do caderno:** 6º ano, a definir; EM, Projeções
 - **Ferramenta:** 3D no navegador
-- **Situação:** o professor pediu para refazer esta atividade: estava confusa, não explicava o que as projeções fazem nem por quê. O desenho
-  novo, aprovado em 22/12/2026, está em `notas/design/3d-projete-o-globo-2.md`. As etapas 1 e 2 estão prontas e em teste. As perguntas
-  desta ficha ainda são as da versão antiga: não escrever o texto do caderno por elas. A versão publicada também é antiga.
-- **Versão e última mudança:** 22/12/2026. Cinco etapas com perguntas em cartões. O pé da janela se retrai.
-  Alternativas erradas refeitas no nível de prova.
+- **Situação:** refeita por inteiro, a pedido do professor. O desenho está aprovado (`notas/design/3d-projete-o-globo-2.md`). Todas as etapas
+  estão prontas e esperam o teste dele: perguntas e termos ainda podem mudar. A versão publicada é a antiga.
+- **Versão e última mudança:** 23/12/2026. Segunda versão completa: 4 etapas no 6º ano e 5 no EM. As perguntas são todas novas.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `projecoes/index.html?etapa=projecoes`; EM,
-  `projecoes/index.html?etapa=projecoes-m`. Sem o parâmetro, abre a do EM. Link público, só da versão anterior:
+  `projecoes/index.html?etapa=projecoes-m`. Sem o parâmetro, abre a do EM. Link público, só da versão antiga:
   https://jogos.labdehumanas.com.br/lab3d/experiencias/projecoes/?etapa=projecoes (EM: `?etapa=projecoes-m`). As perguntas desta ficha
   não estão nela.
-- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 12 minutos; EM, cerca de 13.
+- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 15 minutos; EM, cerca de 22.
 
 ### O que a aula precisa ensinar antes
 
-Palavras da tela, nas duas séries: globo, Equador, polos, Polo Norte, grade (as linhas do mapa), cilindro, cone, plano, projetar,
-Mercator, Gall-Peters, círculos de Tissot, área em km².
+Palavras da tela, nas duas séries: globo, Equador, polos, norte, graus, latitude (só o número, como 60°), área, porcentagem, quadrado e
+retângulo, bússola, cilindro, cone, plano.
 
-Só no EM: projeção conforme, projeção equivalente, indicatrizes de Tissot, paralelo, cilindro tangente, rumo da bússola, estereográfica
-polar.
+Só no EM: cosseno. Os nomes conforme, equivalente e equidistante aparecem com uma definição curta na própria tela.
 
-A aula não deve contar antes: que na África cabem 14 Groenlândias; que o mapa de Mercator aumenta o que está perto dos polos; que todo
-mapa plano deforma alguma coisa.
+A aula não deve contar antes: por que sobram vãos quando o globo é achatado; que a carta esticada muda o rumo; que na África cabem 14
+Groenlândias; que o papel deve encostar na região do mapa; que todo mapa plano deforma alguma coisa.
 
 Termos com janela de explicação na atividade:
 <!-- projecoes:termos -->
-Não tem.
+- **Projeção** (6º ano e EM): Regra que leva cada ponto do globo para um lugar no papel.
+- **Rumo** (6º ano e EM): A direção da viagem, em graus. O norte é 0°, o leste é 90°, o sul é 180° e o oeste é 270°.
+- **Cartógrafo** (6º ano e EM): Pessoa que faz mapas.
 <!-- /projecoes:termos -->
 
 ### Etapas
 
-1. **Três lugares no globo.** O aluno gira o globo e toca no Brasil, na Groenlândia e na África. A tela mostra a área real de cada um.
-   Ele descobre que a África é cerca de 14 vezes maior que a Groenlândia.
-2. **Do globo ao cilindro.** Ele envolve o globo num cilindro, projeta e abre o papel. A tela mostra o mapa de Mercator se formando.
-   Ele descobre que o tamanho só está certo no Equador e que a grade cresce perto dos polos.
-3. **Dois mapas diferentes.** Ele compara Mercator com Gall-Peters, liga os círculos de Tissot e move as linhas de contato. A tela mostra a
-   Groenlândia mudando de tamanho. Ele descobre que Gall-Peters guarda as áreas e muda as formas. No EM, também que Mercator
-   serve para seguir um rumo.
-4. **O cone.** Ele projeta num cone e move a linha de contato. A tela mostra os círculos menores andando junto com a linha. Ele descobre
-   que o mapa deforma menos perto do contato.
-5. **O plano.** Ele encosta um plano no Polo Norte e projeta. A tela mostra os raios que saem do Polo Sul. Ele descobre que esse mapa
-   serve para o polo e que nenhum mapa plano escapa da deformação.
+1. **Do globo ao papel.** O aluno corta o globo em 12 tiras, achata, mede os vãos e estica até fechar. Ele descobre que a volta da Terra
+   diminui até o polo e que fechar os vãos estica o norte. No globo, puxa a linha da Groenlândia como um elástico até o tamanho do Equador.
+2. **O mapa do navegador.** Ele traça a rota de Lisboa à Terra Nova, solta o navio e o vê errar por 285 km. Estica um quadrado de mar com
+   uma seta e descobre que o ângulo mudou. Estica o mapa também para cima, chega ao de Mercator e o navio chega.
+3. **O mapa dos tamanhos.** Ele arrasta a Groenlândia sobre a África, no mapa e no globo. Aperta o mapa até o tamanho ficar certo e chega
+   ao de Gall-Peters, que muda as formas.
+4. **Onde o papel encosta.** Ele enrola o mapa num cilindro e escolhe entre cilindro, cone e plano para um mapa do Ártico e um da Europa.
+   Descobre que o mapa estica menos perto do contato.
+5. **O carimbo (só EM).** Ele carimba três círculos iguais no globo e os segue em quatro mapas. Descobre o que é conforme, equivalente,
+   equidistante e afilático.
 
 ### Perguntas
 
-Copiadas de `lab3d/web/experiencias/projecoes/projecoes.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de
+Copiadas de `lab3d/web/experiencias/projecoes/oficina-etapas.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de
 novo.
 <!-- projecoes:totais -->
-6º ano: 9 perguntas. EM: 10 perguntas.
+6º ano: 7 perguntas. EM: 10 perguntas.
 <!-- /projecoes:totais -->
 <!-- projecoes:perguntas -->
-#### Etapa 1 · Três lugares no globo
+#### Etapa 1 · Do globo ao papel
 
-Abertura: não tem
+Abertura: Você trabalha numa oficina de mapas. O primeiro pedido parece fácil: passar o globo para uma folha de papel.
 
-6º ano e EM · **Gire o globo e toque no Brasil.** *(ação; não conta como pergunta)*
+6º ano e EM · **Corte o globo.** *(ação; não conta como pergunta)*
 
-6º ano e EM · **Agora toque na Groenlândia, lá no norte.** *(ação; não conta como pergunta)*
+- Recado na tela: Ele se abre em 12 tiras, como os gomos de uma laranja.
+- Quando faz: Há 500 anos já se fazia assim. Em 1507, o cartógrafo alemão Martin Waldseemüller imprimiu um globo em 12 tiras, para recortar e colar numa bola.
 
-6º ano e EM · **Agora toque na África.** *(ação; não conta como pergunta)*
+6º ano e EM · **Achate as tiras.** *(ação; não conta como pergunta)*
 
-6º ano e EM · **Recado na tela:** Pronto. Os números mostram o tamanho real de cada lugar.
+- Quando faz: Os espaços em rosa são os vãos: pedaços do papel que ficaram vazios, sem nenhum lugar da Terra.
 
-6º ano e EM · **Quantas Groenlândias cabem na África?**
+6º ano e EM · **Suba a linha do Equador até perto do Polo Norte.** *(ação; não conta como pergunta)*
 
-- Recado na tela: África: 30,0 milhões de km². Groenlândia: 2,1 milhões de km².
-- [errada] Uma · `mesmo-tamanho`<br>Tela: Não. Uma só caberia se as duas tivessem o mesmo tamanho.
-- [errada] Cerca de 4 · `conta-area`<br>Tela: Não. Divida 30,0 por 2,1.
-- **[certa]** Cerca de 14<br>Tela: Isso. Guarde esse número: um mapa vai tentar enganar você.
-- Ordem fixa na tela.
+- Recado na tela: A linha dá uma volta na Terra. O amarelo é a parte que passa pela Terra. O rosa é a parte que passa pelos vãos.
+- Quando faz: No Equador, eram 40 mil km de Terra e nenhum vão. Aqui em cima, são 3 mil km de Terra e 37 mil km de vãos.
 
-#### Etapa 2 · Do globo ao cilindro
+6º ano e EM · **Por que os vãos aumentam perto dos polos?**
 
-Abertura: não tem
-
-6º ano e EM · **Toque em Cilindro.** *(ação; não conta como pergunta)*
-
-6º ano e EM · **A linha vermelha é onde o cilindro encosta no globo. Gire para ver e toque em Projetar.** *(ação; não conta como pergunta)*
-
-Só 6º ano · **Recado na tela:** Uma conta define a altura de cada linha. Perto dos polos, as linhas se afastam cada vez mais.
-
-Só EM · **Recado na tela:** Uma conta define a altura de cada paralelo: y = R · ln tan(45° + φ/2). Ela cresce sem limite perto dos polos.
-
-6º ano e EM · **Toque em Abrir.** *(ação; não conta como pergunta)*
-
-Só 6º ano · **Recado na tela:** Este é o mapa de Mercator.
-
-Só EM · **Recado na tela:** Este é o mapa de Mercator: cilindro tangente ao Equador.
-
-6º ano e EM · **Onde o mapa ficou com o tamanho certo?**
-
-- Recado na tela: A linha vermelha é onde o cilindro encostava.
-- **[certa]** Na linha do Equador<br>Tela: Isso. Ali o cilindro tocava o globo.
-- [errada] Perto dos polos · `certo-polos`<br>Tela: Não. Perto dos polos o cilindro estava longe do globo.
-- [errada] No mapa inteiro · `mapa-perfeito`<br>Tela: Não. Olhe os quadrados da grade: eles mudam de tamanho.
+- Recado na tela: Olhe a linha amarela no globo pequeno. No Equador, ela dava a volta mais larga da Terra. E agora?
+- **[certa]** A volta da Terra diminui até o polo, e a largura do papel não<br>Tela: Isso. O papel tem a mesma largura de cima a baixo. Onde a volta da Terra é menor, sobra papel vazio.
+- [errada] A Terra é achatada nos polos · `terra-achatada`<br>Tela: Ela é, mas muito pouco: 21 km em 6.378. Uma bola perfeita deixaria os mesmos vãos.
+- [errada] O globo foi cortado em poucas tiras · `poucas-tiras`<br>Tela: Não. Com 24 tiras, cada vão fica mais fino, mas há mais vãos. A soma deles é a mesma.
 - Ordem embaralhada na tela.
 
-6º ano e EM · **O que acontece com os quadrados da grade perto dos polos?**
+6º ano e EM · **Estique as tiras para os lados, até fechar os vãos.** *(ação; não conta como pergunta)*
 
-- Recado na tela: No globo, eles diminuem em direção aos polos. Olhe o mapa.
-- **[certa]** Ficam maiores<br>Tela: Isso. Por isso os lugares perto dos polos parecem grandes demais.
-- [errada] Ficam menores · `grade-menor`<br>Tela: Não. Isso acontece no globo. Compare com o mapa.
-- [errada] Ficam iguais · `mapa-perfeito`<br>Tela: Não. Compare um quadrado do Equador com um do norte.
+- Quando faz: Você criou uma projeção: uma regra que leva cada ponto do globo para o papel. Ela é antiga. Há 1.900 anos, Marino, um geógrafo da cidade de Tiro, no atual Líbano, já desenhava mapas assim.
+
+Só 6º ano · **Puxe o elástico vermelho até ele ficar do tamanho do Equador.** *(ação; não conta como pergunta)*
+
+- Recado na tela: O mapa voltou a ser globo. Quando você fechou os vãos, foi isto que aconteceu com a linha da Groenlândia.
+- Quando faz: A linha esticou 2 vezes, e a Groenlândia foi junto. Por isso ela fica larga demais nesse mapa.
+
+Só EM · **Quantas vezes a linha da Groenlândia foi esticada?** *(ação; não conta como pergunta)*
+
+- Recado na tela: O mapa voltou a ser globo. O elástico vermelho passa pelo sul da Groenlândia e mede 20 mil km. O Equador, em amarelo, mede 40 mil km. No mapa, os dois ficaram com a mesma largura.
+- Quando faz: Isso. A 60° de latitude, o mapa estica 2 vezes para os lados. A Groenlândia foi junto e ficou larga demais.
+
+#### Etapa 2 · O mapa do navegador
+
+Abertura: Lisboa, há 500 anos. Um capitão vai à Terra Nova, uma ilha do Canadá. O mapa dele foi feito como o seu, esticado para os lados. Ele mede o rumo no mapa e segue sempre essa direção na bússola.
+
+6º ano e EM · **Ligue Lisboa à Terra Nova com uma reta.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em Lisboa e arraste até a Terra Nova.
+- Quando faz: O rumo é 281°. O rumo se conta em graus, a partir do norte, no sentido do relógio.
+
+6º ano e EM · **Ponha a bússola em 281° e solte o navio.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Gire a agulha ou digite o número.
+- Quando faz: O capitão olhou em volta e só viu água. A Terra Nova ficou 285 km ao norte. É mais do que a distância de Florianópolis a Curitiba.
+
+6º ano e EM · **Refaça a viagem e veja onde o erro começa.** *(ação; não conta como pergunta)*
+
+- Recado na tela: O ponto amarelo mostra onde o capitão achava que estava, pelo mapa. O branco mostra onde o navio estava de verdade.
+- Quando faz: O erro começou pequeno e cresceu a viagem inteira. A direção já saiu errada de Lisboa.
+
+6º ano e EM · **Estique este quadrado de mar, como o mapa do capitão fez.** *(ação; não conta como pergunta)*
+
+- Recado na tela: No globo pequeno, os lados do quadrado são iguais, e a seta aponta 45° a partir do norte. Veja o que acontece com ela.
+- Quando faz: O quadrado virou retângulo, e a seta deitou: foi de 45° para 63°.
+
+6º ano e EM · **O capitão seguiu o rumo do mapa. O que deu errado?**
+
+- Recado na tela: Pense na seta do quadrado. A reta do capitão estava no mesmo mapa esticado.
+- **[certa]** O mapa esticou o mar para os lados e mudou os ângulos<br>Tela: Isso. A reta deitou, como a seta. O capitão navegou para oeste demais e passou ao sul da ilha.
+- [errada] Ele não seguiu a rota mais curta · `rota-mais-curta`<br>Tela: É verdade: rumo constante dá uma volta maior. Mesmo assim, com o ângulo certo, ele chega.
+- [errada] O norte do mapa não era o do globo · `norte-da-carta`<br>Tela: Não. As linhas de norte a sul estão certas. O que mudou foi a inclinação da reta.
 - Ordem embaralhada na tela.
 
-#### Etapa 3 · Dois mapas diferentes
+6º ano e EM · **Conserte o mapa: estique também para cima.** *(ação; não conta como pergunta)*
 
-Abertura: não tem
+- Recado na tela: Pare quando a Islândia, a ilha em rosa, tiver a mesma forma que tem no globo pequeno.
+- Quando faz: A seta voltou a 45°. É como aumentar uma foto: se ela cresce igual para os dois lados, nada entorta. Gerardo Mercator, um cartógrafo nascido na atual Bélgica, publicou um mapa com essa regra em 1569.
 
-6º ano e EM · **Toque na Groenlândia no mapa.** *(ação; não conta como pergunta)*
+6º ano e EM · **O que o mapa de Mercator conservou?**
 
-6º ano e EM · **Recado na tela:** Neste mapa, a Groenlândia parece ter 105% do tamanho da África. Na Terra, tem 7%.
-
-6º ano e EM · **Agora toque em Gall-Peters.** *(ação; não conta como pergunta)*
-
-6º ano e EM · **Recado na tela:** Agora o tamanho está certo: 7%. Este cilindro é mais fino e corta o globo em duas linhas.
-
-Só 6º ano · **Ligue os círculos de Tissot.** *(ação; não conta como pergunta)*
-
-Só EM · **Ligue as indicatrizes de Tissot.** *(ação; não conta como pergunta)*
-
-6º ano e EM · **Recado na tela:** Cada círculo mostra como um pedaço redondo da Terra fica no mapa. Aqui todos têm a mesma área.
-
-6º ano e EM · **Arraste o controle "Onde o cilindro corta o globo" e mova as linhas vermelhas.** *(ação; não conta como pergunta)*
-
-6º ano e EM · **Você mudou o mapa, e as áreas continuaram certas.** *(só leitura)*
-
-- Recado na tela: As formas só ficam certas perto das linhas vermelhas.
-
-6º ano e EM · **Por que a Groenlândia parece tão grande no mapa de Mercator?**
-
-- Recado na tela: Toque em Mercator e em Gall-Peters para comparar.
-- **[certa]** O mapa aumenta o que está perto dos polos<br>Tela: Isso. A Groenlândia fica perto do Polo Norte.
-- [errada] Ela é quase do tamanho da África · `mesmo-tamanho`<br>Tela: Não. Você viu: na África cabem 14 Groenlândias.
-- [errada] O mapa diminui a África · `africa-menor`<br>Tela: Não. A África fica no Equador, onde o mapa quase não deforma.
+- Recado na tela: No globo, os dois quadrados são iguais: um no Equador e outro no norte. Compare com os do mapa.
+- **[certa]** Os ângulos: as duas setas marcam 45°<br>Tela: Isso. A direção medida no mapa vale no mar. Mas o tamanho mudou: o quadrado do norte ficou com 4 vezes a área do outro.
+- [errada] As áreas: os dois quadrados ocupam o mesmo espaço · `mercator-areas`<br>Tela: No globo, sim. No mapa, o do norte ficou bem maior que o do Equador.
+- [errada] As distâncias: os lados dos dois quadrados têm a mesma medida · `mercator-distancias`<br>Tela: No globo, sim. No mapa, os lados do quadrado do norte ficaram 2 vezes maiores.
 - Ordem embaralhada na tela.
 
-Só 6º ano · **Você quer comparar o tamanho dos países. Que mapa usa?**
+Só EM · **Quanto o mapa de Mercator estica?** *(só leitura)*
 
-- **[certa]** Gall-Peters<br>Tela: Isso. Ele guarda as áreas.
-- [errada] Mercator · `area-mercator`<br>Tela: Não. Ele aumenta os países perto dos polos.
-- [errada] Qualquer um, desde que a escala seja a mesma · `escala-igual`<br>Tela: Não. Mercator aumenta o que está longe do Equador.
+- Recado na tela: O fator é 1 ÷ cos(latitude). A 60°, dá 2 para cada lado, e 2 × 2 = 4 vezes a área. No polo, o fator não tem limite, e o mapa é cortado antes dele.
+
+6º ano e EM · **Trace a reta de novo, no mapa novo.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Toque em Lisboa e arraste até a Terra Nova.
+- Quando faz: O rumo mudou: agora é 286°.
+
+6º ano e EM · **Ponha a bússola em 286° e solte o navio.** *(ação; não conta como pergunta)*
+
+- Recado na tela: Gire a agulha ou digite o número.
+- Quando faz: Agora ele chega. O mapa conservou os ângulos, e o rumo medido no papel valeu no mar.
+
+#### Etapa 3 · O mapa dos tamanhos
+
+Abertura: Agora o pedido vem de uma escola. Ela quer um mapa para comparar o tamanho dos lugares. O de Mercator serve?
+
+6º ano e EM · **Arraste a Groenlândia para cima da África.** *(ação; não conta como pergunta)*
+
+- Recado na tela: A Groenlândia é a ilha em azul. A África é o continente em laranja. No globo pequeno, a ilha anda junto, no tamanho de verdade.
+- Quando faz: No mapa, as duas parecem do mesmo tamanho. No globo, cabem 14 Groenlândias na África.
+
+6º ano e EM · **Por que a Groenlândia ficou tão grande no mapa?**
+
+- Recado na tela: A ilha voltou para o lugar dela. Compare os dois quadrados: no globo, eles são iguais.
+- **[certa]** Ela fica perto do polo, onde o mapa estica mais<br>Tela: Isso. A África fica no Equador, onde ele quase não estica.
+- [errada] O mapa diminuiu a África · `africa-diminuiu`<br>Tela: Não. Olhe o quadrado do Equador: ali, o tamanho quase não muda.
+- [errada] O contorno do mapa inclui o mar congelado em volta dela · `mar-congelado`<br>Tela: Não. É o mesmo contorno do globo, só com terra firme.
 - Ordem embaralhada na tela.
 
-Só EM · **Você quer comparar o tamanho dos países. Que mapa usa?**
+6º ano e EM · **Aperte o mapa de cima para baixo, até a Groenlândia ficar do tamanho certo.** *(ação; não conta como pergunta)*
 
-- **[certa]** Gall-Peters<br>Tela: Isso. Ele guarda as áreas: é uma projeção equivalente.
-- [errada] Mercator · `area-mercator`<br>Tela: Não. Ele aumenta os países perto dos polos.
-- [errada] Qualquer um, desde que a escala seja a mesma · `escala-igual`<br>Tela: Não. Mercator aumenta o que está longe do Equador.
+- Recado na tela: No globo, ela tem 7% do tamanho da África.
+- Quando faz: Este é o mapa de Gall-Peters. O pastor escocês James Gall o mostrou em 1855. Em 1973, o historiador alemão Arno Peters o apresentou de novo, como um mapa mais justo com a África e a América do Sul.
+
+Só 6º ano · **Este mapa acertou os tamanhos. O que ele estragou?**
+
+- Recado na tela: Compare a África e os quadrados do mapa com os do globo pequeno.
+- **[certa]** As formas dos lugares<br>Tela: Isso. A África ficou comprida, e os quadrados viraram retângulos.
+- [errada] O tamanho dos lugares perto do polo · `peters-polo`<br>Tela: Não. A Groenlândia agora está na proporção certa.
+- [errada] Os paralelos, que deixaram de ser linhas retas · `peters-paralelos`<br>Tela: Não. Eles continuam retos. Só o espaço entre eles mudou.
 - Ordem embaralhada na tela.
 
-Só EM · **Um navio segue sempre o mesmo rumo da bússola. Que mapa ajuda?**
+Só EM · **Por que a escolha entre Mercator e Peters também é uma discussão política?**
 
-- Recado na tela: Mercator guarda os ângulos: é uma projeção conforme.
-- **[certa]** Mercator<br>Tela: Isso. Nele, o rumo constante vira uma linha reta.
-- [errada] Gall-Peters · `rumo-peters`<br>Tela: Não. Ele guarda as áreas, mas muda os ângulos.
-- [errada] Qualquer um que tenha rosa dos ventos · `rosa-dos-ventos`<br>Tela: Não. A rosa não corrige os ângulos do mapa. Dos dois, só Mercator os guarda.
+- Recado na tela: No de Mercator, a Europa e a América do Norte parecem maiores do que são. No de Peters, a África e a América do Sul ganham espaço.
+- **[certa]** O tamanho no mapa influencia a importância que damos a cada lugar<br>Tela: Isso. Era o argumento de Peters. Muitos cartógrafos responderam que já havia outros mapas com áreas certas.
+- [errada] Só o mapa de Peters usa as medidas corretas dos continentes · `peters-medidas`<br>Tela: Não. Os dois partem das mesmas medidas. Muda a regra que leva o globo para o papel.
+- [errada] Mercator aumentou a Europa para mostrar o poder dela · `mercator-intencao`<br>Tela: Não. A regra aumenta tudo o que está longe do Equador, até a Antártida. Ela foi feita para navegar.
 - Ordem embaralhada na tela.
 
-#### Etapa 4 · O cone
+#### Etapa 4 · Onde o papel encosta
 
-Abertura: não tem
+Abertura: Chegaram dois pedidos de mapas menores: um do Ártico, a região em volta do Polo Norte, e outro da Europa.
 
-6º ano e EM · **Toque em Cone.** *(ação; não conta como pergunta)*
+6º ano e EM · **Enrole o mapa de Mercator em volta do globo.** *(ação; não conta como pergunta)*
 
-6º ano e EM · **A linha vermelha é onde o cone encosta. Toque em Projetar.** *(ação; não conta como pergunta)*
+- Quando faz: Enrolado, ele é um cilindro. A linha vermelha é onde o papel encosta no globo. Ali o mapa não estica nada. Longe dela, ele estica cada vez mais.
 
-6º ano e EM · **Toque em Abrir.** *(ação; não conta como pergunta)*
+6º ano e EM · **Escolha o papel para o mapa do Ártico.** *(ação; não conta como pergunta)*
 
-6º ano e EM · **Recado na tela:** Os círculos de Tissot estão ligados. Os menores ficam sobre a linha vermelha.
+- Recado na tela: Experimente os três e fique com o que menos estica. O Ártico está colorido: verde quer dizer que ele quase não estica.
+- Quando faz: O plano encosta no Polo Norte, bem no meio do Ártico.
 
-6º ano e EM · **Arraste o controle "Onde o cone encosta" e mova a linha vermelha.** *(ação; não conta como pergunta)*
+6º ano e EM · **Agora escolha o papel para o mapa da Europa.** *(ação; não conta como pergunta)*
 
-6º ano e EM · **Recado na tela:** Pronto. A parte certa do mapa anda junto com a linha vermelha.
+- Recado na tela: No cone, a barra muda o lugar onde ele encosta.
+- Quando faz: O cone encosta no meio da Europa. O matemático Johann Lambert publicou a regra deste mapa em 1772. Curvar as linhas é ideia mais antiga: Ptolomeu, um estudioso de Alexandria, no Egito, já fazia isso por volta do ano 150.
 
-6º ano e EM · **Onde este mapa deforma menos?**
+6º ano e EM · **Onde o papel deve encostar?**
 
-- Recado na tela: Olhe o tamanho dos círculos.
-- **[certa]** Perto da linha vermelha<br>Tela: Isso. Ali o cone encosta no globo.
-- [errada] Longe da linha vermelha · `cone-longe`<br>Tela: Não. Longe da linha, os círculos crescem.
-- [errada] Em todo lugar, por igual · `mapa-perfeito`<br>Tela: Não. Os círculos têm tamanhos diferentes.
+- Recado na tela: O plano, que toca o polo, serviu para o Ártico. O cone, que tocou a Europa, serviu para a Europa.
+- **[certa]** Na região que o mapa vai mostrar<br>Tela: Isso. Perto do contato, o mapa estica pouco. Pelo papel, a projeção se chama cilíndrica, cônica ou plana (azimutal).
+- [errada] No Equador, a maior linha do globo · `contato-equador`<br>Tela: Não. Você viu o Ártico no cilindro: longe do Equador, ele estica muito.
+- [errada] No polo, onde os meridianos se encontram · `contato-polo`<br>Tela: Não. Serve para o Ártico, mas a Europa fica longe do contato.
 - Ordem embaralhada na tela.
 
-6º ano e EM · **Você vai fazer o mapa de um país. Onde encosta o cone?**
+Só 6º ano · **Um site anuncia um mapa-múndi plano sem nenhuma deformação. O que você responde?**
 
-- Recado na tela: Mova a linha vermelha e veja o que muda.
-- **[certa]** No meio do país<br>Tela: Isso. Assim a parte mais certa do mapa cai no país.
-- [errada] No Equador, a maior linha do globo · `cone-equador`<br>Tela: Não. Um país longe do Equador ficaria deformado.
-- [errada] Na borda do país mais perto do polo · `cone-borda`<br>Tela: Não. O outro lado do país ficaria longe da linha.
+- Recado na tela: Lembre das tiras do começo: o que você precisou fazer para fechar os vãos?
+- **[certa]** Não existe: para virar papel, o globo estica ou rasga<br>Tela: Isso. Você viu nas tiras: ou ficam vãos, ou o mapa estica.
+- [errada] Existe, se ele for feito com imagens de satélite · `satelite`<br>Tela: Não. A imagem também mostra uma Terra redonda e passa por uma projeção.
+- [errada] Existe: é o que mostra os tamanhos certos · `areas-sem-deformar`<br>Tela: Não. Ele acerta os tamanhos, mas você viu a África ficar comprida.
 - Ordem embaralhada na tela.
 
-#### Etapa 5 · O plano
+#### Etapa 5 · O carimbo (só EM)
 
-Abertura: não tem
+Abertura: A oficina recebeu quatro mapas sem nome. Um carimbo redondo mostra o que cada um conserva.
 
-6º ano e EM · **Toque em Plano.** *(ação; não conta como pergunta)*
+Só EM · **Carimbe o globo três vezes.** *(ação; não conta como pergunta)*
 
-6º ano e EM · **O ponto vermelho no Polo Norte é onde o plano encosta. Toque em Projetar e siga os raios.** *(ação; não conta como pergunta)*
+- Recado na tela: Toque nos três pontos que piscam: no Equador, a 45° e a 60° de latitude.
+- Quando faz: No globo, os três círculos são iguais: mesma forma e mesma área.
 
-Só 6º ano · **Recado na tela:** Cada ponto seguiu um raio que sai do Polo Sul, como a luz de uma lanterna.
+Só EM · **Abra o Mapa A e o Mapa B e siga os seus carimbos.** *(ação; não conta como pergunta)*
 
-Só EM · **Recado na tela:** Na estereográfica polar, cada ponto segue um raio que sai do Polo Sul.
+- Recado na tela: O número diz a área de cada carimbo, comparada com a do carimbo do Equador.
+- Quando faz: No A, eles continuam redondos e crescem. No B, eles perdem a forma, e a área não muda. Troque de mapa quantas vezes quiser.
 
-6º ano e EM · **Que lugar este mapa mostra melhor?**
+Só EM · **Que tipo de projeção é cada um?**
 
-- Recado na tela: Procure o ponto vermelho.
-- **[certa]** O Polo Norte<br>Tela: Isso. O plano encosta ali. Longe do ponto, tudo cresce.
-- [errada] O Equador · `plano-equador`<br>Tela: Não. O Equador está longe do ponto vermelho.
-- [errada] O hemisfério norte inteiro, por igual · `plano-hemisferio`<br>Tela: Não. Quanto mais longe do ponto vermelho, mais tudo cresce.
+- Recado na tela: Conforme: guarda os ângulos e a forma dos lugares pequenos. Equivalente: guarda as áreas. Equidistante: guarda algumas distâncias.
+- **[certa]** A é conforme, e B é equivalente<br>Tela: Isso. A é o de Mercator e guarda os ângulos. B é o de Gall-Peters e guarda as áreas.
+- [errada] A é equivalente, e B é conforme · `conforme-equivalente`<br>Tela: Trocou. Equivalente guarda a área: compare o número escrito nos carimbos.
+- [errada] A é equidistante, e B é equivalente · `mercator-equidistante`<br>Tela: B está certo. Mas em A a distância muda: os carimbos cresceram.
 - Ordem embaralhada na tela.
 
-6º ano e EM · **Existe mapa plano sem nenhuma deformação?**
+Só EM · **Este é o Mapa C, o da bandeira da ONU. Meça distâncias nele.** *(ação; não conta como pergunta)*
 
-- Recado na tela: Pense nos quatro mapas que você fez.
-- **[certa]** Não. Todo mapa plano deforma algo<br>Tela: Isso. A Terra é redonda, e o papel é plano.
-- [errada] Sim, o de Mercator, porque guarda as formas · `mapa-perfeito`<br>Tela: Não. Ele aumenta os lugares perto dos polos.
-- [errada] Sim, o de Gall-Peters, porque guarda as áreas · `mapa-perfeito`<br>Tela: Não. Ele estica as formas.
+- Recado na tela: Toque em dois pontos. Meça uma vez a partir do Polo Norte e outra entre duas cidades.
+- Quando faz: Você já tem uma medida que bate com a do globo e outra que não bate.
+
+Só EM · **Que distâncias este mapa conserva?**
+
+- Recado na tela: O Polo Norte é o centro do mapa.
+- **[certa]** As que partem do centro<br>Tela: Isso. É uma projeção azimutal equidistante, com centro no Polo Norte.
+- [errada] As que ligam dois lugares quaisquer · `equidistante-todas`<br>Tela: Não. A medida entre as duas cidades não bateu com a do globo.
+- [errada] As que seguem os paralelos · `equidistante-paralelos`<br>Tela: Não. Longe do centro, os paralelos ficam compridos demais.
+- Ordem embaralhada na tela.
+
+Só EM · **Abra o Mapa D e siga os carimbos.** *(ação; não conta como pergunta)*
+
+- Recado na tela: O geógrafo Arthur Robinson, dos Estados Unidos, criou este mapa em 1963. O atlas escolar do IBGE usa a projeção dele nos planisférios.
+- Quando faz: Desta vez, os carimbos mudam um pouco de forma e um pouco de tamanho.
+
+Só EM · **Por que um atlas escolhe este mapa?**
+
+- Recado na tela: Compare com o Mapa A, em que o carimbo de 60° ficou com 4 vezes a área, e com o B, em que ele perdeu a forma.
+- **[certa]** Ele reparte as deformações e não exagera nenhuma: é afilático<br>Tela: Isso. Não guarda ângulos, áreas nem distâncias. Os carimbos se chamam indicatrizes de Tissot, nome do matemático francês que teve a ideia no século XIX.
+- [errada] Ele guarda as áreas de todos os países: é equivalente · `robinson-equivalente`<br>Tela: Não. A área escrita nos carimbos muda.
+- [errada] Ele guarda as formas de todos os países: é conforme · `robinson-conforme`<br>Tela: Não. Longe do Equador, os carimbos deixam de ser redondos.
+- Ordem embaralhada na tela.
+
+Só EM · **Um site anuncia um mapa-múndi plano sem nenhuma deformação. O que você responde?**
+
+- Recado na tela: Lembre das tiras do começo: o que você precisou fazer para fechar os vãos?
+- **[certa]** Não existe: para virar papel, o globo estica ou rasga<br>Tela: Isso. Você viu nas tiras: ou ficam vãos, ou o mapa estica.
+- [errada] Existe, se ele for feito com imagens de satélite · `satelite`<br>Tela: Não. A imagem também mostra uma Terra redonda e passa por uma projeção.
+- [errada] Existe: é o que mostra os tamanhos certos · `areas-sem-deformar`<br>Tela: Não. Ele acerta os tamanhos, mas você viu a África ficar comprida.
 - Ordem embaralhada na tela.
 <!-- /projecoes:perguntas -->
 
-Quando toca no lugar errado, a tela diz, sem enviar código: "Aí não é o Brasil. Procure na América do Sul."; "Aí não é a Groenlândia.
-Ela fica no extremo norte."; "Aí não é a África. Ela fica do outro lado do oceano Atlântico."
+Na conta da etapa 1 do EM, a resposta certa é 2. Quem digita 20 recebe a dica da divisão (`conta-diferenca`); quem digita 0,5, a da ordem
+trocada (`conta-invertida`); outro número envia `conta-esticar`. Ela conta no total de perguntas do evento `fim`, mas não no número acima.
 
 ### Frase final
 <!-- projecoes:frase -->
-6º ano e EM: "Todo mapa plano deforma alguma coisa: Mercator guarda as formas, Gall-Peters guarda as áreas."
+6º ano: "Todo mapa plano deforma alguma coisa: Mercator guarda as formas, Gall-Peters guarda as áreas."
+
+EM: "Todo mapa plano deforma alguma coisa: a projeção conforme guarda as formas, e a equivalente guarda as áreas."
 <!-- /projecoes:frase -->
 
 ### Dados usados
 
 | Dado | Valor na atividade | Fonte |
 |---|---|---|
-| Área da África | 30,0 milhões de km² | calculada na esfera com os contornos Natural Earth 1:50m |
-| Área da Groenlândia | 2,1 milhões de km² | mesma conta |
-| Groenlândia em relação à África | 7% na Terra e em Gall-Peters; 105% em Mercator | mesma conta, com as fórmulas de Snyder, 1987 |
-| Cone | começa encostado em 30° de latitude sul | cônica conforme de Lambert |
-| História dos mapas | Mercator, 1569; Gall, 1855; Peters, 1973; Lambert, 1772 | Snyder, *Flattening the Earth*, 1993; Monmonier, *Rhumb Lines and Map Wars*, 2004; IBGE |
+| Volta da Terra no Equador e a 60° | 40 mil km e 20 mil km | esfera de raio 6.371 km |
+| Rumo de Lisboa à Terra Nova | 281° no mapa simples, 286° no de Mercator | conta na esfera, conferida por teste |
+| Erro do navio com 281° | 285 km ao sul | mesma conta |
+| Quadrado de mar a 60° | seta a 45° no globo, 63° no mapa simples, 45° no de Mercator | mesma conta |
+| Groenlândia em relação à África | 7% na Terra e em Gall-Peters; 105% em Mercator | contornos Natural Earth 1:50m, fórmulas de Snyder, 1987 |
+| Quanto a Europa estica (35° a 70° N) | 2,92 vezes no cilindro; 1,27 no plano; 1,07 no cone encostado a 51° | fórmulas de Snyder, 1987 |
+| Quanto o Ártico estica (norte de 66,5°) | 1,04 vez no plano; sem limite no cilindro e no cone | mesmas fórmulas |
+| Distâncias no mapa da ONU | Polo Norte a Brasília: 11.800 km no mapa e no globo; Brasília a Sydney: 25.200 no mapa, 14.100 no globo | projeção azimutal equidistante |
+| História dos mapas | Marino, cerca do ano 100; Waldseemüller, 1507; Mercator, 1569; Lambert, 1772; Gall, 1855; Robinson, 1963; Peters, 1973 | Snyder, *Flattening the Earth*, 1993; Monmonier, *Rhumb Lines and Map Wars*, 2004; Biblioteca James Ford Bell |
 
-Ilustrativo: a animação do papel que envolve e se abre. A posição final de cada ponto sai das fórmulas.
+Ilustrativo: o corte, o elástico e o papel que envolve e se abre. A posição final de cada ponto sai das fórmulas. O mapa que o capitão usa
+é uma versão simples das cartas da época.
 
 ### Diferenças entre 6º ano e EM
 
-- **Etapas:** 5 nas duas séries.
-- **Perguntas:** o EM tem uma a mais, sobre o navio que segue o rumo da bússola.
-- **Termos:** o EM usa conforme, equivalente, tangente, paralelo e indicatrizes. Mostra também a fórmula de Mercator.
-- **Dados:** os mesmos números. Os textos de história são mais longos no EM.
-- **Frase final:** a mesma.
+- **Etapas:** 4 no 6º ano, 5 no EM. A do carimbo é só do EM.
+- **Perguntas:** o EM faz a conta do esticamento, responde sobre a discussão política entre Mercator e Peters e classifica quatro mapas. O 6º
+  ano responde o que o mapa de Gall-Peters estragou.
+- **Termos:** conforme, equivalente, equidistante, afilático e indicatrizes de Tissot só no EM.
+- **Dados:** os mesmos números. O EM vê o fator 1 ÷ cos(latitude).
+- **Frase final:** uma para cada série.
 
 ### Mensagens para o caderno
 
 `acerto` sai só quando o aluno acerta na primeira tentativa e leva `passo`, o número da etapa. `total` é o número de perguntas,
 `certas` conta as certas de primeira, e `erros` traz cada código uma vez só.
 
-Exemplos reais, de um teste automático no EM que errou de propósito:
-
 ```json
 {"lab":"projecoes","evento":"acerto","passo":2}
 ```
 
 ```json
-{"lab":"projecoes","evento":"fim","certas":5,"total":10,"erros":["mesmo-tamanho","conta-area","mapa-perfeito","certo-polos","grade-menor","africa-menor","area-mercator"]}
+{"lab":"projecoes","evento":"fim","certas":2,"total":7,"erros":["poucas-tiras","rota-mais-curta"]}
 ```
 
 ### Capturas
@@ -1481,8 +1544,7 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA. Contorno
 ### Dúvidas para o caderno
 
 1. Em que matéria do 6º ano esta atividade entra?
-2. A tela do 6º ano diz "círculos de Tissot". O texto apresenta esse nome ou prefere que a tela diga só "círculos"?
-3. O EM fica com a mesma frase final do 6º ano ou o caderno quer uma com "conforme" e "equivalente"?
+2. O texto do EM já ensina cosseno antes desta aula? A tela usa 1 ÷ cos(latitude) num recado, sem cobrar a conta.
 
 ## Elementos da paisagem
 

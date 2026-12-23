@@ -4,7 +4,8 @@ Matéria: Representações do espaço geográfico (6º ano) e Projeções cartog
 professor: a primeira versão estava confusa, não explicava o que as projeções fazem nem por quê, não contava como surgiram, e a parte
 dos círculos ficou incompreensível. Revista no mesmo dia, com as observações que ele mandou
 repassar. **Aprovada por ele em 22/12/2026, com a troca de uma
-alternativa da etapa 3. Etapas 1 e 2 programadas em `lab3d/web/experiencias/projecoes/oficina.html`, esperando o teste dele.**
+alternativa da etapa 3. Todas as etapas programadas em `lab3d/web/experiencias/projecoes/index.html` em 23/12/2026, esperando o teste
+dele.**
 
 ## Em cinco frases
 
@@ -73,6 +74,11 @@ Pergunta nova: O que o mapa de Mercator conservou?
    - As distâncias: os lados dos dois quadrados têm a mesma medida. → No globo, sim. No mapa, os do norte ficaram 2 vezes maiores.
 
 Para as etapas 3 a 5: apresentar James Gall, Arno Peters, Ptolomeu, Lambert e Robinson do mesmo jeito, e mostrar no globo antes do plano.
+
+*Etapas 3 a 5, ao programar (23/12/2026):* cada pergunta ganhou uma pista na tela, e cada personagem, ofício e época. Na etapa 3, a ilha
+arrastada anda também no globo, no tamanho verdadeiro, e os quadrados da etapa 2 voltam como pista. Na etapa 4, o pedido muda de cor
+conforme o papel estica, e o cilindro tem uma janela para ver o globo dentro. No Ártico, o cone também não serve: no polo, ele estica sem
+limite. Na etapa 5, os carimbos têm 6° de raio. O texto exato está em `oficina-etapas.js`.
 
 ### Etapa 3 · O mapa dos tamanhos
 
@@ -164,7 +170,7 @@ conserva; as duas ações da Groenlândia e os dois pedidos da etapa 4 viraram u
   polar e de Robinson.
 - O contorno arrastado leva o tamanho que tem naquele mapa. Mover o Brasil e vê-lo encolher fica para o aprofundamento do caderno,
   "O tamanho verdadeiro".
-- Carimbos: círculo infinitesimal ampliado, como hoje (indicatriz exata). A tela mostra três, com o tamanho relativo escrito.
+- Carimbos: círculos verdadeiros de 6° de raio, traçados no globo e levados pela projeção. O número da área é o do centro do carimbo.
 - Primeira fatia: etapas 1 e 2.
 
 ## 6. Contas conferidas

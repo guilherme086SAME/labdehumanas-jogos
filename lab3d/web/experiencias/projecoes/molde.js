@@ -72,7 +72,7 @@ export function navegar(A, rumo, lonFim, n = 90) {
 }
 
 export const GLSL = /* glsl */ `
-uniform float uA, uS, uM, uC, uT, uE, uQ, uTipo, uD, uLat0, uLN, uLS;
+uniform float uA, uS, uM, uC, uT, uE, uQ, uTipo, uD, uLat0, uLN, uLS, uJan;
 const float RT = ${R.toFixed(4)};
 const float PI_ = 3.141592653589793;
 const float LATM = ${LAT_MERC.toFixed(6)};
@@ -114,5 +114,6 @@ vec3 molde0(vec2 ll, vec2 centros) {
 }
 vec3 molde(vec2 ll, vec2 centros) { vec3 p = molde0(ll, centros); return uQ > 0.0 ? mix(p, outra(ll.x, ll.y), uQ) : p; }
 // Mercator não chega ao polo: o mapa é cortado em 85°; o papel enrolado tem os seus próprios limites
-bool cortado(float lat) { return (uM > 0.02 && abs(lat) > LATM) || lat > uLN || lat < uLS; }
+// uJan abre uma janela no papel, para ver o globo lá dentro
+bool cortado(vec2 ll) { return (uM > 0.02 && abs(ll.x) > LATM) || ll.x > uLN || ll.x < uLS || (uJan > 0.5 && ll.y > -1.31 && ll.y < -0.262); }
 `;
