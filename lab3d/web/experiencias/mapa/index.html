@@ -41,8 +41,8 @@
   .retorno { font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
   .retorno:empty { display: none; }
   .retorno.certo { color: var(--verde); } .retorno.errado { color: var(--vermelho); } .retorno.aviso { color: var(--amarelo); }
-  .conta { font: 700 16px ui-monospace, Consolas, monospace; color: var(--ciano); margin: 4px 0 10px; }
-  .conta:empty { display: none; }
+  p.conta { font: 700 16px ui-monospace, Consolas, monospace; color: var(--ciano); margin: 4px 0 10px; }
+  p.conta:empty { display: none; }
   .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
   [hidden] { display: none !important; }
   button.bt { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #3b4a66; background: #18233a; color: var(--texto); font: 600 15px system-ui, sans-serif; cursor: pointer; }
@@ -58,9 +58,13 @@
   .frase:empty { display: none; }
   .creditos { font-size: 11px; color: var(--suave); margin: 12px 0 0; line-height: 1.4; }
   body.recolhido #painel .corpo { display: none; }
+  #regua2 { position: absolute; left: calc(14px + env(safe-area-inset-left)); right: 402px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 104px; z-index: 2; }
+  .tipos { display: grid; gap: 8px; width: 100%; }
   @media (max-width: 899px) {
     #painel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 44%; border-radius: 14px 14px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
     .topo h1 { font-size: 20px; margin-bottom: 6px; }
+    #regua2 { left: 8px; right: 8px; bottom: calc(44% + 8px); height: 104px; }
+    body.recolhido #regua2 { bottom: 84px; }
     #passo-t { font-size: 17px; }
     .topo { max-width: calc(100% - 200px); }
     .topo small { display: none; }
@@ -74,6 +78,7 @@
 <body>
 <div id="palco"></div>
 <div id="rotulos"></div>
+<div id="regua2" role="img" aria-label="Régua com centímetros no mapa em cima e a distância no terreno embaixo" hidden></div>
 <div class="topo">
   <small>GEOGRAFIA · CARTOGRAFIA</small>
   <h1>Zoom de escalas</h1>

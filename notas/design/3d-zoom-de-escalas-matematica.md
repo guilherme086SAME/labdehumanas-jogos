@@ -1,7 +1,7 @@
-# Zoom de escalas: a matemática · proposta de revisão
+# Zoom de escalas: a matemática · revisão programada
 
-Escrita em 23/12/2026, a pedido do professor: tudo o que envolve conta precisa de espaço para explicar, retomar e simplificar. A atividade
-atual continua como está. **Esperando a aprovação dele. Nada programado.**
+Escrita em 23/12/2026, a pedido do professor: tudo o que envolve conta precisa de espaço para explicar, retomar e simplificar. Aprovada e
+programada no mesmo dia, só na página de teste. **Esperando o teste dele.**
 
 ## 1. O que falta hoje
 

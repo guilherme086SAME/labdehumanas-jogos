@@ -467,3 +467,5 @@ Formato: data · decisão · por quê.
   não muda.
 - 23/12/2026 · **Que horas são lá? programada por inteiro** em `lab3d/web/experiencias/fusos/`: seis etapas em duas partes e o treino. Duas peças
   novas servem a outras atividades de conta: `componentes/regua-dupla.js` e `componentes/contas.js`. Espera o teste do professor.
+- 23/12/2026 · **Que horas são lá? e Zoom de escalas (matemática) programadas.** As duas usam `componentes/regua-dupla.js` e `componentes/contas.js`:
+  régua com duas medidas e conta em passos, com erro explicado e ajuda em três toques. Esperam o teste do professor.

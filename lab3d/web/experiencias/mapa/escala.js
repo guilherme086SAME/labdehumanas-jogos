@@ -4,6 +4,9 @@ import * as THREE from 'three';
 import { criarPalco, carregarModelo, CELULAR } from '../../componentes/visualizador.js';
 import { painelMovel, AJUDA_GIRAR } from '../../componentes/painel.js';
 import { carrossel } from '../../componentes/carrossel.js';
+import { contas } from '../../componentes/contas.js';
+import { reguaDupla } from '../../componentes/regua-dupla.js';
+import { num, lerNum, sortear, tiposDe, TIPOS } from './conta-escala.js';
 
 const params = new URLSearchParams(location.search);
 if (params.has('cena')) {   // erros visíveis para a ferramenta de quadros
@@ -317,14 +320,65 @@ function acao(texto, f) {
   b.onclick = () => { b.hidden = true; b.classList.remove('chama'); f(); };
 }
 function avisar(evento, extra = {}) { window.parent?.postMessage({ lab: LAB, evento, ...extra }, '*'); }
-const perguntar = carrossel($('opcoes'), {
-  som: tocar,
-  aoResponder: (certa, { primeira, erro }) => {
-    if (primeira) total++;
-    if (certa && primeira) { certas++; avisar('acerto'); }
-    if (!certa && erro && !erros.includes(erro)) erros.push(erro);
-  },
-});
+const aoResponder = (certa, { primeira, erro }) => {
+  if (primeira) total++;
+  if (certa && primeira) { certas++; avisar('acerto'); }
+  if (!certa && erro && !erros.includes(erro)) erros.push(erro);
+};
+const perguntar = carrossel($('opcoes'), { som: tocar, aoResponder });
+const conta = contas({ som: tocar, aoResponder });
+// régua dupla no pé da tela: em cima, centímetros no mapa; embaixo, a distância no terreno
+const caixaRegua = $('regua2'), regua2 = reguaDupla(caixaRegua);
+const AMARELO = '#8a5a00';
+function reguaMapa({ cm, vale, un, cheia = true, a = [] }) {   // vale: quanto 1 cm representa, na unidade un
+  const marca = (v) => ({ v, cima: num(v), baixo: `${num(+(v * vale).toFixed(6))}`, forte: 1 });
+  regua2.cursor(null); regua2.mostrar(true);
+  regua2.armar({ de: 0, ate: cm, nomes: ['Centímetros no mapa', (un === 'm' ? 'Metros' : 'Quilômetros') + (EM ? ' no terreno' : ' no lugar de verdade')],
+    marcas: cheia ? [...Array(Math.floor(cm) + 1)].map((_, i) => ({ ...marca(i), forte: i === 0 || i === cm ? 2 : 1 })).concat(cm % 1 ? [marca(cm)] : []) : [{ v: 0, cima: '0', baixo: '0', forte: 1 }, ...[...Array(Math.floor(cm))].map((_, i) => ({ v: i + 1, cima: num(i + 1) })), ...a.map(marca)] });
+}
+function reguaGrupos({ ate, grupo, de, para, n = 0 }) {   // trocar de unidade: grupos de 100 ou de 1 000
+  regua2.cursor(null); regua2.mostrar(true);
+  const k = ate / grupo;
+  regua2.armar({ de: 0, ate, nomes: [de, para], marcas: [...Array(k + 1)].map((_, i) => ({ v: i * grupo, cima: num(i * grupo), baixo: String(i), forte: 1 })) });
+  gruposDe({ grupo, n: Math.min(k, n) });
+}
+const gruposDe = ({ grupo, n }) => regua2.caminhos([...Array(Math.max(0, Math.round(n)))].map((_, i) => ({ de: i * grupo, ate: (i + 1) * grupo - grupo * 0.03, cor: i % 2 ? '#2f6fd6' : '#1d7a45', t: `grupo ${i + 1}` })));
+// centímetros de verdade enfileirados na mesa, em tamanho real: 100 deles fazem 1 metro
+let fita = null;
+function tirarFita() { if (fita) { cena.remove(fita); fita = null; controles.maxDistance = 1.5; limparRotulos(); } }
+function porFita(n) {
+  if (!fita) {
+    fita = new THREE.InstancedMesh(new THREE.BoxGeometry(0.0082, 0.0012, 0.022), new THREE.MeshBasicMaterial(), 100);
+    const m = new THREE.Matrix4();
+    for (let i = 0; i < 100; i++) { fita.setMatrixAt(i, m.makeTranslation(-0.495 + i * 0.01, 0.001, 0.125)); fita.setColorAt(i, new THREE.Color(Math.floor(i / 10) % 2 ? 0xffffff : 0xffd23f)); }
+    fita.frustumCulled = false; cena.add(fita);
+    controles.maxDistance = 4; virarPara(true, CELULAR ? new THREE.Vector3(0, 0, 0.75) : new THREE.Vector3(0.24, 0, 0.12), CELULAR ? 3.7 : 1.42, 1.4);
+  }
+  fita.count = n; limparRotulos();
+  if (n) rotulo(n === 100 ? '100 cm = 1 metro' : `${n} cm`, new THREE.Vector3(n === 100 ? 0 : -0.5 + n * 0.01, 0, 0.105), n === 100 ? 'verde' : '');
+}
+// de perto: a câmera enquadra os dois alfinetes, por menor que seja a distância entre eles
+const verDePerto = (dist, k = 0.5) => virarPara(true, pinos[0].position.clone().lerp(pinos[1].position, k).setY(0).add(CENTRO.clone().multiplyScalar(dist / DIST)).add(new THREE.Vector3(0, 0, CELULAR ? 0 : 0.03 * dist / DIST)), dist);
+// aposta: o alfinete azul anda pelo mapa, a tantos centímetros da ponte, na direção da capela
+function porAposta(cm) { const a = alvo(0), d = alvo(1).sub(a).normalize(); pinos[1].position.copy(a).addScaledVector(d, cm / 100).setY(0); encostarRegua(); }
+// quadrado de 1 cm de lado sobre o mapa, para arrastar
+let quadros = null;
+function porQuadro() {
+  quadros = new THREE.Group(); cena.add(quadros);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.01, 0.01).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 0.75 }));
+  m.position.y = 0.0012; quadros.add(m);
+  const alca = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.03).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ visible: false })); alca.position.y = 0.0012; quadros.add(alca);
+  quadros.position.set(-0.03, 0.004, A / 200 + 0.022);
+  return { obj: quadros, pega: alca };
+}
+function quatroQuadros() {   // quatro deles cobrem 1 km²
+  for (const [x, z, cor] of [[1, 0, 0xffffff], [0, 1, 0xffffff], [1, 1, 0xffd23f]]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.01, 0.01).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 0.75 }));
+    m.position.set(x * 0.01, 0.0012, z * 0.01); quadros.add(m);
+  }
+  rotulo('1 km de lado: 1 km²', quadros.position.clone().add(new THREE.Vector3(0.005, 0, -0.005)), 'verde');
+}
+function tirarQuadros() { if (quadros) { cena.remove(quadros); quadros = null; } }
 const botao = (texto) => new Promise((ok) => acao(texto, ok));
 $('recolher').onclick = () => {
   document.body.classList.toggle('recolhido');
@@ -626,63 +680,67 @@ function etapaGrafica() {
 // ---------- etapa 3: escala numérica ----------
 // Ninguém precisa lembrar de conversão: cada cartão troca uma medida só e diz como se troca.
 const corta = (inteiro, zeros, de, resultado, para) => `<span class="troca"><b>${inteiro}<s>${zeros}</s> ${de}</b><i>→</i><b>${resultado} ${para}</b></span>`;
+const LV = EM ? 'no terreno' : 'no lugar de verdade';
+const N = { fmt: num, ler: lerNum, formato: 'Escreva só o número.' };
+const un = (u) => ({ ...N, fmt: (v) => `${num(v)} ${u}` });
 async function etapaNumerica() {
-  passo(3, 'Os números do mapa', 'No canto do mapa está escrito 1:50 000. Vamos descobrir o que isso quer dizer.');
+  passo(3, 'Os números do mapa', 'O mapa diz 1:50 000. Descubra quanto vale cada centímetro dele.');
   limparRotulos();
+  $('terreno').hidden = true;
   faixa.visible = false;
-  encostarRegua();
-  virarPara(true, PERTO, DIST * 0.62);
+  const mesaDeMedir = () => { tirarFita(); encostarRegua(); return virarPara(true, PERTO, DIST * 0.62); };
+  mesaDeMedir();
   porBlocos(6, (k) => String(k + 1), 0);
   const papel = (km) => km * 100000 / 50000 / 100;   // raio no papel, em metros
-  const verCirculo = (km) => () => {
+  const verCirculo = (km) => {
     apagarMarcas(); desenharCirculo(papel(km));
     return km > 3 ? virarPara(true, CENTRO.clone().multiplyScalar(2), CELULAR ? 1.4 : 1.05) : virarPara(true, PERTO, DIST * 0.62);
   };
-  const chegou = () => {
-    apagarMarcas(); $('conta').textContent = EM ? '6 cm × 0,5 km = 3 km' : '6 cm no mapa = 3 km de verdade';
-    return virarPara(true, PERTO, DIST * 0.62);
-  };
-  await perguntar(EM ? [
-    { t: '1:50 000 quer dizer:', opcoes: [
+  const chegou = () => { apagarMarcas(); return virarPara(true, PERTO, DIST * 0.62); };
+  const marcaRegua = (cm) => () => { regua2.marcar({ v: cm, cima: num(cm), baixo: num(cm * 500), forte: 1 }); regua2.caminhos([{ de: 0, ate: cm, cor: '#1d7a45', t: `${cm} vezes 500 m` }]); };
+  await perguntar([
+    EM ? { t: '1:50 000 quer dizer:', opcoes: [
       { t: '1 cm no mapa vale 50 000 cm no terreno', certa: true, explica: 'Isso. Os dois números estão sempre na mesma unidade.' },
       { t: '1 cm no mapa vale 50 000 m no terreno', erro: 'unidade-escala', explica: 'A unidade é a mesma dos dois lados: centímetro com centímetro.' },
-      { t: '50 000 cm no mapa valem 1 cm no terreno', erro: 'escala-invertida', explica: 'Está invertido: o terreno é o maior.' }] },
-    { t: '50 000 cm são quantos metros?', nota: 'Lembrete: 1 m tem 100 cm. Para passar de cm para m, corte dois zeros.', opcoes: [
-      { t: '500 m', certa: true, explica: 'Isso: 50 000 cm viram 500 m.' },
-      { t: '5 000 m', erro: 'zero-a-mais', explica: 'Aqui saiu só um zero. São dois, porque 1 m tem 100 cm.' },
-      { t: '50 m', erro: 'zero-a-menos', explica: 'Aqui saíram três zeros. São só dois.' }] },
-    { t: '500 m são quantos quilômetros?', nota: 'Lembrete: 1 km tem 1 000 m.', opcoes: [
-      { t: '0,5 km', certa: true, explica: 'Isso: 500 m é metade de 1 000 m, ou seja, meio quilômetro.' },
-      { t: '5 km', erro: 'zero-a-mais', explica: '5 km são 5 000 m. Aqui são só 500 m, menos de 1 km.' },
-      { t: '0,05 km', erro: 'zero-a-menos', explica: '0,05 km são 50 m. Pense: 500 m é metade de 1 000 m.' }] },
-    { t: 'Cada 1 cm vale 0,5 km. Quanto valem os 6 cm?', nota: 'A conta é 6 × 0,5 km.', aoEntrar: () => porBlocos(6, () => '0,5 km', 0.3), opcoes: [
-      { t: '3 km', certa: true, explica: 'Isso: 6 metades formam 3 inteiros. A barra do mapa tinha dado o mesmo.', ao: chegou },
-      { t: '30 km', erro: 'zero-a-mais', explica: 'O círculo vermelho tem 30 km de raio: ele sai do mapa. 6 metades não chegam a 30.', ao: verCirculo(30) },
-      { t: '12 km', erro: 'dividiu', explica: 'Esse é o resultado de 6 dividido por 0,5. Aqui é vezes: 6 pedaços de meio quilômetro.', ao: verCirculo(12) }] },
-    { t: 'Atalho para a prova', nota: 'De centímetro direto para quilômetro, corte cinco zeros: dois até o metro e mais três até o quilômetro.', visual: corta('3', '00 000', 'cm', '3', 'km'), segue: 'Próxima etapa ›' },
-  ] : [
-    { t: '1:50 000 quer dizer:', nota: '1 cm no mapa vale 50 000 cm no lugar de verdade. O mapa encolheu tudo 50 mil vezes.' },
-    { t: '50 000 cm é um número grande demais. Vamos trocar por metros.', nota: 'Um metro tem 100 centímetros. Por isso, para trocar cm por m, corte dois zeros. Veja um exemplo:', visual: corta('5', '00', 'cm', '5', 'm'), segue: 'Agora eu ›' },
-    { t: 'Corte dois zeros: 50 000 cm são quantos metros?', opcoes: [
-      { t: '500 m', certa: true, explica: 'Isso. É como andar 5 quadras.' },
-      { t: '5 000 m', erro: 'zero-a-mais', explica: 'Você cortou um zero só. Corte dois.' },
-      { t: '50 m', erro: 'zero-a-menos', explica: 'Você cortou três zeros. Corte só dois.' }] },
-    { t: 'Então cada 1 cm do mapa vale 500 m. Quanto valem os 6 cm?', nota: 'Olhe o mapa: são 6 blocos de 500 m.', aoEntrar: () => porBlocos(6, () => '500 m', 0.3), opcoes: [
-      { t: '3 000 m', certa: true, explica: 'Isso. Cada dois blocos dão 1 000 m, e há três pares de blocos.' },
-      { t: '300 m', erro: 'zero-a-menos', explica: 'Faltou um zero: 6 × 500 = 3 000.' },
-      { t: '2 500 m', erro: 'cinco-blocos', explica: 'Isso são 5 blocos. No mapa há 6.' }] },
-    { t: 'Falta trocar metros por quilômetros.', nota: 'Um quilômetro tem 1 000 metros, umas 10 quadras. Para trocar m por km, corte três zeros. Veja um exemplo:', visual: corta('5', ' 000', 'm', '5', 'km'), segue: 'Agora eu ›' },
-    { t: 'Corte três zeros: 3 000 m são quantos quilômetros?', segue: 'Próxima etapa ›', opcoes: [
-      { t: '3 km', certa: true, explica: 'Isso! A barra do mapa tinha dado o mesmo: 3 km.', ao: chegou },
-      { t: '30 km', erro: 'zero-a-mais', explica: 'O círculo vermelho mostra 30 km: ele sai do mapa. Você cortou dois zeros. Corte três.', ao: verCirculo(30) },
-      { t: '0,3 km', erro: 'zero-a-menos', explica: 'Você cortou zeros demais: 0,3 km são 300 m.' }] },
+      { t: '50 000 cm no mapa valem 1 cm no terreno', erro: 'escala-invertida', explica: 'Está invertido: o terreno é o maior.' }] }
+      : { t: '1:50 000 quer dizer:', nota: '1 cm no mapa vale 50 000 cm no lugar de verdade. O mapa encolheu tudo 50 mil vezes. Mas 50 000 cm é muito ou pouco? Vamos descobrir.' },
+    conta({ t: 'Junte 100 centímetros na mesa.', nota: 'Cada quadradinho tem 1 cm, em tamanho real. Uma cor muda a cada 10.', acao: true, aoEntrar: () => { regua.visible = false; apagarBlocos(); porFita(10); },
+      passos: [{ p: 'Quantos centímetros na fila?', ...un('cm'), min: 10, max: 100, passo: 10, certo: 100, aoMudar: (v) => porFita(Math.min(100, Math.max(0, Math.round(v)))), dica: 'Ainda não são 100. Continue juntando.', ok: 'Cem centímetros viraram 1 metro.' }],
+      feito: 'Trocar de unidade é formar grupos. A distância é a mesma, contada em pedaços maiores.' }),
+    conta({ t: 'Agora são 500 cm. Forme grupos de 100.', acao: true, aoEntrar: () => { mesaDeMedir(); porBlocos(6, (k) => String(k + 1), 0); reguaGrupos({ ate: 500, grupo: 100, de: 'Centímetros', para: 'Metros' }); },
+      passos: [{ p: 'Quantos grupos de 100 cabem em 500?', conta: '500 ÷ 100 =', ...N, min: 0, max: 10, passo: 1, certo: 5, aoMudar: (v) => gruposDe({ grupo: 100, n: Math.min(5, v) }),
+        erros: [{ v: 50, erro: 'zero-a-menos', t: '50 grupos de 100 são 5 000 cm. Olhe a régua: os 500 cm acabam bem antes.' }], dica: 'Conte os grupos na régua. O último termina em 500.', ok: '5 grupos de 100 cm são 5 metros.' }] }),
+    { t: 'Por que dá para cortar zeros', nota: 'Dividir por 100 tira dois zeros do fim do número. Por isso 500 cm viram 5 m. O corte é a divisão feita depressa.', visual: corta('5', '00', 'cm', '5', 'm'), segue: 'Agora eu ›' },
+    conta({ t: '50 000 cm são quantos metros?', nota: 'É a mesma conta, com um número maior: grupos de 100.', passos: [{ p: 'Divida por 100.', conta: '50 000 ÷ 100 =', ...un('m'), min: 50, max: 5000, passo: 50, certo: 500,
+      erros: [{ v: 5000, erro: 'zero-a-mais', t: 'Você cortou um zero só. Isso é dividir por 10. Um metro tem 100 cm: corte dois.' }, { v: 50, erro: 'zero-a-menos', t: 'Você cortou três zeros. Isso é dividir por 1 000. Um metro tem 100 cm: corte dois.' }],
+      dica: 'Corte dois zeros de 50 000.', ok: EM ? 'Cada centímetro do mapa vale 500 m no terreno.' : 'Cada centímetro do mapa vale 500 m. É como andar 5 quadras.' }],
+      ajuda: [{ t: 'Um metro tem 100 cm. A pergunta é quantos grupos de 100 cabem em 50 000.' }, { t: 'Com 500 cm deu 5 m: saíram dois zeros.' }, { t: 'Risque os dois últimos zeros de 50 000.' }] }),
+    conta({ t: 'Monte a régua deste mapa: 1 cm, 500 m.', nota: 'Em cima, os centímetros do mapa. Embaixo, a distância ' + LV + '.', acao: true,
+      aoEntrar: () => { reguaMapa({ cm: 6, vale: 500, un: 'm', cheia: false, a: [1] }); return porBlocos(6, () => '500 m', 0.2); },
+      passos: [
+        { p: 'Quanto valem 2 cm?', conta: '2 × 500 =', ...un('m'), min: 500, max: 4000, passo: 500, certo: 1000, ao: marcaRegua(2), dica: 'São 2 blocos de 500 m. Some um de cada vez.', ok: 'Dobrou em cima, dobrou embaixo.' },
+        { p: 'E 4 cm?', conta: '4 × 500 =', ...un('m'), min: 500, max: 4000, passo: 500, certo: 2000, ao: marcaRegua(4), erros: [{ v: 1500, erro: 'um-bloco-a-menos', t: 'Isso são 3 blocos. Conte 4.' }], dica: '2 cm valem 1 000 m. Com 4 cm, é o dobro.', ok: 'Dobrou de novo.' },
+        { p: 'E os 6 cm entre a ponte e a capela?', conta: '6 × 500 =', ...un('m'), min: 500, max: 4000, passo: 500, certo: 3000, ao: marcaRegua(6),
+          erros: [{ v: 2500, erro: 'um-bloco-a-menos', t: 'Isso são 5 blocos. No mapa há 6.' }, { v: 300, erro: 'zero-a-menos', t: 'Faltou um zero. 6 × 5 = 30, e os dois zeros do 500 voltam para o fim.' }], dica: 'Conte os blocos do mapa: são 6, de 500 m cada.', ok: 'Os 6 cm valem 3 000 m.' }],
+      feito: 'As duas medidas crescem juntas. É assim que a escala funciona.' }),
+    conta({ t: '3 000 m são quantos quilômetros?', nota: '1 quilômetro tem 1 000 metros' + (EM ? '.' : ', umas 10 quadras.'), aoEntrar: () => reguaGrupos({ ate: 3000, grupo: 1000, de: 'Metros', para: 'Quilômetros', n: 0 }),
+      passos: [{ p: 'Forme grupos de 1 000.', conta: '3 000 ÷ 1 000 =', ...un('km'), min: 0, max: 30, passo: 1, certo: 3, aoMudar: (v) => gruposDe({ grupo: 1000, n: Math.min(3, v) }), ao: chegou,
+        erros: [{ v: 30, erro: 'zero-a-mais', t: 'O círculo vermelho mostra 30 km: ele sai do mapa. Você cortou dois zeros. Mil tem três.', ao: () => verCirculo(30) }, { v: 0.3, erro: 'zero-a-menos', t: 'Você cortou zeros demais: 0,3 km são 300 m.' }],
+        dica: 'Conte os grupos de 1 000 na régua.', ok: 'A barra do mapa tinha dado o mesmo: 3 km.' },
+      ...(EM ? [{ p: 'E 1 cm, que vale 500 m? Quantos quilômetros são?', conta: '500 ÷ 1 000 =', ...un('km'), min: 0, max: 5, passo: 0.05, certo: 0.5, aoEntrar: () => gruposDe({ grupo: 1000, n: 0 }),
+        erros: [{ v: 5, erro: 'zero-a-mais', t: '5 km são 5 000 m. Aqui são 500 m, menos de 1 km.' }, { v: 0.05, erro: 'zero-a-menos', t: '0,05 km são 50 m. Pense: 500 m é metade de 1 000 m.' }], dica: '500 m não chegam a formar um grupo de 1 000. São metade dele.', ok: 'Meio quilômetro. Confira: 6 × 0,5 = 3 km.' }] : [])],
+      ajuda: [{ t: 'Cada grupo de 1 000 m é 1 km.' }, { t: 'Na régua, 3 000 fica no fim de três grupos.' }, { t: 'Dividir por 1 000 tira três zeros.' }] }),
+    EM ? { t: 'Por que se cortam cinco zeros de centímetro para quilômetro?', nota: 'É o atalho da prova: 50 000 cm = 0,5 km e 300 000 cm = 3 km.', segue: 'Próxima etapa ›', opcoes: [
+      { t: 'Porque 1 km tem 100 000 cm: 100 vezes 1 000', certa: true, explica: 'Isso. Dividir por 100 000 tira cinco zeros. Quando faltam zeros, a vírgula anda cinco casas.' },
+      { t: 'Porque 50 000 tem cinco algarismos', erro: 'conta-algarismos', explica: 'Não. Você corta cinco zeros em qualquer número, porque a divisão é sempre por 100 000.' },
+      { t: 'Porque são 100 cm e 1 000 m, e 100 + 1 000 dá cinco zeros', erro: 'soma-grupos', explica: 'Não. Os grupos se multiplicam: 100 × 1 000 = 100 000.' }] }
+      : { t: 'O caminho inteiro', nota: '50 000 cm são 500 m. Cada centímetro do mapa vale 500 m. Seis centímetros valem 3 000 m, que são 3 km.', visual: corta('3', ' 000', 'm', '3', 'km'), segue: 'Próxima etapa ›' },
   ]);
-  $('conta').textContent = '';
   etapaAfastar();
 }
 
 // ---------- etapa 4: afastar ----------
-async function trocarFolha(i) {
+async function trocarFolha(i, aposta = false) {   // aposta: o alfinete azul fica onde estava, sem mostrar o lugar certo
   if (noTerreno) await voltarMesa();
   apagarBlocos(); apagarMarcas(); regua.visible = false;
   matFolha.opacity = 1;
@@ -691,19 +749,55 @@ async function trocarFolha(i) {
   montarFaixa(i);
   const de = pinos.map((p) => p.position.clone());
   const para = [alvo(0).setY(0), alvo(1).setY(0)];
+  if (aposta) para[1].copy(para[0]).addScaledVector(alvo(1).sub(alvo(0)).normalize(), 0.06).setY(0);
   await animar(0.45, (s) => {
     matFolha.opacity = 0.15 + 0.85 * s;
     pinos.forEach((p, k) => p.position.lerpVectors(de[k], para[k], s));
   });
+  if (aposta) porAposta(6);
   $('selo').textContent = 'Mapa 1:' + F().denominador.toLocaleString('pt-BR').replace(/\./g, ' ');
 }
 async function etapaAfastar() {
-  passo(4, 'Outras escalas', 'Este mapa é 1:50 000. Vamos trocar por outro, do mesmo tamanho de papel.');
+  passo(4, 'Outras escalas', 'Este mapa é 1:50 000. Primeiro, uma conta para lembrar. Depois, outro mapa.');
+  virarPara(true, PERTO, DIST * 0.62);
+  apagarMarcas(); apagarBlocos(); encostarRegua();
+  await perguntar([conta({ t: 'No mapa de 1:50 000, quanto valem 4 cm?', aoEntrar: () => { regua2.mostrar(false); return porBlocos(6, (k) => String(k + 1), 0); }, passos: [
+    { p: 'Cada centímetro vale 500 m. Quantos metros?', conta: '4 × 500 =', ...un('m'), min: 0, max: 4000, passo: 100, certo: 2000, erros: [{ v: 200, erro: 'zero-a-menos', t: 'Faltou um zero. 4 × 5 = 20, e os dois zeros do 500 voltam para o fim.' }, { v: 3000, erro: 'repetiu-medida', t: '3 000 m são os 6 cm da ponte até a capela. Aqui são 4 cm.' }], dica: 'São 4 blocos de 500 m.' },
+    { p: 'E em quilômetros?', conta: '2 000 ÷ 1 000 =', ...un('km'), min: 0, max: 20, passo: 0.5, certo: 2, erros: [{ v: 20, erro: 'zero-a-mais', t: '20 km são 20 000 m. Corte três zeros de 2 000.' }, { v: 0.2, erro: 'zero-a-menos', t: '0,2 km são 200 m. Corte só três zeros de 2 000.' }], dica: 'Cada 1 000 m são 1 km.', ok: 'Faz sentido: é menos que os 3 km dos 6 cm.' }],
+    ajuda: [{ t: 'Olhe os blocos do mapa e conte só 4.' }, { t: 'A régua de baixo mostra o valor de cada centímetro.', ao: () => reguaMapa({ cm: 6, vale: 500, un: 'm' }) }, { t: 'Dois blocos dão 1 000 m. Quatro são o dobro.' }], segue: 'Outro mapa ›' })]); $('opcoes').replaceChildren();
+  regua2.mostrar(false); instrucao('Agora vamos trocar por outro mapa, do mesmo tamanho de papel.');
   virarPara(true);
   await botao('Trocar para 1:250 000');
-  await trocarFolha(1);
-  desenharLinha();
-  instrucao('Mapa 1:250 000. Os alfinetes continuam na ponte e na capela.');
+  await trocarFolha(1, true);
+  instrucao('Mapa 1:250 000. A ponte continua marcada. A capela ainda não.');
+  let palpite = 6;
+  const pinoNaCapela = async () => {
+    const de = pinos[1].position.clone(), para = alvo(1).setY(0);
+    rotulo(`Sua aposta: ${num(palpite)} cm`, de.clone(), 'abaixo');
+    await verDePerto(0.2);
+    await animar(0.9, (t) => pinos[1].position.lerpVectors(de, para, t)); encostarRegua(); desenharLinha(); rotulo('1,2 cm', alvo(1), 'verde acima');
+  };
+  const cursorNaRegua = () => { reguaMapa({ cm: 4, vale: 2.5, un: 'km' }); regua2.cursor({ v: 0, passo: 0.1, t: (v) => `${num(v)} cm`, aoMudar: (v) => { const b = [...document.querySelectorAll('.conta input[type=range]')].at(-1); if (b) { b.value = v; b.oninput(); } } }); };
+  const errosDoMapa = [{ v: 7.5, erro: 'multiplicou-escala', t: '7,5 veio de 3 × 2,5. Se 1 cm já vale 2,5 km, 7,5 cm seriam quase 19 km.' }, { v: 6, erro: 'repetiu-medida', t: '6 cm era a medida no outro mapa. Aqui cada centímetro vale mais, então cabem menos.' }];
+  await perguntar([
+    conta({ t: 'Quanto vale 1 cm neste mapa?', acao: true, passos: [
+      { p: '250 000 cm são quantos metros?', conta: '250 000 ÷ 100 =', ...un('m'), min: 500, max: 25000, passo: 500, certo: 2500, erros: [{ v: 25000, erro: 'zero-a-mais', t: 'Você cortou um zero só. Um metro tem 100 cm: corte dois.' }, { v: 250, erro: 'zero-a-menos', t: 'Você cortou três zeros. Um metro tem 100 cm: corte dois.' }], dica: 'Corte dois zeros de 250 000.' },
+      { p: 'E em quilômetros?', conta: '2 500 ÷ 1 000 =', ...un('km'), min: 0, max: 25, passo: 0.5, certo: 2.5, erros: [{ v: 25, erro: 'zero-a-mais', t: '25 km são 25 000 m. Aqui são 2 500.' }, { v: 0.25, erro: 'zero-a-menos', t: '0,25 km são 250 m. Aqui são 2 500.' }], dica: '2 000 m são 2 km. Sobram 500 m, que são meio quilômetro.', ok: '2 quilômetros e meio em cada centímetro.' }],
+      ajuda: [{ t: '1:250 000 quer dizer: 1 cm no mapa vale 250 000 cm ' + LV + '.' }, { t: 'Para metros, divida por 100.' }, { t: '2 500 m são 2 grupos de 1 000 e mais meio grupo.' }] }),
+    conta({ t: 'A ponte e a capela ficam a 3 km. Quantos centímetros haverá entre elas aqui?', nota: 'Antes da conta, aposte. O alfinete azul anda pelo mapa.', acao: true, aoEntrar: () => { verDePerto(0.3); porAposta(6); },
+      passos: [{ p: 'Sua aposta', livre: true, ...un('cm'), min: 0.5, max: 8, passo: 0.5, v0: 6, certo: 1, aoMudar: (v) => { palpite = Math.min(8, Math.max(0.1, v)); porAposta(palpite); }, ok: 'Aposta marcada. Agora confira com a conta.' }] }),
+    EM ? conta({ t: '3 km neste mapa são quantos centímetros?', nota: 'Cada centímetro vale 2,5 km. Quantos pedaços de 2,5 km cabem em 3 km?', aoEntrar: () => reguaMapa({ cm: 4, vale: 2.5, un: 'km' }),
+      passos: [{ p: 'Divida.', conta: '3 ÷ 2,5 =', ...un('cm'), min: 0, max: 8, passo: 0.1, certo: 1.2, erros: errosDoMapa, dica: '1 cm vale 2,5 km e 2 cm valem 5 km. Os 3 km ficam entre 1 e 2 cm.', ao: pinoNaCapela, ok: 'A régua confirma: 1,2 cm.' }],
+      ajuda: [{ t: 'Na régua, procure os 3 km na linha de baixo. Eles ficam logo depois de 2,5.' }, { t: '1 cm cobre 2,5 km. Falta meio quilômetro.' }, { t: 'Meio quilômetro é um quinto de 2,5 km. Um quinto de 1 cm é 0,2 cm. Some com 1 cm.' }],
+      feito: 'Do terreno para o mapa, divida: a pergunta é quantos pedaços cabem.' })
+      : conta({ t: 'Ache os 3 km na régua.', nota: '1 cm vale 2,5 km. 2 cm valem 5 km. Os 3 km ficam em algum lugar da linha de baixo.', aoEntrar: cursorNaRegua,
+        passos: [{ p: 'Arraste a marca vermelha até os 3 km. Quantos centímetros são?', ...un('cm'), min: 0, max: 4, passo: 0.1, certo: 1.2, aceita: (v) => Math.abs(v - 1.2) < 0.151, aoMudar: (v) => regua2.por(Math.min(4, Math.max(0, v))),
+          erros: [{ v: 3, erro: 'cm-por-km', t: 'Você achou o 3 dos centímetros, na linha de cima. Procure os 3 km na linha de baixo.' }, ...errosDoMapa], dica: 'Os 3 km ficam depois de 2,5 e antes de 5, bem mais perto de 2,5.', ao: () => { regua2.cursor(null); regua2.marcar({ v: 1.2, cima: '1,2', baixo: '3', forte: 2, cor: '#c4201a' }); return pinoNaCapela(); }, ok: 'A régua confirma: 1,2 cm, um pouco mais que 1 cm.' }],
+        ajuda: [{ t: 'Olhe só a linha de baixo: 0, depois 2,5, depois 5.' }, { t: '3 vem logo depois de 2,5.' }, { t: 'Em cima do 2,5 está 1 cm. A resposta é um pouco mais que 1 cm.' }],
+        feito: 'Os mesmos 3 km ocupam menos papel, porque cada centímetro vale mais.' }),
+  ]);
+  regua2.mostrar(false); regua.visible = false; limparRotulos(); virarPara(true); $('terreno').hidden = false;
+  instrucao('Os alfinetes estão na ponte e na capela, como no primeiro mapa.');
   await perguntar([{ t: 'O que mudou no mapa?', segue: 'Mais um mapa ›', opcoes: [
     { t: 'Cabe mais lugar, com menos detalhe', certa: true, explica: 'Isso. Apareceram as cidades vizinhas, e as ruas sumiram.' },
     { t: 'Cabe mais lugar, com mais detalhe', erro: 'mais-detalhe', explica: 'Procure as ruas: elas sumiram.' },
@@ -712,7 +806,12 @@ async function etapaAfastar() {
   desenharLinha();
   instrucao('Mapa 1:1 000 000 (um milhão). Florianópolis virou uma mancha. O botão "Terreno" mostra o quanto coube.');
   await perguntar([
-    { t: 'Em qual mapa dá para ver as ruas?', fixa: true, opcoes: [
+    ...(EM ? [conta({ t: 'E neste mapa? A ponte e a capela continuam a 3 km.', nota: 'A escala é 1:1 000 000. Faça os dois passos sozinho.', passos: [
+      { p: '1 cm vale quantos quilômetros?', conta: '1 000 000 ÷ 100 000 =', ...un('km'), min: 0, max: 100, passo: 1, certo: 10, erros: [{ v: 100, erro: 'zero-a-mais', t: 'Você cortou quatro zeros. De centímetro para quilômetro são cinco.' }, { v: 1, erro: 'zero-a-menos', t: 'Você cortou seis zeros. De centímetro para quilômetro são cinco.' }], dica: 'Corte cinco zeros de 1 000 000.' },
+      { p: 'Quantos centímetros há entre elas?', conta: '3 ÷ 10 =', ...un('cm'), min: 0, max: 5, passo: 0.1, certo: 0.3, erros: [{ v: 30, erro: 'multiplicou-escala', t: '30 veio de 3 × 10. Isso é mais largo que a folha inteira. Quantos pedaços de 10 km cabem em 3 km?' }, { v: 3.3, erro: 'dividiu-ao-contrario', t: 'Você dividiu 10 por 3. São os 3 km que se repartem em pedaços de 10 km.' }, { v: 3, erro: 'cm-por-km', t: '3 cm valeriam 30 km. Aqui são 3 km, menos que um centímetro.' }],
+        dica: '1 cm já vale 10 km. Os 3 km ocupam menos de 1 cm.', ao: async () => { if (noTerreno) await voltarMesa(); await verDePerto(0.12); encostarRegua(); }, ok: '0,3 cm são 3 milímetros. Por isso os alfinetes quase se encostam.' }],
+      ajuda: [{ t: '1 cm vale 1 000 000 cm. Passe para quilômetros.' }, { t: 'Na régua, 1 cm fica em cima de 10 km. Os 3 km ficam antes dele.', ao: () => reguaMapa({ cm: 2, vale: 10, un: 'km' }) }, { t: '3 dividido por 10: a vírgula anda uma casa. Fica 0,3.' }] })] : []),
+    { t: 'Em qual mapa dá para ver as ruas?', fixa: true, aoEntrar: () => { regua2.mostrar(false); regua.visible = false; if (!noTerreno) virarPara(true); }, opcoes: [
       { t: '1:50 000', certa: true, explica: 'Isso. Ele mostra um lugar pequeno, com muito detalhe.' },
       { t: '1:250 000', erro: 'detalhe', explica: 'Nele as ruas já tinham sumido.' },
       { t: '1:1 000 000', erro: 'detalhe', explica: 'Olhe a mesa: neste mapa a cidade inteira é uma mancha.' }] },
@@ -728,7 +827,7 @@ async function etapaAfastar() {
 
 // ---------- etapa 5: ampliar a folha ----------
 async function etapaAmpliar() {
-  $('terreno').hidden = true;
+  $('terreno').hidden = true; limparRotulos();
   passo(5, 'Ampliar o mapa', 'Vamos copiar este mapa com zoom de 200%. Tudo o que está no papel dobra de tamanho.');
   regua.visible = false;
   faixa.visible = true;
@@ -746,6 +845,24 @@ async function etapaAmpliar() {
   instrucao('Mapa ampliado: o dobro do tamanho.');
   const medir = () => { faixa.visible = false; encostarRegua(); return porBlocos(12, (k) => String(k + 1), 0.12); };
   const barra = () => { regua.visible = false; faixa.visible = true; return trechosKm(0.3); };
+  const reguaCopia = (cheia) => reguaMapa({ cm: 12, vale: 250, un: 'm', cheia, a: [12] });
+  const paraEscala = async (k) => {
+    const k0 = grupo.scale.x, c0 = controles.target.clone(); apagarBlocos(); regua.visible = false; faixa.visible = false; tocar('open_002');
+    pilha.forEach((p) => { p.visible = k >= 1; });
+    virarPara(true, k < 1 ? CENTRO.clone().multiplyScalar(0.62) : c0.copy(CENTRO), k < 1 ? DIST * 0.62 : DIST);
+    await animar(1.0, (t) => { grupo.scale.setScalar(k0 + (k - k0) * t); pinos.forEach((p, i) => p.position.copy(alvo(i).setY(0))); });
+  };
+  const reduzir = async () => { regua2.mostrar(false); instrucao('Cópia reduzida: metade do tamanho do mapa original.'); await paraEscala(0.5); encostarRegua(); return porBlocos(3, (n) => String(n + 1), 0.2); };
+  const original = async () => { instrucao('Mapa original, 1:50 000.'); await paraEscala(1); };
+  const largarQuadro = () => new Promise((ok) => {
+    const q = porQuadro();
+    arrastaveis = [{ ...q, solto: async () => {
+      const p = q.obj.position;
+      if (Math.abs(p.x) > L / 200 - 0.004 || Math.abs(p.z) > A / 200 - 0.004) { retorno('Solte o quadrado em cima do mapa.', 'aviso'); return; }
+      arrastaveis = []; p.setY(0.0004); retorno(''); ok();
+      virarPara(true, p.clone().setY(0).add(CENTRO.clone().multiplyScalar(0.4)), DIST * 0.4);
+    } }];
+  });
   await perguntar([
     { t: 'A régua marca 12 cm na cópia. O que isso quer dizer?', aoEntrar: medir, opcoes: [
       { t: 'O desenho dobrou, e a distância real continua 3 km', certa: true, explica: 'Isso. Mudou o papel; o lugar, não.' },
@@ -760,17 +877,37 @@ async function etapaAmpliar() {
         { t: 'Não, porque daria 6 km, o dobro da distância real', certa: true, explica: 'Isso. 12 cm × 0,5 km = 6 km, e a distância real é 3 km.' },
         { t: 'Não, porque daria 1,5 km, a metade da distância real', erro: 'conta-copia', explica: 'Faça a conta: 12 cm × 0,5 km.' },
         { t: 'Sim, porque a escala de um mapa não muda', erro: 'numerica-na-copia', explica: 'Ela muda quando o desenho muda de tamanho.' }] },
-      { t: 'Qual é a escala numérica da cópia?', nota: 'Agora 12 cm valem 3 km, que são 300 000 cm. Para saber quanto vale 1 cm, divida 300 000 por 12.', segue: 'Terminar ›', opcoes: [
-        { t: '1:25 000', certa: true, explica: 'Isso: 300 000 ÷ 12 = 25 000. O desenho dobrou, e o denominador caiu pela metade.' },
-        { t: '1:100 000', erro: 'denominador-dobrado', explica: 'O denominador vai no sentido contrário: quanto maior o desenho, menor ele é.' },
-        { t: '1:50 000', erro: 'numerica-na-copia', explica: 'Essa era a escala antes de ampliar. O desenho agora é maior.' }] },
     ] : [
-      { t: 'Pelo número 1:50 000, os 12 cm dariam 6 km. Por que não dá certo?', nota: 'A distância real é 3 km.', segue: 'Terminar ›', opcoes: [
+      { t: 'Pelo número 1:50 000, os 12 cm dariam 6 km. Por que não dá certo?', nota: 'A distância real é 3 km.', opcoes: [
         { t: 'Porque esse número só vale no tamanho original', certa: true, explica: 'Isso. Num mapa ampliado, confie na barra: ela cresce junto.' },
         { t: 'Porque a conta está errada: 12 × 500 m são 3 km', erro: 'conta-copia', explica: 'A conta dá 6 000 m. O número é que não serve mais.' },
         { t: 'Porque a barra foi esticada e ficou errada', erro: 'grafica-na-copia', explica: 'A barra é a que continua certa.' }] },
     ]),
+    conta({ t: 'Na cópia, 12 cm valem 3 km. Quanto vale 1 cm?', nota: '3 km são 3 000 m. Reparta entre os 12 centímetros.', aoEntrar: () => { reguaCopia(false); return medir(); }, segue: EM ? undefined : 'Terminar ›',
+      passos: [{ p: 'Divida.', conta: '3 000 ÷ 12 =', ...un('m'), min: 0, max: 1000, passo: 50, certo: 250, ao: () => reguaCopia(true),
+        erros: [{ v: 500, erro: 'numerica-na-copia', t: '500 m era o valor de 1 cm no mapa original. Na cópia o desenho cresceu, e cada centímetro cobre menos.' }, { v: 36000, erro: 'multiplicou-escala', t: '36 000 veio de 3 000 × 12. O valor de 1 cm é uma parte dos 3 000 m, então é menor.' }, { v: 25, erro: 'zero-a-menos', t: '12 × 25 dão só 300 m. Faltou um zero.' }],
+        dica: 'Some o valor 12 vezes: precisa dar 3 000 m.', ok: 'Metade dos 500 m de antes, porque o desenho dobrou.' }],
+      ajuda: [{ t: 'São 12 blocos iguais, e juntos eles somam 3 000 m.' }, { t: '4 cm são um terço dos 12 cm. Um terço de 3 000 m são 1 000 m.', ao: () => regua2.marcar({ v: 4, cima: '4', baixo: '1\u00a0000', forte: 1 }) }, { t: 'Se 4 cm valem 1 000 m, divida 1 000 por 4.' }] }),
+    ...(EM ? [
+      conta({ t: 'Qual é a escala da cópia?', nota: '1 cm na cópia vale 250 m no terreno. Escreva a escala.', aoEntrar: () => regua2.mostrar(false), passos: [
+        { p: 'Os dois lados precisam estar em centímetros.', conta: '1 :', ...N, min: 5000, max: 200000, passo: 5000, certo: 25000,
+          erros: [{ v: 250, erro: 'deixou-em-metros', t: '250 está em metros. Passe para centímetros: 1 m tem 100 cm.' }, { v: 100000, erro: 'denominador-dobrado', t: 'Foi para o lado contrário. O desenho ficou maior, então 1 cm cobre menos terreno: o denominador diminui.' }, { v: 50000, erro: 'numerica-na-copia', t: 'Essa era a escala antes de ampliar. O desenho agora é maior.' }, { v: 2500, erro: 'zero-a-menos', t: 'Faltou um zero: 250 × 100 tem dois zeros a mais que 250.' }],
+          dica: 'Quantos centímetros há em 250 m?', ok: 'O desenho dobrou, e o denominador caiu pela metade.' }],
+        ajuda: [{ t: '1:25 quer dizer 1 cm para 25 cm. A unidade é a mesma dos dois lados.' }, { t: '250 m precisam virar centímetros.' }, { t: 'Cada metro tem 100 cm: faça 250 × 100.' }], segue: 'Outra cópia ›' }),
+      conta({ t: 'Agora uma cópia reduzida. Qual é a escala dela?', nota: 'Os mesmos 3 km medem 3 cm nesta cópia.', aoEntrar: reduzir, passos: [
+        { p: '1 cm vale quantos quilômetros?', conta: '3 ÷ 3 =', ...un('km'), min: 0, max: 9, passo: 0.5, certo: 1, erros: [{ v: 9, erro: 'multiplicou-escala', t: 'Você multiplicou. Os 3 km se repartem entre os 3 centímetros.' }, { v: 0.5, erro: 'numerica-na-copia', t: '0,5 km era o valor no mapa original. Nesta cópia o desenho é menor, e 1 cm cobre mais.' }], dica: 'Reparta 3 km entre 3 centímetros.' },
+        { p: 'Escreva a escala.', conta: '1 :', ...N, min: 5000, max: 200000, passo: 5000, certo: 100000, erros: [{ v: 25000, erro: 'denominador-dobrado', t: '1:25 000 era a cópia ampliada. Nesta, o desenho é menor, e o denominador aumenta.' }, { v: 1000, erro: 'deixou-em-metros', t: '1 000 está em metros. Falta passar para centímetros.' }, { v: 50000, erro: 'numerica-na-copia', t: 'Essa era a escala do mapa original.' }, { v: 10000, erro: 'zero-a-menos', t: 'Faltou um zero: 1 km tem 1 000 m, e cada metro tem 100 cm.' }],
+          dica: 'Quantos centímetros há em 1 km?', ok: 'O desenho caiu pela metade, e o denominador dobrou: de 50 000 para 100 000.' }],
+        ajuda: [{ t: 'Primeiro, quanto vale 1 cm. Depois, passe para centímetros.' }, { t: 'São 3 blocos para 3 km: 1 km em cada um.' }, { t: '1 km são 1 000 m, e 1 000 × 100 = ?' }], segue: 'Voltar ao original ›' }),
+      { t: 'Ponha o quadrado amarelo no mapa.', nota: 'O mapa voltou para 1:50 000. O quadrado tem 1 cm de lado. Arraste até qualquer lugar da folha.', aoEntrar: original, aguarda: largarQuadro, feito: 'Ele cobre um pedaço quadrado de Florianópolis.' },
+      conta({ t: 'Qual é a área desse quadrado no terreno?', nota: 'Área de quadrado: lado vezes lado. No mapa de 1:50 000, 1 cm vale 0,5 km.', segue: 'Terminar ›', passos: [
+        { p: 'Quanto mede cada lado, no terreno?', ...un('km'), min: 0, max: 5, passo: 0.1, certo: 0.5, erros: [{ v: 5, erro: 'zero-a-mais', t: '5 km seriam 10 cm no mapa. O lado tem 1 cm.' }, { v: 1, erro: 'cm-por-km', t: '1 é a medida em centímetros. No mapa de 1:50 000, 1 cm vale meio quilômetro.' }], dica: 'O lado tem 1 cm. Quanto vale 1 cm neste mapa?' },
+        { p: 'E a área?', conta: '0,5 × 0,5 =', ...un('km²'), min: 0, max: 2, passo: 0.05, certo: 0.25, ao: quatroQuadros, erros: [{ v: 0.5, erro: 'um-lado-so', t: '0,5 km² é o dobro. Você aumentou um lado só. Os dois lados medem 0,5 km.' }, { v: 1, erro: 'somou-lados', t: 'Você somou os lados. Área é lado vezes lado.' }, { v: 2.5, erro: 'zero-a-mais', t: 'A vírgula andou só uma casa. 5 × 5 = 25, e são duas casas decimais: 0,25.' }],
+          dica: 'Metade de meio quilômetro quadrado.', ok: 'Quatro desses quadrados cobrem 1 km². Com 1 km de lado cabem 2 na largura e 2 na altura.' }],
+        ajuda: [{ t: 'Na área, os dois lados crescem com a escala.' }, { t: 'Cada lado tem 0,5 km.' }, { t: 'Meio de meio é um quarto: 0,25.' }] }),
+    ] : []),
   ]);
+  tirarQuadros(); limparRotulos(); regua2.mostrar(false); virarPara(true);
   terminar();
 }
 
@@ -778,13 +915,41 @@ function terminar() {
   passo(5, 'Você terminou', '');
   $('barra').style.width = '100%';
   $('frase').textContent = EM
-    ? 'A escala diz quantas vezes o terreno foi reduzido para caber no papel. Denominador menor, escala maior e mais detalhe. Numa cópia ampliada ou reduzida, só a escala gráfica continua certa.'
+    ? 'A escala diz quantas vezes o terreno foi reduzido para caber no papel. Denominador menor, escala maior e mais detalhe. Toda conta começa pelo valor de 1 cm: do mapa para o terreno, multiplique; do terreno para o mapa, divida. Numa cópia ampliada ou reduzida, só a escala gráfica continua certa.'
     : 'A escala diz quanto o lugar encolheu para caber no papel. Neste mapa, 1 cm vale 500 m. Se o mapa mudar de tamanho, confie na barra.';
   avisar('fim', { certas, total, erros });
+  acao('Treinar para a prova', treino);
 }
 
 if (EM) $('selo').textContent = 'Mapa 1:50 000 · EM';
-etapaMedir();
+
+// ---------- treino: contas com números novos; fica fora da nota ----------
+async function treino() {
+  let tipo = '';
+  const nota = (certa, { primeira, erro }) => { if (primeira || erro) avisar('treino', { tipo, certa, ...(erro ? { erro } : {}) }); };
+  const contaT = contas({ som: tocar, aoResponder: nota }), perguntarT = carrossel($('opcoes'), { som: tocar });
+  if (noTerreno) await voltarMesa();
+  $('terreno').hidden = true; $('bt-acao').hidden = true; $('frase').textContent = ''; $('passo-n').textContent = 'Treino'; $('barra').style.width = '100%'; $('selo').textContent = 'Treino para a prova';
+  apagarBlocos(); apagarMarcas(); limparRotulos(); virarPara(true);
+  for (;;) {
+    regua2.mostrar(false);
+    $('passo-t').textContent = 'Treino para a prova'; instrucao('Escolha um tipo de conta. Os números mudam a cada vez. O treino é opcional e não entra na nota.');
+    tipo = await new Promise((f) => { const g = document.createElement('div'); g.className = 'tipos'; for (const k of tiposDe(EM)) { const b = document.createElement('button'); b.type = 'button'; b.className = 'bt'; b.textContent = TIPOS[k]; b.onclick = () => f(k); g.appendChild(b); } $('opcoes').replaceChildren(g); });
+    $('passo-t').textContent = TIPOS[tipo]; instrucao('');
+    for (let outra = true; outra;) {
+      regua2.mostrar(false);
+      const q = sortear(tipo, EM), forma = q.un === '1:' ? { ...N, conta: '1 :' } : un(q.un), metros = q.regua.km / q.regua.cm;
+      await perguntarT([contaT({ t: q.t, passos: [{ p: 'Sua resposta', ...forma, min: q.min, max: q.max, passo: q.passo, certo: q.certo, erros: q.erros, erro: 'treino-outro',
+        dica: q.un === 'cm' ? 'O papel é sempre menor que o lugar. Quantos pedaços cabem?' : 'Comece pelo valor de 1 cm e confira os zeros.', ok: q.passos.at(-1).replace('?', num(q.certo) + (q.un === '1:' ? '' : ' ' + q.un)) + '.' }],
+        ajuda: q.passos.map((t, i) => ({ t, ao: i === 1 ? () => reguaMapa({ cm: q.regua.cm, vale: metros, un: 'km' }) : undefined })) })]);
+      await perguntarT([{ t: 'E agora?', livre: true, fixa: true, segue: 'Ir ›', opcoes: [{ t: 'Outra conta deste tipo', ao: () => { outra = true; } }, { t: 'Escolher outro tipo', ao: () => { outra = false; } }] }]);
+    }
+  }
+}
+const DE = params.has('depurar') ? +params.get('de') : 0;   // testes: começa numa etapa adiante
+if (params.has('treino')) treino();
+else if (DE > 2) { pinos.forEach((p, k) => p.position.copy(alvo(k).setY(0))); [etapaNumerica, etapaAfastar, etapaAmpliar][DE - 3](); }
+else etapaMedir();
 
 // ?cena=<nome>: faz sozinho as ações até um ponto da experiência, para os quadros de revisão
 // espera uma condição (a cena pesada anda mais devagar que o relógio quando a janela não aparece)
@@ -812,22 +977,7 @@ async function simular(ate) {
       arrastaveis[0].solto(); await cartao(); await esperar(0.5);
     }],
     ['terreno', async () => { await marca('3 km'); await segue(); await quando(() => noTerreno && fios.length); await esperar(1); }],
-    ['numeros', async () => { await segue(); await quando(() => $('passo-n').textContent.startsWith('3')); await cartao(); await esperar(1.2); if (!EM) await segue(); }],
-    ['quinhentos', async () => {
-      if (EM) { await marca('1 cm no mapa vale 50 000 cm no terreno'); await segue(); await marca('500 m'); await segue(); await marca('0,5 km'); await segue(); }
-      else { await segue(); await marca('500 m'); await segue(); }
-      await esperar(2.8);
-    }],
-    ['erro30', async () => { if (!EM) { await marca('3 000 m'); await segue(); await segue(); } await marca('30 km'); }],
-    ['numerica', async () => { await marca('3 km'); if (EM) await segue(); }],
-    ['afastar1', async () => { await segue(); await bt(); await cartao(); await esperar(0.5); }],
-    ['afastar2', async () => { await marca('Cabe mais lugar, com menos detalhe'); await segue(); await marca('1:50 000'); await segue(); await segue(); await marca('1:50 000'); }],
-    ['ampliar', async () => { await segue(); await bt(); await quando(() => blocos?.children.length === 12, 60); await esperar(0.5); }],
-    ['barra', async () => { await marca('O desenho dobrou, e a distância real continua 3 km'); await segue(); await quando(() => blocos?.children.length === 3); await esperar(0.6); }],
-    ['fim', async () => {
-      await marca('Sim, porque cresceu junto com o mapa'); await segue(); await marca(EM ? 'Não, porque daria 6 km, o dobro da distância real' : 'Porque esse número só vale no tamanho original'); await segue();
-      if (EM) { await marca('1:25 000'); await segue(); } await esperar(0.4);
-    }],
+    ['numeros', async () => { await segue(); await quando(() => $('passo-n').textContent.startsWith('3')); await cartao(); await esperar(1.2); }],
   ];
   for (const [nome, f] of passos) { await f(); if (nome === ate) break; }
 }
@@ -844,7 +994,9 @@ if (params.get('cena')) await simular(params.get('cena'));
 if (params.has('depurar')) {
   const tela = (p) => { const q = p.clone().project(cam); const r = renderer.domElement.getBoundingClientRect();
     return [r.left + (q.x + 1) / 2 * r.width, r.top + (1 - q.y) / 2 * r.height]; };
+  window.__erros = ''; addEventListener('error', (e) => { window.__erros += e.message + ' | '; }); addEventListener('unhandledrejection', (e) => { window.__erros += String(e.reason) + ' | '; });
   window.__escala = {
+    quadro: () => quadros && tela(quadros.position.clone()), meio: () => tela(new THREE.Vector3(0.02, 0, 0.01)),
     pino: (k) => tela(pinos[k].position.clone().setY(0.016)), alvo: (k) => tela(alvo(k)),
     faixa: () => tela(grupo.localToWorld(faixa.position.clone()).add(new THREE.Vector3(0.02, 0, 0))),
     texto: () => $('passo-i').textContent + ' || ' + $('retorno').textContent,

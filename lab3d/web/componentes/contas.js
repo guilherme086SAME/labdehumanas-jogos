@@ -2,13 +2,13 @@
 // Uso: const conta = contas({ marcar, som, aoResponder }); cartoes = [conta({ t, nota, passos, ajuda, feito })]
 // Passo: p (pergunta curta), pronto (texto que só aparece: exemplo resolvido) ou certo + min, max, passo, fmt(v), ler(texto);
 //   conta (começo da conta, lacuna depois), erros [{ v, erro, t }], dica (erro sem explicação própria), ok (frase do acerto), ao(v) (cena), aoMudar(v);
-//   aceita(v) troca a comparação exata. acao: true no cartão: não conta como pergunta.
+//   aceita(v) troca a comparação exata; livre: true aceita qualquer número (aposta). acao: true no cartão: não conta como pergunta.
 //   ou opcoes [[valor, texto]], certo, erros. ajuda: até três { t, ao }, da cena para a conta. Os números com mod dão a volta (horas do dia).
 const escapar = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CSS = `
   .conta .lin { padding: 8px 0; border-top: 1px solid #2b3956; } .conta .lin:first-child { border-top: 0; }
   .conta .p { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #7fe0ff; } .conta .txt { margin: 0; font-size: 16px; line-height: 1.45; }
-  .conta .campo { display: flex; align-items: center; gap: 8px; } .conta .campo .ini { font-size: 17px; font-weight: 700; white-space: nowrap; }
+  .conta .campo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .conta .campo .ini { font-size: 17px; font-weight: 700; white-space: nowrap; }
   .carrossel .conta input[type=text] { flex: 0 0 auto; display: block; width: 92px; height: 44px; min-height: 44px; box-sizing: border-box; text-align: center; font: 800 19px system-ui, sans-serif; color: #fff; background: #18233a; border: 2px solid #7fe0ff; border-radius: 9px; }
   .conta .barra { display: flex; gap: 6px; align-items: center; margin-top: 6px; } .conta .barra button:not(.termo) { min-width: 44px; padding: 0; font-size: 20px; }
   .carrossel .conta input[type=range] { appearance: auto; border: 0; background: none; width: auto; height: 40px; flex: 1; min-width: 0; min-height: 36px; margin: 2px 0 0; accent-color: #7fe0ff; }
@@ -64,7 +64,7 @@ export function contas({ marcar = escapar, som = () => {}, aoResponder = () => {
     barra.className = 'barra'; barra.append(passo1(-1, '‹', 'Diminuir'), s, passo1(1, '›', 'Aumentar')); x.placeholder = '?'; el.append(g, barra, r);
     s.oninput = () => { x.value = fmt(+s.value); r.textContent = ''; p.aoMudar?.(+s.value); };
     x.oninput = () => { const v = ler(x.value); if (v !== null) { s.value = v; p.aoMudar?.(v); } };
-    const conferir = () => { if (!x.value.trim()) { diz('Arraste a barra ou escreva o número.', 'aviso'); return; } const v = ler(x.value); if (v === null) { diz(p.formato || 'Escreva só o número.', 'aviso'); return; } if (p.aceita ? p.aceita(v) : igual(v, p.certo)) pronto(`${p.conta ? p.conta + ' ' : ''}${fmt(p.certo)}`); else errado(v); };
+    const conferir = () => { if (!x.value.trim()) { diz('Arraste a barra ou escreva o número.', 'aviso'); return; } const v = ler(x.value); if (v === null) { diz(p.formato || 'Escreva só o número.', 'aviso'); return; } if (p.livre) { p.certo = v; pronto(fmt(v)); return; } if (p.aceita ? p.aceita(v) : igual(v, p.certo)) pronto(`${p.conta ? p.conta + ' ' : ''}${fmt(p.certo)}`); else errado(v); };
     b.onclick = conferir; x.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); conferir(); } };
     el.scrollIntoView({ block: 'nearest' });
   }); }

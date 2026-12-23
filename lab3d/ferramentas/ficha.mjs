@@ -48,11 +48,12 @@ const LABS = {
     const corpo = trecho(src, '// nomes dos lugares:', "\nif (EM) $('selo')", false).replace(/^const corta = .*$/m, "const corta = (i, z, de, r, para) => `${i}${z} ${de} → ${r} ${para}, com os zeros riscados`;")
       + `\netapaMedir();
       for (let n = 0; n < 200 && !acabou(); n++) { const a = arrastaveis; arrastaveis = []; if (a.length) await a[0].solto(); await new Promise((ok) => setImmediate(ok)); }`;
-    const F = { $: G.$, EM, THREE: cena3d(), LUGAR: ['Ponte Hercílio Luz', 'Capela do Bom Jesus'], perguntar: G.cartoes, botao: G.acao, passo: G.passo, instrucao: (t) => G.recado(t), acabou: () => !!G.etapas.at(-1)?.frase, avisar: nada, tocar: nada, retorno: nada,
+    const { num, lerNum } = await import('../web/experiencias/mapa/conta-escala.js');
+    const F = { $: G.$, EM, THREE: cena3d(), num, lerNum, conta: (c) => ({ ...c, conta: true }), regua2: cena3d(), controles: cena3d(), L: 16, A: 12, treino: nada, acao: nada, LUGAR: ['Ponte Hercílio Luz', 'Capela do Bom Jesus'], perguntar: G.cartoes, botao: G.acao, passo: G.passo, instrucao: (t) => G.recado(t), acabou: () => !!G.etapas.at(-1)?.frase, avisar: nada, tocar: nada, retorno: nada,
       fixo: [], certas: 0, total: 0, erros: [], arrastaveis: [], iFolha: 0, noTerreno: false, CELULAR: false, DIST: 1 };
-    for (const n of ['marcarLugar', 'apagarMarca', 'apagarMarcas', 'limparRotulos', 'rotulo', 'encostarRegua', 'apagarBlocos', 'desenharLinha', 'desenharCirculo', 'montarFaixa']) F[n] = nada;
-    for (const n of ['virarPara', 'porBlocos', 'animar', 'verTerreno', 'voltarMesa']) F[n] = vazio;
-    for (const n of ['alvo', 'pinos', 'pega', 'regua', 'faixa', 'faixaMalha', 'grupo', 'ordemPinos', 'F', 'matFolha', 'texFolha', 'PERTO', 'CENTRO', 'bussola']) F[n] = cena3d();
+    for (const n of ['marcarLugar', 'apagarMarca', 'apagarMarcas', 'limparRotulos', 'rotulo', 'encostarRegua', 'apagarBlocos', 'desenharLinha', 'desenharCirculo', 'montarFaixa', 'reguaMapa', 'reguaGrupos', 'gruposDe', 'tirarFita', 'porFita', 'porAposta', 'quatroQuadros', 'tirarQuadros']) F[n] = nada;
+    for (const n of ['virarPara', 'porBlocos', 'animar', 'verTerreno', 'voltarMesa', 'verDePerto']) F[n] = vazio;
+    for (const n of ['alvo', 'pinos', 'pega', 'regua', 'faixa', 'faixaMalha', 'grupo', 'ordemPinos', 'F', 'matFolha', 'texFolha', 'PERTO', 'CENTRO', 'bussola', 'pilha', 'porQuadro']) F[n] = cena3d();
     await new (vazio.constructor)(...Object.keys(F), corpo)(...Object.values(F));
   } },
   anatomia: { arquivo: 'anatomia-da-terra/anatomia-da-terra.js', async rodar(src, EM, G) {
@@ -91,7 +92,7 @@ const json = (c) => JSON.stringify({ ...c, segue: undefined });   // o texto do 
 const conta = (c) => (c.opcoes && !c.livre) || (c.conta && !c.acao);
 // conta em passos (componentes/contas.js): cada linha com a resposta, os erros previstos e a frase da tela
 const mostra = (p, v) => (p.opcoes ? p.opcoes.find((o) => o[0] === v)?.[1] : p.fmt ? p.fmt(v) : String(v));
-const linhaConta = (p) => (p.pronto ? `- ${p.p} ${p.pronto}` : [`- ${p.p}${p.conta ? ` ${p.conta}` : ''} **${mostra(p, p.certo)}**${p.ok ? `<br>Tela: ${p.ok}` : ''}`,
+const linhaConta = (p) => (p.pronto ? `- ${p.p} ${p.pronto}` : p.livre ? `- ${p.p}: qualquer número vale.` : [`- ${p.p}${p.conta ? ` ${p.conta}` : ''} **${mostra(p, p.certo)}**${p.ok ? `<br>Tela: ${p.ok}` : ''}`,
   ...(p.erros || []).map((e) => `  - [errada] ${mostra(p, e.v)} · \`${e.erro}\`<br>Tela: ${e.t}`)].join('\n'));
 function cartao(c) {
   if (c.aviso) return `**${c.t}:** ${c.aviso}`;

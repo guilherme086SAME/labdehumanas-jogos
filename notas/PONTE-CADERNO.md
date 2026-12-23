@@ -663,11 +663,11 @@ Crédito: "Cena 3D do Lab de Humanas. Texturas e plantas: Poly Haven (CC0). Gram
 - **Série e matéria do caderno:** Escala cartográfica, nas duas séries
 - **Ferramenta:** 3D no navegador
 - **Situação:** em teste. Falta a aprovação do professor. Não publicada.
-- **Versão e última mudança:** 22/12/2026. Perguntas em cartões e conversão ensinada passo a passo. O pé da janela se retrai.
-  Alternativas erradas refeitas no nível de prova. As duas últimas perguntas do 6º ano viraram uma.
+- **Versão e última mudança:** 23/12/2026. Etapas 3, 4 e 5 refeitas para ensinar a conta com calma: régua dupla, contas em passos, as três
+  contas da prova e treino opcional. No EM entraram a cópia reduzida e a área. As etapas 1 e 2 não mudaram.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `mapa/index.html?etapa=escala`; EM,
-  `mapa/index.html?etapa=escala-m`. Link público: não tem. O código está na `main`, mas ainda não foi para o site.
-- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 15 minutos; EM, cerca de 17.
+  `mapa/index.html?etapa=escala-m`. Só o treino: os mesmos endereços com `&treino`. Link público: não tem. O código está na `main`, mas ainda não foi para o site.
+- **Duração (estimada, ainda sem medir com um aluno):** 6º ano, cerca de 20 minutos; EM, cerca de 28. O treino não tem duração fixa.
 
 ### O que a aula precisa ensinar antes
 
@@ -677,7 +677,8 @@ ampliar, detalhe, relevo, foto de satélite.
 Só no EM: escala numérica, denominador, terreno (no lugar de "lugar de verdade"), escala grande e escala pequena, generalização
 cartográfica.
 
-A atividade ensina a trocar centímetro por metro e metro por quilômetro cortando zeros. O 6º ano vê um exemplo antes de cada conta. O EM recebe um lembrete.
+A atividade ensina a trocar de unidade formando grupos de 100 e de 1 000, e só depois mostra o corte de zeros. O aluno precisa saber
+multiplicar e dividir. A divisão com vírgula (3 ÷ 2,5) aparece só no EM. No 6º ano, essa resposta sai da régua.
 
 A aula não deve contar antes: que a ponte e a capela ficam a 3 km; que o número maior depois dos dois-pontos dá um desenho menor; que
 a escala numérica deixa de valer na cópia ampliada e a barra continua valendo.
@@ -693,18 +694,22 @@ Não tem.
    e a Capela do Bom Jesus, em Florianópolis. Ele descobre que são 6 cm no papel e que o lugar é muito maior.
 2. **A barra do mapa.** Ele arrasta a barra da escala gráfica até a linha verde. A tela mostra três pedaços de 1 km e depois o lugar em
    foto de satélite sobre o relevo. Ele descobre que a distância real é de 3 km.
-3. **Os números do mapa.** Ele faz as trocas de unidade, uma por cartão. A tela escreve o valor sobre cada bloco. Num erro para 30 km, ou
-   para 12 km no EM, ela desenha um círculo vermelho desse tamanho. Ele descobre que 1:50 000 dá os mesmos 3 km da barra.
-4. **Outras escalas.** Ele troca o mapa por 1:250 000 e por 1:1 000 000. A tela mostra folhas do mesmo tamanho, com os alfinetes nos
-   mesmos dois lugares. Ele descobre que cabe mais lugar e aparece menos detalhe.
-5. **Ampliar o mapa.** Ele amplia a folha em 200%. A tela mostra a régua marcando 12 cm e a barra crescendo junto. Ele descobre que a
-   barra continua certa e o 1:50 000 não. No EM, calcula a nova escala, 1:25 000.
+3. **Os números do mapa.** Ele junta 100 cm em tamanho real na mesa e vê 1 metro. Forma grupos de 100 e de 1 000 numa régua dupla e entende
+   por que se cortam zeros. Monta a régua do mapa (1 cm, 500 m) e chega aos mesmos 3 km da barra.
+4. **Outras escalas.** Ele lembra a conta com 4 cm. Troca o mapa por 1:250 000, acha quanto vale 1 cm, aposta onde a capela vai ficar e
+   confere: 1,2 cm. O 6º ano acha os 3 km na régua; o EM divide 3 por 2,5 e repete em 1:1 000 000. Depois compara o detalhe dos três mapas.
+5. **Ampliar o mapa.** Ele amplia a folha em 200%. A barra continua certa e o 1:50 000 não. Calcula quanto vale 1 cm na cópia. No EM, acha
+   a escala da cópia ampliada e da reduzida e calcula a área de um quadrado de 1 cm de lado.
+
+Treino opcional: contas com números sorteados e ajuda em três toques. Nas duas séries, do mapa para o terreno, do terreno para o mapa e
+achar a escala. Só no EM, área e mapa ampliado ou reduzido.
 
 ### Perguntas
 
 Copiadas de `lab3d/web/experiencias/mapa/escala.js` por `node lab3d/ferramentas/ficha.mjs`. Depois de um erro, o aluno tenta de novo.
+Todo número se arrasta ou se digita. Quem usa "Me ajude" e acerta de primeira conta como certo.
 <!-- escala:totais -->
-6º ano: 12 perguntas. EM: 14 perguntas.
+6º ano: 14 perguntas. EM: 20 perguntas.
 <!-- /escala:totais -->
 <!-- escala:perguntas -->
 #### Etapa 1 · Medir no mapa
@@ -754,43 +759,11 @@ Abertura: Todo mapa bem feito traz uma barra que mostra as distâncias: a escala
 
 #### Etapa 3 · Os números do mapa
 
-Abertura: No canto do mapa está escrito 1:50 000. Vamos descobrir o que isso quer dizer.
+Abertura: O mapa diz 1:50 000. Descubra quanto vale cada centímetro dele.
 
 Só 6º ano · **1:50 000 quer dizer:** *(só leitura)*
 
-- Recado na tela: 1 cm no mapa vale 50 000 cm no lugar de verdade. O mapa encolheu tudo 50 mil vezes.
-
-Só 6º ano · **50 000 cm é um número grande demais. Vamos trocar por metros.** *(só leitura)*
-
-- Recado na tela: Um metro tem 100 centímetros. Por isso, para trocar cm por m, corte dois zeros. Veja um exemplo:
-- Exemplo na tela: 500 cm → 5 m, com os zeros riscados
-
-Só 6º ano · **Corte dois zeros: 50 000 cm são quantos metros?**
-
-- **[certa]** 500 m<br>Tela: Isso. É como andar 5 quadras.
-- [errada] 5 000 m · `zero-a-mais`<br>Tela: Você cortou um zero só. Corte dois.
-- [errada] 50 m · `zero-a-menos`<br>Tela: Você cortou três zeros. Corte só dois.
-- Ordem embaralhada na tela.
-
-Só 6º ano · **Então cada 1 cm do mapa vale 500 m. Quanto valem os 6 cm?**
-
-- Recado na tela: Olhe o mapa: são 6 blocos de 500 m.
-- **[certa]** 3 000 m<br>Tela: Isso. Cada dois blocos dão 1 000 m, e há três pares de blocos.
-- [errada] 300 m · `zero-a-menos`<br>Tela: Faltou um zero: 6 × 500 = 3 000.
-- [errada] 2 500 m · `cinco-blocos`<br>Tela: Isso são 5 blocos. No mapa há 6.
-- Ordem embaralhada na tela.
-
-Só 6º ano · **Falta trocar metros por quilômetros.** *(só leitura)*
-
-- Recado na tela: Um quilômetro tem 1 000 metros, umas 10 quadras. Para trocar m por km, corte três zeros. Veja um exemplo:
-- Exemplo na tela: 5 000 m → 5 km, com os zeros riscados
-
-Só 6º ano · **Corte três zeros: 3 000 m são quantos quilômetros?**
-
-- **[certa]** 3 km<br>Tela: Isso! A barra do mapa tinha dado o mesmo: 3 km.
-- [errada] 30 km · `zero-a-mais`<br>Tela: O círculo vermelho mostra 30 km: ele sai do mapa. Você cortou dois zeros. Corte três.
-- [errada] 0,3 km · `zero-a-menos`<br>Tela: Você cortou zeros demais: 0,3 km são 300 m.
-- Ordem embaralhada na tela.
+- Recado na tela: 1 cm no mapa vale 50 000 cm no lugar de verdade. O mapa encolheu tudo 50 mil vezes. Mas 50 000 cm é muito ou pouco? Vamos descobrir.
 
 Só EM · **1:50 000 quer dizer:**
 
@@ -799,42 +772,157 @@ Só EM · **1:50 000 quer dizer:**
 - [errada] 50 000 cm no mapa valem 1 cm no terreno · `escala-invertida`<br>Tela: Está invertido: o terreno é o maior.
 - Ordem embaralhada na tela.
 
-Só EM · **50 000 cm são quantos metros?**
+6º ano e EM · **Junte 100 centímetros na mesa.** *(ação com números; não conta como pergunta)*
 
-- Recado na tela: Lembrete: 1 m tem 100 cm. Para passar de cm para m, corte dois zeros.
-- **[certa]** 500 m<br>Tela: Isso: 50 000 cm viram 500 m.
-- [errada] 5 000 m · `zero-a-mais`<br>Tela: Aqui saiu só um zero. São dois, porque 1 m tem 100 cm.
-- [errada] 50 m · `zero-a-menos`<br>Tela: Aqui saíram três zeros. São só dois.
+- Recado na tela: Cada quadradinho tem 1 cm, em tamanho real. Uma cor muda a cada 10.
+- Quantos centímetros na fila? **100 cm**<br>Tela: Cem centímetros viraram 1 metro.
+- Quando faz: Trocar de unidade é formar grupos. A distância é a mesma, contada em pedaços maiores.
+
+6º ano e EM · **Agora são 500 cm. Forme grupos de 100.** *(ação com números; não conta como pergunta)*
+
+- Quantos grupos de 100 cabem em 500? 500 ÷ 100 = **5**<br>Tela: 5 grupos de 100 cm são 5 metros.
+  - [errada] 50 · `zero-a-menos`<br>Tela: 50 grupos de 100 são 5 000 cm. Olhe a régua: os 500 cm acabam bem antes.
+
+6º ano e EM · **Por que dá para cortar zeros** *(só leitura)*
+
+- Recado na tela: Dividir por 100 tira dois zeros do fim do número. Por isso 500 cm viram 5 m. O corte é a divisão feita depressa.
+- Exemplo na tela: 500 cm → 5 m, com os zeros riscados
+
+Só 6º ano · **50 000 cm são quantos metros?** *(conta)*
+
+- Recado na tela: É a mesma conta, com um número maior: grupos de 100.
+- Divida por 100. 50 000 ÷ 100 = **500 m**<br>Tela: Cada centímetro do mapa vale 500 m. É como andar 5 quadras.
+  - [errada] 5 000 m · `zero-a-mais`<br>Tela: Você cortou um zero só. Isso é dividir por 10. Um metro tem 100 cm: corte dois.
+  - [errada] 50 m · `zero-a-menos`<br>Tela: Você cortou três zeros. Isso é dividir por 1 000. Um metro tem 100 cm: corte dois.
+- Me ajude: (1) Um metro tem 100 cm. A pergunta é quantos grupos de 100 cabem em 50 000. (2) Com 500 cm deu 5 m: saíram dois zeros. (3) Risque os dois últimos zeros de 50 000.
+
+Só 6º ano · **Monte a régua deste mapa: 1 cm, 500 m.** *(ação com números; não conta como pergunta)*
+
+- Recado na tela: Em cima, os centímetros do mapa. Embaixo, a distância no lugar de verdade.
+- Quanto valem 2 cm? 2 × 500 = **1 000 m**<br>Tela: Dobrou em cima, dobrou embaixo.
+- E 4 cm? 4 × 500 = **2 000 m**<br>Tela: Dobrou de novo.
+  - [errada] 1 500 m · `um-bloco-a-menos`<br>Tela: Isso são 3 blocos. Conte 4.
+- E os 6 cm entre a ponte e a capela? 6 × 500 = **3 000 m**<br>Tela: Os 6 cm valem 3 000 m.
+  - [errada] 2 500 m · `um-bloco-a-menos`<br>Tela: Isso são 5 blocos. No mapa há 6.
+  - [errada] 300 m · `zero-a-menos`<br>Tela: Faltou um zero. 6 × 5 = 30, e os dois zeros do 500 voltam para o fim.
+- Quando faz: As duas medidas crescem juntas. É assim que a escala funciona.
+
+Só 6º ano · **3 000 m são quantos quilômetros?** *(conta)*
+
+- Recado na tela: 1 quilômetro tem 1 000 metros, umas 10 quadras.
+- Forme grupos de 1 000. 3 000 ÷ 1 000 = **3 km**<br>Tela: A barra do mapa tinha dado o mesmo: 3 km.
+  - [errada] 30 km · `zero-a-mais`<br>Tela: O círculo vermelho mostra 30 km: ele sai do mapa. Você cortou dois zeros. Mil tem três.
+  - [errada] 0,3 km · `zero-a-menos`<br>Tela: Você cortou zeros demais: 0,3 km são 300 m.
+- Me ajude: (1) Cada grupo de 1 000 m é 1 km. (2) Na régua, 3 000 fica no fim de três grupos. (3) Dividir por 1 000 tira três zeros.
+
+Só 6º ano · **O caminho inteiro** *(só leitura)*
+
+- Recado na tela: 50 000 cm são 500 m. Cada centímetro do mapa vale 500 m. Seis centímetros valem 3 000 m, que são 3 km.
+- Exemplo na tela: 3 000 m → 3 km, com os zeros riscados
+
+Só EM · **50 000 cm são quantos metros?** *(conta)*
+
+- Recado na tela: É a mesma conta, com um número maior: grupos de 100.
+- Divida por 100. 50 000 ÷ 100 = **500 m**<br>Tela: Cada centímetro do mapa vale 500 m no terreno.
+  - [errada] 5 000 m · `zero-a-mais`<br>Tela: Você cortou um zero só. Isso é dividir por 10. Um metro tem 100 cm: corte dois.
+  - [errada] 50 m · `zero-a-menos`<br>Tela: Você cortou três zeros. Isso é dividir por 1 000. Um metro tem 100 cm: corte dois.
+- Me ajude: (1) Um metro tem 100 cm. A pergunta é quantos grupos de 100 cabem em 50 000. (2) Com 500 cm deu 5 m: saíram dois zeros. (3) Risque os dois últimos zeros de 50 000.
+
+Só EM · **Monte a régua deste mapa: 1 cm, 500 m.** *(ação com números; não conta como pergunta)*
+
+- Recado na tela: Em cima, os centímetros do mapa. Embaixo, a distância no terreno.
+- Quanto valem 2 cm? 2 × 500 = **1 000 m**<br>Tela: Dobrou em cima, dobrou embaixo.
+- E 4 cm? 4 × 500 = **2 000 m**<br>Tela: Dobrou de novo.
+  - [errada] 1 500 m · `um-bloco-a-menos`<br>Tela: Isso são 3 blocos. Conte 4.
+- E os 6 cm entre a ponte e a capela? 6 × 500 = **3 000 m**<br>Tela: Os 6 cm valem 3 000 m.
+  - [errada] 2 500 m · `um-bloco-a-menos`<br>Tela: Isso são 5 blocos. No mapa há 6.
+  - [errada] 300 m · `zero-a-menos`<br>Tela: Faltou um zero. 6 × 5 = 30, e os dois zeros do 500 voltam para o fim.
+- Quando faz: As duas medidas crescem juntas. É assim que a escala funciona.
+
+Só EM · **3 000 m são quantos quilômetros?** *(conta)*
+
+- Recado na tela: 1 quilômetro tem 1 000 metros.
+- Forme grupos de 1 000. 3 000 ÷ 1 000 = **3 km**<br>Tela: A barra do mapa tinha dado o mesmo: 3 km.
+  - [errada] 30 km · `zero-a-mais`<br>Tela: O círculo vermelho mostra 30 km: ele sai do mapa. Você cortou dois zeros. Mil tem três.
+  - [errada] 0,3 km · `zero-a-menos`<br>Tela: Você cortou zeros demais: 0,3 km são 300 m.
+- E 1 cm, que vale 500 m? Quantos quilômetros são? 500 ÷ 1 000 = **0,5 km**<br>Tela: Meio quilômetro. Confira: 6 × 0,5 = 3 km.
+  - [errada] 5 km · `zero-a-mais`<br>Tela: 5 km são 5 000 m. Aqui são 500 m, menos de 1 km.
+  - [errada] 0,05 km · `zero-a-menos`<br>Tela: 0,05 km são 50 m. Pense: 500 m é metade de 1 000 m.
+- Me ajude: (1) Cada grupo de 1 000 m é 1 km. (2) Na régua, 3 000 fica no fim de três grupos. (3) Dividir por 1 000 tira três zeros.
+
+Só EM · **Por que se cortam cinco zeros de centímetro para quilômetro?**
+
+- Recado na tela: É o atalho da prova: 50 000 cm = 0,5 km e 300 000 cm = 3 km.
+- **[certa]** Porque 1 km tem 100 000 cm: 100 vezes 1 000<br>Tela: Isso. Dividir por 100 000 tira cinco zeros. Quando faltam zeros, a vírgula anda cinco casas.
+- [errada] Porque 50 000 tem cinco algarismos · `conta-algarismos`<br>Tela: Não. Você corta cinco zeros em qualquer número, porque a divisão é sempre por 100 000.
+- [errada] Porque são 100 cm e 1 000 m, e 100 + 1 000 dá cinco zeros · `soma-grupos`<br>Tela: Não. Os grupos se multiplicam: 100 × 1 000 = 100 000.
 - Ordem embaralhada na tela.
-
-Só EM · **500 m são quantos quilômetros?**
-
-- Recado na tela: Lembrete: 1 km tem 1 000 m.
-- **[certa]** 0,5 km<br>Tela: Isso: 500 m é metade de 1 000 m, ou seja, meio quilômetro.
-- [errada] 5 km · `zero-a-mais`<br>Tela: 5 km são 5 000 m. Aqui são só 500 m, menos de 1 km.
-- [errada] 0,05 km · `zero-a-menos`<br>Tela: 0,05 km são 50 m. Pense: 500 m é metade de 1 000 m.
-- Ordem embaralhada na tela.
-
-Só EM · **Cada 1 cm vale 0,5 km. Quanto valem os 6 cm?**
-
-- Recado na tela: A conta é 6 × 0,5 km.
-- **[certa]** 3 km<br>Tela: Isso: 6 metades formam 3 inteiros. A barra do mapa tinha dado o mesmo.
-- [errada] 30 km · `zero-a-mais`<br>Tela: O círculo vermelho tem 30 km de raio: ele sai do mapa. 6 metades não chegam a 30.
-- [errada] 12 km · `dividiu`<br>Tela: Esse é o resultado de 6 dividido por 0,5. Aqui é vezes: 6 pedaços de meio quilômetro.
-- Ordem embaralhada na tela.
-
-Só EM · **Atalho para a prova** *(só leitura)*
-
-- Recado na tela: De centímetro direto para quilômetro, corte cinco zeros: dois até o metro e mais três até o quilômetro.
-- Exemplo na tela: 300 000 cm → 3 km, com os zeros riscados
 
 #### Etapa 4 · Outras escalas
 
-Abertura: Este mapa é 1:50 000. Vamos trocar por outro, do mesmo tamanho de papel.
+Abertura: Este mapa é 1:50 000. Primeiro, uma conta para lembrar. Depois, outro mapa.
+
+6º ano e EM · **No mapa de 1:50 000, quanto valem 4 cm?** *(conta)*
+
+- Cada centímetro vale 500 m. Quantos metros? 4 × 500 = **2 000 m**
+  - [errada] 200 m · `zero-a-menos`<br>Tela: Faltou um zero. 4 × 5 = 20, e os dois zeros do 500 voltam para o fim.
+  - [errada] 3 000 m · `repetiu-medida`<br>Tela: 3 000 m são os 6 cm da ponte até a capela. Aqui são 4 cm.
+- E em quilômetros? 2 000 ÷ 1 000 = **2 km**<br>Tela: Faz sentido: é menos que os 3 km dos 6 cm.
+  - [errada] 20 km · `zero-a-mais`<br>Tela: 20 km são 20 000 m. Corte três zeros de 2 000.
+  - [errada] 0,2 km · `zero-a-menos`<br>Tela: 0,2 km são 200 m. Corte só três zeros de 2 000.
+- Me ajude: (1) Olhe os blocos do mapa e conte só 4. (2) A régua de baixo mostra o valor de cada centímetro. (3) Dois blocos dão 1 000 m. Quatro são o dobro.
+
+6º ano e EM · **Recado na tela:** Agora vamos trocar por outro mapa, do mesmo tamanho de papel.
 
 6º ano e EM · **Toque em "Trocar para 1:250 000".** *(ação; não conta como pergunta)*
 
-6º ano e EM · **Recado na tela:** Mapa 1:250 000. Os alfinetes continuam na ponte e na capela.
+6º ano e EM · **Recado na tela:** Mapa 1:250 000. A ponte continua marcada. A capela ainda não.
+
+Só 6º ano · **Quanto vale 1 cm neste mapa?** *(ação com números; não conta como pergunta)*
+
+- 250 000 cm são quantos metros? 250 000 ÷ 100 = **2 500 m**
+  - [errada] 25 000 m · `zero-a-mais`<br>Tela: Você cortou um zero só. Um metro tem 100 cm: corte dois.
+  - [errada] 250 m · `zero-a-menos`<br>Tela: Você cortou três zeros. Um metro tem 100 cm: corte dois.
+- E em quilômetros? 2 500 ÷ 1 000 = **2,5 km**<br>Tela: 2 quilômetros e meio em cada centímetro.
+  - [errada] 25 km · `zero-a-mais`<br>Tela: 25 km são 25 000 m. Aqui são 2 500.
+  - [errada] 0,25 km · `zero-a-menos`<br>Tela: 0,25 km são 250 m. Aqui são 2 500.
+- Me ajude: (1) 1:250 000 quer dizer: 1 cm no mapa vale 250 000 cm no lugar de verdade. (2) Para metros, divida por 100. (3) 2 500 m são 2 grupos de 1 000 e mais meio grupo.
+
+Só EM · **Quanto vale 1 cm neste mapa?** *(ação com números; não conta como pergunta)*
+
+- 250 000 cm são quantos metros? 250 000 ÷ 100 = **2 500 m**
+  - [errada] 25 000 m · `zero-a-mais`<br>Tela: Você cortou um zero só. Um metro tem 100 cm: corte dois.
+  - [errada] 250 m · `zero-a-menos`<br>Tela: Você cortou três zeros. Um metro tem 100 cm: corte dois.
+- E em quilômetros? 2 500 ÷ 1 000 = **2,5 km**<br>Tela: 2 quilômetros e meio em cada centímetro.
+  - [errada] 25 km · `zero-a-mais`<br>Tela: 25 km são 25 000 m. Aqui são 2 500.
+  - [errada] 0,25 km · `zero-a-menos`<br>Tela: 0,25 km são 250 m. Aqui são 2 500.
+- Me ajude: (1) 1:250 000 quer dizer: 1 cm no mapa vale 250 000 cm no terreno. (2) Para metros, divida por 100. (3) 2 500 m são 2 grupos de 1 000 e mais meio grupo.
+
+6º ano e EM · **A ponte e a capela ficam a 3 km. Quantos centímetros haverá entre elas aqui?** *(ação com números; não conta como pergunta)*
+
+- Recado na tela: Antes da conta, aposte. O alfinete azul anda pelo mapa.
+- Sua aposta: qualquer número vale.
+
+Só 6º ano · **Ache os 3 km na régua.** *(conta)*
+
+- Recado na tela: 1 cm vale 2,5 km. 2 cm valem 5 km. Os 3 km ficam em algum lugar da linha de baixo.
+- Arraste a marca vermelha até os 3 km. Quantos centímetros são? **1,2 cm**<br>Tela: A régua confirma: 1,2 cm, um pouco mais que 1 cm.
+  - [errada] 3 cm · `cm-por-km`<br>Tela: Você achou o 3 dos centímetros, na linha de cima. Procure os 3 km na linha de baixo.
+  - [errada] 7,5 cm · `multiplicou-escala`<br>Tela: 7,5 veio de 3 × 2,5. Se 1 cm já vale 2,5 km, 7,5 cm seriam quase 19 km.
+  - [errada] 6 cm · `repetiu-medida`<br>Tela: 6 cm era a medida no outro mapa. Aqui cada centímetro vale mais, então cabem menos.
+- Me ajude: (1) Olhe só a linha de baixo: 0, depois 2,5, depois 5. (2) 3 vem logo depois de 2,5. (3) Em cima do 2,5 está 1 cm. A resposta é um pouco mais que 1 cm.
+- Quando faz: Os mesmos 3 km ocupam menos papel, porque cada centímetro vale mais.
+
+Só EM · **3 km neste mapa são quantos centímetros?** *(conta)*
+
+- Recado na tela: Cada centímetro vale 2,5 km. Quantos pedaços de 2,5 km cabem em 3 km?
+- Divida. 3 ÷ 2,5 = **1,2 cm**<br>Tela: A régua confirma: 1,2 cm.
+  - [errada] 7,5 cm · `multiplicou-escala`<br>Tela: 7,5 veio de 3 × 2,5. Se 1 cm já vale 2,5 km, 7,5 cm seriam quase 19 km.
+  - [errada] 6 cm · `repetiu-medida`<br>Tela: 6 cm era a medida no outro mapa. Aqui cada centímetro vale mais, então cabem menos.
+- Me ajude: (1) Na régua, procure os 3 km na linha de baixo. Eles ficam logo depois de 2,5. (2) 1 cm cobre 2,5 km. Falta meio quilômetro. (3) Meio quilômetro é um quinto de 2,5 km. Um quinto de 1 cm é 0,2 cm. Some com 1 cm.
+- Quando faz: Do terreno para o mapa, divida: a pergunta é quantos pedaços cabem.
+
+6º ano e EM · **Recado na tela:** Os alfinetes estão na ponte e na capela, como no primeiro mapa.
 
 6º ano e EM · **O que mudou no mapa?**
 
@@ -844,6 +932,18 @@ Abertura: Este mapa é 1:50 000. Vamos trocar por outro, do mesmo tamanho de pap
 - Ordem embaralhada na tela.
 
 6º ano e EM · **Recado na tela:** Mapa 1:1 000 000 (um milhão). Florianópolis virou uma mancha. O botão "Terreno" mostra o quanto coube.
+
+Só EM · **E neste mapa? A ponte e a capela continuam a 3 km.** *(conta)*
+
+- Recado na tela: A escala é 1:1 000 000. Faça os dois passos sozinho.
+- 1 cm vale quantos quilômetros? 1 000 000 ÷ 100 000 = **10 km**
+  - [errada] 100 km · `zero-a-mais`<br>Tela: Você cortou quatro zeros. De centímetro para quilômetro são cinco.
+  - [errada] 1 km · `zero-a-menos`<br>Tela: Você cortou seis zeros. De centímetro para quilômetro são cinco.
+- Quantos centímetros há entre elas? 3 ÷ 10 = **0,3 cm**<br>Tela: 0,3 cm são 3 milímetros. Por isso os alfinetes quase se encostam.
+  - [errada] 30 cm · `multiplicou-escala`<br>Tela: 30 veio de 3 × 10. Isso é mais largo que a folha inteira. Quantos pedaços de 10 km cabem em 3 km?
+  - [errada] 3,3 cm · `dividiu-ao-contrario`<br>Tela: Você dividiu 10 por 3. São os 3 km que se repartem em pedaços de 10 km.
+  - [errada] 3 cm · `cm-por-km`<br>Tela: 3 cm valeriam 30 km. Aqui são 3 km, menos que um centímetro.
+- Me ajude: (1) 1 cm vale 1 000 000 cm. Passe para quilômetros. (2) Na régua, 1 cm fica em cima de 10 km. Os 3 km ficam antes dele. (3) 3 dividido por 10: a vírgula anda uma casa. Fica 0,3.
 
 6º ano e EM · **Em qual mapa dá para ver as ruas?**
 
@@ -907,20 +1007,61 @@ Só EM · **O número 1:50 000 serve para a cópia?**
 - [errada] Sim, porque a escala de um mapa não muda · `numerica-na-copia`<br>Tela: Ela muda quando o desenho muda de tamanho.
 - Ordem embaralhada na tela.
 
-Só EM · **Qual é a escala numérica da cópia?**
+6º ano e EM · **Na cópia, 12 cm valem 3 km. Quanto vale 1 cm?** *(conta)*
 
-- Recado na tela: Agora 12 cm valem 3 km, que são 300 000 cm. Para saber quanto vale 1 cm, divida 300 000 por 12.
-- **[certa]** 1:25 000<br>Tela: Isso: 300 000 ÷ 12 = 25 000. O desenho dobrou, e o denominador caiu pela metade.
-- [errada] 1:100 000 · `denominador-dobrado`<br>Tela: O denominador vai no sentido contrário: quanto maior o desenho, menor ele é.
-- [errada] 1:50 000 · `numerica-na-copia`<br>Tela: Essa era a escala antes de ampliar. O desenho agora é maior.
-- Ordem embaralhada na tela.
+- Recado na tela: 3 km são 3 000 m. Reparta entre os 12 centímetros.
+- Divida. 3 000 ÷ 12 = **250 m**<br>Tela: Metade dos 500 m de antes, porque o desenho dobrou.
+  - [errada] 500 m · `numerica-na-copia`<br>Tela: 500 m era o valor de 1 cm no mapa original. Na cópia o desenho cresceu, e cada centímetro cobre menos.
+  - [errada] 36 000 m · `multiplicou-escala`<br>Tela: 36 000 veio de 3 000 × 12. O valor de 1 cm é uma parte dos 3 000 m, então é menor.
+  - [errada] 25 m · `zero-a-menos`<br>Tela: 12 × 25 dão só 300 m. Faltou um zero.
+- Me ajude: (1) São 12 blocos iguais, e juntos eles somam 3 000 m. (2) 4 cm são um terço dos 12 cm. Um terço de 3 000 m são 1 000 m. (3) Se 4 cm valem 1 000 m, divida 1 000 por 4.
+
+Só EM · **Qual é a escala da cópia?** *(conta)*
+
+- Recado na tela: 1 cm na cópia vale 250 m no terreno. Escreva a escala.
+- Os dois lados precisam estar em centímetros. 1 : **25 000**<br>Tela: O desenho dobrou, e o denominador caiu pela metade.
+  - [errada] 250 · `deixou-em-metros`<br>Tela: 250 está em metros. Passe para centímetros: 1 m tem 100 cm.
+  - [errada] 100 000 · `denominador-dobrado`<br>Tela: Foi para o lado contrário. O desenho ficou maior, então 1 cm cobre menos terreno: o denominador diminui.
+  - [errada] 50 000 · `numerica-na-copia`<br>Tela: Essa era a escala antes de ampliar. O desenho agora é maior.
+  - [errada] 2 500 · `zero-a-menos`<br>Tela: Faltou um zero: 250 × 100 tem dois zeros a mais que 250.
+- Me ajude: (1) 1:25 quer dizer 1 cm para 25 cm. A unidade é a mesma dos dois lados. (2) 250 m precisam virar centímetros. (3) Cada metro tem 100 cm: faça 250 × 100.
+
+Só EM · **Agora uma cópia reduzida. Qual é a escala dela?** *(conta)*
+
+- Recado na tela: Os mesmos 3 km medem 3 cm nesta cópia.
+- 1 cm vale quantos quilômetros? 3 ÷ 3 = **1 km**
+  - [errada] 9 km · `multiplicou-escala`<br>Tela: Você multiplicou. Os 3 km se repartem entre os 3 centímetros.
+  - [errada] 0,5 km · `numerica-na-copia`<br>Tela: 0,5 km era o valor no mapa original. Nesta cópia o desenho é menor, e 1 cm cobre mais.
+- Escreva a escala. 1 : **100 000**<br>Tela: O desenho caiu pela metade, e o denominador dobrou: de 50 000 para 100 000.
+  - [errada] 25 000 · `denominador-dobrado`<br>Tela: 1:25 000 era a cópia ampliada. Nesta, o desenho é menor, e o denominador aumenta.
+  - [errada] 1 000 · `deixou-em-metros`<br>Tela: 1 000 está em metros. Falta passar para centímetros.
+  - [errada] 50 000 · `numerica-na-copia`<br>Tela: Essa era a escala do mapa original.
+  - [errada] 10 000 · `zero-a-menos`<br>Tela: Faltou um zero: 1 km tem 1 000 m, e cada metro tem 100 cm.
+- Me ajude: (1) Primeiro, quanto vale 1 cm. Depois, passe para centímetros. (2) São 3 blocos para 3 km: 1 km em cada um. (3) 1 km são 1 000 m, e 1 000 × 100 = ?
+
+Só EM · **Ponha o quadrado amarelo no mapa.** *(ação; não conta como pergunta)*
+
+- Recado na tela: O mapa voltou para 1:50 000. O quadrado tem 1 cm de lado. Arraste até qualquer lugar da folha.
+- Quando faz: Ele cobre um pedaço quadrado de Florianópolis.
+
+Só EM · **Qual é a área desse quadrado no terreno?** *(conta)*
+
+- Recado na tela: Área de quadrado: lado vezes lado. No mapa de 1:50 000, 1 cm vale 0,5 km.
+- Quanto mede cada lado, no terreno? **0,5 km**
+  - [errada] 5 km · `zero-a-mais`<br>Tela: 5 km seriam 10 cm no mapa. O lado tem 1 cm.
+  - [errada] 1 km · `cm-por-km`<br>Tela: 1 é a medida em centímetros. No mapa de 1:50 000, 1 cm vale meio quilômetro.
+- E a área? 0,5 × 0,5 = **0,25 km²**<br>Tela: Quatro desses quadrados cobrem 1 km². Com 1 km de lado cabem 2 na largura e 2 na altura.
+  - [errada] 0,5 km² · `um-lado-so`<br>Tela: 0,5 km² é o dobro. Você aumentou um lado só. Os dois lados medem 0,5 km.
+  - [errada] 1 km² · `somou-lados`<br>Tela: Você somou os lados. Área é lado vezes lado.
+  - [errada] 2,5 km² · `zero-a-mais`<br>Tela: A vírgula andou só uma casa. 5 × 5 = 25, e são duas casas decimais: 0,25.
+- Me ajude: (1) Na área, os dois lados crescem com a escala. (2) Cada lado tem 0,5 km. (3) Meio de meio é um quarto: 0,25.
 <!-- /escala:perguntas -->
 
 ### Frase final
 <!-- escala:frase -->
 6º ano: "A escala diz quanto o lugar encolheu para caber no papel. Neste mapa, 1 cm vale 500 m. Se o mapa mudar de tamanho, confie na barra."
 
-EM: "A escala diz quantas vezes o terreno foi reduzido para caber no papel. Denominador menor, escala maior e mais detalhe. Numa cópia ampliada ou reduzida, só a escala gráfica continua certa."
+EM: "A escala diz quantas vezes o terreno foi reduzido para caber no papel. Denominador menor, escala maior e mais detalhe. Toda conta começa pelo valor de 1 cm: do mapa para o terreno, multiplique; do terreno para o mapa, divida. Numa cópia ampliada ou reduzida, só a escala gráfica continua certa."
 <!-- /escala:frase -->
 
 ### Dados usados
@@ -939,8 +1080,8 @@ Aproximados na tela: "a pé, 3 km levam uns 45 minutos" (4 km por hora) e "5 qua
 ### Diferenças entre 6º ano e EM
 
 - **Etapas:** 5 nas duas séries, com os mesmos títulos.
-- **Perguntas:** mudam a etapa 3 e o fim da etapa 5. O 6º ano troca 50 000 cm por 500 m, soma os seis blocos e chega a 3 km. O EM vai
-  de centímetro a quilômetro, multiplica 6 por 0,5 km e calcula a escala da cópia.
+- **Perguntas:** o 6º ano trabalha com números inteiros e acha 1,2 cm na régua. O EM também passa 500 m para 0,5 km, explica o corte de
+  cinco zeros, divide com vírgula, faz a conta em 1:1 000 000, acha a escala de duas cópias e calcula área.
 - **Termos:** o 6º ano lê "lugar de verdade" e, em duas perguntas, "terreno" e "distância real"; o EM lê "terreno", "denominador" e "generalização cartográfica".
 - **Dados:** os mesmos.
 - **Frase final:** uma por série.
@@ -957,7 +1098,13 @@ Exemplos reais, de um teste automático no EM que errou de propósito:
 ```
 
 ```json
-{"lab":"escala","evento":"fim","certas":10,"total":14,"erros":["zero-a-mais","distancia-mudou","escala-fixa","numerica-na-copia"]}
+{"lab":"escala","evento":"fim","certas":17,"total":20,"erros":["soma-grupos","distancia-metade","distancia-mudou","escala-fixa"]}
+```
+
+O treino manda uma mensagem à parte, que não entra na nota. `tipo` é `terreno`, `papel`, `escala`, `area` ou `copia`:
+
+```json
+{"lab":"escala","evento":"treino","tipo":"papel","certa":false,"erro":"multiplicou"}
 ```
 
 ### Capturas

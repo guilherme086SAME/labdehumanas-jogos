@@ -24,7 +24,7 @@ export function reguaDupla(caixa) {
       svg.append(no('rect', { x: a, y: meio - F, width: Math.max(2, b - a), height: 2 * F, fill: c.cor || '#c4201a', rx: 3 }));
       if (c.t && b - a > c.t.length * 7 + 6) svg.append(no('text', { x: (a + b) / 2, y: meio + 5, class: 'cam', 'text-anchor': 'middle' }, c.t));
     }
-    const postas = [[], []], cabe = (l, px, t) => { const w = String(t).length * 4 + 5; if (px - w < 2 || px + w > W() - 2 || postas[l].some(([p, q]) => Math.abs(p - px) < w + q)) return false; postas[l].push([px, w]); return true; };
+    const postas = [[], []], cabe = (l, px, t) => { const w = String(t).length * 4 + 5; if (px - w < -3 || px + w > W() + 3 || postas[l].some(([p, q]) => Math.abs(p - px) < w + q)) return false; postas[l].push([px, w]); return true; };
     for (const m of [...o.marcas].sort((a, b) => (b.forte || 0) - (a.forte || 0))) {
       const px = x(m.v), alto = m.forte ? 7 : 4, cor = m.cor || '#2a2418';
       svg.append(no('path', { d: `M${px} ${meio - F - alto}V${meio - F}M${px} ${meio + F}V${meio + F + alto}`, stroke: cor, 'stroke-width': m.forte ? 2.5 : 1.2 }));
