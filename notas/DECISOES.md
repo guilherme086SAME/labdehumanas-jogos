@@ -451,3 +451,5 @@ Formato: data · decisão · por quê.
 - 22/12/2026 · **Projete o globo, segunda versão**, aprovada pelo professor: cada mapa nasce de um pedido e de um problema que o aluno
   conserta. Etapas 1 e 2 prontas em `lab3d/web/experiencias/projecoes/oficina.html`; a versão antiga fica no endereço até a nova terminar.
   Os círculos de Tissot ficam só no EM. Desenho: `notas/design/3d-projete-o-globo-2.md`.
+- 23/12/2026 · **Projete o globo**, etapas 1 e 2 refeitas depois do teste do professor: vãos pintados e medidos, elástico no globo, rota com
+  dois pontos, frase que muda de cor e um quadrado de mar com seta para explicar os ângulos. Personagem histórico sempre apresentado.

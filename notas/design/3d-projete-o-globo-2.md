@@ -41,47 +41,38 @@ para mapear o Ártico e a Europa.
 Sem marca, a tela vale para as duas séries. **[EM]** só aparece no Ensino Médio; **[6º]**, só no 6º ano. Certa primeiro; na tela, a
 ordem é embaralhada. Todo número pedido se marca arrastando ou digitando.
 
+*As etapas 1 e 2 foram refeitas em 23/12/2026, depois do teste do professor. O texto exato está em `oficina-etapas.js`.*
+
 ### Etapa 1 · Do globo ao papel
 
-*Contexto:* Você trabalha numa oficina de mapas. O primeiro pedido parece fácil: passar o globo para uma folha de papel.
+O que ele apontou e o que mudou:
 
-1. **Ação:** Toque em Cortar. O globo se abre em 12 tiras, como os gomos de uma laranja.
-   *Recado:* Em 1507, Martin Waldseemüller imprimiu um globo assim, em 12 tiras. Foi o primeiro globo impresso com o nome América.
-2. **Ação:** Toque em Achatar e olhe os vãos entre as tiras.
-3. **Pergunta:** Por que sobraram vãos?
-   - A volta da Terra é menor perto dos polos. → Isso. As tiras são largas no Equador e acabam em ponta nos polos.
-   - A Terra é achatada nos polos. → Ela é, mas muito pouco: 21 km em 6.378. Uma bola perfeita deixaria os mesmos vãos.
-   - O globo foi cortado em poucas tiras. → Não. Veja com 24 tiras: os vãos ficam mais finos, mas continuam.
-4. **Ação:** Arraste o controle e estique as tiras para os lados, até fechar os vãos.
-   *Recado:* Você criou uma projeção: uma regra que leva cada ponto do globo para o papel. Ptolomeu conta que Marino de Tiro já fazia
-   mapas assim por volta do ano 100.
-   **[6º]** *Recado:* A linha que passa pelo sul da Groenlândia tem metade do tamanho do Equador. No mapa, as duas ficaram iguais:
-   ela foi esticada 2 vezes.
-5. **[EM] Conta:** O Equador tem 40 mil km. A linha que passa pelo sul da Groenlândia tem 20 mil km. No mapa, as duas têm a mesma
-   largura. Quantas vezes a linha da Groenlândia foi esticada? *Arraste a linha menor até cobrir a maior ou digite o número.*
-   - 2 → Isso. A 60° de latitude, o mapa estica 2 vezes para os lados.
-   - 20 ou 20 mil → Essa é a diferença, em mil km. Pergunte quantas vezes 20 cabe em 40.
-   - 0,5 → Você dividiu ao contrário. Faça 40 dividido por 20.
+- O aluno não sabia o que é um vão. Os vãos agora aparecem pintados de rosa, com nome, enquanto as tiras se abrem.
+- A pergunta "Por que sobraram vãos?" não dava para responder sozinho. Antes dela, o aluno sobe a linha do Equador até perto do polo e
+  vê a parte que passa pela Terra (40 → 3 mil km) e a que passa pelos vãos (0 → 37 mil km), no papel e no globo.
+- Os nomes apareciam sem apresentação. Cada pessoa agora vem com ofício, lugar e época. Ptolomeu saiu desta etapa.
+- A linha vermelha no mapa plano era difícil de ver. O mapa volta a ser globo, e a linha vira um elástico que o aluno puxa até o tamanho
+  do Equador. A faixa da Groenlândia vai junto e forma a parede do mapa.
+
+Cartões: cortar; achatar; subir a linha; pergunta; esticar até fechar; puxar o elástico (no EM, com a conta).
 
 ### Etapa 2 · O mapa do navegador
 
-*Contexto:* Lisboa, século XVI. Um capitão vai à Terra Nova, no Canadá. A carta dele trata o mar como se fosse plano. Ele mede o rumo
-nela e segue sempre a mesma direção na bússola.
+- O erro da rota só aparecia no fim. O aluno refaz a viagem com dois pontos, "Pelo mapa" e "De verdade", e degraus vermelhos mostram a
+  distância crescer até 285 km. A cena se aproxima da chegada.
+- A frase do controle muda de cor: vermelho longe, amarelo perto, verde no ponto. O contorno da Islândia e o do quadrado acompanham.
+- A conservação dos ângulos ganhou um objeto: um quadrado de mar com uma seta a 45°. Esticado para os lados, vira retângulo e a seta vai
+  a 63°. Esticado também para cima, volta a 45°. Depois o aluno compara dois quadrados iguais no globo, um no Equador e outro a 60°.
 
-1. **Ação:** Ligue Lisboa à Terra Nova com uma reta.
-   *Recado:* O rumo é 281°. O rumo se conta em graus, a partir do norte, no sentido do relógio.
-2. **Ação:** Gire a agulha até 281° ou digite o número. Depois solte o navio.
-   *Recado:* O navio passou mais de 250 km ao sul da Terra Nova.
-3. **Pergunta:** O capitão seguiu o rumo da carta. O que deu errado?
-   - A carta esticou os lugares para os lados e mudou os ângulos. → Isso. A direção medida na carta não é a mesma do globo.
-   - Ele não seguiu a rota mais curta. → É verdade: rumo constante dá uma volta maior. Mesmo assim, com o ângulo certo, ele chega.
-   - O norte da carta não era o do globo. → Não. As linhas de norte a sul estão certas. O que mudou foi a inclinação da reta.
-4. **Ação:** A Islândia ficou larga demais. Estique o mapa para cima até ela ficar com a mesma forma que tem no globo.
-   *Recado:* O português Pedro Nunes estudou os erros dessas cartas em 1537. Em 1569, Gerardo Mercator achou esta saída: onde o mapa
-   já estava 2 vezes mais largo, ele o esticou 2 vezes para cima.
-   **[EM]** *Recado:* O fator é 1 ÷ cos(latitude). A 60°, dá 2 para cada lado, e a área fica 4 vezes maior. No polo, não tem limite.
-5. **Ação:** Trace a reta de novo e solte o navio com o novo rumo, 286°.
-   *Recado:* Agora ele chega. O mapa de Mercator conserva os ângulos.
+Cartões: traçar; soltar o navio; refazer a viagem; esticar o quadrado; pergunta do erro; esticar para cima; pergunta nova; fator (EM);
+traçar de novo; soltar o navio.
+
+Pergunta nova: O que o mapa de Mercator conservou?
+   - Os ângulos: as duas setas marcam 45°. (certa) → O tamanho mudou: o quadrado do norte ficou com 4 vezes a área do outro.
+   - As áreas: os dois quadrados ocupam o mesmo espaço. → No globo, sim. No mapa, o do norte ficou bem maior.
+   - As distâncias: os lados dos dois quadrados têm a mesma medida. → No globo, sim. No mapa, os do norte ficaram 2 vezes maiores.
+
+Para as etapas 3 a 5: apresentar James Gall, Arno Peters, Ptolomeu, Lambert e Robinson do mesmo jeito, e mostrar no globo antes do plano.
 
 ### Etapa 3 · O mapa dos tamanhos
 

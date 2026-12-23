@@ -53,10 +53,17 @@
   .frase:empty { display: none; }
   .controle { margin: 0; padding: 8px 10px 6px; border: 1px solid #3b4a66; border-radius: 10px; background: #18233a; }
   .carrossel .controle label { display: block; min-height: 0; padding: 0; margin: 0; border: 0; background: none; font-size: 14px; color: var(--suave); }
-  .carrossel .controle label b { color: var(--amarelo); }
+  .leitura { margin: 0 0 6px; padding: 7px 10px; border-radius: 8px; border-left: 5px solid; font-size: 15px; font-weight: 700; line-height: 1.3; transition: background .2s, color .2s; }
+  .leitura:empty { display: none; }
+  .leitura[data-nivel=longe] { color: #ffb3a5; background: #3a1d1b; border-color: #ff6b57; }
+  .leitura[data-nivel=perto] { color: #ffd27a; background: #38301a; border-color: #ffd27a; }
+  .leitura[data-nivel=certo] { color: #7ee2a0; background: #173726; border-color: #7ee2a0; }
+  .soma { height: 18px; border-radius: 5px; background: #ff4fa8; overflow: hidden; } .soma i { display: block; height: 100%; background: #ffd23d; }
+  .soma-t { display: flex; justify-content: space-between; margin: 5px 0 8px; font-size: 14px; font-weight: 700; } #t-terra { color: #ffd23d; } #t-vao { color: #ff8cc6; }
   .carrossel .controle input[type=range] { appearance: auto; display: block; width: 100%; height: 44px; margin: 0; border: 0; background: none; accent-color: #7fe0ff; cursor: pointer; }
   .carrossel input.num { appearance: none; display: inline-block; width: 84px; height: 44px; padding: 0 8px; box-sizing: border-box; border: 1px solid #49a3c8; border-radius: 10px;
     background: #0b1422; color: var(--texto); font: 700 18px system-ui, sans-serif; text-align: center; cursor: text; }
+  .carrossel .segue-bt { white-space: nowrap; } #opcoes .pontos { gap: 4px; } #opcoes .pontos i { width: 6px; height: 6px; }
   .linha-num { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .dica { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--vermelho); } .dica:empty { display: none; }
   .bussola { display: flex; align-items: center; gap: 14px; }
@@ -70,14 +77,16 @@
   #globinho small { position: absolute; left: 10px; top: 7px; font-size: 13px; font-weight: 700; color: var(--texto); background: rgba(8, 11, 18, .82); padding: 2px 8px; border-radius: 6px; pointer-events: none; }
   .rotulo.lugar { background: none; border: 0; padding: 0; font-weight: 700; text-shadow: 0 0 4px #000, 0 0 4px #000, 0 0 8px #000; }
   .rotulo.lugar::before { content: ''; position: absolute; left: var(--px, -14px); top: var(--py, 50%); width: 9px; height: 9px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--c); border: 2px solid #0b1422; }
+  .rotulo.lugar.meio::before { display: none; }
   .rotulo.lugar.chama::before { animation: pulsa 1.2s infinite; }
+  #globinho.baixo { width: 232px; height: 232px; }
   .creditos { font-size: 11px; color: var(--suave); margin: 12px 0 0; line-height: 1.4; }
 
   body.recolhido #painel .corpo { display: none; }
   @media (max-width: 899px) {
     #painel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 46%; border-radius: 14px 14px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
     .topo h1 { font-size: 20px; margin-bottom: 6px; }
-    #globinho { left: auto; right: 10px; bottom: auto; top: calc(64px + env(safe-area-inset-top)); width: 132px; height: 132px; }
+    #globinho, #globinho.baixo { left: auto; right: 10px; bottom: auto; top: calc(64px + env(safe-area-inset-top)); width: 132px; height: 132px; }
     #passo-t { font-size: 17px; } #passo-i { font-size: 15px; }
   }
 </style>
@@ -101,7 +110,7 @@
     <p id="passo-i"></p>
     <div id="opcoes"></div>
     <p class="creditos">Contornos: Natural Earth 1:50m. Superfície: NASA Blue Marble. Ambos de domínio público. Fórmulas: Snyder (1987),
-      USGS. História: Snyder (1993); Monmonier (2004); Pedro Nunes (1537); Biblioteca James Ford Bell. O mapa que o capitão usa é uma versão simples das cartas da época. Sons: Kenney (CC0).</p>
+      USGS. História: Snyder (1993); Monmonier (2004); Biblioteca James Ford Bell. O mapa que o capitão usa é uma versão simples das cartas da época. Sons: Kenney (CC0).</p>
   </div>
 </section>
 <script type="module" src="./oficina.js"></script>

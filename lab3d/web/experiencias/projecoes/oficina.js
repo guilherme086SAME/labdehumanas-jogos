@@ -121,6 +121,26 @@ function geoArea(anel) {
   }
   return geo({ aLL, aC });
 }
+// os vãos: cada borda de corte vista das duas tiras vizinhas; nas pontas do papel, o centro é a própria borda
+function geoVaos() {
+  const aLL = [], aC = [], idx = [], NP = 90;
+  for (let b = -180; b <= 180; b += 15) {
+    const n = aLL.length / 2, e = b > -180 ? tira(b - 1) : [g(b), g(b)], d = b < 180 ? tira(b + 1) : [g(b), g(b)];
+    for (let i = 0; i <= NP; i++) { const la = g(-90 + (180 * i) / NP); aLL.push(la, g(b), la, g(b)); aC.push(...e, ...d); }
+    for (let i = 0; i < NP; i++) { const p = n + 2 * i; idx.push(p, p + 1, p + 2, p + 1, p + 3, p + 2); }
+  }
+  return geo({ aLL, aC }, idx);
+}
+// quadrado de mar com uma seta para noroeste: no globo, lados iguais e 45° com o norte
+const LADO = 3, OESTE = -15;   // meio lado, em graus de latitude; longitude do meio
+function quadrado(lat) {
+  const w = LADO / Math.cos(g(lat)), k = 1 / Math.cos(g(lat)), pe = [lat - LADO, OESTE + w], ponta = [lat + LADO, OESTE - w];
+  const de = (p, a, r) => [p[0] + r * Math.cos(g(a)), p[1] + r * Math.sin(g(a)) * k];   // a: graus a partir do norte
+  const arco = []; for (let a = 0; a >= -45; a -= 5) arco.push(de(pe, a, 2.4));
+  return { anel: [pe, [lat + LADO, OESTE + w], ponta, [lat - LADO, OESTE - w], pe], seta: [[pe, ponta], [de(ponta, 105, 1.5), ponta, de(ponta, 165, 1.5)]], arco: [arco],
+    pe, ponta, rot: { lat: lat - LADO + 3.6 * Math.cos(g(20)), lon: OESTE + w - 3.6 * Math.sin(g(20)) * k } };
+}
+const Q60 = quadrado(60), Q0 = quadrado(0);
 const pares = (l) => { const p = []; for (let i = 0; i < l.length; i += 2) p.push([l[i + 1] / 100, l[i] / 100]); return p; };
 const paralelo = (lat, de = -180, ate = 180) => [[lat, de], [lat, ate]];
 const meridianos = [];
@@ -129,7 +149,7 @@ const ANEL_ISLANDIA = pares(dados.costa.find((l) => { const lo = l.filter((_, i)
 const GEO = {
   terra: geoTerra(), grade: geoLinhas([...meridianos, ...[-75, -60, -45, -30, -15, 0, 15, 30, 45, 60, 75].map((l) => paralelo(l))]), costa: geoLinhas(dados.costa.map(pares)),
   bordas: geoFita(meridianos.filter((m) => Math.abs(Math.round(m[0][1])) % 30 === 0)), islandia: geoArea(ANEL_ISLANDIA), contorno: geoFita([ANEL_ISLANDIA]),
-  equador: geoFita([paralelo(0)]), p60: geoFita([paralelo(60)]),
+  p60: geoFita([paralelo(60)]), vaos: geoVaos(), q60: geoArea(Q60.anel.slice(0, 4)), q0: geoArea(Q0.anel.slice(0, 4)),
 };
 
 // ---------- montagem das duas vistas ----------
@@ -148,17 +168,54 @@ function montar(onde, u) {
   por('islandia', THREE.Mesh, GEO.islandia, VERT, FRAG_COR, cor(0xff8ad0, 0.45), 0.03, 3).visible = false;
   fita('contorno', GEO.contorno, 0xffb3e2, 2, 4);
   fita('bordas', GEO.bordas, 0xfff3d6, 1.6, 4);
-  fita('equador', GEO.equador, 0xffd23d, 4, 5);
-  fita('p60', GEO.p60, 0xff4a3d, 4, 5);
-  fita('p60real', GEO.p60, 0xff4a3d, 5, 6);
+  por('vaos', THREE.Mesh, GEO.vaos, VERT, FRAG_COR, cor(0xff4fa8, 0.5), 0.02, 3).visible = false;
+  por('q60', THREE.Mesh, GEO.q60, VERT, FRAG_COR, cor(0x7fe0ff, 0.35), 0.04, 3).visible = false;
+  por('q0', THREE.Mesh, GEO.q0, VERT, FRAG_COR, cor(0x7fe0ff, 0.35), 0.04, 3).visible = false;
+  fita('volta', GEO.p60, 0xffd23d, 5, 6);
+  fita('lados', GEO.p60, 0xffffff, 2.5, 5);
+  fita('arco', GEO.p60, 0xffffff, 2, 6);
+  fita('seta', GEO.p60, 0xffd23d, 4, 7);
   fita('reta', GEO.p60, 0xffd23d, 3.5, 6);
   fita('trilha', GEO.p60, 0xffffff, 4, 7);
   fita('falta', GEO.p60, 0xff4a3d, 4, 7);
   return o;
 }
 const M = montar(cena, U), G = montar(cenaG, UG);
-G.islandia.visible = G.contorno.visible = true;
 const trocarFita = (m, lista) => { if (m.userData.propria) m.geometry.dispose(); m.geometry = geoFita(lista); m.userData.propria = true; m.visible = true; };
+
+const esconder = (...nomes) => { for (const o of [M, G]) for (const n of nomes) o[n].visible = false; };
+function verQuadrados(...quais) {
+  esconder('q60', 'q0');
+  for (const o of [M, G]) {
+    for (const q of quais) o[q === Q60 ? 'q60' : 'q0'].visible = true;
+    trocarFita(o.lados, quais.map((q) => q.anel)); trocarFita(o.seta, quais.flatMap((q) => q.seta)); trocarFita(o.arco, quais.flatMap((q) => q.arco));
+  }
+}
+// linha rosa: a largura inteira do papel; por cima dela vai a parte amarela, que é Terra
+const linhaPapel = new THREE.Mesh(new THREE.PlaneGeometry(2 * Math.PI * R, 0.26), new THREE.MeshBasicMaterial({ color: 0xff4fa8, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+linhaPapel.rotation.y = Math.PI / 2; linhaPapel.renderOrder = 5; linhaPapel.visible = false; cena.add(linhaPapel);
+
+// ---------- o elástico: a faixa da Groenlândia sai do globo e alarga até a parede do Equador ----------
+const elastico = new THREE.Group(), uX = { value: 1 }, RAIO60 = R * Math.cos(g(60)), altura = (lat, x) => { const k = Math.min(1, Math.max(0, x - 1)); return R * (Math.sin(g(lat)) * (1 - k) + g(lat) * k); }, ALT60 = altura(60, 2);
+{
+  const VERT_CINTA = `${GLSL}
+attribute vec2 aLL; uniform float uX, uFora; varying vec2 vLL; varying vec3 vP;
+void main() { vLL = aLL; float r = RT * cos(aLL.x) * (1.0 + (uX - 1.0) * (1.0 / cos(aLL.x) - 1.0)) + uFora;
+  vP = vec3(r * cos(aLL.y), RT * mix(sin(aLL.x), aLL.x, clamp(uX - 1.0, 0.0, 1.0)) + uFora * 0.5, -r * sin(aLL.y)); gl_Position = projectionMatrix * modelViewMatrix * vec4(vP, 1.0); }`;
+  const aLL = [], idx = [], NA = 24, NO = 144, SUL = 52, NORTE = 79;
+  for (let i = 0; i <= NA; i++) for (let k = 0; k <= NO; k++) aLL.push(g(SUL + ((NORTE - SUL) * i) / NA), g(-180 + (360 * k) / NO));
+  for (let i = 0; i < NA; i++) for (let k = 0; k < NO; k++) { const a = i * (NO + 1) + k, b = a + NO + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+  const costa = []; for (const l of dados.costa) { const p = pares(l); for (let i = 0; i + 1 < p.length; i++) if (p[i][0] > SUL && p[i][0] < NORTE && p[i + 1][0] > SUL && p[i + 1][0] < NORTE) costa.push(g(p[i][0]), g(p[i][1]), g(p[i + 1][0]), g(p[i + 1][1])); }
+  const cinta = new THREE.Mesh(geo({ aLL }, idx), material(U, VERT_CINTA, FRAG_TERRA, { uMapa: { value: tex }, uX, uFora: { value: 0.03 } }));
+  const beira = new THREE.LineSegments(geo({ aLL: costa }), material(U, VERT_CINTA, FRAG_COR, { uX, uFora: { value: 0.06 }, uCor: { value: new THREE.Color(0xf4efe2) }, uOpac: { value: 0.8 } }, { transparent: true }));
+  cinta.frustumCulled = beira.frustumCulled = false;
+  const liso = (c, o = 1) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, transparent: o < 1, opacity: o, depthWrite: o === 1, side: THREE.DoubleSide });
+  const parede = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.012, R * 1.012, ALT60, 96, 1, true), liso(0xffd23d, 0.13)); parede.position.y = ALT60 / 2; parede.renderOrder = 8;
+  const anel = (raio, tubo, c, y) => { const m = new THREE.Mesh(new THREE.TorusGeometry(raio, tubo, 10, 128), liso(c)); m.rotation.x = Math.PI / 2; m.position.y = y; return m; };
+  const alvo = anel(R * 1.012, 0.03, 0xffd23d, ALT60), laco = anel(RAIO60, 0.1, 0xff4a3d, altura(60, 1));
+  elastico.add(cinta, beira, parede, alvo, anel(R * 1.012, 0.08, 0xffd23d, 0), laco); elastico.visible = false; cena.add(elastico);
+  elastico.puxar = (x) => { uX.value = x; laco.position.y = altura(60, x); laco.geometry.dispose(); laco.geometry = new THREE.TorusGeometry(RAIO60 * x + 0.08, 0.11 / Math.sqrt(x), 10, 128); };   // esticado, o elástico afina
+}
 
 // ---------- animação ----------
 const tweens = [], suave = (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
@@ -172,7 +229,8 @@ const larguraJanela = () => (innerWidth >= 900 ? $('painel').offsetWidth + 32 : 
 let areaLivre = { x0: 0, x1: 1, y0: 0, y1: 1 };
 function enquadrar() {
   const w = innerWidth, h = innerHeight, gl = !$('globinho').hidden;
-  if (w >= 900) areaLivre = { x0: gl ? 324 : 0, x1: w - ($('painel').classList.contains('solto') ? 0 : larguraJanela()), y0: 76, y1: h - 8 };
+  if (w >= 900 && gl && $('globinho').classList.contains('baixo')) areaLivre = { x0: 0, x1: w - ($('painel').classList.contains('solto') ? 0 : larguraJanela()), y0: 76, y1: h - 252 };
+  else if (w >= 900) areaLivre = { x0: gl ? 324 : 0, x1: w - ($('painel').classList.contains('solto') ? 0 : larguraJanela()), y0: 76, y1: h - 8 };
   else areaLivre = { x0: 0, x1: w, y0: gl ? 204 : 72, y1: Math.max(260, h - $('painel').offsetHeight - 6) };
   const { x0, x1, y0, y1 } = areaLivre;
   cam.setViewOffset(w, h, w / 2 - (x0 + x1) / 2, h / 2 - (y0 + y1) / 2, w, h);
@@ -204,7 +262,10 @@ const POSES = {
   globo: () => ({ w: 14.4, h: 14.4, r: 2.5, alvo: [0, 0, 0], lat: 20, lon: -35 }),
   cortado: () => ({ w: 19, h: 19, r: 2, alvo: [0, 0, 0], lat: 38, lon: -35 }),
   mundo: () => { const y = U.uM.value > 0.5 ? alturaMapa(g(85), 1) : R * Math.PI / 2; return { w: 41, h: 2 * y + 0.8, alvo: [R, 0, 0] }; },
-  atlantico: caixa(-64, 0, 30, 70), islandia: caixa(-29, -9, 61, 69),
+  elastico: () => ({ w: 15.5, h: 15, r: 3, alvo: [0, 1.5, 0], lat: 20, lon: -42 }),
+  atlantico: caixa(-64, 0, 30, 70), quadrado: caixa(-27, -3, 53, 67),
+  islandia: () => ({ w: R * g(24), h: alturaMapa(g(68), 1) - alturaMapa(g(56), 1), alvo: [R, alturaMapa(g(62.4), U.uM.value), R * g(15)] }),   // cabe já esticado
+  quadrados: caixa(-52, 22, -8, 68),
 };
 function modoMapa(sim) {
   controles.mouseButtons = sim ? { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE } : { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
@@ -222,16 +283,17 @@ const olhar = (lat, lon, d, dur = 1.6) => { animar(olho.lat, lat, dur); animar(o
 
 // ---------- rótulos ----------
 const rotulos = [];
-function rotulo(txt, p, cor, { mapa = true, globo = false, abaixo = false } = {}) {
+function rotulo(txt, p, cor, { mapa = true, globo = false, abaixo = false, meio = false, papel = false, acima = false, pos = null } = {}) {
   for (const janela of [false, true]) if (janela ? globo : mapa) {
-    const el = document.createElement('div'); el.className = 'rotulo lugar'; el.textContent = txt; el.style.setProperty('--c', cor); $('rotulos').appendChild(el);
-    rotulos.push({ el, p, janela, abaixo, txt });
+    const el = document.createElement('div'); el.className = 'rotulo lugar' + (meio ? ' meio' : ''); el.textContent = txt; el.style.setProperty('--c', cor); $('rotulos').appendChild(el);
+    rotulos.push({ el, p, janela, abaixo, txt, meio, papel, acima, pos });
   }
 }
 const limparRotulos = () => { rotulos.forEach((r) => r.el.remove()); rotulos.length = 0; };
+const tirarRotulo = (...nomes) => { for (let i = rotulos.length - 1; i >= 0; i--) if (nomes.includes(rotulos[i].txt)) rotulos.splice(i, 1)[0].el.remove(); };
 const chamar = (txt, sim) => rotulos.forEach((r) => { if (!r.janela && r.txt === txt) r.el.classList.toggle('chama', sim); });
-const pontoMapa = (p) => new THREE.Vector3(...molde(g(p.lat), g(p.lon), g(centro(p.lon, 30)), forma()));
-function naTela(p) { const v = pontoMapa(p).project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }
+const pontoMapa = (p, papel) => new THREE.Vector3(...molde(g(p.lat), g(p.lon), g(papel ? p.lon : centro(p.lon, 30)), forma()));
+function naTela(p, papel, pos) { const v = (pos || pontoMapa(p, papel)).project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }
 function posicionarRotulos() {
   const jr = $('globinho').getBoundingClientRect();
   for (const r of rotulos) {
@@ -239,10 +301,11 @@ function posicionarRotulos() {
     if (r.janela) {
       const p = new THREE.Vector3(...molde(g(r.p.lat), g(r.p.lon), 0)); ve = p.clone().normalize().dot(camG.position.clone().sub(p).normalize()) > 0.05 && !$('globinho').hidden;
       p.project(camG); x = jr.left + (p.x + 1) / 2 * jr.width; y = jr.top + (1 - p.y) / 2 * jr.height; ve &&= Math.abs(p.x) < 0.97 && Math.abs(p.y) < 0.97;
-    } else { [x, y] = naTela(r.p); ve = x > 0 && x < innerWidth && y > 0 && y < innerHeight; }
+    } else { [x, y] = naTela(r.p, r.papel, r.pos?.()); ve = x > 0 && x < innerWidth && y > 0 && y < innerHeight; }
+    if (r.meio) { r.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; r.el.style.opacity = ve ? 1 : 0; continue; }
     const w = r.el.offsetWidth, lim = r.janela ? jr.right - 4 : innerWidth - larguraJanela() - 4, esq = x + 14 + w > lim;   // sem espaço à direita, o nome vai para a esquerda do ponto
-    r.el.style.setProperty('--py', r.abaixo ? '-40%' : '50%'); r.el.style.setProperty('--px', esq ? `${w + 14}px` : '-14px');
-    r.el.style.transform = `translate(${esq ? x - 14 - w : x + 14}px, ${y}px) translateY(${r.abaixo ? 40 : -50}%)`; r.el.style.opacity = ve ? 1 : 0;
+    r.el.style.setProperty('--py', r.abaixo ? '-40%' : r.acima ? '140%' : '50%'); r.el.style.setProperty('--px', esq ? `${w + 14}px` : '-14px');
+    r.el.style.transform = `translate(${esq ? x - 14 - w : x + 14}px, ${y}px) translateY(${r.abaixo ? 40 : r.acima ? -140 : -50}%)`; r.el.style.opacity = ve ? 1 : 0;
   }
 }
 
@@ -253,6 +316,7 @@ renderer.setAnimationLoop(() => {
   if (document.hidden) return;
   for (const t of [...tweens]) { t.t += dt; const k = Math.min(1, t.t / t.dur); t.alvo.value = t.de + (t.para - t.de) * suave(k); t.ao?.(t.alvo.value); if (k >= 1) { tweens.splice(tweens.indexOf(t), 1); t.ok(); } }
   if (camTw) { camTw.t += dt; passoCamera(camTw.dur ? Math.min(1, camTw.t / camTw.dur) : 1); }
+  if (M.vaos.visible) M.vaos.material.uniforms.uOpac.value = 0.5 + 0.18 * Math.sin(relogio.elapsedTime * 3.5);
   controles.update(); cam.updateMatrixWorld();
   RES.value.set(innerWidth, innerHeight);
   renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight); renderer.autoClear = true; renderer.render(cena, cam);
@@ -280,7 +344,13 @@ $('recolher').onclick = () => { const f = document.body.classList.toggle('recolh
 // ---------- o que o aluno faz ----------
 const clique = (el) => new Promise((ok) => { el.addEventListener('click', () => { el.disabled = true; ok(); }, { once: true }); });
 const numero = (el) => { const n = parseFloat(String(el.value).replace(',', '.')); return Number.isFinite(n) ? n : null; };
-function verGlobinho(sim) { $('globinho').hidden = !sim; }
+function verGlobinho(sim, baixo = false) { $('globinho').hidden = !sim; $('globinho').classList.toggle('baixo', baixo); }
+// frase que muda de cor: vermelho longe, amarelo perto, verde no ponto
+const CORES = { longe: 0xff6b57, perto: 0xffd27a, certo: 0x7ee2a0 };
+function leitura(id, texto, nivel) { const el = $('v-' + id); el.textContent = texto; el.dataset.nivel = nivel; }
+const nivelDe = (falta, certo, perto) => (falta <= certo ? 'certo' : falta <= perto ? 'perto' : 'longe');
+// ângulo da seta com o norte, medido no desenho
+function angulo(q) { const [a, b] = [q.pe, q.ponta].map(([lat, lon]) => pontoMapa({ lat, lon })); return Math.round((Math.atan2(b.z - a.z, b.y - a.y) * 180) / Math.PI); }
 async function deslizar(id, fim) {   // resolve quando fim(valor, soltou) aceita
   const el = $('c-' + id);
   await new Promise((ok) => { for (const [ev, soltou] of [['input', false], ['change', true]]) el.addEventListener(ev, () => { if (!el.disabled && fim(+el.value, soltou)) { el.disabled = true; ok(); } }); });
@@ -288,31 +358,57 @@ async function deslizar(id, fim) {   // resolve quando fim(valor, soltou) aceita
 }
 const cenaAluno = {
   botao: (t) => `<button type="button" class="bt prim" id="b-${t}">${t}</button>`,
-  controle: (id, nome, leitura) => `<div class="controle"><label for="c-${id}">${nome}${leitura ? ': <b id="v-' + id + '"></b>' : ''}</label><input type="range" id="c-${id}" min="0" max="${id === 'subir' ? 1.35 : 1}" step="0.005" value="0"></div>`,
+  controle: (id, nome, { de = 0, ate = 1, ini = de, passo = 0.005, antes = '' } = {}) => `<div class="controle">${antes}<p class="leitura" id="v-${id}" role="status"></p><label for="c-${id}">${nome}</label><input type="range" id="c-${id}" min="${de}" max="${ate}" step="${passo}" value="${ini}"></div>`,
   globo() { modoMapa(false); verGlobinho(false); limparRotulos(); irPara(POSES.globo, 0); },
   async cortar() {
     await clique($('b-Cortar')); tocar('open_002'); M.bordas.visible = true; irPara(POSES.cortado, 2);
     await animar(U.uC, 1.5, 2);
   },
   async achatar() {
-    await clique($('b-Achatar')); tocar('maximize_003'); irPara(POSES.mundo, 3.6); animar(U.uC, 0, 2.4);
+    await clique($('b-Achatar')); tocar('maximize_003'); irPara(POSES.mundo, 3.6); animar(U.uC, 0, 2.4); M.vaos.visible = true;
     await animar(U.uA, 1, 3.6); modoMapa(true);
+    for (const lon of [-120, 0, 120]) rotulo('vão', { lat: 66, lon }, '#fff', { meio: true, papel: true });
   },
+  medir() { verGlobinho(true, true); tirarRotulo('vão'); olhar(42, -35, 19.5, 0.01); irPara(POSES.mundo, 1.2); },
+  async subirLinha() {   // a mesma linha no papel e no globo: quanto é Terra, quanto é vão
+    const ler = (lat) => {
+      const terra = Math.round(40 * Math.cos(g(lat)));
+      for (const o of [M, G]) trocarFita(o.volta, [paralelo(lat)]);
+      linhaPapel.visible = true; linhaPapel.position.set(R + 0.03, R * g(lat), 0);
+      $('s-terra').style.width = `${terra * 2.5}%`; $('t-terra').textContent = `Terra: ${terra} mil km`; $('t-vao').textContent = `Vãos: ${40 - terra} mil km`;
+    };
+    ler(0); await deslizar('linha', (lat) => { ler(lat); return lat >= 85; });
+  },
+  soma: '<div class="soma"><i id="s-terra"></i></div><div class="soma-t"><span id="t-terra"></span><span id="t-vao"></span></div>',
+  juntar() { esconder('volta'); linhaPapel.visible = false; verGlobinho(false); irPara(POSES.mundo, 1.2); return cenaAluno.tiras(12); },
   async tiras(n) {
     const v = n === 24 ? 1 : 0; if (U.uT.value === v) return;
     trocarFita(M.bordas, meridianos.filter((m) => n === 24 || Math.abs(Math.round(m[0][1])) % 30 === 0));
     await animar(U.uT, v, 1.4);
   },
   async esticar() {
-    const el = await deslizar('esticar', (x) => { U.uS.value = x; return x >= 0.985; });
-    U.uS.value = 1; el.value = 1; M.bordas.visible = false;
+    const ler = (x) => { U.uS.value = x; leitura('esticar', x >= 0.985 ? 'Vãos fechados' : x > 0.75 ? 'Quase fechados' : 'Ainda há vãos', nivelDe(1 - x, 0.015, 0.25)); return x >= 0.985; };
+    ler(0); const el = await deslizar('esticar', ler);
+    ler(1); el.value = 1; M.bordas.visible = M.vaos.visible = false;
   },
-  linhas(sim) { M.equador.visible = M.p60.visible = sim; M.p60real.visible = false; },
-  conta: () => `<div class="controle"><label for="c-conta">Arraste até a linha vermelha cobrir o mapa, ou digite.</label><input type="range" id="c-conta" min="1" max="3" step="0.1" value="1">
+  // o mapa volta a ser globo, e a linha da Groenlândia vira um elástico
+  async enrolar() {
+    const el = $('c-elastico') || $('c-conta'); el.disabled = true;
+    limparRotulos(); modoMapa(false); irPara(POSES.elastico, 2.4);
+    await Promise.all([animar(U.uA, 0, 2.4), animar(U.uS, 0, 2.4)]);
+    elastico.puxar(1); elastico.visible = true; el.disabled = false;
+    rotulo('Equador', { lat: 0, lon: -42 }, '#ffd23d', { abaixo: true }); rotulo('Groenlândia', { lat: 70, lon: -42 }, '#fff', { meio: true, pos: () => {
+      const la = g(70), r = R * Math.cos(la) * (1 + (uX.value - 1) * (1 / Math.cos(la) - 1)); return new THREE.Vector3(r * Math.cos(g(-42)), altura(70, uX.value), -r * Math.sin(g(-42))); } });
+  },
+  async puxar() {
+    const ler = (x) => { elastico.puxar(x); const f = Math.abs(x - 2); leitura('elastico', f <= 0.06 ? 'Do tamanho do Equador: esticou 2 vezes' : x < 1.05 ? 'Menor que o Equador' : `${x < 2 ? 'Menor' : 'Maior'} que o Equador: esticou ${x.toFixed(1).replace('.', ',')} vez${x >= 2 ? 'es' : ''}`, nivelDe(f, 0.06, 0.35)); return f; };
+    ler(1); const el = await deslizar('elastico', (x, soltou) => ler(x) <= 0.06 && soltou);
+    ler(2); el.value = 2;
+  },
+  conta: () => `<div class="controle"><label for="c-conta">Puxe o elástico até a parede amarela, ou digite.</label><input type="range" id="c-conta" min="1" max="3" step="0.1" value="1">
     <div class="linha-num"><input type="text" class="num" id="n-conta" inputmode="decimal" autocomplete="off" aria-label="Quantas vezes"> vezes <button type="button" class="bt prim" id="b-conta">Conferir</button></div><p class="dica" id="d-conta" role="status"></p></div>`,
   async conferirConta({ certo, contar, errado }) {
-    const el = $('c-conta'), n = $('n-conta'), mostrar = (x) => trocarFita(M.p60real, [paralelo(60, -90 * Math.min(2, x), 90 * Math.min(2, x))]);
-    M.p60.visible = false; mostrar(1);   // no tamanho que tem no globo: metade do Equador
+    const el = $('c-conta'), n = $('n-conta'), mostrar = elastico.puxar;
     el.oninput = () => { n.value = String(+el.value).replace('.', ','); mostrar(+el.value); };
     n.oninput = () => { const x = numero(n); if (x !== null && x >= 0.5 && x <= 3) { el.value = x; mostrar(x); } };
     let primeira = true;
@@ -328,17 +424,17 @@ const cenaAluno = {
     });
   },
   async carta() {
-    U.uA.value = U.uS.value = 1; U.uC.value = U.uT.value = U.uM.value = 0; M.bordas.visible = false;
+    elastico.visible = false; U.uC.value = U.uT.value = U.uM.value = 0; M.bordas.visible = false;
     modoMapa(true); verGlobinho(true); limparRotulos();
     rotulo('Lisboa', LISBOA, '#ffd23d', { globo: true }); rotulo('Terra Nova', TERRA_NOVA, '#7ee2a0', { globo: true });
     olhar(47, -31, 12.5, 0.01); irPara(POSES.atlantico, 2);
+    await Promise.all([animar(U.uA, 1, 1.8), animar(U.uS, 1, 1.8)]);
   },
   atlantico() {
-    M.islandia.visible = M.contorno.visible = M.trilha.visible = M.falta.visible = M.reta.visible = G.trilha.visible = G.falta.visible = false;
+    esconder('islandia', 'contorno', 'trilha', 'falta', 'reta', 'q60', 'q0', 'lados', 'arco', 'seta');
     limparRotulos(); rotulo('Lisboa', LISBOA, '#ffd23d', { globo: true }); rotulo('Terra Nova', TERRA_NOVA, '#7ee2a0', { globo: true });
     olhar(47, -31, 12.5); irPara(POSES.atlantico, 1.6);
   },
-  mundo() { limparRotulos(); irPara(POSES.mundo, 1.6); },
   // a reta do mapa vira pontos em latitude e longitude, para acompanhar qualquer forma do mapa
   tracar() {
     const area = $('palco'), perto = (e, p) => { const [x, y] = naTela(p); return Math.hypot(e.clientX - x, e.clientY - y) < (CELULAR ? 48 : 34); };
@@ -355,7 +451,7 @@ const cenaAluno = {
       };
       const chegar = () => {
         for (const [n, f] of [['pointerdown', desce], ['pointermove', mover], ['pointerup', sobe]]) area.removeEventListener(n, f, true);
-        controles.enabled = true; reta(TERRA_NOVA); chamar('Terra Nova', false); tocar('select_001');
+        controles.enabled = true; reta(TERRA_NOVA); trocarFita(G.reta, [retaNoMapa(LISBOA, TERRA_NOVA)]); chamar('Terra Nova', false); tocar('select_001');
         const rumo = Math.round(rumoNoMapa(LISBOA, TERRA_NOVA, U.uM.value)); rotulos.filter((r) => !r.janela && r.txt === 'Lisboa').forEach((r) => { r.el.textContent = `Lisboa · rumo ${rumo}°`; }); ok(rumo);
       };
       const desce = (e) => {
@@ -394,22 +490,65 @@ const cenaAluno = {
       navio.lat = a.lat + (b.lat - a.lat) * f; navio.lon = a.lon + (b.lon - a.lon) * f;
       for (const t of [M.trilha, G.trilha]) t.geometry.setDrawRange(0, Math.floor((t.geometry.index.count / 6) * k) * 6);
     });
-    if (n === 1) for (const t of [M.falta, G.falta]) trocarFita(t, [[[navio.lat, TERRA_NOVA.lon], [TERRA_NOVA.lat, TERRA_NOVA.lon]]]);
-    else { rotulos.filter((r) => r.txt === 'Navio').forEach((r) => r.el.remove()); for (let i = rotulos.length - 1; i >= 0; i--) if (rotulos[i].txt === 'Navio') rotulos.splice(i, 1); }
+    if (n === 1) {
+      for (const t of [M.falta, G.falta]) trocarFita(t, [[[navio.lat, TERRA_NOVA.lon], [TERRA_NOVA.lat, TERRA_NOVA.lon]]]);
+    } else tirarRotulo('Navio');
+  },
+  // refaz a viagem com dois barcos: onde a carta dizia e onde o navio estava
+  async seguir() {
+    const rota = navegar(LISBOA, 281, TERRA_NOVA.lon, 120), noMar = { ...LISBOA }, naCarta = { ...LISBOA }, meio = { ...LISBOA }; let k = 0;
+    tirarRotulo('Navio', 'Lisboa'); rotulo('Pelo mapa', naCarta, '#ffd23d', { globo: true, acima: true }); rotulo('De verdade', noMar, '#ffffff', { globo: true, abaixo: true });
+    const perto = () => { const w = 46 - 27 * k, c = noMar.lon; return caixa(c - w * 0.42, c + w * 0.58, meio.lat - w * 0.3, meio.lat + w * 0.3)(); };
+    const ponto = (i) => { const p = rota[i], f = (p.lon - LISBOA.lon) / (TERRA_NOVA.lon - LISBOA.lon); return [p.lat, LISBOA.lat + (TERRA_NOVA.lat - LISBOA.lat) * f, p.lon]; };
+    const ler = (x) => {
+      k = x; const n = Math.round(120 * k), [a, b, lon] = ponto(n), km = Math.round(((b - a) * 111.2) / 5) * 5, degraus = [];
+      noMar.lat = a; naCarta.lat = b; noMar.lon = naCarta.lon = meio.lon = lon; meio.lat = (a + b) / 2;
+      for (let i = 10; i <= n; i += 10) { const [p, q, l] = ponto(i); degraus.push([[p, l], [q, l]]); }
+      if (n % 10) degraus.push([[a, lon], [b, lon]]);
+      for (const o of [M, G]) { if (degraus.length) trocarFita(o.falta, degraus); else o.falta.visible = false; if (n) trocarFita(o.trilha, [rota.slice(0, n + 1).map((p) => [p.lat, p.lon])]); }
+      leitura('viagem', `Distância entre os dois: ${km} km`, km < 60 ? 'certo' : km < 180 ? 'perto' : 'longe');
+      olho.lat.value = meio.lat; olho.lon.value = lon + 3 * (1 - k); olho.d.value = 9 - 5 * k; irPara(perto, 0);
+      return x >= 0.995;
+    };
+    ler(0.15); const el = await deslizar('viagem', ler); ler(1); el.value = 1;
+  },
+  // o quadrado de mar: na tira, igual ao do globo; esticada para os lados, vira a carta do capitão
+  async quadrado() {
+    const el = $('c-lados'); el.disabled = true;
+    esconder('trilha', 'falta', 'reta'); limparRotulos(); verQuadrados(Q60);
+    olhar(60.6, -15, 3.5); irPara(POSES.quadrado, 1.8);
+    await animar(U.uS, 0, 1.8); el.disabled = false;
+    for (const janela of [false, true]) rotulo('45°', Q60.rot, '#fff', { mapa: !janela, globo: janela, meio: true });
+    rotulo('norte', { lat: 63.9, lon: Q60.pe[1] }, '#fff', { globo: innerWidth >= 900, meio: true });
+  },
+  async deitar() {
+    const ler = (s) => { U.uS.value = s; const a = lerSeta(Q60); leitura('lados', `Seta: ${a}° a partir do norte`, nivelDe(a - 45, 2, 9)); return s >= 0.985; };
+    ler(0); const el = await deslizar('lados', ler); ler(1); el.value = 1;
   },
   islandia() {
-    for (const o of [M, G]) o.trilha.visible = o.falta.visible = o.reta.visible = false;
-    M.islandia.visible = M.contorno.visible = true; limparRotulos();
-    olhar(ISLANDIA.lat, ISLANDIA.lon, 3.1); irPara(POSES.islandia, 1.8);
+    M.islandia.visible = M.contorno.visible = G.islandia.visible = G.contorno.visible = true;
+    olhar(62, -16.5, 4.6); irPara(POSES.islandia, 1.8);
   },
   async subir() {
-    const cos = Math.cos(g(ISLANDIA.lat)), v = $('v-subir');
-    const ler = (m) => { U.uM.value = m; const q = (1 + m * (1 / cos - 1)) * cos; v.textContent = q < 0.95 ? 'ainda larga demais' : q > 1.05 ? 'agora alta demais' : 'mesma forma do globo'; const p = POSES.islandia(); if (!camTw) { cam.position.y += p.alvo[1] - controles.target.y; controles.target.y = p.alvo[1]; } return q; };
+    const c = Math.cos(g(ISLANDIA.lat));
+    const ler = (m) => {
+      U.uM.value = m; const q = (1 + m * (1 / c - 1)) * c, nivel = nivelDe(Math.abs(q - 1), 0.05, 0.2);
+      leitura('subir', `Islândia ${q < 0.95 ? 'larga demais' : q > 1.05 ? 'alta demais' : 'igual à do globo'}. Seta: ${lerSeta(Q60)}°`, nivel);
+      M.contorno.material.uniforms.uCor.value.set(CORES[nivel]); M.lados.material.uniforms.uCor.value.set(CORES[nivel]);
+      const p = POSES.islandia(); if (!camTw) { cam.position.y += p.alvo[1] - controles.target.y; controles.target.y = p.alvo[1]; } return q;
+    };
     ler(0);
     const el = await deslizar('subir', (m, soltou) => { const q = ler(m); return soltou && q >= 0.95 && q <= 1.05; });
     el.value = 1; await animar(U.uM, 1, 0.4, ler);
   },
+  // o mesmo quadrado no Equador e no norte
+  comparar() {
+    esconder('islandia', 'contorno'); M.lados.material.uniforms.uCor.value.set(0xffffff); limparRotulos(); verQuadrados(Q60, Q0);
+    for (const q of [Q60, Q0]) rotulo('45°', { lat: q.pe[0] + LADO, lon: q.pe[1] + (q === Q60 ? 5 : 4) }, '#fff', { meio: true });
+    if (innerWidth >= 900) olhar(31, -15, 15); else olhar(39, -15, 16); irPara(POSES.quadrados, 1.8);
+  },
 };
+function lerSeta(q) { const a = angulo(q); rotulos.filter((r) => !r.janela && r.txt === '45°').forEach((r) => { r.el.textContent = `${a}°`; }); return a; }
 function retaNoMapa(A, B) {   // B em graus, ou { y, lon } para um ponto qualquer do papel
   const m = U.uM.value, y0 = alturaMapa(g(A.lat), m), y1 = B.y ?? alturaMapa(g(B.lat), m), n = 60, out = [];
   for (let i = 0; i <= n; i++) {
