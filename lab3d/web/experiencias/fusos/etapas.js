@@ -54,7 +54,7 @@ export async function etapas({ tocar, avisar, cena, de = 1, guarda }) {
         feito: 'Recife saiu da noite, viu o Sol nascer e chegou ao meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.' },
       { t: 'Continue girando até o meio-dia chegar a Rio Branco.', aoEntrar: () => { cena.cidades([{ ...RECIFE, segredo: true }, { ...RIOBRANCO, segredo: true, desce: true }]); cena.mirar(RIOBRANCO); return cena.deLado(-4, 0.6); }, aguarda: async () => { await girarAte(-68); cena.mirar(RIOBRANCO, true); },
         feito: 'A luz veio sempre do mesmo lado: o Sol ficou parado. Quem girou foi a Terra, de oeste para leste.' },
-      { t: 'Compare a sombra do Hu nas duas cidades.', nota: 'O Hu está nas duas cidades no mesmo instante. Você olha para o norte: o oeste fica à esquerda, e o leste, à direita.', visual: botao('sombra', 'Ver as sombras'),
+      { t: 'Compare a sombra do Hu nas duas cidades.', nota: 'O Hu está nas duas cidades no mesmo instante. Você olha para o norte: o oeste fica à esquerda, e o leste, à direita. A seta amarela é a luz do Sol chegando.', visual: botao('sombra', 'Ver as sombras'),
         aguarda: async () => { await toque('sombra'); cena.doChao([{ nome: 'Rio Branco', lat: RIOBRANCO.lat, lon: RIOBRANCO.lon }, { nome: 'Recife', lat: RECIFE.lat, lon: RECIFE.lon }]); cena.mirar(null); await cena.olhar(-6, -84); },
         feito: 'Em Rio Branco é meio-dia: o Sol está quase em cima, e a sombra quase some. Em Recife o Sol já desceu para o oeste, e a sombra cresceu para o leste: é de tarde.' },
       { t: 'É meio-dia em Rio Branco. Por que em Recife já é de tarde?', nota: 'Pense em qual das duas passou primeiro pela linha amarela.', opcoes: [

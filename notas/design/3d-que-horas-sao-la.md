@@ -267,8 +267,8 @@ O meio-dia solar varia até 16 minutos ao longo do ano; a atividade usa a média
   caderno e precisa ser comparado com esta página.
 - **BNCC (só para o professor):** EM13CHS106.
 - **Cena:** o globo do lab, com a noite do outro lado. O Sol não é desenhado, porque fica a 11 700 diâmetros da Terra: um aviso diz de que lado
-  vem a luz. As sombras aparecem em duas vistas do chão, com o Hu em tamanho de gente (1,20 m) e o Sol na altura calculada (80° em Rio Branco
-  e 56° em Recife). Trem e avião são símbolos de mapa. A luz de Portugal é a de julho, e a de Samoa, a de 30 de dezembro.
+  vem a luz. As sombras aparecem em duas vistas do chão, com o Hu em tamanho de gente (1,20 m) e o Sol na altura calculada.
+  O aluno não vê o ângulo: uma seta amarela mostra a luz chegando à cabeça do Hu, e o tracejado segue até a ponta da sombra. Trem e avião são símbolos de mapa. A luz de Portugal é a de julho, e a de Samoa, a de 30 de dezembro.
 - **Tempo:** cerca de 20 minutos por parte, estimados.
 - **Celular:** um dedo gira a Terra; a régua ocupa a largura da tela; todo número se arrasta ou se digita.
 

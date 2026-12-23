@@ -1770,7 +1770,7 @@ Abertura: Descubra por que, na mesma hora, os relógios do mundo marcam horas di
 
 **Compare a sombra do Hu nas duas cidades.** *(ação; não conta como pergunta)*
 
-- Recado na tela: O Hu está nas duas cidades no mesmo instante. Você olha para o norte: o oeste fica à esquerda, e o leste, à direita.
+- Recado na tela: O Hu está nas duas cidades no mesmo instante. Você olha para o norte: o oeste fica à esquerda, e o leste, à direita. A seta amarela é a luz do Sol chegando.
 - Quando faz: Em Rio Branco é meio-dia: o Sol está quase em cima, e a sombra quase some. Em Recife o Sol já desceu para o oeste, e a sombra cresceu para o leste: é de tarde.
 
 **É meio-dia em Rio Branco. Por que em Recife já é de tarde?**

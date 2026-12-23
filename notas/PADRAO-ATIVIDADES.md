@@ -37,7 +37,8 @@ O professor abriu Que horas são lá? e viu o Sol colado na Terra. Escrever "for
 5. Quando o assunto é rotação, dia ou hora, o contraste entre luz e sombra é o que mostra o fenômeno. A câmera fica de lado, com dia e noite na mesma
    vista. Linha e etiqueta só ajudam. O lugar estudado nunca chega à beirada do globo: tem de ser reconhecido o tempo todo.
 6. O lugar onde o aluno deve parar ou tocar tem alvo grande, visível de primeira.
-7. Antes de entregar, abrir a primeira tela e perguntar: um aluno aprenderia algo errado só de olhar?
+7. Número técnico só aparece se a etapa ensina o que ele significa. Se não ensina, trocar por palavras e pelo desenho do fenômeno.
+8. Antes de entregar, abrir a primeira tela e perguntar: um aluno aprenderia algo errado só de olhar?
 
 ## Fim
 

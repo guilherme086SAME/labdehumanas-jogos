@@ -22,17 +22,22 @@ export async function criarChao(caixa, { tl, gl }) {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(larg, alt), new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.45, side: THREE.DoubleSide, emissive: 0x283018 })); p.position.set(x, alt / 2 - 0.15, z); cena.add(p);
     const m = new THREE.Mesh(new THREE.CircleGeometry(larg * 0.42, 24), new THREE.MeshBasicMaterial({ color: 0x0b1206, transparent: true, opacity: 0.45, depthWrite: false })); m.rotation.x = -Math.PI / 2; cena.add(m); manchas.push([m, x, z, alt * 0.65]);
   }
+  // raio de Sol: a seta chega ao alto da cabeça; o tracejado segue até a ponta da sombra
+  const ALTO = 1.2, amarelo = new THREE.MeshBasicMaterial({ color: 0xffd23f, toneMapped: false, fog: false }), haste = new THREE.CylinderGeometry(0.022, 0.022, 1, 10), raio = new THREE.Group(); cena.add(raio);
+  const seta = new THREE.Mesh(haste, amarelo); seta.scale.y = 3; seta.position.y = 1.66; const bico = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.18, 16), amarelo); bico.rotation.x = Math.PI; bico.position.y = 0.1; raio.add(seta, bico);
+  const tracos = [...Array(16)].map((_, i) => { const t = new THREE.Mesh(haste, amarelo); t.scale.set(0.7, 0.07, 0.7); t.position.y = -0.08 - i * 0.13; raio.add(t); return t; }), CIMA = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3();
   const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 900), nomes = [...caixa.querySelectorAll('figcaption')];
   let lugares = null, utc = 12;
   function desenhar() {
-    const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h || !lugares) return;
+    const w = r.domElement.clientWidth, h = r.domElement.clientHeight; if (!w || !h || !lugares) return;
     r.setSize(w, h, false); const meio = Math.floor(w / 2);
     lugares.forEach((l, i) => {   // o lugar mais a oeste fica à esquerda, como no globo
       const { altura, x, y, z } = solNoCeu(l.lat, l.lon, utc), L = meio - 2;
       sol.position.set(x * 30, y * 30, z * 30); for (const [m, mx, mz, a] of manchas) m.position.set(mx - x / y * a, 0.03, mz - z / y * a);
+      dir.set(x, y, z).normalize(); raio.quaternion.setFromUnitVectors(CIMA, dir); raio.position.set(0, ALTO, 0); tracos.forEach((t) => { t.visible = -t.position.y < ALTO / dir.y; });
       cam.aspect = L / h; cam.fov = cam.aspect < 1.2 ? 38 : 31; cam.position.set(0, 2, 5.2); cam.lookAt(0.2, 0.78, 0); cam.updateProjectionMatrix();
       r.setViewport(i * (meio + 2), 0, L, h); r.setScissor(i * (meio + 2), 0, L, h); r.shadowMap.needsUpdate = true; r.render(cena, cam);
-      nomes[i].innerHTML = `<b>${l.nome}</b> Sol a ${Math.round(altura)}° do horizonte`;
+      nomes[i].innerHTML = `<b>${l.nome}</b> ${altura > 75 ? 'Sol quase em cima da cabeça' : `Sol mais baixo, a ${x < 0 ? 'oeste' : 'leste'}`}`;
     });
   }
   new ResizeObserver(desenhar).observe(caixa);

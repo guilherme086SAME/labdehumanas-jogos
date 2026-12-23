@@ -22,8 +22,8 @@
   #regua { position: absolute; left: calc(14px + env(safe-area-inset-left)); right: 402px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 92px; }
   .rotulo.viagem { padding: 0; } .rotulo.viagem i { display: block; width: 14px; height: 14px; box-sizing: border-box; margin: auto; border-radius: 50%; background: #fff; border: 3px solid #10151f; box-shadow: 0 0 0 2px #fff; } .rotulo.viagem span { position: absolute; left: 24px; top: -4px; padding: 2px 7px; border-radius: 6px; background: #fff; color: #10151f; }
   #luz { position: absolute; left: 0; top: 0; pointer-events: none; display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 8px; background: #10151f; color: #ffe08a; border: 1px solid #6b5a24; font: 700 13px system-ui, sans-serif; white-space: nowrap; } #luz svg { width: 26px; height: 12px; }
-  #chao { position: absolute; left: calc(14px + env(safe-area-inset-left)); right: 402px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 40%; margin: 0; border-radius: 12px; overflow: hidden; background: #10151f; } #chao canvas { display: block; width: 100%; height: 100%; }
-  #chao figcaption { position: absolute; top: 8px; padding: 4px 9px; border-radius: 7px; background: #10151f; color: #fff; font-size: 13px; } #chao figcaption b { display: block; font-size: 15px; } #chao .a { left: 8px; } #chao .b { left: calc(50% + 10px); }
+  #chao { position: absolute; left: calc(14px + env(safe-area-inset-left)); right: 402px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 40%; margin: 0; border-radius: 12px; overflow: hidden; background: #10151f; padding-top: 46px; box-sizing: border-box; } #chao canvas { display: block; width: 100%; height: 100%; }
+  #chao figcaption { position: absolute; top: 4px; padding: 0; color: #fff; font-size: 13px; } #chao figcaption b { display: block; font-size: 15px; } #chao .a { left: 12px; } #chao .b { left: calc(50% + 12px); }
   #chao span { position: absolute; bottom: 8px; padding: 2px 8px; border-radius: 6px; background: #10151f; color: #fff; font-size: 12px; font-weight: 700; } #chao .o1 { left: 8px; } #chao .l1 { right: calc(50% + 10px); } #chao .o2 { left: calc(50% + 10px); } #chao .l2 { right: 8px; }
   #recado { margin: 0 0 8px; } #giro { margin: 0 0 10px; } #giro button { touch-action: none; user-select: none; -webkit-user-select: none; }
   #veloz[aria-pressed="true"], #olhar[aria-pressed="true"] { border-color: var(--amarelo); color: var(--amarelo); }
@@ -76,7 +76,7 @@
     .lado button { padding: 0 10px; }
     #regua { left: 8px; right: 8px; bottom: calc(44% + 8px); height: 84px; }
     #luz { font-size: 11px; padding: 2px 8px; }
-    #chao { left: 8px; right: 8px; bottom: calc(44% + 8px); height: 23%; } body.recolhido #chao { bottom: 84px; } #chao figcaption { font-size: 12px; padding: 3px 7px; }
+    #chao { left: 8px; right: 8px; bottom: calc(44% + 8px); height: 26%; padding-top: 42px; } body.recolhido #chao { bottom: 84px; } #chao figcaption { font-size: 12px; }
     body.recolhido #regua { bottom: 84px; }
     .rotulo.cidade b { font-size: 16px; }
   }
