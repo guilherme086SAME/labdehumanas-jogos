@@ -39,7 +39,7 @@ export async function etapas({ tocar, avisar, cena, de = 1, guarda }) {
     $('passo-t').textContent = titulo; $('passo-i').innerHTML = marcar(texto);
   }
   const toque = (id) => new Promise((f) => { const b = $(id); b.onclick = () => { b.remove(); f(); }; });
-  const girarAte = async (lon, folga = 1.6) => { cena.girar(true); await cena.ate(() => cena.solto() && Math.abs(mod(cena.lonMeioDia() - lon + 180, 360) - 180) < folga); cena.girar(false); cena.aviso(); await cena.passar(cena.utc + (mod(cena.lonMeioDia() - lon + 180, 360) - 180) / 15, 0.4, { junto: true }); };
+  const girarAte = async (lon, folga = 3) => { cena.girar(true, lon); await cena.ate(() => cena.solto() && Math.abs(mod(cena.lonMeioDia() - lon + 180, 360) - 180) < folga); cena.girar(false); cena.aviso(); await cena.passar(cena.utc + (mod(cena.lonMeioDia() - lon + 180, 360) - 180) / 15, 0.4, { junto: true }); };
   // caminho na régua do mundo: uma peça, ou duas quando Greenwich está no meio
   const trilha = (a, b) => (a * b < 0 ? [{ de: a, ate: 0, cor: AZUL, t: Math.abs(a) + '°' }, { de: 0, ate: b, cor: ROXO, t: Math.abs(b) + '°' }] : [{ de: a, ate: b, cor: AZUL, t: Math.abs(a - b) + '°' }]);
   const noGlobo = (l, lat = 0) => terra.caminhos(l.map((c) => ({ de: c.de, ate: c.ate, cor: c.cor === ROXO ? 0xc58bff : 0x4fd8ff, lat })));

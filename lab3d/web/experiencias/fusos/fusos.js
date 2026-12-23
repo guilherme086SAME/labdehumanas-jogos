@@ -93,12 +93,16 @@ for (const [id, s] of [['gira-l', 1], ['gira-o', -1]]) {
 }
 const rodar = (graus) => { const c = daBola(cam.position), d = cam.position.length(); cam.position.copy(naBola(c.lat, c.lon - graus, d)); };
 $('olhar').onclick = () => { soOlhar = !soOlhar; $('olhar').setAttribute('aria-pressed', soOlhar); $('olhar').textContent = soOlhar ? 'Voltar a girar a Terra' : 'Só olhar em volta'; };
-const girar = (sim) => { girando = sim; girado = 0; deVolta = 0; soOlhar = false; $('olhar').textContent = 'Só olhar em volta'; $('olhar').setAttribute('aria-pressed', false); $('giro').hidden = !sim; ultimaLon = daBola(cam.position).lon; };
+let destino = null;
+const girar = (sim, ate = null) => { girando = sim; destino = ate; girado = 0; deVolta = 0; soOlhar = false; $('olhar').textContent = 'Só olhar em volta'; $('olhar').setAttribute('aria-pressed', false); $('giro').hidden = !sim; ultimaLon = daBola(cam.position).lon; };
 $('veloz').onclick = () => { veloz = veloz === 1 ? 2 : veloz === 2 ? 4 : 1; $('veloz').textContent = `Acelerar ${veloz}×`; $('veloz').setAttribute('aria-pressed', veloz > 1); };
 const aviso = (t = '', tipo = 'aviso') => { if ($('recado').textContent !== t) { $('recado').textContent = t; $('recado').className = 'retorno ' + tipo; } };
 
 aoQuadro.push((dt) => {
-  if (empurra && !animando) rodar(empurra * dt * 34);
+  if (empurra && !animando) {   // com destino, o botão para sozinho quando o meio-dia chega à cidade
+    const g = empurra * dt * 34, falta = destino === null || soOlhar ? 1e3 : volta180(lonDoSol(utc) - destino);
+    if (Math.abs(falta) > 0.05) rodar(falta * g > 0 && Math.abs(g) > Math.abs(falta) ? falta : g);
+  }
   if (cam.position.length() < 110) cam.position.setLength(110);
   const lon = daBola(cam.position).lon, dl = volta180(lon - ultimaLon); ultimaLon = lon;
   if (girando && !soOlhar && !animando && dl) {   // girar a Terra com o Sol parado é o mesmo que andar com a câmera e o Sol juntos
