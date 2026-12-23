@@ -34,14 +34,14 @@ local LA_ACESA = "mcl_wool:yellow"
 
 -- os oito pontos, no sentido do relógio a partir do Norte (Norte = +Z, Leste = +X)
 local PONTOS = {
-	{nome = "Norte", sigla = "N", dx = 0, dz = 1},
-	{nome = "Nordeste", sigla = "NE", dx = 1, dz = 1},
-	{nome = "Leste", sigla = "L", dx = 1, dz = 0},
-	{nome = "Sudeste", sigla = "SE", dx = 1, dz = -1},
-	{nome = "Sul", sigla = "S", dx = 0, dz = -1},
-	{nome = "Sudoeste", sigla = "SO", dx = -1, dz = -1},
-	{nome = "Oeste", sigla = "O", dx = -1, dz = 0},
-	{nome = "Noroeste", sigla = "NO", dx = -1, dz = 1},
+	{nome = "norte", sigla = "N", dx = 0, dz = 1},
+	{nome = "nordeste", sigla = "NE", dx = 1, dz = 1},
+	{nome = "leste", sigla = "L", dx = 1, dz = 0},
+	{nome = "sudeste", sigla = "SE", dx = 1, dz = -1},
+	{nome = "sul", sigla = "S", dx = 0, dz = -1},
+	{nome = "sudoeste", sigla = "SO", dx = -1, dz = -1},
+	{nome = "oeste", sigla = "O", dx = -1, dz = 0},
+	{nome = "noroeste", sigla = "NO", dx = -1, dz = 1},
 }
 local N, NE, L, S_, SO, O, NO = 1, 2, 3, 5, 6, 7, 8
 
@@ -80,32 +80,32 @@ end
 local TX = {
 	["6"] = {
 		passo1 = "O Sol acabou de nascer. Abra o braço direito para ele, olhe para a frente e clique com a rosa dos ventos.",
-		passo2 = "Use a rosa no chão. Vire-se para o Nordeste e clique.",
+		passo2 = "Use a rosa no chão. Vire-se para o nordeste e clique.",
 		meia = "Agora dê meia-volta e clique: para onde você olha?",
 		passo3 = "Fim da tarde: o Sol está se pondo. Fique com ele à sua esquerda e clique.",
 		passo4 = "Para onde vai estar o Sol ao meio-dia? Vire-se para esse lado do céu e clique.",
 		passo4_ja = "Meio-dia. Olhe onde o Sol está.",
-		manha_ok = "Isso: você olha para o Norte. O Sol está à sua direita, no Leste. Atrás fica o Sul; à "
-			.. "esquerda, o Oeste. A rosa no chão mostra os oito pontos.",
-		sol = "Você está olhando para o Sol: ali é o Leste, o nascente. Abra o braço direito para ele e olhe para a frente.",
-		bracos = "O Sol ficou à sua esquerda: você abriu o braço esquerdo e está olhando para o Sul.",
-		costas = "O Sol ficou às suas costas: você olha para o Oeste, o poente. Abra o braço direito para o Sol.",
+		manha_ok = "Isso: você olha para o norte. O Sol está à sua direita, no leste. Atrás fica o sul; à "
+			.. "esquerda, o oeste. A rosa no chão mostra os oito pontos.",
+		sol = "Você está olhando para o Sol: ali é o leste, o nascente. Abra o braço direito para ele e olhe para a frente.",
+		bracos = "O Sol ficou à sua esquerda: você abriu o braço esquerdo e está olhando para o sul.",
+		costas = "O Sol ficou às suas costas: você olha para o oeste, o poente. Abra o braço direito para o Sol.",
 		quase = "Você olha para o %s. Gire o corpo até o Sol ficar bem ao lado do seu braço direito.",
-		ne_ok = "Isso: o Nordeste, entre o Norte e o Leste. A vila fica a nordeste de você.",
-		troca_no = "Aí é o Noroeste, entre o Norte e o Oeste. O Nordeste fica entre o Norte e o Leste, o lado em que o Sol nasceu.",
-		colateral = "Você olha para o %s. O Nordeste fica entre o Norte e o Leste: olhe as letras da rosa no chão.",
-		meia_ok = "Você olha para o Sudoeste. A vila continua a nordeste: a rosa não girou, quem girou foi você. "
+		ne_ok = "Isso: o nordeste, entre o norte e o leste. A vila fica a nordeste de você.",
+		troca_no = "Aí é o noroeste, entre o norte e o oeste. O nordeste fica entre o norte e o leste, o lado em que o Sol nasceu.",
+		colateral = "Você olha para o %s. O nordeste fica entre o norte e o leste: olhe as letras da rosa no chão.",
+		meia_ok = "Você olha para o sudoeste. A vila continua a nordeste: a rosa não girou, quem girou foi você. "
 			.. "O que estava à frente agora está atrás.",
-		ainda_ne = "Você ainda olha para o Nordeste. Dê meia-volta: vire-se para trás.",
+		ainda_ne = "Você ainda olha para o nordeste. Dê meia-volta: vire-se para trás.",
 		meia_outro = "Você olha para o %s. Meia-volta é virar para trás, até a vila ficar às suas costas.",
-		tarde_ok = "Isso: o Sol se põe no Oeste, à sua esquerda, e você olha de novo para o Norte, para a mesma letra N.",
-		sol_tarde = "Você está olhando para o Sol: ali é o Oeste, o poente. Deixe-o à sua esquerda e olhe para a frente.",
-		bracos_tarde = "O Sol está à sua direita: assim você olha para o Sul. De tarde o Sol está no Oeste, o poente: "
+		tarde_ok = "Isso: o Sol se põe no oeste, à sua esquerda, e você olha de novo para o norte, para a mesma letra N.",
+		sol_tarde = "Você está olhando para o Sol: ali é o oeste, o poente. Deixe-o à sua esquerda e olhe para a frente.",
+		bracos_tarde = "O Sol está à sua direita: assim você olha para o sul. De tarde o Sol está no oeste, o poente: "
 			.. "deixe-o à esquerda.",
-		costas_tarde = "O Sol ficou às suas costas: você olha para o Leste. Deixe o Sol à sua esquerda.",
+		costas_tarde = "O Sol ficou às suas costas: você olha para o leste. Deixe o Sol à sua esquerda.",
 		quase_tarde = "Você olha para o %s. Gire o corpo até o Sol ficar bem ao lado do seu braço esquerdo.",
 		palpite = "Palpite anotado: %s. Espere o relógio chegar ao meio-dia.",
-		palpite_norte = "Você apostou no Norte, e o Sol está lá: alto, do lado norte do céu. No sul do Brasil, ao "
+		palpite_norte = "Você apostou no norte, e o Sol está lá: alto, do lado norte do céu. No sul do Brasil, ao "
 			.. "meio-dia, ele fica para o norte, e a sombra aponta para o sul.",
 		palpite_cima = "Você apostou que ele estaria a pino, bem em cima. Ele está alto, mas do lado norte do céu. "
 			.. "No sul do Brasil, ao meio-dia, a sombra aponta para o sul.",
@@ -113,19 +113,19 @@ local TX = {
 			.. "para o norte, e a sombra aponta para o sul.",
 		meio_olha = "Você olha para o %s. Ao meio-dia o Sol fica do lado norte do céu.",
 		pergunta = "Uma pessoa vê o Sol nascer à sua esquerda. Para onde ela olha?",
-		op_a = "Para o Norte", op_b = "Para o Sul", op_c = "Para o Leste", op_d = "Para o Oeste",
-		r_a = "O Norte fica à frente de quem abre o braço direito para o nascente. Com o Sol à esquerda, é o "
-			.. "contrário: ela olha para o Sul.",
-		r_b = "Certo. Com o nascente, o Leste, à esquerda, ela olha para o Sul.",
-		r_c = "Ela olharia para o Leste se o Sol nascesse à frente dela. Com o Sol à esquerda, ela olha para o Sul.",
-		r_d = "O Oeste é o poente, o lado em que o Sol se põe. Com o nascente à esquerda, ela olha para o Sul.",
-		conclusao = "Quem abre o braço direito para onde o Sol nasce fica com o Norte à frente, o Sul atrás e o "
-			.. "Oeste à esquerda.",
+		op_a = "Para o norte", op_b = "Para o sul", op_c = "Para o leste", op_d = "Para o oeste",
+		r_a = "O norte fica à frente de quem abre o braço direito para o nascente. Com o Sol à esquerda, é o "
+			.. "contrário: ela olha para o sul.",
+		r_b = "Certo. Com o nascente, o leste, à esquerda, ela olha para o sul.",
+		r_c = "Ela olharia para o leste se o Sol nascesse à frente dela. Com o Sol à esquerda, ela olha para o sul.",
+		r_d = "O oeste é o poente, o lado em que o Sol se põe. Com o nascente à esquerda, ela olha para o sul.",
+		conclusao = "Quem abre o braço direito para onde o Sol nasce fica com o norte à frente, o sul atrás e o "
+			.. "oeste à esquerda.",
 	},
 	em = {
-		manha_ok = "Isso: Norte geográfico à frente. O nascente, a Leste, está à sua direita; o Sul atrás; o Oeste, "
+		manha_ok = "Isso: norte geográfico à frente. O nascente, a leste, está à sua direita; o sul atrás; o oeste, "
 			.. "o poente, à esquerda. A rosa no chão mostra os pontos cardeais e colaterais.",
-		palpite_norte = "Você apostou no Norte, e o Sol está lá. A cerca de 30° S, ao meio-dia o Sol fica do lado "
+		palpite_norte = "Você apostou no norte, e o Sol está lá. A cerca de 30° S, ao meio-dia o Sol fica do lado "
 			.. "norte do céu o ano inteiro, e a sombra aponta para o sul.",
 		palpite_cima = "Você apostou no Sol a pino. A cerca de 30° S, fora da zona tropical, ele nunca chega a pino: "
 			.. "ao meio-dia fica do lado norte, e a sombra aponta para o sul.",
@@ -536,7 +536,7 @@ A.guias[A.NORTE] = {
 		if k >= 4 then
 			if S.meio_dia and a.palpite then
 				local pal = (a.palpite == "cima") and "a pino" or PONTOS[a.palpite].nome
-				table.insert(Lt, core.colorize(VERDE, "[x] Meio-dia: palpite " .. pal .. "; o Sol, Norte"))
+				table.insert(Lt, core.colorize(VERDE, "[x] Meio-dia: palpite " .. pal .. "; o Sol, norte"))
 			else
 				table.insert(Lt, marca(a.palpite ~= nil, "Palpite do meio-dia"))
 			end
@@ -551,11 +551,11 @@ A.guias[A.NORTE] = {
 				"Com o mouse você vira o corpo (no celular, arraste o dedo na tela)."}
 		elseif p == 2 then
 			return {"As letras da rosa no chão mostram os oito pontos.",
-				"O Nordeste fica entre o N e o L.",
+				"O nordeste fica entre o N e o L.",
 				"Meia-volta: vire-se para trás, até ver a letra do lado oposto."}
 		elseif p == 3 then
 			return {"Agora o Sol está do lado em que ele se põe, o poente.",
-				"De manhã, Sol à direita. De tarde, Sol à esquerda: o Norte continua à frente."}
+				"De manhã, Sol à direita. De tarde, Sol à esquerda: o norte continua à frente."}
 		elseif p == 4 then
 			return {"Ao meio-dia o Sol está no ponto mais alto do caminho dele no céu.",
 				"Lembre a cena do Sol no céu: para que lado ficava a sombra ao meio-dia?"}
@@ -565,7 +565,7 @@ A.guias[A.NORTE] = {
 	como = {
 		["6"] = {
 			titulo = "Ache o norte no vale",
-			fazer = "Você está no pé da encosta oeste, ao lado da vila. Sem bússola e sem mapa, ache o Norte pelo Sol e "
+			fazer = "Você está no pé da encosta oeste, ao lado da vila. Sem bússola e sem mapa, ache o norte pelo Sol e "
 				.. "depois os outros pontos da rosa dos ventos.",
 			exemplo = "De manhã: abra o braço direito para o Sol, olhe para a frente e clique.",
 			teclas = "A rosa dos ventos fica na tecla 1. Vire o corpo com o mouse (no celular, arrastando o dedo) "
@@ -574,7 +574,7 @@ A.guias[A.NORTE] = {
 		},
 		em = {
 			titulo = "Ache o norte no vale",
-			fazer = "No pé da encosta oeste, sem bússola e sem minimapa, oriente-se pelo Sol: ache o Norte geográfico, os "
+			fazer = "No pé da encosta oeste, sem bússola e sem minimapa, oriente-se pelo Sol: ache o norte geográfico, os "
 				.. "pontos colaterais e a posição do Sol ao meio-dia nesta latitude.",
 			exemplo = "De manhã: braço direito para o nascente, olhe para a frente e clique.",
 			teclas = "Rosa dos ventos na tecla 1. Vire o corpo com o mouse (no celular, arrastando o dedo) e clique "
@@ -600,7 +600,7 @@ function A.painel_norte()
 	if #pal > 0 then table.insert(Lp, "  palpites do meio-dia: " .. table.concat(pal, ", ") .. "   (o Sol: N)") end
 	if S.votos then
 		local v = S.votos
-		table.insert(Lp, ("  pergunta final (Norte / Sul / Leste / Oeste): %d / %d / %d / %d   (resposta: Sul)")
+		table.insert(Lp, ("  pergunta final (norte / sul / leste / oeste): %d / %d / %d / %d   (resposta: sul)")
 			:format(v.a, v.b, v.c, v.d))
 	end
 	return Lp
@@ -611,7 +611,7 @@ end
 ----------------------------------------------------------------------
 core.register_chatcommand("norte", {
 	params = "[1|2|3|4|fim]",
-	description = "Ache o norte no vale: 1 manhã, 2 Nordeste e meia-volta, 3 fim da tarde, 4 meio-dia, fim",
+	description = "Ache o norte no vale: 1 manhã, 2 nordeste e meia-volta, 3 fim da tarde, 4 meio-dia, fim",
 	privs = {professor = true},
 	func = function(_, param) return A.abrir_norte(param) end,
 })
@@ -629,7 +629,7 @@ core.register_chatcommand("teste_norte", {
 			player:set_look_vertical(-1.3)
 		else
 			local g = tonumber(param)
-			if not g then return false, "Use /teste_norte 0 (Norte), 90 (Leste), 45 (Nordeste)..." end
+			if not g then return false, "Use /teste_norte 0 (norte), 90 (leste), 45 (nordeste)..." end
 			player:set_look_horizontal(math.rad((360 - g) % 360))
 			player:set_look_vertical(0)
 		end

@@ -6,7 +6,7 @@ vale-113-bairro-mercado-longe 6951,48,54 6949,17,104 0.37 hud espera=6 cmd=/agen
 vale-114-bairro-empresa 6951,48,54 6949,17,104 0.37 hud espera=8 cmd=/teste_bairro mercado 5|/teste_bairro estac praca
 vale-115-bairro-movimento 6951,48,54 6949,17,104 0.37 hud espera=8 cmd=/agente movimento|/teste_fechar|/teste_bairro apoio 1|/teste_bairro apoio 2|/teste_bairro apoio 3|/teste_bairro faixa
 vale-116-bairro-promotor 6951,48,54 6940,17,104 0.37 hud espera=8 cmd=/serie em|/agente promotor|/teste_fechar|/teste_bairro compra 1|/teste_bairro compra 2
-vale-117-bairro-especulador 6951,48,54 6949,17,104 0.37 hud espera=6 cmd=/agente especulador|/teste_fechar|/teste_bairro cerca 9
+vale-117-bairro-proprietario 6951,48,54 6949,17,104 0.37 hud espera=6 cmd=/agente proprietario|/teste_fechar|/teste_bairro cerca 9
 vale-118-bairro-pergunta 6951,48,54 6949,17,104 0.37 hud espera=6 cmd=/agente fim
 vale-119-bairro-rua 6949,19,68 6949,18,110 0.37 hud espera=6 cmd=/teste_bairro_resposta a
 vale-120-bairro-encosta 6960,44,90 6915,44,108 0.37 hud espera=6 cmd=/teste_fechar

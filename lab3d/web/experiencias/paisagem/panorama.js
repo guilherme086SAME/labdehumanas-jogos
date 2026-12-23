@@ -35,8 +35,8 @@ const ELEM = {
   urubus: [null, 'natural', 'Urubus', EM ? 'aves planando nas correntes de ar quente' : 'aves voando em círculos'],
   nuvens: [null, 'natural', 'Nuvens', EM ? 'o vento desloca as nuvens e as sombras delas' : 'o vento empurra as nuvens'],
 };
-const PLANOS = EM ? ['Primeiro plano', 'Plano intermediário', 'Fundo'] : ['Perto', 'Meio', 'Longe'];
-const PLANOS_FRASE = EM ? ['no primeiro plano', 'no plano intermediário', 'no fundo'] : ['perto', 'no meio', 'longe'];
+const PLANOS = EM ? ['Primeiro plano', 'Segundo plano', 'Fundo'] : ['Perto', 'Meio', 'Longe'];
+const PLANOS_FRASE = EM ? ['no primeiro plano', 'no segundo plano', 'no fundo'] : ['perto', 'no meio', 'longe'];
 const CORP = ['#e0730d', '#18935a', '#2f62d8'];
 
 const palco = document.getElementById('palco');
@@ -891,8 +891,8 @@ const PERGUNTAS = [
     opcoes: [
       { id: 'rio', t: 'A água do rio', elem: 'rio', som: 'rio', certo: true },
       { id: 'passaros', t: 'Os pássaros', elem: 'mata', som: 'mata', certo: true },
-      { id: 'sino', t: 'O sino da igreja', elem: 'igreja', som: 'sino', erro: 'O sino foi feito e é tocado por pessoas.' },
-      { id: 'caminhao', t: 'O motor do caminhão', elem: 'estrada', som: 'caminhao', erro: EM ? 'Motor e estrada são produção humana.' : 'O caminhão e a estrada foram feitos por pessoas.' },
+      { id: 'sino', t: 'O sino da igreja', elem: 'igreja', som: 'sino', cod: 'som-cultural', erro: 'O sino foi feito e é tocado por pessoas.' },
+      { id: 'caminhao', t: 'O motor do caminhão', elem: 'estrada', som: 'caminhao', cod: 'som-cultural', erro: EM ? 'Motor e estrada são produção humana.' : 'O caminhão e a estrada foram feitos por pessoas.' },
     ],
     fecho: EM ? 'A paisagem reúne o que os sentidos percebem de um lugar: formas, cores, sons e cheiros.' : 'A paisagem é tudo o que você vê, ouve e sente de um lugar.',
   },
@@ -904,8 +904,8 @@ const PERGUNTAS = [
       { id: 'rio', t: 'O rio', elem: 'rio', certo: true },
       { id: 'serra', t: 'A serra', elem: 'relevo', certo: true },
       { id: 'mata', t: 'A mata', elem: 'mata', certo: true },
-      { id: 'estrada', t: 'A estrada', elem: 'estrada', erro: EM ? 'A estrada foi aberta pela sociedade: é cultural.' : 'A estrada foi feita por pessoas.' },
-      { id: 'casas', t: 'As casas', elem: 'casas', erro: EM ? 'As casas são construções: elemento cultural.' : 'As casas foram construídas por pessoas.' },
+      { id: 'estrada', t: 'A estrada', elem: 'estrada', cod: 'cultural-como-natural', erro: EM ? 'A estrada foi aberta pela sociedade: é cultural.' : 'A estrada foi feita por pessoas.' },
+      { id: 'casas', t: 'As casas', elem: 'casas', cod: 'cultural-como-natural', erro: EM ? 'As casas são construções: elemento cultural.' : 'As casas foram construídas por pessoas.' },
     ],
     falta: EM ? 'Ainda falta um elemento natural.' : 'Ainda falta algo que a natureza fez.',
     fecho: EM ? 'Rio, serra e mata se formaram sem intervenção humana.' : 'O rio, a serra e a mata estavam aqui antes das pessoas.',
@@ -918,8 +918,8 @@ const PERGUNTAS = [
       { id: 'milharal', t: 'O milharal', elem: 'plantacao', certo: true },
       { id: 'igreja', t: 'A igreja', elem: 'igreja', certo: true },
       { id: 'estrada', t: 'A estrada', elem: 'estrada', certo: true },
-      { id: 'mata', t: 'A mata', elem: 'mata', erro: EM ? 'A mata nativa se formou sem plantio.' : 'A mata nasceu sozinha.' },
-      { id: 'pinheiral', t: 'O pinheiral', elem: 'pinus', certo: true, falta: EM ? 'O pinheiral é silvicultura: pinus plantado em fileiras.' : 'O pinheiral parece mata, mas foi plantado em fileiras.' },
+      { id: 'mata', t: 'A mata', elem: 'mata', cod: 'mata-plantada', erro: EM ? 'A mata nativa se formou sem plantio.' : 'A mata nasceu sozinha.' },
+      { id: 'pinheiral', t: 'O pinheiral', elem: 'pinus', certo: true, cod: 'pinheiral-natural', falta: EM ? 'O pinheiral é silvicultura: pinus plantado em fileiras.' : 'O pinheiral parece mata, mas foi plantado em fileiras.' },
     ],
     fecho: EM ? 'Elementos naturais e culturais aparecem juntos na mesma paisagem.' : 'Na paisagem, o que a natureza fez e o que as pessoas fizeram aparecem juntos.',
   },
@@ -928,7 +928,7 @@ const PERGUNTAS = [
     titulo: EM ? 'Em que plano está cada elemento?' : 'Perto, no meio ou longe?',
     sub: EM ? 'Toque no elemento da linha para vê-lo na paisagem.' : 'Toque no nome para ver onde está.',
     linhas: [{ id: 'cerca', t: 'A cerca do mirante', elem: 'mirante' }, { id: 'casas', t: 'As casas', elem: 'casas' }, { id: 'serra', t: 'A serra', elem: 'relevo' }],
-    fecho: EM ? 'Primeiro plano, plano intermediário e fundo organizam o que se vê do ponto de observação.' : 'Perto, meio e longe: os três planos da paisagem vista do mirante.',
+    fecho: EM ? 'Primeiro plano, segundo plano e fundo organizam o que se vê do ponto de observação.' : 'Perto, meio e longe: os três planos da paisagem vista do mirante.',
   },
   {
     id: 'movimento', ponto: 'mirante', tipo: 'marcar',
@@ -939,7 +939,7 @@ const PERGUNTAS = [
       { id: 'carros', t: 'Os carros na estrada', elem: 'veiculos', certo: true },
       { id: 'nuvens', t: 'As nuvens e as sombras delas', elem: 'nuvens', certo: true },
       { id: 'urubus', t: 'Os urubus no céu', elem: 'urubus', certo: true },
-      { id: 'serra', t: 'A serra', elem: 'relevo', erro: EM ? 'O relevo também muda, mas em milhões de anos (erosão).' : 'A serra também muda, mas tão devagar que leva milhões de anos.' },
+      { id: 'serra', t: 'A serra', elem: 'relevo', cod: 'relevo-em-movimento', erro: EM ? 'O relevo também muda, mas em milhões de anos (erosão).' : 'A serra também muda, mas tão devagar que leva milhões de anos.' },
     ],
     falta: EM ? 'Algo mais está em movimento. Observe o céu e a estrada.' : 'Mais alguma coisa se mexe. Olhe o céu e a estrada.',
     fecho: EM ? 'A paisagem muda ao longo do dia e do ano: ela é dinâmica.' : 'A paisagem muda ao longo do dia e do ano.',
@@ -950,8 +950,8 @@ const PERGUNTAS = [
     sub: EM ? 'Você desceu até a ponte. Gire a vista se precisar.' : 'Você desceu até a ponte. Gire a vista se precisar.',
     opcoes: [
       { id: 'cachoeira', t: 'A cachoeira', elem: 'cachoeira', certo: true },
-      { id: 'igreja', t: 'A igreja', elem: 'igreja', erro: EM ? 'A igreja também era visível do mirante.' : 'A igreja também aparecia do mirante.' },
-      { id: 'serra', t: 'A serra', elem: 'relevo', erro: EM ? 'A serra também era visível do mirante.' : 'A serra também aparecia do mirante.' },
+      { id: 'igreja', t: 'A igreja', elem: 'igreja', cod: 'ja-vista-do-mirante', erro: EM ? 'A igreja também era visível do mirante.' : 'A igreja também aparecia do mirante.' },
+      { id: 'serra', t: 'A serra', elem: 'relevo', cod: 'ja-vista-do-mirante', erro: EM ? 'A serra também era visível do mirante.' : 'A serra também aparecia do mirante.' },
     ],
     fecho: EM ? 'Do mirante, a borda da ravina escondia a cachoeira.' : 'Do mirante, a cachoeira ficava escondida atrás do morro.',
   },
@@ -975,8 +975,8 @@ const PERGUNTAS = [
     sub: '',
     opcoes: [
       { id: 'paisagem', t: 'A porção do espaço percebida a partir de um ponto de observação.', certo: true },
-      { id: 'espaco', t: 'O conjunto das relações entre a sociedade e a natureza, como a estrada e a ponte que ligam o campo à vila.', erro: 'Essa é a definição de espaço geográfico, que inclui relações que não cabem numa só vista.' },
-      { id: 'lugar', t: 'O espaço com que uma pessoa tem vínculo, como quem mora na vila e frequenta a igreja.', erro: 'Essa é a definição de lugar.' },
+      { id: 'espaco', t: 'O conjunto das relações entre a sociedade e a natureza, como a estrada e a ponte que ligam o campo à vila.', cod: 'paisagem-espaco', erro: 'Essa é a definição de espaço geográfico, que inclui relações que não cabem numa só vista.' },
+      { id: 'lugar', t: 'O espaço com que uma pessoa tem vínculo, como quem mora na vila e frequenta a igreja.', cod: 'paisagem-lugar', erro: 'Essa é a definição de lugar.' },
     ],
     fecho: 'Mudou o ponto de observação, mudou a paisagem; o espaço geográfico continua o mesmo.',
   } : {
@@ -985,13 +985,15 @@ const PERGUNTAS = [
     sub: '',
     opcoes: [
       { id: 'lugar', t: 'Mudou o lugar de onde eu olho.', certo: true },
-      { id: 'elementos', t: 'Mudaram os elementos do vale.', erro: 'A cachoeira já estava lá. Mudou o que dá para ver.' },
-      { id: 'hora', t: 'Mudou a hora do dia.', erro: 'A hora também muda a paisagem, mas aqui passaram só segundos.' },
+      { id: 'elementos', t: 'Mudaram os elementos do vale.', cod: 'mudou-elementos', erro: 'A cachoeira já estava lá. Mudou o que dá para ver.' },
+      { id: 'hora', t: 'Mudou a hora do dia.', cod: 'mudou-hora', erro: 'A hora também muda a paisagem, mas aqui passaram só segundos.' },
     ],
     fecho: 'A paisagem é o que você percebe de um lugar. Mudou o lugar, mudou a paisagem.',
   },
 ];
 const TOTAL = PERGUNTAS.length;
+const erros = [];             // códigos dos erros cometidos, sem repetir: vão na mensagem do fim
+const anotar = (cod) => { if (cod && !erros.includes(cod)) erros.push(cod); };
 
 let atual = -1;               // índice da pergunta
 let cartao = null, contador = null;
@@ -1153,6 +1155,8 @@ function conferir() {
       const certa = respostaPlano(ln), esc = escolhas.get(ln.id);
       const ok = esc === certa;
       tudoCerto &&= ok;
+      // na ponte, repetir o plano visto do mirante é outro erro
+      if (!ok) anotar(P.id === 'ponte' && esc === dadosDe('mirante').planoDe.ponte ? 'plano-fixo' : 'planos-trocados');
       row.classList.toggle('certa', ok); row.classList.toggle('errada', !ok);
       row.querySelector('.exp').textContent = ok ? '' : explicarPlano(ln, esc, certa);
     }
@@ -1164,9 +1168,9 @@ function conferir() {
       const exp = row.querySelector('.exp');
       row.classList.remove('certa', 'errada', 'faltou');
       if (m && c) row.classList.add('certa');
-      else if (m && !c) { row.classList.add('errada'); exp.textContent = op.erro || ''; tudoCerto = false; }
+      else if (m && !c) { row.classList.add('errada'); exp.textContent = op.erro || ''; tudoCerto = false; anotar(op.cod); }
       else if (!m && c) {
-        tudoCerto = false; faltou = true;
+        tudoCerto = false; faltou = true; anotar(op.cod);
         if (op.falta) { row.classList.add('faltou'); exp.textContent = op.falta; }
       }
     }
@@ -1297,7 +1301,7 @@ function fim() {
   });
   cartao.appendChild(ul);
   medirCartao();
-  avisaPai({ evento: 'fim', certas: certasPrimeira, total: TOTAL });
+  avisaPai({ evento: 'fim', certas: certasPrimeira, total: TOTAL, erros });
 }
 
 // toque na cena: marca a opção do elemento tocado, ou só mostra o nome dele

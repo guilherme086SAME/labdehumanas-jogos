@@ -71,11 +71,11 @@ local TEXTO = {
 				.. "A produção do espaço é também produção de desigualdades."},
 	},
 	[A.NORTE] = {
-		["6"] = {"Ao lado da vila, sem bússola e sem mapa, ache o Norte pelo Sol, de manhã e de tarde, e os outros "
+		["6"] = {"Ao lado da vila, sem bússola e sem mapa, ache o norte pelo Sol, de manhã e de tarde, e os outros "
 			.. "pontos da rosa dos ventos.",
-			"Quem abre o braço direito para onde o Sol nasce fica com o Norte à frente, o Sul atrás e o Oeste à esquerda."},
-		em = {"Oriente-se pelo Sol ao lado da vila: Norte geográfico, pontos colaterais e o Sol ao meio-dia nesta latitude.",
-			"Quem abre o braço direito para onde o Sol nasce fica com o Norte à frente, o Sul atrás e o Oeste à esquerda."},
+			"Quem abre o braço direito para onde o Sol nasce fica com o norte à frente, o sul atrás e o oeste à esquerda."},
+		em = {"Oriente-se pelo Sol ao lado da vila: norte geográfico, pontos colaterais e o Sol ao meio-dia nesta latitude.",
+			"Quem abre o braço direito para onde o Sol nasce fica com o norte à frente, o sul atrás e o oeste à esquerda."},
 	},
 	[A.SUBIR] = {
 		["6"] = {"Ache a mesma capela da rua, de 30 m e de 120 m de altura. Depois, voe até a ponte guiado só pelo mapa.",

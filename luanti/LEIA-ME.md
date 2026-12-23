@@ -103,7 +103,7 @@ servidor, dê com `/grant <nome> professor`. Sem esse privilégio ninguém quebr
 | `/vila_nova fim` | Abre a pergunta final: por que a vila de verdade foi feita no terraço? Quem responde vê a conclusão. |
 | `/agente` | O terreno vira bairro (P-6.5-L4): leva todos ao terreno vazio ao norte da vila, numa cópia do vale. |
 | `/agente moradores`, `/agente estado`, `/agente empresa`, `/agente movimento` | Passa a vez a esse agente; cada um recebe as suas duas ferramentas. |
-| `/agente promotor`, `/agente especulador` | Os dois agentes da versão do EM (com `/serie 6`, o comando avisa e não abre). |
+| `/agente promotor`, `/agente proprietario` | Os dois agentes da versão do EM (com `/serie 6`, o comando avisa e não abre). |
 | `/agente fim` | Abre a pergunta final; quem responde vê a conclusão do caderno. |
 | `/norte 1` | Ache o norte no vale (P-6.6-L6): leva todos à rosa dos ventos, no gramado entre a clareira e a vila, com o relógio às 7h30. |
 | `/norte 2`, `/norte 3`, `/norte 4` | Nordeste e meia-volta; fim da tarde (17 h); palpite do meio-dia (o relógio vai a 12 h quando todos apostam). |
@@ -157,7 +157,7 @@ estiver certa, aparece a explicação em amarelo. Se estiver errada, a explicaç
 cor na frente de todos depois de 1,5 s e o chat avisa a turma sem dizer quem fincou. Quem passa pelos 8 marcos
 lê que terminou. Depois, `/perguntar` no
 mirante e de novo na vila. A janela tem três respostas: predominam elementos naturais; predominam elementos
-culturais (humanos); natureza e trabalho humano misturados quase por igual. No mirante a certa é a mistura,
+culturais; natureza e trabalho humano misturados quase por igual. No mirante a certa é a mistura,
 como na conclusão do caderno ("de perto, descubro que quase tudo nela mistura natureza e trabalho humano"). Na
 vila a certa é "culturais". Cada resposta errada tem a sua frase: quem marca "naturais" no mirante lê que a
 lavoura, o pinheiral, a estrada e a vila foram feitos pelas pessoas; quem marca "culturais" lê que a mata, o rio
@@ -314,7 +314,7 @@ o estacionamento tenha ido para a praça ou para um lote. O EM tem quatro respos
 expulsão. O painel conta lotes e toques por agente, onde ficou o estacionamento, o m², as famílias e os votos.
 
 **Versão do 6º ano:** `/agente` → `moradores` → `estado` → `empresa` → `movimento` → `fim` (10 a 12 min).
-**Versão do EM:** `/serie em` e a mesma sequência com `promotor` e `especulador` antes do `fim` (cerca de 15 min).
+**Versão do EM:** `/serie em` e a mesma sequência com `promotor` e `proprietario` antes do `fim` (cerca de 15 min).
 
 `/restaurar` devolve o terreno vazio, com os lotes e as placas. A cópia é montada uma vez, na primeira abertura do
 mundo com o mod novo (cerca de 25 s); antes disso `/agente` avisa e não abre. Para testar sem clicar:

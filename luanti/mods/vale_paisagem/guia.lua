@@ -250,7 +250,7 @@ A.guias[1] = {
 		em = {
 			titulo = "Elementos naturais e culturais",
 			fazer = "Percorra os 8 marcos do vale e classifique o elemento de cada um: "
-				.. "verde para natural, laranja para cultural (humanizado).",
+				.. "verde para natural, laranja para cultural.",
 			exemplo = "Marco RIO: curso d'água formado pela natureza, elemento natural (verde).",
 			teclas = "W, A, S, D movimentam; o mouse orienta a vista. K voa, J corre. "
 				.. "Tecla 1: bandeira verde; tecla 2: laranja. Junto ao marco, clique (no celular, toque).",
@@ -413,15 +413,15 @@ local MENU = {
 		{"b3", "Empresa", "agente", "empresa", "Mercado ao lado da praça; o estacionamento vai na praça ou num lote livre."},
 		{"b4", "Movimento", "agente", "movimento", "Junta o apoio das 3 casas e leva a faixa à escola: o posto aparece."},
 		{"b5", "Promotor", "agente", "promotor", "Só EM. Compra 2 casas e ergue prédios; as famílias vão para a encosta."},
-		{"b6", "Proprietário", "agente", "especulador", "Só EM. Cerca um lote à venda, que valoriza sem obra."},
+		{"b6", "Proprietário", "agente", "proprietario", "Só EM. Cerca um lote à venda, que valoriza sem obra."},
 		{"b7", "Pergunta", "agente", "fim", "O que o bairro mostra? Depois, a conclusão do caderno."},
 	}},
 	{etapa = A.NORTE, aula = "6.6", titulo = "Ache o norte no vale", icone = "vale_paisagem:rosa_dos_ventos",
-		cor = "#5BA3C9", faz = "Ao lado da vila, sem bússola nem mapa, o aluno acha o Norte pelo Sol e os outros pontos.",
+		cor = "#5BA3C9", faz = "Ao lado da vila, sem bússola nem mapa, o aluno acha o norte pelo Sol e os outros pontos.",
 		passos = {
-		{"o1", "Manhã", "norte", "1", "7 h. Braço direito para o Sol: o Norte fica à frente. No acerto, a rosa aparece no chão."},
-		{"o2", "Nordeste", "norte", "2", "O aluno se vira para o Nordeste (a vila) e dá meia-volta: a rosa não gira."},
-		{"o3", "Tarde", "norte", "3", "17 h. Sol se pondo à esquerda: o Norte continua à frente."},
+		{"o1", "Manhã", "norte", "1", "7 h. Braço direito para o Sol: o norte fica à frente. No acerto, a rosa aparece no chão."},
+		{"o2", "Nordeste", "norte", "2", "O aluno se vira para o nordeste (a vila) e dá meia-volta: a rosa não gira."},
+		{"o3", "Tarde", "norte", "3", "17 h. Sol se pondo à esquerda: o norte continua à frente."},
 		{"o4", "Meio-dia", "norte", "4", "O aluno aposta onde vai estar o Sol; o relógio vai a 12 h e o Sol aparece ao norte."},
 		{"o5", "Pergunta", "norte", "fim", "O Sol nasce à esquerda: para onde a pessoa olha? Depois, a conclusão."},
 	}},
@@ -499,7 +499,7 @@ local function passo_aberto()
 		return ({casa = "v1", estrada = "v2", roca = "v3", chuva = "v4", baixou = "v5", fim = "v6"})[A.vila.passo]
 	elseif A.etapa == A.BAIRRO then
 		return ({moradores = "b1", estado = "b2", empresa = "b3", movimento = "b4", promotor = "b5",
-			especulador = "b6", fim = "b7"})[A.bairro.passo or ""] or "b0"
+			proprietario = "b6", fim = "b7"})[A.bairro.passo or ""] or "b0"
 	elseif A.etapa == A.NORTE then
 		local p = A.norte.passo
 		return (p == "fim") and "o5" or ("o" .. tostring(p or 1))

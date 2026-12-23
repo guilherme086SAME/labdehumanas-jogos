@@ -455,3 +455,8 @@ Formato: data · decisão · por quê.
   dois pontos, frase que muda de cor e um quadrado de mar com seta para explicar os ângulos. Personagem histórico sempre apresentado.
 - 23/12/2026 · **Projete o globo**, etapas 3 a 5 programadas; o professor testa tudo depois. A segunda versão completa assumiu o endereço
   `projecoes/index.html`, e a antiga saiu (fica no histórico do Git). O site publicado não mudou.
+- 23/12/2026 · **Pedidos do caderno atendidos**: "Hora" no 6º ano e frase final do EM em O Sol no céu; "segundo plano" no EM e códigos de erro em
+  Elementos da paisagem; "elementos culturais", comando `/agente proprietario` e direções com minúscula no Luanti; coordenadas de Cem metros a pé na
+  ficha. O Sol no céu continua fora do site até o professor autorizar.
+- 23/12/2026 · **Que horas são lá? (fusos horários, E9): página de design** em `notas/design/3d-que-horas-sao-la.md`, com três decisões na seção 7,
+  esperando o professor. Nada programado.

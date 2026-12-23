@@ -678,6 +678,7 @@ function fimDigitar(vale) {
   i.hidden = true; b.hidden = false; av.textContent = '';
   if (vale) { seguindo = true; $('dica').hidden = true; porHora(t); }
 }
+if (EM) $('hora-nome').textContent = 'Hora solar';
 $('hora-txt').addEventListener('dblclick', digitarHora);
 $('hora-txt').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); digitarHora(); } });
 $('hora-dig').addEventListener('keydown', (e) => { if (e.key === 'Enter') fimDigitar(true); else if (e.key === 'Escape') fimDigitar(false); });

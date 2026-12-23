@@ -189,7 +189,8 @@ export function etapas({ EM, tocar, avisar, vista, hora, mes, manaus, hu, trilha
     await dia(); await meioDia(); await bracos(); await ano(); if (EM) await duasCidades();
     passo(TOTAL, 'Você terminou', 'Agora explore: mude o mês, a hora e a vista.');
     $('barra').style.width = '100%';
-    $('frase').innerHTML = marcar('O Sol nasce do lado leste, mas não sempre no mesmo ponto.');
+    $('frase').innerHTML = marcar(EM ? 'Em Porto Alegre, o Sol do meio-dia fica sempre ao norte; em Manaus, ele muda de lado ao longo do ano.'
+      : 'O Sol nasce do lado leste, mas não sempre no mesmo ponto.');
     livre();
     avisar('fim', { certas, total, erros });
   })();

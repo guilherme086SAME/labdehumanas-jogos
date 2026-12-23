@@ -3,7 +3,7 @@
 -- Uma oitava cópia do vale (x = 7000), montada como o vale da aula, tem ao norte da
 -- vila um terreno de terra plano com 10 lotes (5 de cada lado de uma trilha que
 -- continua a rua da vila). O professor chama um agente por vez (/agente moradores,
--- estado, empresa, movimento; no EM, promotor e especulador) e o aluno constrói o
+-- estado, empresa, movimento; no EM, promotor e proprietario) e o aluno constrói o
 -- que aquele agente faz. A lista mostra o que cada agente mudou, com quantos
 -- toques, o preço do m² (ilustrativo) e as famílias. No fim, a pergunta final.
 --
@@ -165,8 +165,8 @@ end)
 ----------------------------------------------------------------------
 -- Estado da atividade (só na memória)
 ----------------------------------------------------------------------
-local AGENTES = {"moradores", "estado", "empresa", "movimento", "promotor", "especulador"}
-local SO_EM = {promotor = true, especulador = true}
+local AGENTES = {"moradores", "estado", "empresa", "movimento", "promotor", "proprietario"}
+local SO_EM = {promotor = true, proprietario = true}
 local PRECO_INICIAL = 80
 local S = {}
 local function zerar()
@@ -241,14 +241,14 @@ local TX = {
 		empresa = "Agente: empresa. Instale o mercado num lote vizinho à praça e decida onde fica o estacionamento.",
 		movimento = "Agente: movimento social. Reivindique um posto de saúde: reúna o apoio das 3 casas e leve a faixa à escola.",
 		promotor = "Agente: promotor imobiliário. Compre 2 casas (clique nelas) e erga edifícios no lugar.",
-		especulador = "Agente: proprietário fundiário. Cerque um lote livre, ponha à venda e não construa nada.",
+		proprietario = "Agente: proprietário fundiário. Cerque um lote livre, ponha à venda e não construa nada.",
 		pergunta = "O que a produção deste bairro mostra?",
 		op_a = "Poderes desiguais: a valorização pode expulsar quem já morava ali",
 		op_b = "Todos os agentes têm o mesmo poder, pois todos votam",
 		op_c = "A valorização imobiliária beneficia todos os moradores",
 		op_d = "A técnica define sozinha a direção das mudanças",
 		r_a = "Certo. Os agentes têm recursos e capacidades de decisão desiguais, e a valorização expulsou famílias antigas.",
-		r_b = "O voto não iguala o poder: o promotor comprou casas e o especulador lucrou sem construir.",
+		r_b = "O voto não iguala o poder: o promotor comprou casas e o proprietário do lote lucrou sem construir.",
 		r_c_praca = "A valorização expulsou quem pagava aluguel, e a praça virou estacionamento: houve quem perdesse.",
 		r_c_lote = "A valorização expulsou quem pagava aluguel: famílias antigas foram para a encosta.",
 		r_d = "A rua asfaltada é técnica, mas quem decidiu onde e para quem foram os agentes, com poderes diferentes.",
@@ -485,7 +485,7 @@ local function feito_agente(a)
 	if a == "empresa" then return S.mercado ~= nil and S.estac ~= nil end
 	if a == "movimento" then return S.posto ~= nil end
 	if a == "promotor" then return S.compras >= 2 end
-	if a == "especulador" then return S.venda ~= nil end
+	if a == "proprietario" then return S.venda ~= nil end
 end
 
 local function primeiro_livre()
@@ -606,7 +606,7 @@ function A.bairro_toque(player, tipo, pos)
 		end
 		A.retorno(player, tx("compra_ok"):format(l.n, familias()) .. " " .. tx("encosta"), 14)
 		ok = true
-	elseif ag == "especulador" and tipo == "cerca" then
+	elseif ag == "proprietario" and tipo == "cerca" then
 		if not l then r("fora") return false end
 		if not lote_livre(l) then r("ocupado") return false end
 		S.venda = l.n
@@ -666,7 +666,7 @@ local FERRAMENTA = {
 }
 local DO_AGENTE = {
 	moradores = {"casa", "praca"}, estado = {"rua", "escola"}, empresa = {"mercado", "estac"},
-	movimento = {"apoio", "faixa"}, promotor = {"compra"}, especulador = {"cerca"},
+	movimento = {"apoio", "faixa"}, promotor = {"compra"}, proprietario = {"cerca"},
 }
 
 local function onde_clicou(user, pointed)
@@ -754,16 +754,17 @@ local function ao_terreno()
 end
 
 function A.abrir_bairro(qual)
-	qual = (qual or ""):lower()
+	qual = (qual or ""):lower():gsub("proprietário", "proprietario")
+	if qual == "especulador" then qual = "proprietario" end   -- nome antigo do comando
 	local valido = qual == "" or qual == "fim"
 	for _, a in ipairs(AGENTES) do
 		if a == qual then valido = true end
 	end
 	if not valido then
-		return false, "Use /agente, /agente moradores, estado, empresa, movimento (no EM, promotor e especulador) ou /agente fim."
+		return false, "Use /agente, /agente moradores, estado, empresa, movimento (no EM, promotor e proprietario) ou /agente fim."
 	end
 	if SO_EM[qual] and A.serie ~= "em" then
-		return false, "O promotor e o especulador são da versão do EM. Use /serie em antes."
+		return false, "O promotor e o proprietário são da versão do EM. Use /serie em antes."
 	end
 	if not V.bairro_pronto then
 		return false, "O terreno do bairro ainda está sendo montado. Tente de novo em um minuto."
@@ -798,7 +799,7 @@ function A.abrir_bairro(qual)
 		A.retorno(p, "")
 	end
 	A.guia_todos()
-	return true, ("O terreno vira bairro: %s.%s"):format(S.passo or "terreno vazio",
+	return true, ("O terreno vira bairro: %s.%s"):format((S.passo == "proprietario" and "proprietário") or S.passo or "terreno vazio",
 		nova and " Todos no terreno ao lado da vila." or "")
 end
 
@@ -816,7 +817,7 @@ local VERDE = "#9BE38A"
 local function feito(t) return core.colorize(VERDE, "[x] " .. t) end
 local function falta(t) return "[  ] " .. t end
 local NOME_AG = {moradores = "Moradores", estado = "Estado", empresa = "Empresa", movimento = "Movimento",
-	promotor = "Promotor", especulador = "Proprietário"}
+	promotor = "Promotor", proprietario = "Proprietário"}
 
 local function tarefas()
 	local a = S.passo
@@ -831,7 +832,7 @@ local function tarefas()
 			(S.posto and feito or falta)("Faixa na escola")}
 	elseif a == "promotor" then
 		return {(S.compras >= 2 and feito or falta)(("Casas compradas: %d de 2"):format(S.compras))}
-	elseif a == "especulador" then
+	elseif a == "proprietario" then
 		return {(S.venda and feito or falta)("Lote cercado, à venda")}
 	end
 	return {}
@@ -882,7 +883,7 @@ A.guias[A.BAIRRO] = {
 				"O movimento constrói alguma coisa? Então como ele muda o bairro?"}
 		elseif a == "promotor" then
 			return {"Clique numa casa dos moradores para comprá-la.", "Olhe a encosta acima do bairro depois de cada compra."}
-		elseif a == "especulador" then
+		elseif a == "proprietario" then
 			return {"Cerque um lote livre. Ele vai valer mais sem nenhuma obra: por quê?"}
 		end
 		return {"Espere o professor chamar o próximo agente.", "Olhe o terreno: quem mudou o quê?"}
@@ -942,7 +943,7 @@ end
 -- Comandos
 ----------------------------------------------------------------------
 core.register_chatcommand("agente", {
-	params = "[moradores|estado|empresa|movimento|promotor|especulador|fim]",
+	params = "[moradores|estado|empresa|movimento|promotor|proprietario|fim]",
 	description = "O terreno vira bairro: sem parâmetro, o terreno vazio; depois um agente por vez",
 	privs = {professor = true},
 	func = function(_, param) return A.abrir_bairro(param) end,

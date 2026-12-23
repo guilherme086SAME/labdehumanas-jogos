@@ -73,8 +73,8 @@ const LABS = {
     for (const q of P.PERGUNTAS) {
       if (q.ponto !== ponto) { ponto = q.ponto; G.passo(ponto === 'mirante' ? 1 : 2, ponto === 'mirante' ? 'Do mirante' : 'Da ponte', 'não tem'); }
       const fecho = q.id === 'ponte' ? P.textoPonte() : q.id === 'cachoeira-plano' ? P.textoCachoeira() : q.fecho;
-      const opcoes = q.linhas ? q.linhas.map((l) => ({ t: `${l.t}: ${P.PLANOS[PLANO_DE[ponto][l.elem]]}`, certa: true })) : q.opcoes.map((o) => ({ t: o.t, certa: o.certo, explica: o.erro || (o.falta && `se faltar marcar: ${o.falta}`) }));
-      G.cartoes([{ id: q.id, t: P.tituloDe(q), nota: q.sub, fixa: true, opcoes, como: q.linhas ? `uma escolha por linha, entre ${P.PLANOS.join(', ')}` : q.tipo === 'uma' ? 'uma opção certa' : 'marcar todas as certas', falta: q.falta, fecho }]);
+      const opcoes = q.linhas ? q.linhas.map((l) => ({ t: `${l.t}: ${P.PLANOS[PLANO_DE[ponto][l.elem]]}`, certa: true })) : q.opcoes.map((o) => ({ t: o.t, certa: o.certo, erro: o.cod, explica: o.erro || (o.falta && `se faltar marcar: ${o.falta}`) }));
+      G.cartoes([{ id: q.id, t: P.tituloDe(q), nota: q.sub, fixa: true, opcoes, como: q.linhas ? `uma escolha por linha, entre ${P.PLANOS.join(', ')}` : q.tipo === 'uma' ? 'uma opção certa' : 'marcar todas as certas', falta: q.falta, trocar: q.linhas && (q.id === 'ponte' ? ['plano-fixo', 'planos-trocados'] : ['planos-trocados']), fecho }]);
     }
     G.passo(2, 'Você terminou', ''); G.$('frase').innerHTML = P.frase;
   } },
@@ -93,6 +93,7 @@ function cartao(c) {
   if (c.feito) l.push(`- Quando faz: ${c.feito}`);
   for (const o of c.opcoes || []) l.push(`- ${c.livre ? '' : o.certa ? '**[certa]** ' : '[errada] '}${o.t}${o.erro ? ` · \`${o.erro}\`` : ''}${o.explica ? `<br>Tela: ${o.explica}` : ''}`);
   if (c.falta) l.push(`- Se faltar uma certa: ${c.falta}`);
+  if (c.trocar) l.push(c.trocar.length > 1 ? `- Se repetir o plano visto do mirante · \`${c.trocar[0]}\`; se marcar outro · \`${c.trocar[1]}\`` : `- Se trocar o plano · \`${c.trocar[0]}\``);
   if (c.fecho) l.push(`- Quando acerta: ${c.fecho}`);
   if (c.opcoes) l.push(c.fixa || c.livre ? '- Ordem fixa na tela.' : '- Ordem embaralhada na tela.');
   return l.join('\n').trim();
@@ -124,7 +125,7 @@ for (const [lab, L] of Object.entries(LABS)) {
     frase: ff === fm ? `\n6º ano e EM: "${ff}"\n` : `\n6º ano: "${ff}"\n\nEM: "${fm}"\n` };
   // todo código de erro do arquivo precisa ter saído em alguma pergunta
   const naFicha = new Set([...sai.matchAll(/ · `([\w-]+)`/g)].map((m) => m[1]));
-  const falta = [...new Set([...src.matchAll(/erro: '([\w-]+)'/g)].map((m) => m[1]))].filter((c) => !/_\d/.test(c) && !naFicha.has(c));   // nomes de som não são códigos
+  const falta = [...new Set([...src.matchAll(/(?:erro|cod): '([\w-]+)'/g)].map((m) => m[1]))].filter((c) => !/_\d/.test(c) && !naFicha.has(c));   // nomes de som não são códigos
   if (falta.length) { console.error(lab, 'códigos sem pergunta:', falta); process.exit(1); }
   const eu = depois;
   for (const [nome, txt] of Object.entries(partes)) {

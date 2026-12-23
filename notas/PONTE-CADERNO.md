@@ -33,7 +33,7 @@ Duração marcada como estimada vale até alguém medir com um aluno.
 - **Série e matéria do caderno:** 6º ano, Orientação no espaço geográfico; EM, Orientação e localização
 - **Ferramenta:** 3D no navegador
 - **Situação:** aprovada pelo professor em 22/12/2026. Os ajustes pedidos depois, no mesmo dia, estão em teste. Não publicada.
-- **Versão e última mudança:** 22/12/2026. A hora também se digita. A câmera gira na etapa dos braços. O aluno troca o mês e vê
+- **Versão e última mudança:** 23/12/2026. Frase final própria do EM e "Hora" no 6º ano, a pedido do caderno. Antes, em 22/12/2026: A hora também se digita. A câmera gira na etapa dos braços. O aluno troca o mês e vê
   onde o Sol nasce antes de responder. A Terra vista do espaço mostra o motivo. O pé da janela se retrai. A sombra do Hu sai dos pés dele.
   Alternativas erradas refeitas no nível de prova.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `sol/index.html?etapa=sol`; EM,
@@ -45,7 +45,7 @@ Duração marcada como estimada vale até alguém medir com um aluno.
 ### O que a aula precisa ensinar antes
 
 Palavras da tela, nas duas séries: Sol, leste, oeste, norte, sul, nascente, poente, horizonte, meio-dia, sombra, "a Terra gira em
-torno do próprio eixo", eixo da Terra, metade norte e metade sul, verão e inverno. A janela mostra o rótulo "Hora solar".
+torno do próprio eixo", eixo da Terra, metade norte e metade sul, verão e inverno. A janela mostra o rótulo "Hora" no 6º ano e "Hora solar" no EM.
 
 Só no EM: rotação, translação, movimento aparente, latitude, Equador, Trópico de Capricórnio, equinócio, solstício, Sol a pino,
 altura do Sol em graus, hemisfério.
@@ -333,7 +333,9 @@ Só EM · **Qual é a altura do Sol em Manaus nesse meio-dia?**
 
 ### Frase final
 <!-- sol:frase -->
-6º ano e EM: "O Sol nasce do lado leste, mas não sempre no mesmo ponto."
+6º ano: "O Sol nasce do lado leste, mas não sempre no mesmo ponto."
+
+EM: "Em Porto Alegre, o Sol do meio-dia fica sempre ao norte; em Manaus, ele muda de lado ao longo do ano."
 <!-- /sol:frase -->
 
 ### Dados usados
@@ -361,7 +363,8 @@ têm esse dado no mapa (de 2 a 4 andares).
   de o caminho do Sol mudar e as quatro de Manaus.
 - **Termos:** o 6º ano diz "em junho" e "em dezembro"; o EM diz "solstício" e "equinócio". Rotação e translação só aparecem no EM.
 - **Dados:** graus, latitudes e a hora do relógio só aparecem no EM.
-- **Frase final:** a mesma.
+- **Frase final:** uma por série, desde 23/12/2026.
+- **Rótulo da hora:** "Hora" no 6º ano, "Hora solar" no EM.
 
 ### Mensagens para o caderno
 
@@ -392,10 +395,7 @@ Crédito da segunda: "Cena 3D do Lab de Humanas. Imagem da Terra: Blue Marble, N
 
 ### Dúvidas para o caderno
 
-1. A janela mostra "Hora solar" nas duas séries, mas só o EM recebe explicação. O texto do 6º ano vai explicar esse termo ou
-   prefere que a tela diga só "Hora"?
-2. O 6º ano vai aprender a palavra "rotação"? Hoje a tela dele diz "a Terra gira em torno do próprio eixo".
-3. O EM fica com a mesma frase final do 6º ano ou o caderno quer uma própria?
+Nenhuma. As três de 22/12/2026 foram respondidas e aplicadas.
 
 ## Faça chover
 
@@ -1543,8 +1543,7 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA. Contorno
 
 ### Dúvidas para o caderno
 
-1. Em que matéria do 6º ano esta atividade entra?
-2. O texto do EM já ensina cosseno antes desta aula? A tela usa 1 ÷ cos(latitude) num recado, sem cobrar a conta.
+1. O texto do EM já ensina cosseno antes desta aula? A tela usa 1 ÷ cos(latitude) num recado, sem cobrar a conta.
 
 ## Elementos da paisagem
 
@@ -1552,7 +1551,7 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA. Contorno
 - **Série e matéria do caderno:** 6º ano, Paisagem: elementos naturais e culturais; EM, A ciência geográfica
 - **Ferramenta:** 3D no navegador (vista de 360 graus)
 - **Situação:** publicada
-- **Versão e última mudança:** 22/12/2026. Alternativas novas na última pergunta do 6º ano. O site ainda mostra a versão de 10/12/2026.
+- **Versão e última mudança:** 23/12/2026. "Segundo plano" no EM e códigos de erro, a pedido do caderno. Em 22/12/2026, alternativas novas na última pergunta do 6º ano. O site ainda mostra a versão de 10/12/2026.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: 6º ano, `paisagem/panorama.html?etapa=paisagem`; EM,
   `paisagem/panorama.html?etapa=paisagem-m`. Link público:
   https://jogos.labdehumanas.com.br/lab3d/experiencias/paisagem/panorama.html?etapa=paisagem (EM: `?etapa=paisagem-m`)
@@ -1565,7 +1564,7 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA. Contorno
 Palavras da tela, nas duas séries: paisagem, mirante, serra, mata, milharal, pinheiral. No 6º ano: "o que a natureza fez", "o que as
 pessoas fizeram", perto, meio e longe.
 
-Só no EM: elementos naturais e culturais, primeiro plano, plano intermediário, fundo, ponto de observação, espaço geográfico, lugar,
+Só no EM: elementos naturais e culturais, primeiro plano, segundo plano, fundo, ponto de observação, espaço geográfico, lugar,
 silvicultura.
 
 A aula não deve contar antes: que o pinheiral foi plantado; que da ponte aparece uma cachoeira escondida do mirante; que a ponte muda de
@@ -1604,8 +1603,8 @@ Só 6º ano · **Quais destes sons vêm da natureza?**
 - Recado na tela: Toque em ▶ ou nas ondas para ouvir. Marque todos.
 - **[certa]** A água do rio
 - **[certa]** Os pássaros
-- [errada] O sino da igreja<br>Tela: O sino foi feito e é tocado por pessoas.
-- [errada] O motor do caminhão<br>Tela: O caminhão e a estrada foram feitos por pessoas.
+- [errada] O sino da igreja · `som-cultural`<br>Tela: O sino foi feito e é tocado por pessoas.
+- [errada] O motor do caminhão · `som-cultural`<br>Tela: O caminhão e a estrada foram feitos por pessoas.
 - Quando acerta: A paisagem é tudo o que você vê, ouve e sente de um lugar.
 - Ordem fixa na tela.
 
@@ -1616,8 +1615,8 @@ Só 6º ano · **Marque o que a natureza fez.**
 - **[certa]** O rio
 - **[certa]** A serra
 - **[certa]** A mata
-- [errada] A estrada<br>Tela: A estrada foi feita por pessoas.
-- [errada] As casas<br>Tela: As casas foram construídas por pessoas.
+- [errada] A estrada · `cultural-como-natural`<br>Tela: A estrada foi feita por pessoas.
+- [errada] As casas · `cultural-como-natural`<br>Tela: As casas foram construídas por pessoas.
 - Se faltar uma certa: Ainda falta algo que a natureza fez.
 - Quando acerta: O rio, a serra e a mata estavam aqui antes das pessoas.
 - Ordem fixa na tela.
@@ -1629,8 +1628,8 @@ Só 6º ano · **Marque o que as pessoas fizeram.**
 - **[certa]** O milharal
 - **[certa]** A igreja
 - **[certa]** A estrada
-- [errada] A mata<br>Tela: A mata nasceu sozinha.
-- **[certa]** O pinheiral<br>Tela: se faltar marcar: O pinheiral parece mata, mas foi plantado em fileiras.
+- [errada] A mata · `mata-plantada`<br>Tela: A mata nasceu sozinha.
+- **[certa]** O pinheiral · `pinheiral-natural`<br>Tela: se faltar marcar: O pinheiral parece mata, mas foi plantado em fileiras.
 - Quando acerta: Na paisagem, o que a natureza fez e o que as pessoas fizeram aparecem juntos.
 - Ordem fixa na tela.
 
@@ -1641,6 +1640,7 @@ Só 6º ano · **Perto, no meio ou longe?**
 - **[certa]** A cerca do mirante: Perto
 - **[certa]** As casas: Meio
 - **[certa]** A serra: Longe
+- Se trocar o plano · `planos-trocados`
 - Quando acerta: Perto, meio e longe: os três planos da paisagem vista do mirante.
 - Ordem fixa na tela.
 
@@ -1652,7 +1652,7 @@ Só 6º ano · **O que se move nesta paisagem?**
 - **[certa]** Os carros na estrada
 - **[certa]** As nuvens e as sombras delas
 - **[certa]** Os urubus no céu
-- [errada] A serra<br>Tela: A serra também muda, mas tão devagar que leva milhões de anos.
+- [errada] A serra · `relevo-em-movimento`<br>Tela: A serra também muda, mas tão devagar que leva milhões de anos.
 - Se faltar uma certa: Mais alguma coisa se mexe. Olhe o céu e a estrada.
 - Quando acerta: A paisagem muda ao longo do dia e do ano.
 - Ordem fixa na tela.
@@ -1663,8 +1663,8 @@ Só EM · **Quais destes sons vêm de elementos naturais?**
 - Recado na tela: Toque em ▶ ou nas ondas para ouvir. Marque todos os naturais.
 - **[certa]** A água do rio
 - **[certa]** Os pássaros
-- [errada] O sino da igreja<br>Tela: O sino foi feito e é tocado por pessoas.
-- [errada] O motor do caminhão<br>Tela: Motor e estrada são produção humana.
+- [errada] O sino da igreja · `som-cultural`<br>Tela: O sino foi feito e é tocado por pessoas.
+- [errada] O motor do caminhão · `som-cultural`<br>Tela: Motor e estrada são produção humana.
 - Quando acerta: A paisagem reúne o que os sentidos percebem de um lugar: formas, cores, sons e cheiros.
 - Ordem fixa na tela.
 
@@ -1675,8 +1675,8 @@ Só EM · **Marque os elementos naturais.**
 - **[certa]** O rio
 - **[certa]** A serra
 - **[certa]** A mata
-- [errada] A estrada<br>Tela: A estrada foi aberta pela sociedade: é cultural.
-- [errada] As casas<br>Tela: As casas são construções: elemento cultural.
+- [errada] A estrada · `cultural-como-natural`<br>Tela: A estrada foi aberta pela sociedade: é cultural.
+- [errada] As casas · `cultural-como-natural`<br>Tela: As casas são construções: elemento cultural.
 - Se faltar uma certa: Ainda falta um elemento natural.
 - Quando acerta: Rio, serra e mata se formaram sem intervenção humana.
 - Ordem fixa na tela.
@@ -1688,19 +1688,20 @@ Só EM · **Marque os elementos culturais.**
 - **[certa]** O milharal
 - **[certa]** A igreja
 - **[certa]** A estrada
-- [errada] A mata<br>Tela: A mata nativa se formou sem plantio.
-- **[certa]** O pinheiral<br>Tela: se faltar marcar: O pinheiral é silvicultura: pinus plantado em fileiras.
+- [errada] A mata · `mata-plantada`<br>Tela: A mata nativa se formou sem plantio.
+- **[certa]** O pinheiral · `pinheiral-natural`<br>Tela: se faltar marcar: O pinheiral é silvicultura: pinus plantado em fileiras.
 - Quando acerta: Elementos naturais e culturais aparecem juntos na mesma paisagem.
 - Ordem fixa na tela.
 
 Só EM · **Em que plano está cada elemento?**
 
-- Pergunta `planos`; uma escolha por linha, entre Primeiro plano, Plano intermediário, Fundo.
+- Pergunta `planos`; uma escolha por linha, entre Primeiro plano, Segundo plano, Fundo.
 - Recado na tela: Toque no elemento da linha para vê-lo na paisagem.
 - **[certa]** A cerca do mirante: Primeiro plano
-- **[certa]** As casas: Plano intermediário
+- **[certa]** As casas: Segundo plano
 - **[certa]** A serra: Fundo
-- Quando acerta: Primeiro plano, plano intermediário e fundo organizam o que se vê do ponto de observação.
+- Se trocar o plano · `planos-trocados`
+- Quando acerta: Primeiro plano, segundo plano e fundo organizam o que se vê do ponto de observação.
 - Ordem fixa na tela.
 
 Só EM · **O que está em movimento nesta paisagem?**
@@ -1711,7 +1712,7 @@ Só EM · **O que está em movimento nesta paisagem?**
 - **[certa]** Os carros na estrada
 - **[certa]** As nuvens e as sombras delas
 - **[certa]** Os urubus no céu
-- [errada] A serra<br>Tela: O relevo também muda, mas em milhões de anos (erosão).
+- [errada] A serra · `relevo-em-movimento`<br>Tela: O relevo também muda, mas em milhões de anos (erosão).
 - Se faltar uma certa: Algo mais está em movimento. Observe o céu e a estrada.
 - Quando acerta: A paisagem muda ao longo do dia e do ano: ela é dinâmica.
 - Ordem fixa na tela.
@@ -1725,8 +1726,8 @@ Só 6º ano · **Daqui aparece algo que não aparecia no mirante. O quê?**
 - Pergunta `cachoeira`; uma opção certa.
 - Recado na tela: Você desceu até a ponte. Gire a vista se precisar.
 - **[certa]** A cachoeira
-- [errada] A igreja<br>Tela: A igreja também aparecia do mirante.
-- [errada] A serra<br>Tela: A serra também aparecia do mirante.
+- [errada] A igreja · `ja-vista-do-mirante`<br>Tela: A igreja também aparecia do mirante.
+- [errada] A serra · `ja-vista-do-mirante`<br>Tela: A serra também aparecia do mirante.
 - Quando acerta: Do mirante, a cachoeira ficava escondida atrás do morro.
 - Ordem fixa na tela.
 
@@ -1734,6 +1735,7 @@ Só 6º ano · **Daqui, a cachoeira está perto, no meio ou longe?**
 
 - Pergunta `cachoeira-plano`; uma escolha por linha, entre Perto, Meio, Longe.
 - **[certa]** A cachoeira: Meio
+- Se trocar o plano · `planos-trocados`
 - Quando acerta: Da ponte, a cachoeira fica no meio.
 - Ordem fixa na tela.
 
@@ -1742,6 +1744,7 @@ Só 6º ano · **No mirante, a ponte ficava no meio. E daqui?**
 - Pergunta `ponte`; uma escolha por linha, entre Perto, Meio, Longe.
 - Recado na tela: A janela mostra como era no mirante. Toque nela para ampliar.
 - **[certa]** A ponte, daqui: Perto
+- Se repetir o plano visto do mirante · `plano-fixo`; se marcar outro · `planos-trocados`
 - Quando acerta: Do mirante, a ponte ficava no meio. Em cima dela, fica perto. O lugar de onde você olha muda o que fica perto ou longe.
 - Ordem fixa na tela.
 
@@ -1749,8 +1752,8 @@ Só 6º ano · **Por que a paisagem mudou, se o vale é o mesmo?**
 
 - Pergunta `conceito`; uma opção certa.
 - **[certa]** Mudou o lugar de onde eu olho.
-- [errada] Mudaram os elementos do vale.<br>Tela: A cachoeira já estava lá. Mudou o que dá para ver.
-- [errada] Mudou a hora do dia.<br>Tela: A hora também muda a paisagem, mas aqui passaram só segundos.
+- [errada] Mudaram os elementos do vale. · `mudou-elementos`<br>Tela: A cachoeira já estava lá. Mudou o que dá para ver.
+- [errada] Mudou a hora do dia. · `mudou-hora`<br>Tela: A hora também muda a paisagem, mas aqui passaram só segundos.
 - Quando acerta: A paisagem é o que você percebe de um lugar. Mudou o lugar, mudou a paisagem.
 - Ordem fixa na tela.
 
@@ -1759,32 +1762,34 @@ Só EM · **Deste ponto aparece algo que não aparecia do mirante. O quê?**
 - Pergunta `cachoeira`; uma opção certa.
 - Recado na tela: Você desceu até a ponte. Gire a vista se precisar.
 - **[certa]** A cachoeira
-- [errada] A igreja<br>Tela: A igreja também era visível do mirante.
-- [errada] A serra<br>Tela: A serra também era visível do mirante.
+- [errada] A igreja · `ja-vista-do-mirante`<br>Tela: A igreja também era visível do mirante.
+- [errada] A serra · `ja-vista-do-mirante`<br>Tela: A serra também era visível do mirante.
 - Quando acerta: Do mirante, a borda da ravina escondia a cachoeira.
 - Ordem fixa na tela.
 
 Só EM · **Em que plano a cachoeira aparece daqui?**
 
-- Pergunta `cachoeira-plano`; uma escolha por linha, entre Primeiro plano, Plano intermediário, Fundo.
-- **[certa]** A cachoeira: Plano intermediário
-- Quando acerta: Da ponte, a cachoeira aparece no plano intermediário.
+- Pergunta `cachoeira-plano`; uma escolha por linha, entre Primeiro plano, Segundo plano, Fundo.
+- **[certa]** A cachoeira: Segundo plano
+- Se trocar o plano · `planos-trocados`
+- Quando acerta: Da ponte, a cachoeira aparece no segundo plano.
 - Ordem fixa na tela.
 
-Só EM · **Do mirante, a ponte aparecia no plano intermediário. Em que plano ela aparece agora?**
+Só EM · **Do mirante, a ponte aparecia no segundo plano. Em que plano ela aparece agora?**
 
-- Pergunta `ponte`; uma escolha por linha, entre Primeiro plano, Plano intermediário, Fundo.
+- Pergunta `ponte`; uma escolha por linha, entre Primeiro plano, Segundo plano, Fundo.
 - Recado na tela: A janela mostra a vista do mirante. Toque nela para ampliar.
 - **[certa]** A ponte, vista daqui: Primeiro plano
-- Quando acerta: Do mirante, a ponte aparece no plano intermediário; da ponte, no primeiro plano. O plano depende do ponto de observação.
+- Se repetir o plano visto do mirante · `plano-fixo`; se marcar outro · `planos-trocados`
+- Quando acerta: Do mirante, a ponte aparece no segundo plano; da ponte, no primeiro plano. O plano depende do ponto de observação.
 - Ordem fixa na tela.
 
 Só EM · **Qual frase define paisagem?**
 
 - Pergunta `conceito`; uma opção certa.
 - **[certa]** A porção do espaço percebida a partir de um ponto de observação.
-- [errada] O conjunto das relações entre a sociedade e a natureza, como a estrada e a ponte que ligam o campo à vila.<br>Tela: Essa é a definição de espaço geográfico, que inclui relações que não cabem numa só vista.
-- [errada] O espaço com que uma pessoa tem vínculo, como quem mora na vila e frequenta a igreja.<br>Tela: Essa é a definição de lugar.
+- [errada] O conjunto das relações entre a sociedade e a natureza, como a estrada e a ponte que ligam o campo à vila. · `paisagem-espaco`<br>Tela: Essa é a definição de espaço geográfico, que inclui relações que não cabem numa só vista.
+- [errada] O espaço com que uma pessoa tem vínculo, como quem mora na vila e frequenta a igreja. · `paisagem-lugar`<br>Tela: Essa é a definição de lugar.
 - Quando acerta: Mudou o ponto de observação, mudou a paisagem; o espaço geográfico continua o mesmo.
 - Ordem fixa na tela.
 <!-- /paisagem:perguntas -->
@@ -1815,24 +1820,25 @@ A tela completa com o placar: "Você acertou 6 de 9 perguntas na primeira tentat
 - **Etapas:** as mesmas.
 - **Perguntas:** 9 nas duas séries. A última muda: o 6º ano explica por que a paisagem mudou; o EM separa paisagem, espaço geográfico e
   lugar.
-- **Termos:** o 6º ano lê "o que a natureza fez" e "perto, meio, longe"; o EM lê "elementos naturais" e "primeiro plano, plano
-  intermediário, fundo".
+- **Termos:** o 6º ano lê "o que a natureza fez" e "perto, meio, longe"; o EM lê "elementos naturais" e "primeiro plano, segundo
+  plano, fundo".
 - **Dados:** os mesmos.
 - **Frase final:** uma por série.
 
 ### Mensagens para o caderno
 
-Esta atividade ainda não envia códigos de erro. O `acerto` sai em toda pergunta resolvida, com `id` da pergunta e `primeira`, que é
+Desde 23/12/2026, o `fim` leva `erros`: os códigos das alternativas erradas que o aluno marcou, sem repetir. A versão publicada no
+site ainda não manda esse campo. O `acerto` sai em toda pergunta resolvida, com `id` da pergunta e `primeira`, que é
 `true` quando o aluno acertou sem errar antes. No `fim`, `certas` conta as resolvidas de primeira.
 
-Exemplos reais, de um teste automático no EM que errou três perguntas de propósito:
+Exemplos reais, de dois testes automáticos no EM: o `acerto` de quem acertou de primeira e o `fim` de quem errou de propósito as 9 perguntas:
 
 ```json
 {"lab":"paisagem","evento":"acerto","id":"sons","primeira":true}
 ```
 
 ```json
-{"lab":"paisagem","evento":"fim","certas":6,"total":9}
+{"lab":"paisagem","evento":"fim","certas":0,"total":9,"erros":["som-cultural","cultural-como-natural","mata-plantada","pinheiral-natural","planos-trocados","relevo-em-movimento","ja-vista-do-mirante","plano-fixo","paisagem-espaco"]}
 ```
 
 ### Capturas
@@ -1846,10 +1852,7 @@ Crédito: "Cena 3D do Lab de Humanas. Árvores, pedras, texturas e céu: Poly Ha
 
 ### Dúvidas para o caderno
 
-1. No EM, esta atividade fica mesmo em A ciência geográfica?
-2. A tela do 6º ano diz "o que a natureza fez" e "o que as pessoas fizeram", e nunca "elemento natural" ou "elemento cultural". O texto
-   usa os termos?
-3. O caderno precisa de códigos de erro aqui, como nas outras?
+Nenhuma. As três foram respondidas em 22/12/2026.
 
 ## As atividades do vale (Luanti)
 
@@ -2522,7 +2525,7 @@ sejam verdes ou fiquem na mata; o que predomina em cada lugar.
 <!-- vale-natural:falas -->
 **Frase na tela em cada momento**
 
-- `/etapa 1`: Ande até cada marco do vale e finque uma bandeira. Verde: a natureza fez. Laranja: as pessoas fizeram.<br>EM: Percorra os marcos do vale e classifique cada elemento. Verde: natural. Laranja: cultural (humanizado).
+- `/etapa 1`: Ande até cada marco do vale e finque uma bandeira. Verde: a natureza fez. Laranja: as pessoas fizeram.<br>EM: Percorra os marcos do vale e classifique cada elemento. Verde: natural. Laranja: cultural.
 - ao chegar num marco: Marco [nome]. Olhe em volta: a natureza fez ou as pessoas fizeram? Escolha a cor (tecla 1 ou 2) e clique.<br>EM: Marco [nome]. O elemento é natural ou cultural? Escolha a cor (tecla 1 ou 2) e clique.
 - com os 8 marcos feitos: Você passou por todos os marcos!<br>EM: Você classificou todos os marcos.
 
@@ -2540,13 +2543,13 @@ sejam verdes ou fiquem na mata; o que predomina em cada lugar.
 **Daqui, o que predomina na paisagem?** · EM: **Deste ponto de observação, que elementos predominam?** (`/perguntar`, no mirante)
 
 - [errada] Predominam elementos naturais<br>Tela: Olhe de novo: a lavoura, o pinheiral, a estrada e a vila foram feitos pelas pessoas. Natureza e trabalho humano se misturam.<br>EM: Lavoura, silvicultura, estrada e vila também ocupam a vista. Natural e cultural aparecem misturados.
-- [errada] Predominam elementos culturais (humanos)<br>EM: Predominam elementos culturais (humanizados)<br>Tela: Olhe de novo: a mata, o rio e as encostas ocupam muito da vista. Natureza e trabalho humano se misturam.<br>EM: Relevo, rio e mata nativa ocupam boa parte da vista. Natural e cultural aparecem misturados.
+- [errada] Predominam elementos culturais<br>Tela: Olhe de novo: a mata, o rio e as encostas ocupam muito da vista. Natureza e trabalho humano se misturam.<br>EM: Relevo, rio e mata nativa ocupam boa parte da vista. Natural e cultural aparecem misturados.
 - **[certa]** Natureza e trabalho humano misturados quase por igual<br>EM: Naturais e culturais em proporção parecida<br>Tela: Certo. Daqui se vê mata, rio e encosta, mas também lavoura, pinheiral, estrada e vila. Natureza e trabalho humano se misturam.<br>EM: Certo. Relevo, rio e mata nativa dividem a vista com lavoura, silvicultura, estrada e vila: natural e cultural se misturam.
 
 **Daqui, o que predomina na paisagem?** · EM: **Deste ponto de observação, que elementos predominam?** (`/ir vila` e `/perguntar`)
 
 - [errada] Predominam elementos naturais<br>Tela: Olhe em volta: casas, rua, cercas e horta foram feitas pelas pessoas. Predominam elementos culturais.<br>EM: Casas, rua, cercas e horta são elementos culturais. Aqui a paisagem é cultural ou humanizada.
-- **[certa]** Predominam elementos culturais (humanos)<br>EM: Predominam elementos culturais (humanizados)<br>Tela: Certo. Aqui predominam casas, rua, cercas e horta: paisagem cultural ou humanizada.<br>EM: Certo. Predominam elementos culturais: paisagem cultural ou humanizada.
+- **[certa]** Predominam elementos culturais<br>Tela: Certo. Aqui predominam casas, rua, cercas e horta: paisagem cultural ou humanizada.<br>EM: Certo. Predominam elementos culturais: paisagem cultural ou humanizada.
 - [errada] Natureza e trabalho humano misturados quase por igual<br>EM: Naturais e culturais em proporção parecida<br>Tela: Daqui quase não se vê a mata nem o rio. Quase tudo em volta foi feito pelas pessoas: predominam elementos culturais.<br>EM: Os elementos naturais quase não aparecem deste ponto. Predominam os culturais: paisagem cultural ou humanizada.
 <!-- /vale-natural:falas -->
 
@@ -2565,11 +2568,11 @@ O vale é inventado. A faixa de mata ciliar tem 30 m, a largura que o Código Fl
 
 ### Diferenças entre 6º ano e EM
 
-As mesmas etapas e perguntas. O 6º ano lê "a natureza fez" e "as pessoas fizeram"; o EM lê "natural" e "cultural (humanizado)".
+As mesmas etapas e perguntas. O 6º ano lê "a natureza fez" e "as pessoas fizeram"; o EM lê "natural" e "cultural".
 
 ### Dúvidas para o caderno
 
-1. A tela do 6º ano fala em "elementos culturais (humanos)" e o EM em "elementos culturais (humanizados)". O caderno usa qual?
+Nenhuma. A tela diz só "elementos culturais" nas duas séries.
 
 ## Os planos da paisagem
 
@@ -2789,7 +2792,7 @@ O 6º ano constrói só a casa. O EM constrói casa, estrada e roça e discute d
 - **Situação:** aprovada pelo professor. Não publicada: depende do servidor dos alunos.
 - **Versão e última mudança:** dezembro de 2026. Dez lotes, com os agentes chamados um de cada vez.
 - **Duração (estimada, ainda sem medir com um aluno):** 6º ano, 10 a 12 minutos; EM, 15 minutos
-- **Comandos do professor, na ordem:** 6º ano: `/agente` → `/agente moradores` → `/agente estado` → `/agente empresa` → `/agente movimento` → `/agente fim`. EM: os mesmos, com `/agente promotor` e `/agente especulador` antes de `/agente fim`
+- **Comandos do professor, na ordem:** 6º ano: `/agente` → `/agente moradores` → `/agente estado` → `/agente empresa` → `/agente movimento` → `/agente fim`. EM: os mesmos, com `/agente promotor` e `/agente proprietario` antes de `/agente fim`
 
 ### O que a aula precisa ensinar antes
 
@@ -2819,7 +2822,7 @@ A aula não deve contar antes: quem ganha e quem perde com cada mudança; que o 
 - `/agente empresa`: Agora você é uma empresa. Abra o mercado num lote ao lado da praça. Depois, escolha onde fica o estacionamento.<br>EM: Agente: empresa. Instale o mercado num lote vizinho à praça e decida onde fica o estacionamento.
 - `/agente movimento`: Agora você é o movimento dos moradores. O bairro quer um posto de saúde: junte o apoio das 3 casas e leve a faixa à escola.<br>EM: Agente: movimento social. Reivindique um posto de saúde: reúna o apoio das 3 casas e leve a faixa à escola.
 - `/agente promotor`, só EM: EM: Agente: promotor imobiliário. Compre 2 casas (clique nelas) e erga edifícios no lugar.
-- `/agente especulador`, só EM: EM: Agente: proprietário fundiário. Cerque um lote livre, ponha à venda e não construa nada.
+- `/agente proprietario`, só EM: EM: Agente: proprietário fundiário. Cerque um lote livre, ponha à venda e não construa nada.
 
 **O que a tela responde ao que ele faz**
 
@@ -2837,7 +2840,7 @@ A aula não deve contar antes: quem ganha e quem perde com cada mudança; que o 
 **O que o bairro mostra?** · EM: **O que a produção deste bairro mostra?** (`/agente fim`)
 
 - **[certa]** Muita gente muda o lugar, mas cada um com um poder diferente<br>EM: Poderes desiguais: a valorização pode expulsar quem já morava ali<br>Tela: Certo. Todos mudaram o terreno, mas não do mesmo jeito: o Estado e a empresa mudaram muito com poucos toques.<br>EM: Certo. Os agentes têm recursos e capacidades de decisão desiguais, e a valorização expulsou famílias antigas.
-- [errada] O governo decide como cada rua e cada bairro vai ser<br>EM: Todos os agentes têm o mesmo poder, pois todos votam<br>Tela: O Estado abriu a rua, mas as casas são dos moradores, o mercado é da empresa e o posto veio da luta do movimento.<br>EM: O voto não iguala o poder: o promotor comprou casas e o especulador lucrou sem construir.
+- [errada] O governo decide como cada rua e cada bairro vai ser<br>EM: Todos os agentes têm o mesmo poder, pois todos votam<br>Tela: O Estado abriu a rua, mas as casas são dos moradores, o mercado é da empresa e o posto veio da luta do movimento.<br>EM: O voto não iguala o poder: o promotor comprou casas e o proprietário do lote lucrou sem construir.
 - [errada] As mudanças são boas para todos que moram no bairro<br>EM: A valorização imobiliária beneficia todos os moradores<br>Tela: Nem todos ganharam: quem jogava bola e descansava na praça perdeu o espaço para o estacionamento.<br>EM: A valorização expulsou quem pagava aluguel, e a praça virou estacionamento: houve quem perdesse.<br>Ou, em outra escolha: Nem sempre. Se o estacionamento fosse na praça, quem usava a praça perderia o espaço.<br>EM: A valorização expulsou quem pagava aluguel: famílias antigas foram para a encosta.
 - [errada] Só quem constrói muda o espaço<br>EM: A técnica define sozinha a direção das mudanças<br>Tela: O movimento não construiu nada, e o posto existe porque ele reivindicou.<br>EM: A rua asfaltada é técnica, mas quem decidiu onde e para quem foram os agentes, com poderes diferentes.
 <!-- /vale-bairro:falas -->
@@ -2861,7 +2864,7 @@ O EM tem dois agentes a mais, outra pergunta final e o vocabulário da valoriza�
 
 ### Dúvidas para o caderno
 
-1. O comando do EM diz "especulador" e a tela diz "proprietário fundiário". O caderno usa qual nome?
+Nenhuma. O comando agora é `/agente proprietario` (o antigo ainda funciona), e a tela diz "proprietário fundiário".
 
 ## Ache o norte no vale
 
@@ -2894,7 +2897,7 @@ Combina com O Sol no céu, que usa os mesmos braços. A aula não deve contar an
 **Frase na tela em cada momento**
 
 - `/norte 1`: O Sol acabou de nascer. Abra o braço direito para ele, olhe para a frente e clique com a rosa dos ventos.
-- `/norte 2`: Use a rosa no chão. Vire-se para o Nordeste e clique.
+- `/norte 2`: Use a rosa no chão. Vire-se para o nordeste e clique.
 - depois de achar o Nordeste: Agora dê meia-volta e clique: para onde você olha?
 - `/norte 3`: Fim da tarde: o Sol está se pondo. Fique com ele à sua esquerda e clique.
 - `/norte 4`: Para onde vai estar o Sol ao meio-dia? Vire-se para esse lado do céu e clique.
@@ -2902,33 +2905,33 @@ Combina com O Sol no céu, que usa os mesmos braços. A aula não deve contar an
 
 **O que a tela responde ao que ele faz**
 
-- Isso: você olha para o Norte. O Sol está à sua direita, no Leste. Atrás fica o Sul; à esquerda, o Oeste. A rosa no chão mostra os oito pontos.<br>EM: Isso: Norte geográfico à frente. O nascente, a Leste, está à sua direita; o Sul atrás; o Oeste, o poente, à esquerda. A rosa no chão mostra os pontos cardeais e colaterais.
-- Você está olhando para o Sol: ali é o Leste, o nascente. Abra o braço direito para ele e olhe para a frente.
-- O Sol ficou à sua esquerda: você abriu o braço esquerdo e está olhando para o Sul.
-- O Sol ficou às suas costas: você olha para o Oeste, o poente. Abra o braço direito para o Sol.
-- Isso: o Nordeste, entre o Norte e o Leste. A vila fica a nordeste de você.
-- Aí é o Noroeste, entre o Norte e o Oeste. O Nordeste fica entre o Norte e o Leste, o lado em que o Sol nasceu.
-- Você olha para o Sudoeste. A vila continua a nordeste: a rosa não girou, quem girou foi você. O que estava à frente agora está atrás.
-- Isso: o Sol se põe no Oeste, à sua esquerda, e você olha de novo para o Norte, para a mesma letra N.
-- Você está olhando para o Sol: ali é o Oeste, o poente. Deixe-o à sua esquerda e olhe para a frente.
-- O Sol está à sua direita: assim você olha para o Sul. De tarde o Sol está no Oeste, o poente: deixe-o à esquerda.
-- Você apostou no Norte, e o Sol está lá: alto, do lado norte do céu. No sul do Brasil, ao meio-dia, ele fica para o norte, e a sombra aponta para o sul.<br>EM: Você apostou no Norte, e o Sol está lá. A cerca de 30° S, ao meio-dia o Sol fica do lado norte do céu o ano inteiro, e a sombra aponta para o sul.
+- Isso: você olha para o norte. O Sol está à sua direita, no leste. Atrás fica o sul; à esquerda, o oeste. A rosa no chão mostra os oito pontos.<br>EM: Isso: norte geográfico à frente. O nascente, a leste, está à sua direita; o sul atrás; o oeste, o poente, à esquerda. A rosa no chão mostra os pontos cardeais e colaterais.
+- Você está olhando para o Sol: ali é o leste, o nascente. Abra o braço direito para ele e olhe para a frente.
+- O Sol ficou à sua esquerda: você abriu o braço esquerdo e está olhando para o sul.
+- O Sol ficou às suas costas: você olha para o oeste, o poente. Abra o braço direito para o Sol.
+- Isso: o nordeste, entre o norte e o leste. A vila fica a nordeste de você.
+- Aí é o noroeste, entre o norte e o oeste. O nordeste fica entre o norte e o leste, o lado em que o Sol nasceu.
+- Você olha para o sudoeste. A vila continua a nordeste: a rosa não girou, quem girou foi você. O que estava à frente agora está atrás.
+- Isso: o Sol se põe no oeste, à sua esquerda, e você olha de novo para o norte, para a mesma letra N.
+- Você está olhando para o Sol: ali é o oeste, o poente. Deixe-o à sua esquerda e olhe para a frente.
+- O Sol está à sua direita: assim você olha para o sul. De tarde o Sol está no oeste, o poente: deixe-o à esquerda.
+- Você apostou no norte, e o Sol está lá: alto, do lado norte do céu. No sul do Brasil, ao meio-dia, ele fica para o norte, e a sombra aponta para o sul.<br>EM: Você apostou no norte, e o Sol está lá. A cerca de 30° S, ao meio-dia o Sol fica do lado norte do céu o ano inteiro, e a sombra aponta para o sul.
 - Você apostou que ele estaria a pino, bem em cima. Ele está alto, mas do lado norte do céu. No sul do Brasil, ao meio-dia, a sombra aponta para o sul.<br>EM: Você apostou no Sol a pino. A cerca de 30° S, fora da zona tropical, ele nunca chega a pino: ao meio-dia fica do lado norte, e a sombra aponta para o sul.
 - Você apostou no [nome]. O Sol está do lado norte do céu: no sul do Brasil, ao meio-dia, ele fica para o norte, e a sombra aponta para o sul.<br>EM: Você apostou no [nome]. A cerca de 30° S, ao meio-dia o Sol fica do lado norte do céu o ano inteiro, e a sombra aponta para o sul.
 
 **Uma pessoa vê o Sol nascer à sua esquerda. Para onde ela olha?** (`/norte fim`)
 
-- [errada] Para o Norte<br>Tela: O Norte fica à frente de quem abre o braço direito para o nascente. Com o Sol à esquerda, é o contrário: ela olha para o Sul.
-- **[certa]** Para o Sul<br>Tela: Certo. Com o nascente, o Leste, à esquerda, ela olha para o Sul.
-- [errada] Para o Leste<br>Tela: Ela olharia para o Leste se o Sol nascesse à frente dela. Com o Sol à esquerda, ela olha para o Sul.
-- [errada] Para o Oeste<br>Tela: O Oeste é o poente, o lado em que o Sol se põe. Com o nascente à esquerda, ela olha para o Sul.
+- [errada] Para o norte<br>Tela: O norte fica à frente de quem abre o braço direito para o nascente. Com o Sol à esquerda, é o contrário: ela olha para o sul.
+- **[certa]** Para o sul<br>Tela: Certo. Com o nascente, o leste, à esquerda, ela olha para o sul.
+- [errada] Para o leste<br>Tela: Ela olharia para o leste se o Sol nascesse à frente dela. Com o Sol à esquerda, ela olha para o sul.
+- [errada] Para o oeste<br>Tela: O oeste é o poente, o lado em que o Sol se põe. Com o nascente à esquerda, ela olha para o sul.
 <!-- /vale-norte:falas -->
 
 Perguntas que o professor faz de viva voz, além das da tela: a definir.
 
 ### Frase final
 <!-- vale-norte:frase -->
-6º ano e EM: "Quem abre o braço direito para onde o Sol nasce fica com o Norte à frente, o Sul atrás e o Oeste à esquerda."
+6º ano e EM: "Quem abre o braço direito para onde o Sol nasce fica com o norte à frente, o sul atrás e o oeste à esquerda."
 <!-- /vale-norte:frase -->
 
 ### Dados usados
@@ -2937,11 +2940,11 @@ O Sol do jogo está inclinado 30°, como na latitude de cerca de 30° sul. O tam
 
 ### Diferenças entre 6º ano e EM
 
-As mesmas paradas e a mesma pergunta. O EM lê "Norte geográfico", "pontos colaterais" e a latitude.
+As mesmas paradas e a mesma pergunta. O EM lê "norte geográfico", "pontos colaterais" e a latitude.
 
 ### Dúvidas para o caderno
 
-1. A tela escreve Norte, Sul, Leste e Oeste com maiúscula, e O Sol no céu escreve com minúscula. Qual o caderno usa?
+Nenhuma. As direções aparecem com minúscula.
 
 ## Subir sobre o vale
 
@@ -3073,7 +3076,30 @@ EM: "A escala numérica relaciona a distância no mapa à distância real em lin
 
 ### Dados usados
 
-65 m em linha reta e cerca de 107 m a pé, medidos no vale. O vale é inventado.
+65 m em linha reta e cerca de 107 m a pé (52 pela estrada, 47 pela rua e 8 até a porta), medidos no vale. O vale é inventado.
+
+**Coordenadas para o mapa do caderno.** Em metros: x cresce para leste e z cresce para o norte. O norte fica no alto do mapa.
+
+| Lugar | Onde fica |
+|---|---|
+| Ponte (começo da caminhada) | centro em x = 1,4 e z = 16; vai de x = −5 a x = 8 |
+| Porta da capela (fim) | x = −43, z = 63 |
+| Capela | de x = −48 a −38 e de z = 52 a 64 |
+| Estrada | reta, de leste a oeste: z de 15 a 17, de x = −52 até x = 99, no mirante; passa pela ponte |
+| Rua da vila | reta, de sul a norte: x de −52 a −50, de z = −48 até z = 69; cruza a estrada em z = 16 |
+| Caminho da rua até a porta | z = 63, de x = −49 a −43 |
+| Vila | de x = −66 a −36 e de z = 6 a 70 |
+
+Caminho a pé, para traçar no mapa: (1,4; 16) → (−51; 16) → (−51; 63) → (−43; 63).
+
+Meio do rio, de sul para norte, com a largura da água:
+
+| z | 0 | 8 | 16 | 24 | 32 | 40 | 48 | 56 | 64 | 72 | 80 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| x do meio | −0,6 | 1,2 | 1,4 | 0,7 | 0,2 | 0,9 | 2,9 | 5,4 | 7,2 | 7,2 | 5,0 |
+| largura (m) | 7 | 7 | 8 | 8 | 8 | 8 | 7 | 6 | 6 | 5 | 5 |
+
+Na escala 1:1.000, o trecho de x = −70 a 20 e z = 0 a 80 ocupa 9 cm por 8 cm, e a linha reta mede 6,5 cm.
 
 ### Diferenças entre 6º ano e EM
 

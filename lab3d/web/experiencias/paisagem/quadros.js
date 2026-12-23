@@ -16,7 +16,7 @@ const TXT = {
         : ['Toque no que a natureza fez.', 'Rio, serra, morro, mata.'],
   3: EM ? ['Elementos culturais: construídos ou modificados pela sociedade.', 'O pinus parece mata, mas é silvicultura em fileiras.']
         : ['Toque no que as pessoas fizeram.', 'Casas, ponte, estrada, plantações.'],
-  4: EM ? ['Planos da paisagem, a partir deste ponto de observação.', 'Primeiro plano, plano intermediário e fundo.']
+  4: EM ? ['Planos da paisagem, a partir deste ponto de observação.', 'Primeiro plano, segundo plano e fundo.']
         : ['Perto, meio e longe.', 'Toque num elemento para ver o plano dele.'],
   5: EM ? ['Novo ponto de observação: a ponte, no fundo do vale.', 'A cachoeira aparece; o mirante vai para o fundo.']
         : ['Agora você está na ponte.', 'Apareceu algo que lá de cima não se via.'],
@@ -75,7 +75,7 @@ function contador(txt) {
   ui.appendChild(c);
 }
 
-const PLANOS = EM ? ['Primeiro plano', 'Plano intermediário', 'Fundo'] : ['Perto · primeiro plano', 'Meio · intermediário', 'Longe · fundo'];
+const PLANOS = EM ? ['Primeiro plano', 'Segundo plano', 'Fundo'] : ['Perto · primeiro plano', 'Meio · intermediário', 'Longe · fundo'];
 const CORP = ['#e0730d', '#18935a', '#2f62d8'];
 
 async function quadroSimples() {
@@ -138,7 +138,7 @@ async function quadroComparar() {
   mundo.irPara('mirante', { olhar: [60, 100, 20] });
   mundo.render(2);
   const uiE = document.createElement('div'); uiE.className = 'metade'; ui.appendChild(uiE);
-  rotulo(mundo, 'ponte', 'plano1', 'Ponte', EM ? 'plano intermediário' : 'no meio', uiE, W);
+  rotulo(mundo, 'ponte', 'plano1', 'Ponte', EM ? 'segundo plano' : 'no meio', uiE, W);
   const t1 = document.createElement('div'); t1.className = 'titulo-metade'; t1.innerHTML = `Do mirante<small>a 430 m da ponte, 81 m acima do rio</small>`; uiE.appendChild(t1);
   // copia a imagem da esquerda e renderiza a vista da ponte no mesmo mundo
   const img = new Image(); img.src = mundo.renderer.domElement.toDataURL('image/png');

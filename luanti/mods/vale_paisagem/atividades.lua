@@ -65,7 +65,7 @@ local T = {
 		sem_bandeira = "Suas bandeiras desta cor acabaram.",
 		pergunta = "Daqui, o que predomina na paisagem?",
 		op_n = "Predominam elementos naturais",
-		op_c = "Predominam elementos culturais (humanos)",
+		op_c = "Predominam elementos culturais",
 		op_m = "Natureza e trabalho humano misturados quase por igual",
 		toque = "Toque numa das três respostas.",
 		-- mirante: a certa é a mistura (conclusão do caderno, 6.1)
@@ -95,7 +95,7 @@ local T = {
 		sem_roteiro = "A luneta só vale no roteiro do mirante.",
 	},
 	em = {
-		e1 = "Percorra os marcos do vale e classifique cada elemento.\nVerde: natural. Laranja: cultural (humanizado).",
+		e1 = "Percorra os marcos do vale e classifique cada elemento.\nVerde: natural. Laranja: cultural.",
 		chegou = "Marco %s. O elemento é natural ou cultural?\nEscolha a cor (tecla 1 ou 2) e clique.",
 		ja_fincou = "Você já classificou o marco %s.\nOs nomes amarelos na tela indicam os marcos restantes.",
 		longe = "Não há marco aqui. Vá até uma das bases de pedra com placa\n(os nomes amarelos na tela indicam onde ficam).",
@@ -116,7 +116,7 @@ local T = {
 		sem_bandeira = "Suas bandeiras desta cor acabaram.",
 		pergunta = "Deste ponto de observação, que elementos predominam?",
 		op_n = "Predominam elementos naturais",
-		op_c = "Predominam elementos culturais (humanizados)",
+		op_c = "Predominam elementos culturais",
 		op_m = "Naturais e culturais em proporção parecida",
 		toque = "Toque numa das três respostas.",
 		voto_mirante_m = "Certo. Relevo, rio e mata nativa dividem a vista com lavoura,\nsilvicultura, estrada e vila: natural e cultural se misturam.",

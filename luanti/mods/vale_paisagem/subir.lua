@@ -319,7 +319,7 @@ local function por_no_passo(player, n, i)
 	local pos = lugar(n, i)
 	player:set_pos(pos)
 	if n == 3 then
-		player:set_look_horizontal(0)            -- Norte no alto da tela, como no mapa
+		player:set_look_horizontal(0)            -- norte no alto da tela, como no mapa
 		player:set_look_vertical(math.pi / 2)    -- reto para baixo
 	else
 		olhar_para(player, alvo_capela())
@@ -464,7 +464,7 @@ A.guias[A.SUBIR] = {
 		elseif p == 3 then
 			return {"De cima, as paredes somem: só aparecem os telhados.",
 				"A capela é o telhado menor, no fim da rua, do lado do rio.",
-				"O Norte está no alto da tela."}
+				"O norte está no alto da tela."}
 		elseif p == 4 then
 			return {"No mapa, você é a seta no meio. O rio é a faixa azul.",
 				"A ponte é o traço que cruza o rio, onde a estrada passa.",
