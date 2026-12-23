@@ -39,7 +39,7 @@ export async function etapas({ tocar, avisar, cena, de = 1, guarda }) {
     $('passo-t').textContent = titulo; $('passo-i').innerHTML = marcar(texto);
   }
   const toque = (id) => new Promise((f) => { const b = $(id); b.onclick = () => { b.remove(); f(); }; });
-  const girarAte = async (lon, folga = 3) => { cena.girar(true, lon); await cena.ate(() => cena.solto() && Math.abs(mod(cena.lonMeioDia() - lon + 180, 360) - 180) < folga); cena.girar(false); cena.aviso(); await cena.passar(cena.utc + (mod(cena.lonMeioDia() - lon + 180, 360) - 180) / 15, 0.4, { junto: true }); };
+  const girarAte = async (lon, folga = 4) => { cena.girar(true, lon); await cena.ate(() => cena.solto() && Math.abs(mod(cena.lonMeioDia() - lon + 180, 360) - 180) < folga); cena.girar(false); cena.aviso(); tocar('confirmation_002'); await cena.passar(cena.utc + (mod(cena.lonMeioDia() - lon + 180, 360) - 180) / 15, 0.4, { junto: true }); };
   // caminho na régua do mundo: uma peça, ou duas quando Greenwich está no meio
   const trilha = (a, b) => (a * b < 0 ? [{ de: a, ate: 0, cor: AZUL, t: Math.abs(a) + '°' }, { de: 0, ate: b, cor: ROXO, t: Math.abs(b) + '°' }] : [{ de: a, ate: b, cor: AZUL, t: Math.abs(a - b) + '°' }]);
   const noGlobo = (l, lat = 0) => terra.caminhos(l.map((c) => ({ de: c.de, ate: c.ate, cor: c.cor === ROXO ? 0xc58bff : 0x4fd8ff, lat })));
@@ -49,13 +49,13 @@ export async function etapas({ tocar, avisar, cena, de = 1, guarda }) {
     passo(1, 'O meio-dia anda', 'Descubra por que, na mesma hora, os relógios do mundo marcam horas diferentes.');
     cena.limpar(); R.mostrar(false);
     await perguntar([
-      { t: 'Gire a Terra até o Sol ficar no ponto mais alto em Recife.', nota: 'A linha amarela mostra onde o Sol está no ponto mais alto. O Sol não cabe na tela: até ele, daria para enfileirar quase 12 mil Terras. Arraste a Terra, ou segure o botão.',
-        aoEntrar: () => { cena.porHora(12.5); cena.cidades([{ ...RECIFE, redondo: 1 }]); return cena.olhar(-4, -22, 0, 0.8); }, aguarda: () => girarAte(-35),
-        feito: 'Em Recife é meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.' },
-      { t: 'Continue girando até o meio-dia chegar a Rio Branco.', aoEntrar: () => { cena.cidades([{ ...RECIFE, segredo: true }, { ...RIOBRANCO, segredo: true, desce: true }]); }, aguarda: () => girarAte(-68),
-        feito: 'O Sol ficou parado. Quem girou foi a Terra, de oeste para leste.' },
+      { t: 'Gire a Terra até o Sol ficar no ponto mais alto em Recife.', nota: 'Em Recife ainda é noite. Gire até o alvo vermelho chegar à linha amarela. Nela, o Sol está no ponto mais alto. Arraste a Terra, ou segure o botão.',
+        aoEntrar: () => { cena.porHora(7.65); cena.diaNoite(true); cena.cidades([{ ...RECIFE, redondo: 1 }]); cena.mirar(RECIFE); return cena.deLado(-4, 0.8); }, aguarda: async () => { await girarAte(-35); cena.mirar(RECIFE, true); },
+        feito: 'Recife saiu da noite, viu o Sol nascer e chegou ao meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.' },
+      { t: 'Continue girando até o meio-dia chegar a Rio Branco.', aoEntrar: () => { cena.cidades([{ ...RECIFE, segredo: true }, { ...RIOBRANCO, segredo: true, desce: true }]); cena.mirar(RIOBRANCO); return cena.deLado(-4, 0.6); }, aguarda: async () => { await girarAte(-68); cena.mirar(RIOBRANCO, true); },
+        feito: 'A luz veio sempre do mesmo lado: o Sol ficou parado. Quem girou foi a Terra, de oeste para leste.' },
       { t: 'Compare a sombra do Hu nas duas cidades.', nota: 'O Hu está nas duas cidades no mesmo instante. Você olha para o norte: o oeste fica à esquerda, e o leste, à direita.', visual: botao('sombra', 'Ver as sombras'),
-        aguarda: async () => { await toque('sombra'); cena.doChao([{ nome: 'Rio Branco', lat: RIOBRANCO.lat, lon: RIOBRANCO.lon }, { nome: 'Recife', lat: RECIFE.lat, lon: RECIFE.lon }]); await cena.olhar(-6, -52); },
+        aguarda: async () => { await toque('sombra'); cena.doChao([{ nome: 'Rio Branco', lat: RIOBRANCO.lat, lon: RIOBRANCO.lon }, { nome: 'Recife', lat: RECIFE.lat, lon: RECIFE.lon }]); cena.mirar(null); await cena.olhar(-6, -84); },
         feito: 'Em Rio Branco é meio-dia: o Sol está quase em cima, e a sombra quase some. Em Recife o Sol já desceu para o oeste, e a sombra cresceu para o leste: é de tarde.' },
       { t: 'É meio-dia em Rio Branco. Por que em Recife já é de tarde?', nota: 'Pense em qual das duas passou primeiro pela linha amarela.', opcoes: [
         { t: 'Recife fica a leste e passou diante do Sol antes', certa: true, explica: 'Isso. A leste é sempre mais tarde.' },
@@ -67,7 +67,7 @@ export async function etapas({ tocar, avisar, cena, de = 1, guarda }) {
   // ---------- 2: a régua das horas ----------
   async function aRegua() {
     passo(2, 'A régua das horas', 'Monte uma régua que transforma graus em horas.');
-    cena.limpar(); R.volta(); await cena.olhar(-4, -30, 0, 0.8);
+    cena.limpar(); cena.diaNoite(true); R.volta(); await cena.deLado(-4, 0.8);
     const M = [{ v: 180, cima: '180°', baixo: '12h', forte: 1 }, { v: 90, cima: '90°', baixo: '6h', forte: 1 }];
     const meia = (v) => R.regua.caminhos([{ de: 0, ate: v, cor: AZUL, t: '' }]);
     await perguntar([
@@ -94,7 +94,7 @@ export async function etapas({ tocar, avisar, cena, de = 1, guarda }) {
         { p: 'Reparta 60 minutos por 15 graus.', conta: '60 ÷ 15 =', certo: 4, min: 0, max: 30, fmt: (v) => `${v} min`, erros: [{ v: 1, erro: 'um-minuto-por-grau', t: 'Com 1 minuto por grau, 15° levariam 15 minutos. Eles levam 60.' }], dica: 'Procure o número que, vezes 15, dá 60.', ok: '4 minutos para cada grau. 15 × 4 = 60.',
           ao: () => R.regua.marcas([...Array(16)].map((_, i) => ({ v: i, cima: i + '°', baixo: String(i * 4), forte: i % 15 === 0 || i === 1 ? 1 : 0 }))) }],
         ajuda: [{ t: 'A régua tem 15 espaços. Cada um é 1°.' }, { t: 'Os 15 espaços juntos somam 60 minutos.', ao: () => R.regua.caminhos([{ de: 0, ate: 15, cor: AZUL, t: '15° = 60 minutos' }]) }, { t: '15 × 2 = 30. Dobre: 15 × ? = 60.' }] }),
-      conta({ acao: true, t: 'Veja uma conta inteira.', nota: 'São 12h a 30° O. Que horas são a 75° O, pelo Sol?', aoEntrar: () => { R.mundo(-90, 15, [{ v: -30, h: '12h' }, { v: -75, h: '?' }]); cena.cidades([{ nome: '30° O', lat: 0, lon: -30 }, { nome: '75° O', lat: 0, lon: -75, segredo: true, desce: true }]); return Promise.all([cena.passar(14, 1.2), cena.olhar(-4, -48)]); }, passos: [
+      conta({ acao: true, t: 'Veja uma conta inteira.', nota: 'São 12h a 30° O. Que horas são a 75° O, pelo Sol?', aoEntrar: () => { R.mundo(-90, 15, [{ v: -30, h: '12h' }, { v: -75, h: '?' }]); cena.cidades([{ nome: '30° O', lat: 0, lon: -30 }, { nome: '75° O', lat: 0, lon: -75, segredo: true, desce: true }]); return Promise.all([cena.passar(14, 1.2), cena.olhar(-4, -74)]); }, passos: [
         { p: 'Quantos graus?', pronto: 'De 30 até 75 são 45°. Conta: 75 − 30 = 45.', ao: () => { const t = trilha(-30, -75); R.passos(t); noGlobo(t); } },
         { p: 'Quantas horas?', pronto: 'Cada 15° é 1 hora. 45 ÷ 15 = 3 horas.', ao: () => R.passos([0, 1, 2].map((i) => ({ de: -30 - i * 15, ate: -45 - i * 15, cor: i % 2 ? ROXO : AZUL, t: '1 h' }))) },
         { p: 'Mais tarde ou mais cedo?', pronto: '75° O fica a oeste. O Sol ainda não chegou lá: é mais cedo.' },
@@ -108,7 +108,7 @@ export async function etapas({ tocar, avisar, cena, de = 1, guarda }) {
         { t: 'Quando Greenwich fica no meio do caminho', certa: true, explica: 'Isso. Você anda até 0° e continua do outro lado.' },
         { t: 'Quando o segundo lugar fica a leste do primeiro', erro: 'somou-mesmo-lado', explica: 'Não. De 75° O para 30° O também se vai para leste, e a distância é 45°.' },
         { t: 'Quando os dois lugares ficam a oeste', erro: 'somou-mesmo-lado', explica: 'Não. Aí um pedaço do caminho se repete, e é preciso subtrair.' }] },
-      conta({ t: 'Quanto tempo o meio-dia levou de Recife a Rio Branco?', nota: 'Recife: 35° O. Rio Branco: 68° O. Agora é com você. Se precisar, peça ajuda.', aoEntrar: () => { terra.caminhos([]); cena.zero(null); R.mundo(-90, 0, [{ v: -35 }, { v: -68 }]); cena.cidades([{ ...RECIFE, segredo: true }, { ...RIOBRANCO, segredo: true, desce: true }]); return cena.olhar(-4, -45); }, passos: [
+      conta({ t: 'Quanto tempo o meio-dia levou de Recife a Rio Branco?', nota: 'Recife: 35° O. Rio Branco: 68° O. Agora é com você. Se precisar, peça ajuda.', aoEntrar: () => { terra.caminhos([]); cena.zero(null); R.mundo(-90, 0, [{ v: -35 }, { v: -68 }]); cena.cidades([{ ...RECIFE, segredo: true }, { ...RIOBRANCO, segredo: true, desce: true }]); return cena.olhar(-4, -70); }, passos: [
         { p: 'Horas e minutos', certo: 2.2, min: 0, max: 8, passo: 1 / 60, ...HORAS, erros: [{ v: 2 + 20 / 60, erro: 'decimal-minuto', t: '33 ÷ 15 dá 2,2 horas. Esse 0,2 é um pedaço de hora: 0,2 × 60 = 12 minutos.' }, { v: 2.05, erro: 'um-minuto-por-grau', t: 'As 2 horas estão certas. Sobram 3°, e cada grau leva 4 minutos.' }, { v: 103 / 15, erro: 'somou-mesmo-lado', t: 'Você somou as longitudes. As duas ficam a oeste: subtraia.' }], dica: 'Ache os graus, tire as horas inteiras e transforme o que sobrou em minutos.',
           ok: '33° são duas vezes 15°, mais 3°. Duas horas, mais 3 × 4 minutos: 2h12. Veja no globo.', ao: async () => { R.passos([{ de: -35, ate: -50, cor: AZUL, t: '1 h' }, { de: -50, ate: -65, cor: ROXO, t: '1 h' }, { de: -65, ate: -68, cor: VERM }]); cena.relogio(RECIFE.nome).segredo = cena.relogio(RIOBRANCO.nome).segredo = false; await cena.passar(12 + 35 / 15, 1); await cena.passar(12 + 68 / 15, 2.5); } }],
         ajuda: [{ t: 'No globo, conte o caminho entre as duas cidades.', ao: () => noGlobo(trilha(-35, -68), -9) }, { t: 'Na régua, o caminho vai de 35 a 68: são 33°.', ao: () => R.passos(trilha(-35, -68)) }, { t: '33 = 15 + 15 + 3. Cada 15° é 1 hora, e cada grau que sobra são 4 minutos.' }] }),

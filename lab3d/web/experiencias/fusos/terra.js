@@ -17,12 +17,12 @@ export const corDoFuso = (f) => CORES[f] || '#fff';
 
 export async function criarTerra({ tl, lugares }) {
   const cena = new THREE.Scene(); cena.background = new THREE.Color(0x04070f);
-  const [mapa, nuvens] = await Promise.all([tl.loadAsync('../globo/media/terra-4096.webp'), tl.loadAsync('../globo/media/nuvens-mar.webp')]);
+  const [mapa, luzes, nuvens] = await Promise.all([tl.loadAsync('../globo/media/terra-4096.webp'), tl.loadAsync('media/luzes-3072.webp'), tl.loadAsync('../globo/media/nuvens-mar.webp')]);
   mapa.colorSpace = THREE.SRGBColorSpace; mapa.anisotropy = 8;
-  const U = { uMapa: { value: mapa }, uNuvens: { value: nuvens }, uSol: { value: V(1, 0, 0) }, uFaixa: { value: new THREE.Vector3(0, 0, 0) }, uBandas: { value: 0 }, uDest: { value: 99 }, uDia: { value: 0 }, uUtc: { value: 0 }, uNoite: { value: 0.3 } };
+  const U = { uMapa: { value: mapa }, uLuzes: { value: luzes }, uNuvens: { value: nuvens }, uSol: { value: V(1, 0, 0) }, uFaixa: { value: new THREE.Vector3(0, 0, 0) }, uBandas: { value: 0 }, uDest: { value: 99 }, uDia: { value: 0 }, uUtc: { value: 0 }, uNoite: { value: 0.3 } };
   const bola = new THREE.Mesh(new THREE.SphereGeometry(R, 160, 96), new THREE.ShaderMaterial({ uniforms: U, toneMapped: false, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 40,
     vertexShader: 'varying vec3 vP, vN; varying vec2 vU; void main(){ vU = uv; vP = position; vN = normalize(normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `varying vec3 vP, vN; varying vec2 vU; uniform sampler2D uMapa, uNuvens; uniform vec3 uSol, uFaixa; uniform float uBandas, uDest, uDia, uUtc, uNoite;
+    fragmentShader: `varying vec3 vP, vN; varying vec2 vU; uniform sampler2D uMapa, uNuvens, uLuzes; uniform vec3 uSol, uFaixa; uniform float uBandas, uDest, uDia, uUtc, uNoite;
       void main(){ vec3 n = normalize(vN), v = normalize(cameraPosition - vP); float d = dot(n, uSol), lon = degrees(atan(-vP.z, vP.x));
         float mar = texture2D(uNuvens, vU).g; vec3 c = texture2D(uMapa, vU).rgb; c = mix(c * 1.4, c * 1.25 + vec3(0.0, 0.015, 0.035), mar);
         float z = floor((lon + 7.5) / 15.0), par = mod(z, 2.0);
@@ -32,8 +32,10 @@ export async function criarTerra({ tl, lugares }) {
         if (abs(z - uDest) < 0.5) c = mix(c, vec3(1.0, 0.92, 0.55), 0.35);
         float f = mod(lon - uFaixa.x, 360.0); if (f < uFaixa.y) c = mix(c, vec3(1.0, 0.45, 0.30), uFaixa.z);
         float dia = floor((uUtc + lon / 15.0) / 24.0); c = mix(c, dia < 0.5 ? vec3(0.30, 0.42, 0.85) : vec3(1.0, 0.60, 0.18), uDia * 0.55);
-        c *= mix(uNoite, 0.72 + 0.46 * sqrt(max(d, 0.0)), smoothstep(-0.10, 0.10, d));   // o crepúsculo civil acaba com o Sol 6° abaixo do horizonte
-        c = mix(c, vec3(0.35, 0.62, 1.0), pow(1.0 - max(dot(n, v), 0.0), 4.0) * 0.32 * smoothstep(-0.4, 0.4, d));
+        float claro = smoothstep(-0.10, 0.10, d), escura = 1.0 - smoothstep(0.2, 0.4, uNoite);   // o crepúsculo civil acaba com o Sol 6° abaixo do horizonte
+        c *= mix(mix(vec3(uNoite), vec3(0.75, 0.9, 1.35) * uNoite, escura), vec3(mix(0.58 + 0.62 * sqrt(max(d, 0.0)), 0.20 + 1.10 * max(d, 0.0), escura)), claro);
+        c += vec3(1.0, 0.76, 0.42) * texture2D(uLuzes, vU).r * 1.1 * escura * (1.0 - smoothstep(-0.10, 0.02, d));   // cidades acesas, só onde é noite
+        c = mix(c, vec3(0.35, 0.62, 1.0), pow(1.0 - max(dot(n, v), 0.0), 4.0) * 0.32 * smoothstep(-0.15, 0.35, d));
         gl_FragColor = vec4(c, 1.0);
         #include <colorspace_fragment>
       }` }));
@@ -99,6 +101,9 @@ export async function criarTerra({ tl, lugares }) {
 
   // ---------- meridiano zero, caminhos no Equador, pinos ----------
   const zero = new THREE.Group(); zero.add(fio(meridiano(0, R * 1.0055, 88), 0x4fd8ff, 5)); zero.visible = false; cena.add(zero);
+  // alvo: o meridiano do lugar em que a linha do meio-dia deve parar
+  const alvo = new THREE.Group(); alvo.add(fio(meridiano(0, R * 1.005, 88), 0xff6a4d, 4, { transparent: true, opacity: 0.95, dashed: true, dashSize: 3, gapSize: 2.4 })); alvo.children[0].computeLineDistances(); alvo.visible = false; cena.add(alvo);
+  const mirar = (lon) => { alvo.visible = lon !== null; if (lon !== null) alvo.rotation.y = rad(lon); };
   const arcos = new THREE.Group(); cena.add(arcos);
   const limpa = (g) => { g.children.forEach((o) => o.geometry.dispose()); g.clear(); };
   const caminhos = (l) => { limpa(arcos); for (const { de, ate, cor: c, lat = 0 } of l) if (Math.abs(ate - de) > 0.5) arcos.add(fio(paralelo(lat, de, ate, R * 1.005), c, 7)); };
@@ -112,7 +117,7 @@ export async function criarTerra({ tl, lugares }) {
 
   let decl = 0;
   return {
-    cena, U, solar, linhaMeioDia, linhaMeiaNoite, zero, equador, grupos, manta, caminhos, pinar, pintar, legalEm, estadoEm, extremos, linhaDaData, trilho, entre,
+    cena, U, mirar, solar, linhaMeioDia, linhaMeiaNoite, zero, equador, grupos, manta, caminhos, pinar, pintar, legalEm, estadoEm, extremos, linhaDaData, trilho, entre,
     declinacao: (v) => { decl = v; },   // latitude em que o Sol passa a pino: 0 no equinócio
     hora(utc) { const l = lonDoSol(utc); U.uUtc.value = utc; U.uSol.value.copy(naBola(decl, l, 1)); solar.rotation.y = rad(l); },
     passar: (cam) => { for (const o of pinos.children) o.scale.setScalar(Math.min(1, Math.max(0.2, (cam.position.length() - R) / 210))); },

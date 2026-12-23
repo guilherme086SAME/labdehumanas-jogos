@@ -473,3 +473,5 @@ Formato: data · decisão · por quê.
   desenhado, o Hu, o trem e o avião gigantes, as estrelas sorteadas e a atmosfera grossa. Entraram a vista do chão com sombra calculada
   (`fusos/chao.js`) e a luz conforme a data. As regras gerais estão em `PADRAO-ATIVIDADES.md`, "Senso de realidade".
 - 23/12/2026 · **Jogos instalados (Luanti, OpenTTD):** o aluno joga no computador dele. Se não quiser instalar, assiste ao professor jogando na aula.
+- 23/12/2026 · **Que horas são lá?: luz e sombra mostram a rotação.** Pedido do professor: a linha do meio-dia fica, mas quem mostra o giro é a
+  iluminação, e o ponto de parada estava pequeno. Entraram a noite escura com luzes das cidades (NASA), a câmera de lado e o alvo grande.

@@ -1699,7 +1699,8 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA. Contorno
 - **Série e matéria do caderno:** 6º ano, não tem (a versão do 6.11 fica para depois); EM, Fusos horários
 - **Ferramenta:** 3D no navegador
 - **Situação:** pronta, esperando o teste do professor. Perguntas e termos ainda podem mudar. Não publicada.
-- **Versão e última mudança:** 23/12/2026. Cena refeita: sem Sol desenhado, e sombra do Hu vista do chão nas duas cidades. Perguntas e números iguais.
+- **Versão e última mudança:** 23/12/2026. A luz e a sombra mostram o giro da Terra: a cidade sai da noite, amanhece e chega ao meio-dia. Alvo grande em
+  Recife e em Rio Branco. Recados das duas primeiras ações reescritos. Perguntas e números iguais.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: EM, `fusos/index.html?etapa=fusos-m`. Parte 2 direto:
   `fusos/index.html?etapa=fusos-m&parte=2`. Só o treino: `fusos/index.html?etapa=fusos-m&treino`. Link público: não tem.
 - **Duração (estimada, ainda sem medir com um aluno):** cerca de 20 minutos por parte. O treino não tem duração fixa.
@@ -1730,7 +1731,7 @@ Termos com janela de explicação na atividade:
 
 Parte 1, a lógica da hora:
 
-1. **O meio-dia anda.** O aluno gira a Terra até o meio-dia chegar a Recife e a Rio Branco e compara a sombra do Hu nas duas cidades.
+1. **O meio-dia anda.** O aluno gira a Terra, vê a cidade passar da noite para o dia, para quando o meio-dia chega a Recife e a Rio Branco e compara a sombra do Hu nas duas cidades.
 2. **A régua das horas.** Ele dá uma volta na Terra e divide a volta até chegar a 15° por hora e 4 minutos por grau. Vê uma conta resolvida,
    completa outra e faz a terceira sozinho.
 3. **Um relógio para cada faixa.** O trem do Rio a São Paulo mostra o problema dos relógios. Ele pinta uma faixa de 1 hora, encaixa em
@@ -1760,12 +1761,12 @@ Abertura: Descubra por que, na mesma hora, os relógios do mundo marcam horas di
 
 **Gire a Terra até o Sol ficar no ponto mais alto em Recife.** *(ação; não conta como pergunta)*
 
-- Recado na tela: A linha amarela mostra onde o Sol está no ponto mais alto. O Sol não cabe na tela: até ele, daria para enfileirar quase 12 mil Terras. Arraste a Terra, ou segure o botão.
-- Quando faz: Em Recife é meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.
+- Recado na tela: Em Recife ainda é noite. Gire até o alvo vermelho chegar à linha amarela. Nela, o Sol está no ponto mais alto. Arraste a Terra, ou segure o botão.
+- Quando faz: Recife saiu da noite, viu o Sol nascer e chegou ao meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.
 
 **Continue girando até o meio-dia chegar a Rio Branco.** *(ação; não conta como pergunta)*
 
-- Quando faz: O Sol ficou parado. Quem girou foi a Terra, de oeste para leste.
+- Quando faz: A luz veio sempre do mesmo lado: o Sol ficou parado. Quem girou foi a Terra, de oeste para leste.
 
 **Compare a sombra do Hu nas duas cidades.** *(ação; não conta como pergunta)*
 
@@ -2159,7 +2160,7 @@ EM: "A Terra gira 15° por hora: a leste é mais tarde, a oeste é mais cedo, e 
 | Limites dos estados e países, linha da data | contornos na cena | IBGE e Natural Earth |
 
 O Sol não aparece na cena: um aviso diz de que lado vem a luz. A luz é a de um equinócio; em Portugal, a de julho, e em Samoa, a de 30 de
-dezembro. As sombras do Hu são calculadas para cada cidade. Trem e avião são símbolos de mapa. Ilustrativo: o lado da noite, clareado. A duração dos voos é um número redondo
+dezembro. As sombras do Hu são calculadas para cada cidade. Trem e avião são símbolos de mapa. Nas etapas 1 e 2 a noite é escura, com as luzes das cidades (Black Marble 2016, NASA). Ilustrativo: nas outras, o lado da noite foi clareado para o mapa aparecer. A duração dos voos é um número redondo
 para a conta. A viagem de trem de 12 horas é exemplo. A linha da data antes de 2011 é aproximada perto de Samoa.
 
 ### Diferenças entre 6º ano e EM

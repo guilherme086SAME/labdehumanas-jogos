@@ -34,7 +34,10 @@ O professor abriu Que horas são lá? e viu o Sol colado na Terra. Escrever "for
 2. Nenhum objeto ou personagem fica em pé sobre o globo. Para ver sombra, pessoa ou prédio, a cena desce ao chão, em tamanho real.
 3. No mapa e no globo, trem, avião e cidade são símbolos: ponto e nome.
 4. Luz, sombra e altura do Sol saem do dia, da hora e da latitude da situação contada.
-5. Antes de entregar, abrir a primeira tela e perguntar: um aluno aprenderia algo errado só de olhar?
+5. Quando o assunto é rotação, dia ou hora, o contraste entre luz e sombra é o que mostra o fenômeno. A câmera fica de lado, com dia e noite na mesma
+   vista. Linha e etiqueta só ajudam.
+6. O lugar onde o aluno deve parar ou tocar tem alvo grande, visível de primeira.
+7. Antes de entregar, abrir a primeira tela e perguntar: um aluno aprenderia algo errado só de olhar?
 
 ## Fim
 

@@ -78,9 +78,11 @@ A alternativa certa vem primeiro aqui; na tela, a ordem é embaralhada. As longi
 *Missão:* descubra por que, na mesma hora, os relógios do mundo marcam horas diferentes.
 
 1. **Ação:** Gire a Terra até o Sol ficar no ponto mais alto em Recife.
-   *Recado:* Em Recife é meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.
+   *Cena:* a câmera fica de lado, 62° a oeste do meio-dia. Recife começa na noite, com as cidades acesas, amanhece e chega à linha amarela. Um alvo
+   vermelho marca a cidade e o meridiano dela.
+   *Recado:* Recife saiu da noite, viu o Sol nascer e chegou ao meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.
 2. **Ação:** Continue girando até o meio-dia chegar a Rio Branco.
-   *Recado:* O Sol ficou parado. Quem girou foi a Terra, de oeste para leste.
+   *Recado:* A luz veio sempre do mesmo lado: o Sol ficou parado. Quem girou foi a Terra, de oeste para leste.
 3. **Ação:** Compare a sombra do Hu nas duas cidades, vistas do chão no mesmo instante.
    *Recado:* Em Rio Branco é meio-dia: o Sol está quase em cima, e a sombra quase some. Em Recife o Sol já desceu para o oeste, e a sombra
    cresceu para o leste: é de tarde.
