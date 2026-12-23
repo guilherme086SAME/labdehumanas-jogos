@@ -1,9 +1,34 @@
 // node lab3d/web/experiencias/projecoes/molde.teste.mjs
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { molde, centro, g, R, rumoNoMapa, navegar, mercY, alturaMapa } from './molde.js';
+import { molde, centro, g, R, rumoNoMapa, navegar, mercY, alturaMapa, outra, coneDe, esticaAte } from './molde.js';
+import { adensar, areaPlana } from './projecao.js';
 const perto = (a, b, e, q) => assert.ok(Math.abs(a - b) <= e, `${q}: ${a} ≠ ${b}`);
 const casos = {
+  'cilindro aberto é o mapa de Mercator, e enrolado encosta no Equador'() {
+    for (const la of [-60, 0, 40, 75]) for (const lo of [-170, 0, 95]) {
+      const o = outra(g(la), g(lo), { tipo: 1, d: 1 }), m = molde(g(la), g(lo), 0, { a: 1, s: 1, m: 1 }); o.forEach((v, i) => perto(v, m[i], 1e-9, 'aberto'));
+      const c = outra(g(la), g(lo), { tipo: 1, d: 0 }); perto(Math.hypot(c[0], c[2]), R, 1e-9, 'raio do cilindro');
+    }
+  },
+  'cone e plano tocam a esfera no contato e esticam o previsto'() {
+    for (const l0 of [30, 50, 70]) { const p = outra(g(l0), g(33), { tipo: 2, d: 0, lat0: g(l0) }), q = molde(g(l0), g(33), g(33)); p.forEach((v, i) => perto(v, q[i], 1e-9, 'contato do cone')); }
+    perto(outra(g(90), 0, { tipo: 3 })[1], R, 1e-9, 'plano no polo');
+    for (const [tipo, la] of [[2, 35], [2, 70], [3, 35], [3, 66.5]]) for (const d of [0, 1]) {   // medida no desenho = fórmula
+      const h = 1e-5, f = { tipo, d, lat0: g(50) }, a = outra(g(la) - h, 0, f), b = outra(g(la) + h, 0, f), k = Math.hypot(...a.map((v, i) => v - b[i])) / (2 * h * R);
+      const { n, F } = coneDe(g(50)); perto(k, tipo === 3 ? 2 / (1 + Math.sin(g(la))) : (n * F) / Math.tan(Math.PI / 4 + g(la) / 2) ** n / Math.cos(g(la)), 1e-4, 'escala');
+    }
+    perto(esticaAte(1, 35, 70), 2.92, 0.01, 'Europa no cilindro'); perto(esticaAte(2, 35, 70, 50), 1.08, 0.01, 'Europa no cone'); perto(esticaAte(3, 66.5, 90), 1.04, 0.01, 'Ártico no plano');
+  },
+  'mapa apertado guarda as áreas: Groenlândia com 7% da África'() {
+    const d = JSON.parse(readFileSync(new URL('./dados/mundo.json', import.meta.url), 'utf8')).regioes, pct = (e) => (100 * areaPlana(adensar(d.groenlandia, 2), (la, lo) => [lo, alturaMapa(la, 1, e)], 1)) / areaPlana(adensar(d.africa, 2), (la, lo) => [lo, alturaMapa(la, 1, e)], 1);
+    perto(pct(0), 105, 1.5, 'Mercator'); perto(pct(1), 7.2, 0.2, 'Gall-Peters'); assert.ok(pct(1.8) < 5, 'apertado demais');
+  },
+  'mapa da ONU guarda a distância até o polo; Robinson segue a tabela'() {
+    for (const la of [80, 0, -40]) { const p = outra(g(la), g(77), { tipo: 4 }); perto(Math.hypot(p[1], p[2]), R * g(90 - la), 1e-9, 'distância ao polo'); }
+    const r = outra(g(45), g(100), { tipo: 5 }); perto(r[1], 1.3523 * R * 0.5571, 1e-9, 'Y 45'); perto(-r[2], 0.8487 * R * 0.8962 * g(100), 1e-9, 'X 45');
+    perto(outra(g(-90), 0, { tipo: 5 })[1], -1.3523 * R, 1e-9, 'polo sul');
+  },
   'globo: todo ponto na esfera e no lugar certo'() {
     for (let la = -90; la <= 90; la += 15) for (let lo = -179; lo < 180; lo += 17) for (const L of [30, 15]) {
       const p = molde(g(la), g(lo), g(centro(lo, L)));

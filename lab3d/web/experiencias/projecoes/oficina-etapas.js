@@ -1,11 +1,10 @@
-// Projete o globo, segunda versão: as telas, em carrossel. Prontas as etapas 1 e 2. A cena vem de oficina.js.
-// Redação aprovada em 22/12/2026: notas/design/3d-projete-o-globo-2.md
+// Projete o globo, segunda versão: as telas, em carrossel. A cena vem de oficina.js. Desenho: notas/design/3d-projete-o-globo-2.md
 import { carrossel } from '../../componentes/carrossel.js';
 import { termos } from '../../componentes/termos.js';
 
 export function etapas({ EM, tocar, avisar, cena, de = 1 }) {
   const $ = (id) => document.getElementById(id);
-  const TOTAL = EM ? 5 : 4, PRONTAS = 2;
+  const TOTAL = EM ? 5 : 4;
   let certas = 0, total = 0, etapa = 0;
   const erros = [];
   const marcar = termos({
@@ -91,12 +90,92 @@ export function etapas({ EM, tocar, avisar, cena, de = 1 }) {
     ]);
   }
 
+  // ---------- 3: o mapa dos tamanhos ----------
+  const SEM_DEFORMAR = { t: 'Um site anuncia um mapa-múndi plano sem nenhuma deformação. O que você responde?', nota: 'Lembre das tiras do começo: o que você precisou fazer para fechar os vãos?', opcoes: [
+    { t: 'Não existe: para virar papel, o globo estica ou rasga', certa: true, explica: 'Isso. Você viu nas tiras: ou ficam vãos, ou o mapa estica.' },
+    { t: 'Existe, se ele for feito com imagens de satélite', erro: 'satelite', explica: 'Não. A imagem também mostra uma Terra redonda e passa por uma projeção.' },
+    { t: 'Existe: é o que mostra os tamanhos certos', erro: 'areas-sem-deformar', explica: 'Não. Ele acerta os tamanhos, mas você viu a África ficar comprida.' }] };
+  async function tamanhos() {
+    passo(3, 'O mapa dos tamanhos', 'Agora o pedido vem de uma escola. Ela quer um mapa para comparar o tamanho dos lugares. O de Mercator serve?');
+    await cena.tamanhos();
+    await perguntar([
+      { t: 'Arraste a Groenlândia para cima da África.', nota: 'A Groenlândia é a ilha em azul. A África é o continente em laranja. No globo pequeno, a ilha anda junto, no tamanho de verdade.', aguarda: () => cena.arrastarIlha(),
+        feito: 'No mapa, as duas parecem do mesmo tamanho. No globo, cabem 14 Groenlândias na África.' },
+      { t: 'Por que a Groenlândia ficou tão grande no mapa?', nota: 'A ilha voltou para o lugar dela. Compare os dois quadrados: no globo, eles são iguais.', aoEntrar: () => cena.voltarIlha(), opcoes: [
+        { t: 'Ela fica perto do polo, onde o mapa estica mais', certa: true, explica: 'Isso. A África fica no Equador, onde ele quase não estica.' },
+        { t: 'O mapa diminuiu a África', erro: 'africa-diminuiu', explica: 'Não. Olhe o quadrado do Equador: ali, o tamanho quase não muda.' },
+        { t: 'O contorno do mapa inclui o mar congelado em volta dela', erro: 'mar-congelado', explica: 'Não. É o mesmo contorno do globo, só com terra firme.' }] },
+      { t: 'Aperte o mapa de cima para baixo, até a Groenlândia ficar do tamanho certo.', nota: 'No globo, ela tem 7% do tamanho da África.', visual: cena.controle('apertar', 'Apertar de cima para baixo', { ate: 1.8, passo: 0.01 }),
+        aoEntrar: () => cena.apertarInicio(), aguarda: () => cena.apertar(),
+        feito: 'Este é o mapa de Gall-Peters. O pastor escocês James Gall o mostrou em 1855. Em 1973, o historiador alemão Arno Peters o apresentou de novo, como um mapa mais justo com a África e a América do Sul.' },
+      EM ? { t: 'Por que a escolha entre Mercator e Peters também é uma discussão política?', nota: 'No de Mercator, a Europa e a América do Norte parecem maiores do que são. No de Peters, a África e a América do Sul ganham espaço.', aoEntrar: () => cena.voltarIlha(), opcoes: [
+        { t: 'O tamanho no mapa influencia a importância que damos a cada lugar', certa: true, explica: 'Isso. Era o argumento de Peters. Muitos cartógrafos responderam que já havia outros mapas com áreas certas.' },
+        { t: 'Só o mapa de Peters usa as medidas corretas dos continentes', erro: 'peters-medidas', explica: 'Não. Os dois partem das mesmas medidas. Muda a regra que leva o globo para o papel.' },
+        { t: 'Mercator aumentou a Europa para mostrar o poder dela', erro: 'mercator-intencao', explica: 'Não. A regra aumenta tudo o que está longe do Equador, até a Antártida. Ela foi feita para navegar.' }] }
+        : { t: 'Este mapa acertou os tamanhos. O que ele estragou?', nota: 'Compare a África e os quadrados do mapa com os do globo pequeno.', aoEntrar: () => cena.voltarIlha(true), opcoes: [
+          { t: 'As formas dos lugares', certa: true, explica: 'Isso. A África ficou comprida, e os quadrados viraram retângulos.' },
+          { t: 'O tamanho dos lugares perto do polo', erro: 'peters-polo', explica: 'Não. A Groenlândia agora está na proporção certa.' },
+          { t: 'Os paralelos, que deixaram de ser linhas retas', erro: 'peters-paralelos', explica: 'Não. Eles continuam retos. Só o espaço entre eles mudou.' }] },
+    ]);
+  }
+
+  // ---------- 4: onde o papel encosta ----------
+  async function papelEncosta() {
+    passo(4, 'Onde o papel encosta', 'Chegaram dois pedidos de mapas menores: um do Ártico, a região em volta do Polo Norte, e outro da Europa.');
+    await cena.prepararPapel();
+    await perguntar([
+      { t: 'Enrole o mapa de Mercator em volta do globo.', visual: cena.botao('Enrolar'), aguarda: () => cena.enrolarPapel(),
+        feito: 'Enrolado, ele é um cilindro. A linha vermelha é onde o papel encosta no globo. Ali o mapa não estica nada. Longe dela, ele estica cada vez mais.' },
+      { t: 'Escolha o papel para o mapa do Ártico.', nota: 'Experimente os três e fique com o que menos estica. O Ártico está colorido: verde quer dizer que ele quase não estica.', visual: cena.papeis('artico'), aguarda: () => cena.pedido('artico'),
+        feito: 'O plano encosta no Polo Norte, bem no meio do Ártico.' },
+      { t: 'Agora escolha o papel para o mapa da Europa.', nota: 'No cone, a barra muda o lugar onde ele encosta.', visual: cena.papeis('europa'), aguarda: () => cena.pedido('europa'),
+        feito: 'O cone encosta no meio da Europa. O matemático Johann Lambert publicou a regra deste mapa em 1772. Curvar as linhas é ideia mais antiga: Ptolomeu, um estudioso de Alexandria, no Egito, já fazia isso por volta do ano 150.' },
+      { t: 'Onde o papel deve encostar?', nota: 'O plano, que toca o polo, serviu para o Ártico. O cone, que tocou a Europa, serviu para a Europa.', opcoes: [
+        { t: 'Na região que o mapa vai mostrar', certa: true, explica: 'Isso. Perto do contato, o mapa estica pouco. Pelo papel, a projeção se chama cilíndrica, cônica ou plana (azimutal).' },
+        { t: 'No Equador, a maior linha do globo', erro: 'contato-equador', explica: 'Não. Você viu o Ártico no cilindro: longe do Equador, ele estica muito.' },
+        { t: 'No polo, onde os meridianos se encontram', erro: 'contato-polo', explica: 'Não. Serve para o Ártico, mas a Europa fica longe do contato.' }] },
+      ...(EM ? [] : [SEM_DEFORMAR]),
+    ]);
+  }
+
+  // ---------- 5: o carimbo (EM) ----------
+  async function carimbo() {
+    passo(5, 'O carimbo', 'A oficina recebeu quatro mapas sem nome. Um carimbo redondo mostra o que cada um conserva.');
+    await cena.globoCarimbo();
+    await perguntar([
+      { t: 'Carimbe o globo três vezes.', nota: 'Toque nos três pontos que piscam: no Equador, a 45° e a 60° de latitude.', aguarda: () => cena.carimbar(),
+        feito: 'No globo, os três círculos são iguais: mesma forma e mesma área.' },
+      { t: 'Abra o Mapa A e o Mapa B e siga os seus carimbos.', nota: 'O número diz a área de cada carimbo, comparada com a do carimbo do Equador.', visual: cena.mapasAB(), aguarda: () => cena.verAB(),
+        feito: 'No A, eles continuam redondos e crescem. No B, eles perdem a forma, e a área não muda. Troque de mapa quantas vezes quiser.' },
+      { t: 'Que tipo de projeção é cada um?', nota: 'Conforme: guarda os ângulos e a forma dos lugares pequenos. Equivalente: guarda as áreas. Equidistante: guarda algumas distâncias.', opcoes: [
+        { t: 'A é conforme, e B é equivalente', certa: true, explica: 'Isso. A é o de Mercator e guarda os ângulos. B é o de Gall-Peters e guarda as áreas.' },
+        { t: 'A é equivalente, e B é conforme', erro: 'conforme-equivalente', explica: 'Trocou. Equivalente guarda a área: compare o número escrito nos carimbos.' },
+        { t: 'A é equidistante, e B é equivalente', erro: 'mercator-equidistante', explica: 'B está certo. Mas em A a distância muda: os carimbos cresceram.' }] },
+      { t: 'Este é o Mapa C, o da bandeira da ONU. Meça distâncias nele.', nota: 'Toque em dois pontos. Meça uma vez a partir do Polo Norte e outra entre duas cidades.', visual: cena.medida, aoEntrar: () => cena.mapaC(), aguarda: () => cena.medirDistancias(),
+        feito: 'Você já tem uma medida que bate com a do globo e outra que não bate.' },
+      { t: 'Que distâncias este mapa conserva?', nota: 'O Polo Norte é o centro do mapa.', opcoes: [
+        { t: 'As que partem do centro', certa: true, explica: 'Isso. É uma projeção azimutal equidistante, com centro no Polo Norte.' },
+        { t: 'As que ligam dois lugares quaisquer', erro: 'equidistante-todas', explica: 'Não. A medida entre as duas cidades não bateu com a do globo.' },
+        { t: 'As que seguem os paralelos', erro: 'equidistante-paralelos', explica: 'Não. Longe do centro, os paralelos ficam compridos demais.' }] },
+      { t: 'Abra o Mapa D e siga os carimbos.', nota: 'O geógrafo Arthur Robinson, dos Estados Unidos, criou este mapa em 1963. O atlas escolar do IBGE usa a projeção dele nos planisférios.', visual: cena.botao('Abrir'), aguarda: () => cena.mapaD(),
+        feito: 'Desta vez, os carimbos mudam um pouco de forma e um pouco de tamanho.' },
+      { t: 'Por que um atlas escolhe este mapa?', nota: 'Compare com o Mapa A, em que o carimbo de 60° ficou com 4 vezes a área, e com o B, em que ele perdeu a forma.', opcoes: [
+        { t: 'Ele reparte as deformações e não exagera nenhuma: é afilático', certa: true, explica: 'Isso. Não guarda ângulos, áreas nem distâncias. Os carimbos se chamam indicatrizes de Tissot, nome do matemático francês que teve a ideia no século XIX.' },
+        { t: 'Ele guarda as áreas de todos os países: é equivalente', erro: 'robinson-equivalente', explica: 'Não. A área escrita nos carimbos muda.' },
+        { t: 'Ele guarda as formas de todos os países: é conforme', erro: 'robinson-conforme', explica: 'Não. Longe do Equador, os carimbos deixam de ser redondos.' }] },
+      SEM_DEFORMAR,
+    ]);
+  }
+
   return (async () => {
-    for (const [i, f] of [papel, navegador].entries()) if (i + 1 >= de) await f();
-    $('barra').style.width = `${(PRONTAS / TOTAL) * 100}%`;
-    $('passo-t').textContent = 'Fim da parte pronta';
-    $('passo-i').textContent = 'As próximas etapas ainda estão sendo feitas. Enquanto isso, mexa no mapa e no globo.';
+    for (const f of [papel, navegador, tamanhos, papelEncosta, ...(EM ? [carimbo] : [])].slice(de - 1)) await f();
+    passo(TOTAL, 'Você terminou', 'Agora explore: gire o globo e mexa no mapa à vontade.');
+    $('barra').style.width = '100%';
     $('opcoes').replaceChildren();
+    $('frase').innerHTML = marcar(EM ? 'Todo mapa plano deforma alguma coisa: a projeção conforme guarda as formas, e a equivalente guarda as áreas.'
+      : 'Todo mapa plano deforma alguma coisa: Mercator guarda as formas, Gall-Peters guarda as áreas.');
+    cena.fim();
     window.resultado = { certas, total, erros };
+    avisar('fim', { certas, total, erros });
   })();
 }

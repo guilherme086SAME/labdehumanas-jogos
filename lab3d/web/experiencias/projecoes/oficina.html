@@ -66,6 +66,7 @@
   .carrossel .segue-bt { white-space: nowrap; } #opcoes .pontos { gap: 4px; } #opcoes .pontos i { width: 6px; height: 6px; }
   .linha-num { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .dica { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--vermelho); } .dica:empty { display: none; }
+  .papeis .grupo { margin-bottom: 8px; } .papeis .grupo button.bt { flex: 1; padding: 0 6px; }
   .bussola { display: flex; align-items: center; gap: 14px; }
   .mostrador { position: relative; flex: 0 0 124px; width: 124px; height: 124px; border-radius: 50%; border: 2px solid #8fa3c4; box-sizing: border-box; cursor: grab; touch-action: none;
     background: repeating-conic-gradient(from -1deg, #8fa3c4 0 2deg, transparent 2deg 30deg) border-box, #0b1422; }
@@ -109,8 +110,9 @@
     <h2 id="passo-t"></h2>
     <p id="passo-i"></p>
     <div id="opcoes"></div>
+    <p class="frase" id="frase"></p>
     <p class="creditos">Contornos: Natural Earth 1:50m. Superfície: NASA Blue Marble. Ambos de domínio público. Fórmulas: Snyder (1987),
-      USGS. História: Snyder (1993); Monmonier (2004); Biblioteca James Ford Bell. O mapa que o capitão usa é uma versão simples das cartas da época. Sons: Kenney (CC0).</p>
+      USGS. História: Snyder (1993); Monmonier (2004); Biblioteca James Ford Bell. Robinson no Brasil: Atlas Geográfico Escolar, IBGE. O mapa que o capitão usa é uma versão simples das cartas da época. Sons: Kenney (CC0).</p>
   </div>
 </section>
 <script type="module" src="./oficina.js"></script>
