@@ -1,4 +1,4 @@
-"""Dados de Que horas são lá?: estados do Brasil, China, Índia, Portugal, Samoa e a linha da data.
+"""Dados de Que horas são lá?: estados do Brasil, China, Índia, Portugal, Samoa, Samoa Americana e a linha da data.
 
 Uso: python preparar_fusos.py <uf.json do IBGE> <ne_10m_geographic_lines.geojson> <saida.json>
 Fontes: IBGE, malha municipal por UF, API de malhas v3, qualidade mínima; Natural Earth 1:50m e 1:10m (domínio público).
@@ -21,7 +21,7 @@ def main(uf, linhas, saida):
     d = {'fonte': 'IBGE (malha das UFs) e Natural Earth (domínio público), por lab3d/referencias/preparar_fusos.py', 'unidade': 'centésimos de grau, pares lon,lat', 'uf': {}, 'pais': {}}
     for f in ler(uf)['features']:
         d['uf'][UF[int(f['properties']['codarea'])]] = [achatar(a) for a in aneis(f['geometry']) if len(a) > 3]
-    paises = {'China': ('China', 40, .25), 'India': ('India', 60, .2), 'Portugal': ('Portugal', 20, .05), 'Samoa': ('Samoa', 3, 0)}
+    paises = {'China': ('China', 40, .25), 'India': ('India', 60, .2), 'Portugal': ('Portugal', 20, .05), 'Samoa': ('Samoa', 3, 0), 'American Samoa': ('Tutuila', 3, 0)}
     for f in ler(os.path.join(AQUI, 'natural-earth', 'ne_50m_admin_0_countries.geojson'))['features']:
         n = f['properties'].get('ADMIN') or f['properties'].get('admin')
         if n in paises:

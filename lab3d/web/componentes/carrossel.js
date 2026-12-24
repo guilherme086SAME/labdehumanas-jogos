@@ -4,6 +4,7 @@
 // Cartão: t (frase ou pergunta), nota (lembrete), visual (HTML), opcoes, livre (qualquer resposta vale), fixa (não embaralha),
 //   aoEntrar(). Opção: t, certa, explica, erro (código), ao() (pode demorar: as caixas esperam a cena terminar).
 // Cartão de ação: aguarda() devolve uma promessa; o botão de seguir só aparece quando o aluno faz o que foi pedido, com a frase feito.
+// caderno: frase que aparece no cartão depois da resposta certa, para o aluno copiar; pausa: aviso embaixo dela.
 // Sem opcoes, o cartão é só leitura. Os pontos e a seta voltam aos cartões já vistos.
 const escapar = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -32,6 +33,7 @@ const CSS = `
   .carrossel .explica { margin: 2px 0 8px; font-size: 15px; line-height: 1.4; }
   .carrossel .explica:empty { display: none; }
   .carrossel .explica.certo { color: #7ee2a0; } .carrossel .explica.errado { color: #ffb3a5; } .carrossel .explica.espera { color: #ffd27a; }
+  .carrossel .caderno { margin: 10px 0 4px; padding: 10px 12px; border-left: 4px solid #ffd27a; background: #221d10; border-radius: 0 8px 8px 0; color: #ffe6b0; font-size: 16px; line-height: 1.45; font-weight: 700; } .carrossel .caderno small { display: block; font-size: 12px; font-weight: 600; color: #d8c08a; margin-bottom: 2px; }
   .carrossel .pe { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; margin-top: 8px; }
   .carrossel .pontos { display: flex; gap: 7px; }
   .carrossel .pontos i { width: 9px; height: 9px; border-radius: 50%; background: #33425f; }
@@ -61,6 +63,7 @@ export function carrossel(caixa, { marcar = escapar, som = () => {}, aoResponder
       volta.disabled = i === 0;
       volta.onclick = () => ir(i - 1);
       const liberar = () => {
+        if (!feitos[i] && c.caderno) { const k = document.createElement('div'); k.className = 'caderno'; k.innerHTML = `<small>Para o caderno</small>${marcar(c.caderno)}`; el.insertBefore(k, el.querySelector('.pe')); if (c.pausa) el.insertBefore(Object.assign(document.createElement('p'), { className: 'nota', textContent: c.pausa }), el.querySelector('.pe')); }
         feitos[i] = true;
         segue.textContent = c.segue || 'Continuar ›'; segue.classList.remove('some'); pontos(el, i);
       };
@@ -103,7 +106,7 @@ export function carrossel(caixa, { marcar = escapar, som = () => {}, aoResponder
             errou = true; ocupado = false;
             linhas.forEach((q) => { if (!q.l.classList.contains('errada')) { q.x.disabled = false; q.x.checked = false; q.l.classList.remove('parada'); } });
           }
-          el.querySelector('.explica').scrollIntoView({ block: 'nearest' });
+          (o.certa ? segue : explica).scrollIntoView({ block: 'nearest' });
         };
         return { l, x, o };
       });

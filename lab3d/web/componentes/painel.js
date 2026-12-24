@@ -12,7 +12,7 @@ export const AJUDA_GIRAR = {
 };
 const JANELA = ' <b>Janela:</b> arraste pela barra de cima; o canto de baixo, à direita, muda o tamanho.';
 
-export function painelMovel(textos = AJUDA_GIRAR) {
+export function painelMovel(textos = AJUDA_GIRAR, { fechado: comeca = false } = {}) {   // fechado: o pé da janela começa retraído
   const p = document.getElementById('painel');
   const cab = p.querySelector('.cab');
   if (!p || !cab) return () => {};
@@ -52,8 +52,8 @@ export function painelMovel(textos = AJUDA_GIRAR) {
   corpo.append(bt, pe);
   const CHAVE = 'lab3d-pe-fechado';
   const fechar = (sim) => { pe.hidden = sim; bt.innerHTML = `<span>Comandos e referências</span><span aria-hidden="true">${sim ? '▾' : '▴'}</span>`; bt.setAttribute('aria-expanded', !sim); };
-  let fechado = false;
-  try { fechado = localStorage.getItem(CHAVE) === '1'; } catch { /* sem armazenamento */ }
+  let fechado = comeca;
+  try { const g = localStorage.getItem(CHAVE); if (g) fechado = g === '1'; } catch { /* sem armazenamento */ }
   fechar(fechado);
   bt.addEventListener('click', () => {
     fechar(!pe.hidden);

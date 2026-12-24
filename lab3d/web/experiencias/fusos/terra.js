@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { corDaHora } from '../../componentes/fileira-horas.js';
 import { lonDoSol } from './tempo.js';
 
 export const R = 100;
@@ -19,18 +20,19 @@ export async function criarTerra({ tl, lugares }) {
   const cena = new THREE.Scene(); cena.background = new THREE.Color(0x04070f);
   const [mapa, luzes, nuvens] = await Promise.all([tl.loadAsync('../globo/media/terra-4096.webp'), tl.loadAsync('media/luzes-3072.webp'), tl.loadAsync('../globo/media/nuvens-mar.webp')]);
   mapa.colorSpace = THREE.SRGBColorSpace; mapa.anisotropy = 8;
-  const U = { uMapa: { value: mapa }, uLuzes: { value: luzes }, uNuvens: { value: nuvens }, uSol: { value: V(1, 0, 0) }, uFaixa: { value: new THREE.Vector3(0, 0, 0) }, uBandas: { value: 0 }, uDest: { value: 99 }, uDia: { value: 0 }, uUtc: { value: 0 }, uNoite: { value: 0.3 } };
+  const U = { uMapa: { value: mapa }, uLuzes: { value: luzes }, uNuvens: { value: nuvens }, uSol: { value: V(1, 0, 0) }, uFaixa: { value: new THREE.Vector3(0, 0, 0) }, uCorFaixa: { value: new THREE.Color(0x5fd4ff) }, uBandas: { value: 0 }, uBordas: { value: 0 }, uDest: { value: new THREE.Vector2(99, 99) }, uDia: { value: 0 }, uCorte: { value: new THREE.Vector2(0, 0) }, uUtc: { value: 0 }, uNoite: { value: 0.3 } };
   const bola = new THREE.Mesh(new THREE.SphereGeometry(R, 160, 96), new THREE.ShaderMaterial({ uniforms: U, toneMapped: false, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 40,
     vertexShader: 'varying vec3 vP, vN; varying vec2 vU; void main(){ vU = uv; vP = position; vN = normalize(normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `varying vec3 vP, vN; varying vec2 vU; uniform sampler2D uMapa, uNuvens, uLuzes; uniform vec3 uSol, uFaixa; uniform float uBandas, uDest, uDia, uUtc, uNoite;
+    fragmentShader: `varying vec3 vP, vN; varying vec2 vU; uniform sampler2D uMapa, uNuvens, uLuzes; uniform vec3 uSol, uFaixa, uCorFaixa; uniform vec2 uDest, uCorte; uniform float uBandas, uBordas, uDia, uUtc, uNoite;
       void main(){ vec3 n = normalize(vN), v = normalize(cameraPosition - vP); float d = dot(n, uSol), lon = degrees(atan(-vP.z, vP.x));
         float mar = texture2D(uNuvens, vU).g; vec3 c = texture2D(uMapa, vU).rgb; c = mix(c * 1.4, c * 1.25 + vec3(0.0, 0.015, 0.035), mar);
         float z = floor((lon + 7.5) / 15.0), par = mod(z, 2.0);
         vec3 tinta = par < 0.5 ? vec3(1.0, 0.72, 0.22) : vec3(0.16, 0.66, 0.78);
         float borda = abs(fract((lon + 7.5) / 15.0 + 0.5) - 0.5) * 15.0, fio = 1.0 - smoothstep(0.10, 0.28, borda);
-        c = mix(c, c * tinta * 1.5 + tinta * 0.10, uBandas * 0.75); c = mix(c, vec3(1.0), uBandas * fio * 0.9);
-        if (abs(z - uDest) < 0.5) c = mix(c, vec3(1.0, 0.92, 0.55), 0.35);
-        float f = mod(lon - uFaixa.x, 360.0); if (f < uFaixa.y) c = mix(c, vec3(1.0, 0.45, 0.30), uFaixa.z);
+        c = mix(c, c * tinta * 1.5 + tinta * 0.10, uBandas * 0.75); c = mix(c, vec3(1.0), max(uBandas, uBordas) * fio * 0.9);
+        if (abs(z - uDest.x) < 0.5 || abs(z - uDest.y) < 0.5) c = mix(c, vec3(1.0, 0.92, 0.55), 0.38);
+        float f = mod(lon - uFaixa.x, 360.0); if (f < uFaixa.y) c = mix(c, uCorFaixa, uFaixa.z);
+        vec3 lado = mod(lon - uCorte.x, 360.0) < 180.0 ? vec3(0.34, 0.48, 1.0) : vec3(1.0, 0.60, 0.18); c = mix(c, c * lado * 1.7 + lado * 0.16, uCorte.y);   // data: a leste da linha, um dia; a oeste, o seguinte
         float dia = floor((uUtc + lon / 15.0) / 24.0); c = mix(c, dia < 0.5 ? vec3(0.30, 0.42, 0.85) : vec3(1.0, 0.60, 0.18), uDia * 0.55);
         float claro = smoothstep(-0.10, 0.10, d), escura = 1.0 - smoothstep(0.2, 0.4, uNoite);   // o crepúsculo civil acaba com o Sol 6° abaixo do horizonte
         c *= mix(mix(vec3(uNoite), vec3(0.75, 0.9, 1.35) * uNoite, escura), vec3(mix(0.58 + 0.62 * sqrt(max(d, 0.0)), 0.12 + 1.18 * max(d, 0.0), escura)), claro);
@@ -57,6 +59,31 @@ export async function criarTerra({ tl, lugares }) {
   const solar = new THREE.Group(); cena.add(solar);   // gira com a hora: linha do meio-dia e linha da meia-noite
   const linhaMeioDia = fio(meridiano(0, R * 1.005, 88), 0xffd23f, 5), linhaMeiaNoite = fio(meridiano(180, R * 1.005, 88), 0x8fa6ff, 5);
   linhaMeiaNoite.visible = false; solar.add(linhaMeioDia, linhaMeiaNoite);
+
+  // ---------- anel das horas: um mostrador rente ao Equador, parado com a luz; 12h fica no meio do lado claro ----------
+  const RA = R * 1.009, PEDACOS = 96, telaA = document.createElement('canvas'); telaA.width = 3072; telaA.height = 104; const pa = telaA.getContext('2d');
+  const texA = new THREE.CanvasTexture(telaA); texA.colorSpace = THREE.SRGBColorSpace; texA.anisotropy = 8;
+  const geoA = new THREE.BufferGeometry(), posA = new Float32Array((PEDACOS + 1) * 6), uvA = [], idA = [];
+  for (let i = 0; i <= PEDACOS; i++) { uvA.push(i / PEDACOS, 0, i / PEDACOS, 1); if (i < PEDACOS) { const k = i * 2; idA.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
+  geoA.setAttribute('position', new THREE.BufferAttribute(posA, 3)); geoA.setAttribute('uv', new THREE.Float32BufferAttribute(uvA, 2)); geoA.setIndex(idA);
+  const anel = new THREE.Mesh(geoA, new THREE.MeshBasicMaterial({ map: texA, side: THREE.DoubleSide, toneMapped: false, transparent: true })); anel.visible = false; anel.frustumCulled = false; cena.add(anel);
+  function desenharAnel(marca = null) {   // marca: hora com moldura vermelha
+    for (let h = 0; h < 24; h++) { const [fundo, texto] = corDaHora(h), x = h * 128; pa.fillStyle = '#10151f'; pa.fillRect(x, 0, 128, 104); pa.fillStyle = fundo; pa.fillRect(x + 3, 5, 122, 94); pa.fillStyle = texto; pa.font = '800 62px system-ui, sans-serif'; pa.textAlign = 'center'; pa.textBaseline = 'middle'; pa.fillText(h + 'h', x + 64, 55);
+      if (h === marca) { pa.strokeStyle = '#ff4a2e'; pa.lineWidth = 13; pa.strokeRect(x + 7, 8, 114, 88); } }
+    texA.needsUpdate = true;
+  }
+  desenharAnel();
+  const lerpV = (a, b, k) => a.clone().lerp(b, k), base = (t, y, n) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(t, y, n));
+  // k: 0 é o anel em volta da Terra; 1 é a fita reta pousada no alvo { centro (casa das 12h), casa (vetor até a casa vizinha), cam }
+  function dobrarAnel(k, lonSol, alvo) {
+    const n0 = naBola(0, lonSol, 1), o0 = n0.clone().multiplyScalar(RA), q0 = base(naBola(0, lonSol + 90, 1), V(0, 1, 0), n0), casa0 = RA * rad(15), alt = R * Math.sin(rad(6.1)), q = alvo ? q0.clone().slerp(alvo.giro, k) : q0;
+    const o = alvo ? lerpV(o0, alvo.centro, k) : o0, c = alvo ? 1 + (alvo.casa / casa0 - 1) * k : 1, ca = alvo ? 1 + (alvo.alto / (2 * alt) - 1) * k : 1, curva = (1 - k) / RA, p = V(0, 0, 0);
+    for (let i = 0; i <= PEDACOS; i++) {
+      const s = (i / PEDACOS * 24 - 12.5) * casa0, x = curva > 1e-6 ? Math.sin(curva * s) / curva : s, z = curva > 1e-6 ? (Math.cos(curva * s) - 1) / curva : 0;
+      for (const j of [0, 1]) { p.set(x * c, (j ? alt : -alt) * ca, z * c).applyQuaternion(q).add(o); p.toArray(posA, (i * 2 + j) * 3); }
+    }
+    geoA.attributes.position.needsUpdate = true;
+  }
 
   const grupos = {};   // conjuntos de linhas finas, ligados por nome
   function linhas(nome, listas, c, largura = 2, r = R * 1.004) {
@@ -110,19 +137,29 @@ export async function criarTerra({ tl, lugares }) {
   const arcos = new THREE.Group(); cena.add(arcos);
   const limpa = (g) => { g.children.forEach((o) => o.geometry.dispose()); g.clear(); };
   const caminhos = (l) => { limpa(arcos); for (const { de, ate, cor: c, lat = 0 } of l) if (Math.abs(ate - de) > 0.5) arcos.add(fio(paralelo(lat, de, ate, R * 1.005), c, 7)); };
+  // meridianos escolhidos: uma linha da data em teste, ou os graus de um trecho
+  const meridianos = new THREE.Group(); cena.add(meridianos);
+  const riscar = (l) => { limpa(meridianos); for (const [lon, c = 0xffffff, px = 2, a = 88] of l) meridianos.add(fio(meridiano(lon, R * 1.0055, a), c, px)); };
   const pinos = new THREE.Group(); cena.add(pinos);
   const pinar = (l) => { limpa(pinos); for (const [la, lo, r = 1.5, c = 0xff3b30] of l) { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), cor(c)); o.position.copy(naBola(la, lo)); pinos.add(o); } };
 
   // ---------- rotas: linha com largura em pixels, rente ao chão ----------
-  let rastro = null;
+  let rastros = []; const tirarRastros = () => { for (const o of rastros) { o.removeFromParent(); o.geometry.dispose(); } rastros = []; }, porRastro = (o) => { rastros.push(o); cena.add(o); };
   const entre = (a, b, k) => { const u = naBola(...a, 1), w = naBola(...b, 1), t = u.angleTo(w), q = Math.sin(t); return t < 1e-4 ? u : u.multiplyScalar(Math.sin((1 - k) * t) / q).addScaledVector(w, Math.sin(k * t) / q); };
-  const trilho = (a, b, c = 0xffffff, px = 3) => { rastro?.removeFromParent(); rastro?.geometry.dispose(); rastro = a && fio(Array.from({ length: 60 }, (_, i) => entre(a, b, i / 59).multiplyScalar(R * 1.004)), c, px); if (rastro) cena.add(rastro); };
+  const trilho = (a, b, c = 0xffffff, px = 3) => { tirarRastros(); if (a) porRastro(fio(Array.from({ length: 60 }, (_, i) => entre(a, b, i / 59).multiplyScalar(R * 1.004)), c, px)); };
+  // rota por vários pontos: pontoEm(k) devolve o lugar depois da parte k do caminho; mantem: as rotas anteriores continuam desenhadas
+  function rota(pts, c = 0xffffff, px = 3, mantem = false) {
+    const l = pts.flatMap((p, i) => (i + 1 < pts.length ? Array.from({ length: 24 }, (_, j) => entre(p, pts[i + 1], j / 24)) : [naBola(...p, 1)])), soma = [0]; for (let i = 1; i < l.length; i++) soma.push(soma[i - 1] + l[i - 1].angleTo(l[i]));
+    if (!mantem) tirarRastros(); porRastro(fio(l.map((p) => p.clone().multiplyScalar(R * 1.004)), c, px));
+    return (k) => { const alvo = k * soma.at(-1); let i = soma.findIndex((s) => s >= alvo); i = Math.max(1, i); const t = (alvo - soma[i - 1]) / (soma[i] - soma[i - 1] || 1); return daBola(l[i - 1].clone().lerp(l[i], t)); };
+  }
 
   let decl = 0;
   return {
-    cena, U, mirar, solar, linhaMeioDia, linhaMeiaNoite, zero, equador, grupos, manta, caminhos, pinar, pintar, legalEm, estadoEm, extremos, linhaDaData, trilho, entre,
+    cena, U, mirar, anel, desenharAnel, dobrarAnel, riscar, rota, solar, linhaMeioDia, linhaMeiaNoite, zero, equador, grupos, manta, caminhos, pinar, pintar, legalEm, estadoEm, extremos, linhaDaData, trilho, entre,
     declinacao: (v) => { decl = v; },   // latitude em que o Sol passa a pino: 0 no equinócio
-    hora(utc) { const l = lonDoSol(utc); U.uUtc.value = utc; U.uSol.value.copy(naBola(decl, l, 1)); solar.rotation.y = rad(l); },
+    hora(utc, luz = utc) { const l = lonDoSol(luz);   // luz: hora usada só para a posição da luz
+      U.uUtc.value = utc; U.uSol.value.copy(naBola(decl, l, 1)); solar.rotation.y = rad(l); },
     passar: (cam) => { for (const o of pinos.children) o.scale.setScalar(Math.min(1, Math.max(0.2, (cam.position.length() - R) / 210))); },
   };
 }

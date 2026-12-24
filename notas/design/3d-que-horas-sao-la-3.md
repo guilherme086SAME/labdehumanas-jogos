@@ -1,6 +1,7 @@
 # Que horas são lá? · proposta 3, para as duas partes
 
-24/12/2026. **Espera a aprovação do professor. Nada programado.**
+24/12/2026. **Aprovado pelo professor ("Ok, vamos tentar") e programado nas duas partes.** Está na página de teste, à espera do teste dele. O site não
+mudou. A seção 9 diz o que ficou diferente deste desenho.
 
 Retorno do professor: o modelo da matemática confundiu mais do que ajudou, a parte 2 está tão confusa quanto a primeira, e a cena em 3D agradou.
 Ele pediu pesquisa e um método pronto, porque tem pouca experiência com esta matéria. A cena fica. Mudam a figura das contas, a ordem e os textos.
@@ -69,7 +70,7 @@ As etiquetas perdem os graus e as horas quebradas. Entram as palavras noite, man
 3. *Ação:* Compare a sombra do Hu nas duas cidades.
 4. *Pergunta:* É meio-dia em Rio Branco. Por que em Recife já é de tarde?
 
-Frase: **Quem está a leste vê o Sol primeiro. Lá é sempre mais tarde.**
+Frase: **Quem está a leste vê o Sol primeiro. Lá é mais tarde.**
 
 **2 · Um fuso, uma hora** (5 telas)
 
@@ -192,7 +193,7 @@ etapa devolve uma frase para o caderno. (5) Contas, meridianos e datas conferido
 
 ## 6. Roteiro do professor
 
-Fica na página de teste, ao lado da atividade, fora da vista do aluno.
+Fica na página de teste, ao lado da atividade, fora da vista do aluno. Texto completo, com as respostas: `notas/roteiros/que-horas-sao-la.html`.
 
 | Etapa | Pergunte antes de abrir | Onde trava | O que dizer |
 |---|---|---|---|
@@ -233,3 +234,16 @@ Fica na página de teste, ao lado da atividade, fora da vista do aluno.
 - Provas: [Enem 2008, questão 17](https://plataformaassaad.com.br/questao-017-caderno-azul-enem-2008/), 9h08; [Enem 2011 PPL, questão
   33](https://plataformaassaad.com.br/questao-33-caderno-branco-do-enem-2011-ppl/), dia 3 às 15h; [UFU
   2023](https://vestibulares.estrategia.com/portal/atualidades-e-dicas/7-questoes-sobre-fuso-horario-que-ja-cairam-no-enem-e-vestibulares/), domingo às 18h.
+
+## 9. O que mudou na construção
+
+- **A Terra para sozinha** quando o meio-dia chega ao alvo. Com o dedo, o giro passava do ponto e a etapa 1 travava.
+- **"Lá é mais tarde"**, sem "sempre": do outro lado da linha da data, quem está a leste tem o calendário um dia atrás.
+- **UTC e GMT** têm janela de explicação na questão do Enem de 2008, porque muitas provas escrevem o fuso assim.
+- **Tela final:** Lima, Brasília, Londres e Pequim na mesma fileira e o método numa frase. O treino vem depois.
+- **Nenhuma conta passa de 11 fusos.** Com 12 ou mais, o outro lado do globo fica mais perto, e a contagem confunde.
+- **Treino desenhado:** os dois lugares aparecem no globo, e a resolução aparece na fileira, com pulos azuis (lugar) e barra laranja (tempo).
+- **Etapas soltas:** `&de=3` no endereço abre direto na etapa 3. O roteiro do professor usa esses endereços.
+
+Conferência: 13 testes de conta (17 somas das telas refeitas pela hora mundial e 5.600 sorteios do treino), todas as telas jogadas com todos os erros
+no computador e em tela de celular simulada. Falta um aparelho de verdade e um aluno.

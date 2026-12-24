@@ -65,3 +65,5 @@ Vale para toda atividade com conta. Fusos, cartografia e escala são as matéria
 8. **Partir do que o aluno já usa.** Na hora, é o relógio. O grau só entra quando um problema pede (retorno do professor em 24/12/2026).
 9. **Uma figura só, do começo ao fim.** A régua com duas medidas confundiu o professor. A mesma resposta não aparece em quatro lugares da tela.
 10. **Uma ideia por etapa**, com uma frase para o caderno. Exceção e caso raro saem do caminho principal e vão para "Para ir além".
+11. **Roteiro do professor** ao lado da atividade: pergunta de abertura, onde o aluno trava, o que dizer e as respostas. Modelo:
+    `notas/roteiros/que-horas-sao-la.html`.

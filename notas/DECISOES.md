@@ -478,3 +478,7 @@ Formato: data · decisão · por quê.
 - 24/12/2026 · **Que horas são lá?: o método confundiu, a cena em 3D agradou.** O professor achou confusas as contas das duas partes e pediu ajuda com a
   metodologia, depois de pesquisa. A cena fica. O método novo, para as duas partes, está em `notas/design/3d-que-horas-sao-la-3.md` e espera a aprovação
   dele. Nada programado.
+- 24/12/2026 · **Que horas são lá?: método novo aprovado e programado nas duas partes.** Resposta do professor: "Ok, vamos tentar". Duas perguntas
+  resolvem qualquer conta: mudou de lugar? Passou tempo? O anel das horas em volta da Terra vira a fileira das horas (`componentes/fileira-horas.js`). A régua
+  dupla fica só no Zoom de escalas. O professor ganhou um roteiro com as respostas: `notas/roteiros/que-horas-sao-la.html`. Só na página de teste, à
+  espera do teste dele. O site não muda.

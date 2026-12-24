@@ -1,33 +1,70 @@
-// Que horas são lá?: as telas, em carrossel. Duas partes de três etapas e um treino. A cena vem de fusos.js. Textos: notas/design/3d-que-horas-sao-la.md
+// Que horas são lá?: as telas, em carrossel. Parte 1 (etapas 1 a 4): só o lugar muda a hora. Parte 2 (5 a 7): a viagem, a lei e a data.
+// Método: só duas coisas mudam a hora, trocar de lugar ou o tempo passar. Design: notas/design/3d-que-horas-sao-la-3.md. A cena vem de fusos.js.
 import { carrossel } from '../../componentes/carrossel.js';
 import { contas } from '../../componentes/contas.js';
-import { termos } from '../../componentes/termos.js';
-import { hora, duracao, textoLon, textoFuso, lerHora, lerLon, lerFuso, meioDiaNoRelogio, sortear, TIPOS, mod } from './tempo.js';
+import { EM, HORA, HORAS, GRAUS, LADOS, MAIS, textoFuso, mod } from './tempo.js';
 
-const HORA = { min: 0, max: 23.75, passo: 0.25, mod: 24, fmt: hora, ler: lerHora, formato: 'Escreva a hora assim: 14h ou 14h12.' };
-const GRAUS = { fmt: (v) => String(v).replace('.', ',') + '°' };
-const HORAS = { fmt: (v) => duracao(v), ler: (s) => lerHora(String(s).replace(/horas?|min\w*/g, 'h').replace(/h\s*h/, 'h')), formato: 'Escreva assim: 3h ou 2h30.' };
-const FUSO = { min: -12, max: 12, v0: 0, fmt: textoFuso, ler: lerFuso, formato: 'Escreva o sinal e o número. Exemplo: +2.' };
-const LON = { min: -180, max: 180, v0: 0, fmt: textoLon, ler: lerLon, formato: 'Escreva o número e a letra. Exemplo: 30 L.' };
-const RECIFE = { nome: 'Recife · 35° O', lat: -8, lon: -35 }, RIOBRANCO = { nome: 'Rio Branco · 68° O', lat: -10, lon: -68 }, RIO = { nome: 'Rio de Janeiro · 43° O', lat: -22.9, lon: -43 }, SP = { nome: 'São Paulo · 47° O', lat: -23.6, lon: -47 };
-const botao = (id, t) => `<button type="button" class="bt prim" id="${id}">${t}</button>`;
+export const TERMOS = {
+  fuso: { nome: 'Fuso horário', cor: '#7fe0ff', formas: ['fuso horário', 'fusos horários'], texto: 'Uma das 24 faixas em que o globo é repartido, de polo a polo. Dentro dela, todos usam a mesma hora.' },
+  longitude: { nome: 'Longitude', cor: '#ffb45c', formas: ['longitudes', 'longitude'], texto: 'Quantos graus um lugar está a leste ou a oeste de Greenwich. Vai de 0° a 180° para cada lado.' },
+  greenwich: { nome: 'Greenwich', cor: '#7fe0c8', formas: ['Greenwich'], texto: 'Bairro de Londres por onde passa o meridiano de 0°. As longitudes e os fusos são contados a partir dele.' },
+  teorico: { nome: 'Fuso teórico', cor: '#9fd0ff', formas: ['fuso teórico', 'fusos teóricos'], texto: 'Faixa reta de 15°, de polo a polo. É a que sai da conta da longitude.' },
+  legal: { nome: 'Fuso legal', cor: '#f7a8d8', formas: ['fuso legal', 'fusos legais'], texto: 'O fuso que vale de verdade. O governo decide por lei, e o limite costuma seguir as divisas.' },
+  verao: { nome: 'Horário de verão', cor: '#ffd27a', formas: ['horário de verão'], texto: 'O relógio adiantado em 1 hora durante uma parte do ano. A cidade continua no mesmo lugar.' },
+  data: { nome: 'Linha internacional da data', cor: '#ff9bb0', formas: ['linha internacional da data', 'linha da data'], texto: 'Linha combinada entre os países, perto do meridiano de 180°. A oeste dela, o calendário está um dia à frente.' },
+  solar: { nome: 'Meio-dia solar', cor: '#ffd23f', formas: ['meio-dia solar'], texto: 'O momento em que o Sol está mais alto no céu de um lugar. Cada longitude tem o seu.' },
+  utc: { nome: 'UTC e GMT', cor: '#c3ccff', formas: ['UTC', 'GMT'], texto: 'UTC é a hora mundial, a do fuso zero. GMT, a hora média de Greenwich, é o nome antigo. UTC−3 quer dizer 3 horas a menos que no fuso zero.' },
+  central: { nome: 'Meridiano central', cor: '#d3b8ff', formas: ['meridiano central'], texto: 'A linha no meio de um fuso. É sempre um múltiplo de 15°. A faixa vai 7,5° para cada lado.' },
+};
 
-export async function etapas({ tocar, avisar, cena, de = 1, guarda }) {
-  const $ = (id) => document.getElementById(id), TOTAL = 6;
-  const { regua: R, terra } = cena, { VERM, AZUL, VERDE, ROXO } = R;
+const { Londres, Lima, Pequim, Recife, Manaus, Apia, Auckland, Honolulu } = EM, Brasilia = EM['Brasília'], SaoPaulo = EM['São Paulo'], RioBranco = EM['Rio Branco'];
+const oculta = (c) => ({ ...c, segredo: true }), comDia = (c) => ({ ...c, dia: true }), embaixo = (c) => ({ ...c, desce: true }), curto = (c) => ({ ...c, nome: `${c.nome} (${textoFuso(c.fuso)})`, curto: c.nome });
+const nomeLado = (n) => (n > 0 ? 'leste' : 'oeste'), pt = (c) => [c.lat, c.lon];
+const ESTADOS = { AC: 'Acre', AL: 'Alagoas', AM: 'Amazonas', AP: 'Amapá', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MG: 'Minas Gerais', MS: 'Mato Grosso do Sul', MT: 'Mato Grosso', PA: 'Pará', PB: 'Paraíba', PE: 'Pernambuco', PI: 'Piauí', PR: 'Paraná', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RO: 'Rondônia', RR: 'Roraima', RS: 'Rio Grande do Sul', SC: 'Santa Catarina', SE: 'Sergipe', SP: 'São Paulo', TO: 'Tocantins' };
+const DIA_ = { dom: 'Domingo', seg: 'Segunda', ter: 'Terça', qua: 'Quarta', qui: 'Quinta', sex: 'Sexta', sab: 'Sábado' };
+export const botao = (id, t) => `<button type="button" class="bt prim" id="${id}">${t}</button>`;
+
+// peças de cartão que mexem na cena; extras.js usa as mesmas
+export function pecas({ cena, tocar }) {
+  const { terra } = cena, $ = (id) => document.getElementById(id);
+  const toque = (id) => new Promise((f) => { const b = $(id); b.onclick = () => { b.remove(); f(); }; });
+  // um botão dentro de um passo da conta: a promessa termina quando a ação acaba
+  const aperte = (t, acao) => (cx) => new Promise((fim) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'conferir'; b.textContent = t; b.onclick = async () => { b.remove(); await acao(); fim(); }; cx.appendChild(b); });
+  const lados = (cx, f) => { const d = document.createElement('div'); d.className = 'lados'; for (const [t, v, nome] of LADOS) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', nome); b.onclick = () => f(v); d.appendChild(b); } cx.appendChild(d); };
+  // situação nova: a hora mundial, as cidades, a fileira e a vista
+  async function situar({ utc, cidades = [], fila, ver, seg = 1.4, noite = 0.4, bordas = 0.6 }) {
+    cena.semRota(); cena.aviso(); terra.riscar([]); cena.zero(null); cena.cidades([]); cena.fila(fila || null); if (utc !== undefined) cena.porHora(utc, true); cena.cidades(cidades); cena.noite(noite); cena.bordas(bordas);
+    if (ver) await cena.olhar(ver[0], ver[1], ver[2] || 0, seg);
+  }
+  // andar até um lugar, um fuso por toque: acaba quando o aluno chega
+  const andeAte = (p, de, para, o = {}) => ({ p, ...o, fazer: (cx, diz, erra) => new Promise((fim) => {
+    const alvo = o.n ?? cena.relogio(para).fuso - cena.relogio(de).fuso; let avisou = false;
+    cena.partir({ de, ate: para, n: o.n, graus: o.graus, aoParar: (n) => {
+      if (n === alvo) { fim(); return; }
+      if (n * alvo < 0) { diz(`Você foi para ${nomeLado(n)}. ${para} fica a ${nomeLado(alvo)} de ${de}.`, 'errado'); if (!avisou) { avisou = true; tocar('error_006'); erra(false, 'lado-trocado'); } }
+      else diz(Math.abs(n) > Math.abs(alvo) ? `Você passou de ${para}. Volte.` : '', 'aviso');
+    } }); lados(cx, cena.pular);
+  }), ao: async () => { await cena.chegar(); await o.ao?.(); } });
+  // a hora de outro lugar: os botões andam na fileira e no globo; também se arrasta o alfinete ou se escreve
+  const horaLa = (p, de, para, certo, o = {}) => ({ p, certo, ...HORA, semBarra: true, botoes: LADOS, vazio: 'Toque em Oeste ou em Leste, ou escreva a hora.', aoAbrir: (por) => cena.partir({ de, ate: para, n: o.n, semGlobo: o.semGlobo, aoMover: por }), aoBotao: cena.pular, ajudar: cena.ajudar, ...o, ao: async () => { await cena.chegar(); await o.ao?.(); } });
+  // o tempo que passa no relógio de uma cidade
+  const passaTempo = (p, cidade, horas, certo, o = {}) => ({ p, certo, ...HORA, semBarra: true, vazio: 'Escreva a hora, ou arraste o alfinete azul na fileira.', aoAbrir: (por) => cena.contar({ de: cidade, horas, aoMover: por }), ajudar: cena.ajudar, ...o, ao: async () => { await cena.chegar(); await o.ao?.(); } });
+  // sozinho: um alfinete solto, que o aluno leva até a resposta
+  const horaSolta = (p, cidade, certo, o = {}) => ({ p, certo, ...HORA, semBarra: true, vazio: 'Escreva a hora, ou arraste o alfinete azul na fileira.', aoAbrir: (por) => cena.soltar({ de: cidade, aoMover: por }), ...o, ao: async () => { cena.soltar(null); await o.ao?.(); } });
+  const numero = (p, conta, certo, o = {}) => ({ p, conta, certo, semBarra: true, botoes: MAIS, min: 0, max: 60, ...o });
+  const queDia = (certo, opcoes, erros, o = {}) => ({ p: 'De que dia?', certo, opcoes: opcoes.map((k) => [k, DIA_[k]]), erros, ...o });
+  // o avião anda e o tempo passa nos relógios; de: hora em que a barra do voo começa na fileira
+  async function voar(A, B, h, seg, de) {
+    terra.trilho(pt(A), pt(B), 0xffffff); cena.andar('Avião', pt(A), pt(B), 0); tocar('aviao', 0.3);
+    await cena.passar(cena.utc + h, seg, { durante: (k) => { cena.andar('Avião', pt(A), pt(B), k); if (de !== undefined) { cena.pulos([{ de, ate: de + h * k, tipo: 'tempo', t: `+${Math.floor(h * k + 1e-6)} h` }]); cena.fileira.seguir(de + h * k); } } }); tocar('aviao', 0);
+  }
+  return { $, toque, aperte, lados, situar, andeAte, horaLa, passaTempo, horaSolta, numero, queDia, voar };
+}
+
+export async function etapas({ tocar, avisar, cena, marcar, de = 1, guarda }) {
+  const TOTAL = 7, { terra } = cena, { $, toque, aperte, lados, situar, andeAte, horaLa, passaTempo, horaSolta, numero, queDia, voar } = pecas({ cena, tocar });
   let certas = 0, total = 0, etapa = 0;
   const erros = [];
-  const marcar = termos({
-    solar: { nome: 'Meio-dia solar', cor: '#ffd23f', formas: ['meio-dia solar'], texto: 'O momento do dia em que o Sol está mais alto no céu de um lugar. Cada longitude tem o seu.' },
-    longitude: { nome: 'Longitude', cor: '#ffb45c', formas: ['longitudes', 'longitude'], texto: 'Quantos graus um lugar está a leste ou a oeste de Greenwich. Vai de 0° a 180° para cada lado.' },
-    greenwich: { nome: 'Greenwich', cor: '#7fe0ff', formas: ['Greenwich'], texto: 'Bairro de Londres por onde passa o meridiano de 0°. As longitudes e os fusos são contados a partir dele.' },
-    central: { nome: 'Meridiano central', cor: '#d3b8ff', formas: ['meridiano central'], texto: 'A linha no meio de um fuso. É sempre um múltiplo de 15°. A faixa vai 7,5° para cada lado.' },
-    teorico: { nome: 'Fuso teórico', cor: '#7fe0c8', formas: ['fuso teórico', 'faixa teórica', 'fusos teóricos'], texto: 'Faixa reta de 15°, de polo a polo, em que todos usariam a mesma hora.' },
-    legal: { nome: 'Fuso legal', cor: '#f7a8d8', formas: ['fuso legal', 'fusos legais'], texto: 'A hora que vale de verdade. O governo decide por lei, e o limite costuma seguir as divisas.' },
-    utc: { nome: 'UTC', cor: '#9fd0ff', formas: ['UTC', 'GMT'], texto: 'A hora mundial, igual à do fuso zero. UTC é o nome atual. GMT é a hora média de Greenwich, o nome antigo, que ainda aparece em provas.' },
-    verao: { nome: 'Horário de verão', cor: '#ffd27a', formas: ['horário de verão'], texto: 'O relógio adiantado em 1 hora durante uma parte do ano. O fuso do lugar continua o mesmo.' },
-    data: { nome: 'Linha internacional da data', cor: '#ff9bb0', formas: ['linha internacional da data', 'linha da data'], texto: 'Linha combinada entre os países, perto do meridiano de 180°. De um lado dela é um dia; do outro, o dia seguinte.' },
-  });
   const contar = (certa, { primeira, erro }) => {
     if (primeira) total++;
     if (certa && primeira) { certas++; avisar('acerto', { passo: etapa }); }
@@ -36,277 +73,204 @@ export async function etapas({ tocar, avisar, cena, de = 1, guarda }) {
   const perguntar = carrossel($('opcoes'), { marcar, som: tocar, aoResponder: contar }), conta = contas({ marcar, som: tocar, aoResponder: contar });
   function passo(n, titulo, texto) {
     etapa = n; $('passo-n').textContent = `${n} de ${TOTAL}`; $('barra').style.width = `${((n - 1) / TOTAL) * 100}%`;
-    $('passo-t').textContent = titulo; $('passo-i').innerHTML = marcar(texto);
+    $('passo-t').textContent = titulo; $('passo-i').innerHTML = marcar(texto); $('painel').scrollTop = 0; cena.limpar(); cena.fila(null);
   }
-  const toque = (id) => new Promise((f) => { const b = $(id); b.onclick = () => { b.remove(); f(); }; });
-  const girarAte = async (lon, folga = 4) => { cena.girar(true, lon); await cena.ate(() => cena.solto() && Math.abs(mod(cena.lonMeioDia() - lon + 180, 360) - 180) < folga); cena.girar(false); cena.aviso(); tocar('confirmation_002'); await cena.passar(cena.utc + (mod(cena.lonMeioDia() - lon + 180, 360) - 180) / 15, 0.4, { junto: true }); };
-  // caminho na régua do mundo: uma peça, ou duas quando Greenwich está no meio
-  const trilha = (a, b) => (a * b < 0 ? [{ de: a, ate: 0, cor: AZUL, t: Math.abs(a) + '°' }, { de: 0, ate: b, cor: ROXO, t: Math.abs(b) + '°' }] : [{ de: a, ate: b, cor: AZUL, t: Math.abs(a - b) + '°' }]);
-  const noGlobo = (l, lat = 0) => terra.caminhos(l.map((c) => ({ de: c.de, ate: c.ate, cor: c.cor === ROXO ? 0xc58bff : 0x4fd8ff, lat })));
+  const falta = (lon) => mod(cena.lonMeioDia() - lon + 180, 360) - 180;
+  const girarAte = async (lon, passou) => { cena.girar(true, lon, passou); await cena.ate(() => cena.solto() && Math.abs(falta(lon)) < 6); cena.girar(false); cena.aviso(); tocar('confirmation_002'); await cena.passar(cena.utc + falta(lon) / 15, 0.4, { junto: true }); };
+  const ATLANTICO = [14, -24];   // vista em que cabem as Américas e a Europa
 
-  // ---------- 1: o meio-dia anda ----------
-  async function meioDia() {
-    passo(1, 'O meio-dia anda', 'Descubra por que, na mesma hora, os relógios do mundo marcam horas diferentes.');
-    cena.limpar(); R.mostrar(false);
+  // ---------- 1: o Sol chega antes a leste ----------
+  async function solPrimeiro() {
+    passo(1, 'O Sol chega antes a leste', 'Gire a Terra e descubra quem vê o Sol primeiro.');
+    const A = { ...Recife, fuso: undefined, palavra: true }, B = { ...RioBranco, fuso: undefined, palavra: true, desce: true }; cena.meioDia(true);
     await perguntar([
-      { t: 'Gire a Terra até o Sol ficar no ponto mais alto em Recife.', nota: 'Em Recife ainda é noite. Gire até o alvo vermelho chegar à linha amarela. Nela, o Sol está no ponto mais alto. Arraste a Terra, ou segure o botão.',
-        aoEntrar: () => { cena.porHora(7.65); cena.diaNoite(true); cena.cidades([{ ...RECIFE, redondo: 1 }]); cena.mirar(RECIFE); return cena.deLado(-4, 0.8); }, aguarda: async () => { await girarAte(-35); cena.mirar(RECIFE, true); },
-        feito: 'Recife saiu da noite, viu o Sol nascer e chegou ao meio-dia. Meio-dia solar é o momento em que o Sol está mais alto no céu.' },
-      { t: 'Continue girando até o meio-dia chegar a Rio Branco.', aoEntrar: () => { cena.cidades([{ ...RECIFE, segredo: true }, { ...RIOBRANCO, segredo: true, desce: true }]); cena.mirar(RIOBRANCO); return cena.deLado(-4, 0.6); }, aguarda: async () => { await girarAte(-68); cena.mirar(RIOBRANCO, true); },
-        feito: 'A luz veio sempre do mesmo lado: o Sol ficou parado. Quem girou foi a Terra, de oeste para leste.' },
+      { t: 'Gire a Terra até o Sol ficar no ponto mais alto em Recife.', nota: 'Em Recife ainda é noite. Gire até o alvo vermelho chegar à linha amarela: nela é meio-dia. Arraste a Terra, ou segure o botão.',
+        aoEntrar: () => { cena.porHora(7.65); cena.diaNoite(true); cena.cidades([A]); cena.mirar(Recife); return cena.deLado(-4, 0.8); }, aguarda: async () => { await girarAte(-35); cena.mirar(Recife, true); },
+        feito: 'Recife saiu da noite, passou pela manhã e chegou ao meio-dia.' },
+      { t: 'Continue girando até o meio-dia chegar a Rio Branco.', aoEntrar: () => { cena.cidades([A, B]); cena.mirar(RioBranco); return cena.deLado(-4, 0.6); }, aguarda: async () => { await girarAte(RioBranco.lon); cena.mirar(RioBranco, true); },
+        feito: 'O Sol ficou parado. Quem girou foi a Terra, de oeste para leste.' },
       { t: 'Compare a sombra do Hu nas duas cidades.', nota: 'O Hu está nas duas cidades no mesmo instante. Você olha para o norte: o oeste fica à esquerda, e o leste, à direita. A seta amarela é a luz do Sol chegando.', visual: botao('sombra', 'Ver as sombras'),
-        aguarda: async () => { await toque('sombra'); cena.doChao([{ nome: 'Rio Branco', lat: RIOBRANCO.lat, lon: RIOBRANCO.lon }, { nome: 'Recife', lat: RECIFE.lat, lon: RECIFE.lon }]); cena.mirar(null); await cena.olhar(-6, -84); },
+        aguarda: async () => { await toque('sombra'); cena.doChao([{ nome: 'Rio Branco', lat: RioBranco.lat, lon: RioBranco.lon }, { nome: 'Recife', lat: Recife.lat, lon: Recife.lon }]); cena.mirar(null); await cena.olhar(-6, -84); },
         feito: 'Em Rio Branco é meio-dia: o Sol está quase em cima, e a sombra quase some. Em Recife o Sol já desceu para o oeste, e a sombra cresceu para o leste: é de tarde.' },
       { t: 'É meio-dia em Rio Branco. Por que em Recife já é de tarde?', nota: 'Pense em qual das duas passou primeiro pela linha amarela.', opcoes: [
-        { t: 'Recife fica a leste e passou diante do Sol antes', certa: true, explica: 'Isso. A leste é sempre mais tarde.' },
+        { t: 'Recife fica a leste e passou diante do Sol antes', certa: true, explica: 'Isso. Quem está a leste sai do escuro primeiro.' },
         { t: 'Recife fica a leste, e o Sol ainda vai chegar lá', erro: 'leste-mais-cedo', explica: 'Não. Você girou a Terra: Recife passou primeiro.' },
-        { t: 'Recife fica mais perto do Equador, e lá o Sol anda mais depressa', erro: 'latitude-muda-hora', explica: 'Não. As duas ficam quase à mesma distância do Equador. O que muda a hora é estar a leste ou a oeste.' }] },
+        { t: 'Recife fica mais perto do Equador, e lá o Sol anda mais depressa', erro: 'latitude-muda-hora', explica: 'Não. As duas ficam quase à mesma distância do Equador. O que muda a hora é estar a leste ou a oeste.' }],
+        caderno: 'Quem está a leste vê o Sol primeiro. Lá é mais tarde.' },
     ]);
   }
 
-  // ---------- 2: a régua das horas ----------
-  async function aRegua() {
-    passo(2, 'A régua das horas', 'Monte uma régua que transforma graus em horas.');
-    cena.limpar(); cena.diaNoite(true); R.volta(); await cena.deLado(-4, 0.8);
-    const M = [{ v: 180, cima: '180°', baixo: '12h', forte: 1 }, { v: 90, cima: '90°', baixo: '6h', forte: 1 }];
-    const meia = (v) => R.regua.caminhos([{ de: 0, ate: v, cor: AZUL, t: '' }]);
+  // ---------- 2: um fuso, uma hora ----------
+  async function umFuso() {
+    passo(2, 'Um fuso, uma hora', 'Leia a hora de dois lugares. Depois ande pelo mapa e veja quanto ela muda.');
+    const nove = { utc: 12, fila: { de: 0, ate: 23, foco: 10 }, ver: ATLANTICO }; let toques = 0;
     await perguntar([
-      { t: 'Gire a Terra uma volta inteira.', nota: 'A régua enche enquanto ela gira. O botão "Dar a volta" faz o giro por você.', visual: botao('volta', 'Dar a volta'),
-        aoEntrar: () => { R.volta(); cena.girar(true); $('volta').onclick = async () => { const falta = 24 - Math.max(0, cena.girado()) / 15, g0 = Math.max(0, cena.girado()); cena.girar(false); $('volta').remove(); await cena.passar(cena.utc + falta, 9, { junto: true, durante: (k) => meia(Math.min(360, g0 + falta * 15 * k)) }); cheia = true; }; },
-        aguarda: async () => { await cena.ate(() => { if (!cheia) meia(Math.min(360, Math.max(0, cena.girado()))); return cheia || (cena.girado() >= 358 && cena.solto()); }); cena.girar(false); $('volta')?.remove(); meia(360); cena.aviso(); },
-        feito: 'Uma volta tem 360° e leva 24 horas. Esta é a sua régua: em cima, os graus; embaixo, as horas.' },
-      conta({ acao: true, t: 'Marque meia volta na régua.', passos: [
-        { p: 'Quantos graus tem meia volta?', certo: 180, min: 0, max: 360, passo: 5, ...GRAUS, aoMudar: meia, dica: 'A volta inteira tem 360°. Pegue a metade.', ao: () => meia(180) },
-        { p: 'Quantas horas leva meia volta?', certo: 12, min: 0, max: 24, ...HORAS, dica: 'A volta inteira leva 24 horas. Pegue a metade.', ok: 'Dividiu os graus por 2, dividiu as horas por 2.', ao: () => R.regua.marcar(M[0]) }] }),
-      conta({ acao: true, t: 'Agora marque um quarto de volta.', passos: [
-        { p: 'Quantos graus?', certo: 90, min: 0, max: 360, passo: 5, ...GRAUS, aoMudar: meia, dica: 'Um quarto é a metade da metade. A metade era 180°.', ao: () => meia(90) },
-        { p: 'Quantas horas?', certo: 6, min: 0, max: 24, ...HORAS, dica: 'Meia volta leva 12 horas. Pegue a metade.', ok: 'Os graus e as horas diminuem juntos, na mesma proporção.', ao: () => R.regua.marcar(M[1]) }] }),
-      conta({ t: 'Quantos graus a Terra gira em 1 hora?', nota: 'Você já sabe: ela gira 90° em 6 horas.', passos: [
-        { p: 'De 6 horas para 1 hora, divide-se por quanto?', certo: 6, min: 1, max: 24, dica: '6 dividido por qual número dá 1?' },
-        { p: 'Faça o mesmo com os graus.', conta: '90 ÷ 6 =', certo: 15, min: 0, max: 90, ...GRAUS, aoMudar: meia, erros: [{ v: 30, erro: 'dividiu-por-12', t: '30° seria a volta dividida por 12. O relógio de ponteiros dá duas voltas por dia; a Terra leva 24 horas para dar uma.' }], dica: 'Reparta 90 em 6 partes iguais.',
-          ok: '15° em 1 hora. É o mesmo que 360 ÷ 24.', ao: () => { R.regua.marcas([...Array(25)].map((_, i) => ({ v: i * 15, cima: i * 15 + '°', baixo: i + 'h', forte: i % 6 === 0 || i === 1 ? 1 : 0 }))); meia(15); } }],
-        ajuda: [{ t: 'Na régua, 90° ficam em cima de 6 horas.', ao: () => meia(90) }, { t: 'Reparta esse pedaço em 6 partes iguais. Cada parte é 1 hora.', ao: () => R.regua.caminhos([...Array(6)].map((_, i) => ({ de: i * 15, ate: i * 15 + 15, cor: i % 2 ? AZUL : ROXO }))) }, { t: '6 × 10 = 60. Faltam 30 para chegar a 90. 6 × 5 = 30.' }] }),
-      { t: 'Por que se divide 360 por 24?', opcoes: [
-        { t: 'Para repartir a volta inteira pelas 24 horas que ela leva', certa: true, explica: 'Isso. Cada hora fica com 15°.' },
-        { t: 'Para descobrir quantas horas a Terra leva em cada grau', erro: 'divisao-trocada', explica: 'Não. Essa conta seria 24 ÷ 360. Aqui queremos os graus de uma hora.' },
-        { t: 'Porque o globo tem 24 meridianos desenhados', erro: 'meridianos-desenhados', explica: 'Não. O desenho muda de um globo para outro. O giro é sempre o mesmo.' }] },
-      conta({ t: 'Quantos minutos a Terra leva para girar 1°?', nota: 'A régua foi aproximada: 1 hora tem 60 minutos e ocupa 15°.', aoEntrar: () => { R.hora1(); R.regua.caminhos([{ de: 0, ate: 1, cor: VERM }]); }, passos: [
-        { p: 'Reparta 60 minutos por 15 graus.', conta: '60 ÷ 15 =', certo: 4, min: 0, max: 30, fmt: (v) => `${v} min`, erros: [{ v: 1, erro: 'um-minuto-por-grau', t: 'Com 1 minuto por grau, 15° levariam 15 minutos. Eles levam 60.' }], dica: 'Procure o número que, vezes 15, dá 60.', ok: '4 minutos para cada grau. 15 × 4 = 60.',
-          ao: () => R.regua.marcas([...Array(16)].map((_, i) => ({ v: i, cima: i + '°', baixo: String(i * 4), forte: i % 15 === 0 || i === 1 ? 1 : 0 }))) }],
-        ajuda: [{ t: 'A régua tem 15 espaços. Cada um é 1°.' }, { t: 'Os 15 espaços juntos somam 60 minutos.', ao: () => R.regua.caminhos([{ de: 0, ate: 15, cor: AZUL, t: '15° = 60 minutos' }]) }, { t: '15 × 2 = 30. Dobre: 15 × ? = 60.' }] }),
-      conta({ acao: true, t: 'Veja uma conta inteira.', nota: 'São 12h a 30° O. Que horas são a 75° O, pelo Sol?', aoEntrar: () => { R.mundo(-90, 15, [{ v: -30, h: '12h' }, { v: -75, h: '?' }]); cena.cidades([{ nome: '30° O', lat: 0, lon: -30 }, { nome: '75° O', lat: 0, lon: -75, segredo: true, desce: true }]); return Promise.all([cena.passar(14, 1.2), cena.olhar(-4, -74)]); }, passos: [
-        { p: 'Quantos graus?', pronto: 'De 30 até 75 são 45°. Conta: 75 − 30 = 45.', ao: () => { const t = trilha(-30, -75); R.passos(t); noGlobo(t); } },
-        { p: 'Quantas horas?', pronto: 'Cada 15° é 1 hora. 45 ÷ 15 = 3 horas.', ao: () => R.passos([0, 1, 2].map((i) => ({ de: -30 - i * 15, ate: -45 - i * 15, cor: i % 2 ? ROXO : AZUL, t: '1 h' }))) },
-        { p: 'Mais tarde ou mais cedo?', pronto: '75° O fica a oeste. O Sol ainda não chegou lá: é mais cedo.' },
-        { p: 'Que horas são lá?', pronto: '12 − 3 = 9h.', ao: () => { R.ponto({ v: -75, h: '9h' }); cena.relogio('75° O').segredo = false; } }], feito: 'Toda conta de fuso usa essas perguntas: quantos graus, quantas horas, mais tarde ou mais cedo.' }),
-      conta({ t: 'Complete a conta.', nota: 'São 9h a 60° O. Que horas são a 75° L, pelo Sol?', aoEntrar: () => { terra.caminhos([]); R.mundo(-75, 90, [{ v: -60, h: '9h' }, { v: 75, h: '?' }]); cena.zero(0, 'Greenwich 0°'); cena.cidades([{ nome: '60° O', lat: 0, lon: -60 }, { nome: '75° L', lat: 0, lon: 75, segredo: true }]); return Promise.all([cena.passar(13, 1.2), cena.olhar(8, 6)]); }, passos: [
-        { p: 'Quantos graus? Ande de 60° O até Greenwich e continue até 75° L.', conta: '60 + 75 =', certo: 135, min: 0, max: 180, passo: 5, ...GRAUS, erros: [{ v: 15, erro: 'longe-greenwich', t: '75 − 60 deixa um buraco no caminho. Você precisa ir de 60° O até 0° e depois até 75° L.', ao: () => R.passos([{ de: -60, ate: -45, cor: VERM, t: '15°' }]) }], dica: 'Some os dois pedaços do caminho.', ao: () => { const t = trilha(-60, 75); R.passos(t); noGlobo(t); } },
-        { p: 'Quantas horas?', conta: '135 ÷ 15 =', certo: 9, min: 0, max: 24, ...HORAS, dica: 'Conte de 15 em 15 até 135. Dica: 15 × 10 = 150.' },
-        { p: 'A 75° L é mais tarde ou mais cedo?', certo: 'tarde', opcoes: [['tarde', 'Mais tarde'], ['cedo', 'Mais cedo']], erros: [{ v: 'cedo', erro: 'lado-trocado', t: '75° L fica a leste. Quem está a leste passa pelo Sol primeiro.' }] },
-        { p: 'Que horas são a 75° L?', conta: '9 + 9 =', certo: 18, ...HORA, erros: [{ v: 0, erro: 'lado-trocado', t: 'Você tirou 9 horas. A leste é mais tarde: some.' }, { v: 10, erro: 'longe-greenwich', t: 'Você contou só 15° de caminho. São 135°, ou 9 horas.' }], dica: 'Some as 9 horas de diferença às 9h do relógio.', ok: 'Confira no globo: a 75° L o Sol já está baixo.', ao: () => { R.ponto({ v: 75, h: '18h' }); cena.relogio('75° L').segredo = false; } }] }),
-      { t: 'Quando se somam as duas longitudes?', opcoes: [
-        { t: 'Quando Greenwich fica no meio do caminho', certa: true, explica: 'Isso. Você anda até 0° e continua do outro lado.' },
-        { t: 'Quando o segundo lugar fica a leste do primeiro', erro: 'somou-mesmo-lado', explica: 'Não. De 75° O para 30° O também se vai para leste, e a distância é 45°.' },
-        { t: 'Quando os dois lugares ficam a oeste', erro: 'somou-mesmo-lado', explica: 'Não. Aí um pedaço do caminho se repete, e é preciso subtrair.' }] },
-      conta({ t: 'Quanto tempo o meio-dia levou de Recife a Rio Branco?', nota: 'Recife: 35° O. Rio Branco: 68° O. Agora é com você. Se precisar, peça ajuda.', aoEntrar: () => { terra.caminhos([]); cena.zero(null); R.mundo(-90, 0, [{ v: -35 }, { v: -68 }]); cena.cidades([{ ...RECIFE, segredo: true }, { ...RIOBRANCO, segredo: true, desce: true }]); return cena.olhar(-4, -70); }, passos: [
-        { p: 'Horas e minutos', certo: 2.2, min: 0, max: 8, passo: 1 / 60, ...HORAS, erros: [{ v: 2 + 20 / 60, erro: 'decimal-minuto', t: '33 ÷ 15 dá 2,2 horas. Esse 0,2 é um pedaço de hora: 0,2 × 60 = 12 minutos.' }, { v: 2.05, erro: 'um-minuto-por-grau', t: 'As 2 horas estão certas. Sobram 3°, e cada grau leva 4 minutos.' }, { v: 103 / 15, erro: 'somou-mesmo-lado', t: 'Você somou as longitudes. As duas ficam a oeste: subtraia.' }], dica: 'Ache os graus, tire as horas inteiras e transforme o que sobrou em minutos.',
-          ok: '33° são duas vezes 15°, mais 3°. Duas horas, mais 3 × 4 minutos: 2h12. Veja no globo.', ao: async () => { R.passos([{ de: -35, ate: -50, cor: AZUL, t: '1 h' }, { de: -50, ate: -65, cor: ROXO, t: '1 h' }, { de: -65, ate: -68, cor: VERM }]); cena.relogio(RECIFE.nome).segredo = cena.relogio(RIOBRANCO.nome).segredo = false; await cena.passar(12 + 35 / 15, 1); await cena.passar(12 + 68 / 15, 2.5); } }],
-        ajuda: [{ t: 'No globo, conte o caminho entre as duas cidades.', ao: () => noGlobo(trilha(-35, -68), -9) }, { t: 'Na régua, o caminho vai de 35 a 68: são 33°.', ao: () => R.passos(trilha(-35, -68)) }, { t: '33 = 15 + 15 + 3. Cada 15° é 1 hora, e cada grau que sobra são 4 minutos.' }] }),
-    ]);
-  }
-  let cheia = false;
-
-  // ---------- 3: um relógio para cada faixa ----------
-  async function faixa() {
-    passo(3, 'Um relógio para cada faixa', 'A hora do Sol funcionava bem até surgirem os trens. Descubra o problema e conserte.');
-    cena.limpar(); terra.grupos.estados.visible = true;
-    const A = [-22.9, -43], B = [-23.6, -47], partida = 8 + 43 / 15;
-    cena.porHora(partida); cena.noite(0.55); R.mundo(-50, -40, [{ v: -43 }, { v: -47 }]); cena.cidades([RIO, { ...SP, desce: true }]); cena.relogio(SP.nome).segredo = true;
-    let trens = null;
-    await cena.olhar(-24, -45, 146, 1.6);
-    await perguntar([
-      conta({ t: 'Quantos minutos de diferença há entre Rio e São Paulo, pelo Sol?', nota: 'Para lembrar: 15° são 1 hora, e 1° são 4 minutos. Rio: 43° O. São Paulo: 47° O.', passos: [
-        { p: 'Diferença em minutos', certo: 16, min: 0, max: 60, fmt: (v) => `${v} min`, erros: [{ v: 4, erro: 'um-minuto-por-grau', t: '4 é o número de graus. Cada grau leva 4 minutos.' }, { v: 360, erro: 'somou-mesmo-lado', t: 'As duas cidades ficam a oeste: subtraia as longitudes.' }], dica: 'Quantos graus? Depois, 4 minutos para cada um.', ok: '4° × 4 minutos = 16 minutos.', ao: () => { R.passos(trilha(-43, -47)); cena.relogio(SP.nome).segredo = false; } }],
-        ajuda: [{ t: 'Veja no globo como as duas cidades ficam perto.' }, { t: 'De 43 a 47 são 4 graus.', ao: () => R.passos(trilha(-43, -47)) }, { t: '4 graus × 4 minutos.' }] }),
-      conta({ acao: true, t: 'Marque a chegada do trem nos dois relógios.', nota: 'Por volta de 1880, cada cidade acertava o relógio pelo próprio Sol. O trem sai do Rio às 8h e viaja 12 horas.', aoEntrar: async () => {
-        terra.trilho(A, B, 0xd9c9a0); cena.relogio(RIO.nome).segredo = cena.relogio(SP.nome).segredo = true; await cena.passar(partida, 0.6); await cena.passar(partida + 12, 5, { durante: (k) => cena.andar('Trem', A, B, k) }); }, passos: [
-        { p: 'Na chegada, o relógio do Rio marca', certo: 20, ...HORA, dica: 'Ele saiu às 8h e viajou 12 horas.', ao: () => { cena.relogio(RIO.nome).segredo = false; } },
-        { p: 'No mesmo instante, o de São Paulo marca', certo: 20 - 16 / 60, ...HORA, min: 19, max: 21, v0: 20, passo: 1 / 60, erros: [{ v: 20, erro: 'mesmo-relogio', t: 'Cada cidade segue o próprio Sol. São Paulo fica 4° a oeste do Rio.' }, { v: 20 + 16 / 60, erro: 'lado-trocado', t: 'São Paulo fica a oeste: lá é mais cedo. Tire os 16 minutos.' }], dica: 'A diferença entre as duas é de 16 minutos.', ok: 'O trem não atrasou: cada cidade usava o próprio Sol.', ao: () => { cena.relogio(SP.nome).segredo = false; } }] }),
-      { t: 'O trem passa por 20 cidades. Escolha o relógio que vai para a tabela de horários.', nota: 'É meio-dia numa das pontas da linha. Cada botão é o relógio de uma cidade.', visual: '<div class="trens" id="trens"></div>',
-        aoEntrar: () => { cena.semRota(); terra.trilho(A, B, 0xd9c9a0); cena.porHora(12 + 43 / 15); const l = [...Array(20)].map((_, i) => -43 - 4 * i / 19); cena.cidades([RIO, { ...SP, desce: true }]); terra.pinar(l.map((lo) => [-22.9 - 0.7 * (lo + 43) / -4, lo, 0.6]));
-          trens = new Promise((fim) => { const c = $('trens'); l.forEach((lo) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = hora(12 + (43 + lo) / 15); b.onclick = () => { [...c.children].forEach((x) => { x.className = x.textContent === b.textContent ? 'ok' : 'nao'; }); fim([...c.children].filter((x) => x.className === 'nao').length); }; c.appendChild(b); }); }); },
-        aguarda: async () => { const n = await trens; cena.aviso(`${n} cidades ficaram com o relógio diferente da tabela.`); },
-        feito: 'Nenhum relógio serve para todas. As ferrovias precisavam de uma hora combinada.' },
-      conta({ t: 'Pinte uma faixa em que todos usem a mesma hora.', nota: 'Quantos graus ela precisa ter para valer 1 hora?', aoEntrar: () => { cena.aviso(); terra.trilho(null); cena.faixa(-46, 2, 0.5); cena.cidades([{ ...RIO, semHora: true }, { ...SP, semHora: true, desce: true }]); terra.grupos.estados.visible = false; R.mundo(-75, 0); R.passos([{ de: -46, ate: -44, cor: VERM }]); return cena.olhar(-12, -42); }, passos: [
-        { p: 'Largura da faixa', certo: 15, min: 2, max: 40, ...GRAUS, aoMudar: (v) => { cena.faixa(-45 - v / 2, v, 0.5); R.passos([{ de: -45 - v / 2, ate: -45 + v / 2, cor: VERM, t: duracao(v / 15) }]); }, erros: [{ v: 30, erro: 'dividiu-por-12', t: 'Uma faixa de 30° vale 2 horas. O dia tem 24 horas, não 12.' }, { v: 24, erro: 'graus-por-hora', t: '24 é o número de faixas. A largura é 360 ÷ 24.' }], dica: 'Veja na régua quanto tempo a faixa vale.', ok: '15°, ou 1 hora.' }],
-        feito: 'Sandford Fleming, engenheiro de ferrovias no Canadá, defendeu essa ideia a partir de 1876: 24 faixas de uma hora.' }),
-      { t: 'De onde começar a contar as faixas?', nota: 'Toque num lugar e veja a régua mudar. Pode trocar.', livre: true, aoEntrar: () => { cena.faixa(0, 0, 0); cena.cidades([]); return cena.olhar(20, -18); }, opcoes: [['Greenwich, em Londres', 0, 'Greenwich'], ['Paris', 2.3, 'Paris'], ['Rio de Janeiro', -43, 'Rio de Janeiro']].map(([t, lon, n]) => ({ t, ao: () => { cena.zero(lon, `${n} 0°`); R.mundo(-75, 45); R.regua.marcas([-4, -3, -2, -1, 0, 1, 2, 3].map((i) => ({ v: lon + i * 15, cima: Math.abs(i * 15) + '°', baixo: i ? `${i > 0 ? '+' : '−'}${Math.abs(i)}h` : n, forte: i === 0 ? 2 : 0 })).filter((m) => m.v >= -75 && m.v <= 45)); },
-        explica: 'A conta funciona com qualquer um. Em 1884, representantes de 25 países se reuniram em Washington para decidir, e 22 escolheram Greenwich, em Londres. O Brasil e a França não votaram nem a favor nem contra.' })) },
-      conta({ t: 'Encaixe a primeira faixa em Greenwich.', nota: 'Londres fica em cima da linha de 0°. A cidade inteira precisa ter uma hora só, com espaço igual dos dois lados.', aoEntrar: () => { cena.zero(0, 'Greenwich 0°'); cena.cidades([{ nome: 'Londres', lat: 51.5, lon: 0, semHora: true }]); R.mundo(-30, 30); cena.faixa(0, 15); R.passos([{ de: 0, ate: 15, cor: VERM, t: '1 hora' }]); return cena.olhar(38, 2, 250); }, passos: [
-        { p: 'Onde a faixa de 15° começa?', certo: -7.5, min: -15, max: 0, passo: 0.5, v0: 0, fmt: textoLon, ler: lerLon, formato: LON.formato, aoMudar: (v) => { cena.faixa(v, 15); R.passos([{ de: v, ate: v + 15, cor: VERM, t: '1 hora' }]); }, erros: [{ v: 0, erro: 'comeca-no-meridiano', t: 'Se a faixa começa em 0°, metade de Londres fica nela e metade na vizinha.' }, { v: -15, erro: 'comeca-no-meridiano', t: 'Se a faixa termina em 0°, metade de Londres fica nela e metade na vizinha.' }], dica: 'Deixe o mesmo tanto de cada lado da linha. Metade de 15 é quanto?', ok: '7,5° para cada lado.' }],
-        feito: 'O meridiano fica no meio da faixa. Ele é o meridiano central do fuso.' }),
-      conta({ acao: true, t: 'Repita a faixa em volta da Terra.', aoEntrar: () => cena.olhar(12, -10), passos: [
-        { p: 'São 24 faixas de 15°.', botao: 'Repetir', pronto: 'Para leste, os números sobem: +1, +2, +3. Lá é mais tarde.', ao: () => { cena.faixa(0, 0, 0); cena.faixas(1, true, -18); R.mundo(-68, 68); R.regua.marcas([-4, -3, -2, -1, 0, 1, 2, 3, 4].map((i) => ({ v: i * 15, cima: Math.abs(i * 15) + '°', baixo: i > 0 ? '?' : i < 0 ? '?' : '0', forte: i ? 0 : 2 }))); } },
-        { p: 'Para oeste, como ficam os números?', certo: 'menos', opcoes: [['menos', '−1, −2, −3'], ['mais', '+1, +2, +3']], erros: [{ v: 'mais', erro: 'lado-trocado', t: 'A oeste o Sol chega depois. Lá é mais cedo: o relógio tem horas a menos.' }], ok: 'O −3 quer dizer 3 horas a menos que a faixa zero.', ao: () => R.regua.marcas([-4, -3, -2, -1, 0, 1, 2, 3, 4].map((i) => ({ v: i * 15, cima: Math.abs(i * 15) + '°', baixo: textoFuso(i), forte: i ? 1 : 2 }))) }],
-        feito: 'A hora da faixa zero é a hora mundial, chamada UTC. Nas provas, ela também aparece como GMT.' }),
-      conta({ t: 'Em que fuso cai Porto Alegre, a 51° O?', aoEntrar: () => { cena.cidades([{ nome: 'Porto Alegre · 51° O', lat: -30, lon: -51, semHora: true }]); R.mundo(-68, -22, [{ v: -51 }]); cena.zero(null); cena.faixas(1, false); return cena.olhar(-24, -47, 200); }, passos: [
-        { p: 'Qual meridiano central está mais perto de 51° O?', certo: 45, opcoes: [[30, '30° O'], [45, '45° O'], [60, '60° O']], erros: [{ v: 60, erro: 'meridiano-errado', t: 'De 51 a 60 são 9°. De 51 a 45 são 6°.' }, { v: 30, erro: 'meridiano-errado', t: 'De 51 a 30 são 21°. Há outro mais perto.' }], ao: () => { R.regua.marcar({ v: -52.5, cima: '52,5° O', forte: 1, cor: AZUL }, { v: -37.5, cima: '37,5° O', forte: 1, cor: AZUL }); R.passos([{ de: -52.5, ate: -37.5, cor: VERDE, t: '1 fuso' }]); cena.destaque(-3); } },
-        { p: 'Então o fuso é', certo: -3, ...FUSO, erros: [{ v: 3, erro: 'lado-trocado', t: 'O número está certo. A oeste de Greenwich o fuso é negativo.' }, { v: -4, erro: 'meridiano-errado', t: 'O −4 é contado de 60° O. O meridiano mais perto é 45° O.' }], dica: 'Quantas vezes 15 cabe em 45?', ok: '45 ÷ 15 = 3. O fuso é −3 e vai de 37,5° O a 52,5° O.', ao: () => cena.faixas(1, true, -14) }],
-        ajuda: [{ t: 'No globo, veja em que faixa a cidade está.' }, { t: 'Os meridianos centrais são 0°, 15°, 30°, 45°, 60°.', ao: () => R.regua.marcar({ v: -45, cima: '45° O', forte: 1 }) }, { t: 'O fuso é o meridiano central dividido por 15, com o sinal do lado.' }] }),
-      { t: 'O que mudou quando as cidades passaram a usar o fuso?', opcoes: [
-        { t: 'Cidades da mesma faixa ganharam a mesma hora, mesmo com o Sol em posições um pouco diferentes', certa: true, explica: 'Isso. O relógio ficou prático e deixou de seguir o Sol de cada rua.' },
-        { t: 'O meio-dia solar passou a acontecer junto na faixa toda', erro: 'sol-segue-relogio', explica: 'Não. O Sol continua passando de leste para oeste. Só o relógio foi combinado.' },
-        { t: 'Cada cidade passou a usar a hora de Greenwich', erro: 'todos-greenwich', explica: 'Não. Greenwich é o zero da contagem. Cada faixa soma ou subtrai a partir dele.' }] },
-      { t: 'Fim da parte 1.', nota: 'Você pode parar aqui e voltar outro dia: a atividade abre direto na parte 2. Leve as três perguntas: quantos graus? Quantas horas? Mais tarde ou mais cedo?', segue: 'Ir para a parte 2 ›', aoEntrar: () => guarda?.por() },
+      { t: 'Gire a Terra até Brasília marcar 9h.', nota: 'O anel mostra as 24 horas do dia. O 12h fica no meio do lado claro, e o 0h, no meio do lado escuro. Leve Brasília até a casa de moldura vermelha.',
+        aoEntrar: () => { cena.diaNoite(true, false); cena.bordas(0.6); cena.anel(true, 9); cena.porHora(7); cena.cidades([embaixo(Brasilia)]); cena.mirar(Brasilia, false, false); return cena.deLado(-3, 1); },
+        aguarda: async () => { await girarAte(0, 'Passou das 9h. Volte um pouco.'); cena.mirar(Brasilia, true); cena.anel(true); },
+        feito: 'Brasília saiu do escuro e passou por 6h, 7h e 8h. O anel ficou parado, com a luz.' },
+      conta({ t: 'Agora leia: que horas são em Londres?', nota: 'Ache Londres no globo. Siga a faixa clara dela até o anel.',
+        aoEntrar: () => { cena.mirar(null); cena.cidades([embaixo(Brasilia), oculta(Londres)]); cena.destaque(-3, 0); return cena.olhar(...ATLANTICO); }, passos: [
+          { p: 'Hora em Londres', certo: 12, ...HORA, semBarra: true, vazio: 'Toque na casa do anel ou escreva a hora.', aoAbrir: (por) => cena.tocar((la, lo) => { if (Math.abs(la) < 9) por(mod(Math.round(cena.utc + lo / 15), 24)); }), erros: [{ v: 9, erro: 'mesma-hora', t: 'Essa é a hora de Brasília. Leia na faixa de Londres.' }], dica: 'Londres fica ao norte. Desça pela faixa clara dela até o anel.',
+            ok: '12h em Londres e 9h em Brasília, no mesmo instante. Você não fez conta: leu.', ao: async () => { cena.tocar(null); cena.relogio('Londres').segredo = false; await cena.abrirAnel(nove.fila); cena.destaque(); cena.diaNoite(false); cena.noite(0.4); } }],
+        feito: 'O anel se abriu e virou a fileira das horas. A ordem é a mesma: oeste à esquerda, leste à direita.' }),
+      conta({ acao: true, t: 'Ande de Brasília até Londres, um fuso por vez.', nota: 'Cada faixa do globo é um fuso horário. Dentro dela, todos usam a mesma hora.', aoEntrar: () => situar({ ...nove, cidades: [Brasilia, Londres] }), passos: [andeAte('Toque no lado certo e olhe a fileira.', 'Brasília', 'Londres')], feito: 'Foram 3 fusos para leste: 3 horas a mais.' }),
+      conta({ acao: true, t: 'Agora ande de Brasília até Lima, no Peru.', aoEntrar: () => situar({ ...nove, fila: { de: 0, ate: 23, foco: 8 }, cidades: [Brasilia, oculta(Lima)], ver: [2, -50] }), passos: [andeAte('Ache Lima no globo. Ela fica a leste ou a oeste de Brasília?', 'Brasília', 'Lima')], feito: 'Foram 2 fusos para oeste: 2 horas a menos.' }),
+      conta({ t: 'São 9h em Brasília. Que horas são em Pequim, na China?', nota: 'Pequim fica 11 fusos a leste.', aoEntrar: () => situar({ ...nove, fila: { de: 0, ate: 23, foco: 13 }, cidades: [Brasilia, oculta(Pequim)] }), passos: [
+        horaLa('Hora em Pequim', 'Brasília', 'Pequim', 20, { aoBotao: (d) => { if (++toques === 3) cena.aviso('Contar de um em um demora. São 11 fusos para leste: some 11.'); return cena.pular(d); },
+          erros: [{ v: 22, erro: 'lado-trocado', t: 'Você foi para oeste. Pequim fica a leste: o Sol chegou lá antes.' }, { v: 19, erro: 'contou-a-saida', t: 'Faltou 1. O primeiro fuso é o vizinho de Brasília, e não o dela.' }, { v: 11, erro: 'so-a-diferenca', t: '11 é o número de fusos. Some às 9h de Brasília.' }], dica: 'São 11 fusos para leste. Cada um soma 1 hora às 9h.',
+          ok: '9 + 11 = 20. Em Pequim já é noite.', ao: async () => { cena.aviso(); await cena.olhar(24, 104); } })],
+        caderno: 'Um fuso para leste, 1 hora a mais. Um fuso para oeste, 1 hora a menos.' }),
     ]);
   }
 
-  // ---------- 4: a linha que faz curva ----------
-  async function curva() {
-    passo(4, 'A linha que faz curva', 'Ponha os fusos sobre o Brasil e descubra por que os limites do mapa são tortos.');
-    cena.limpar(); cena.noite(0.6); cena.faixas(0.7, true, -34); cena.cidades([{ nome: 'Faixa −3', lat: -10, lon: -45, fuso: -3, semPino: true }, { nome: 'Faixa −5', lat: -10, lon: -75, fuso: -5, segredo: true, semPino: true, desce: true }]);
-    R.mundo(-85, -25); R.regua.marcar(...[-5, -4, -3, -2].map((f) => ({ v: f * 15, cima: `${-f * 15}° O`, baixo: textoFuso(f), forte: 1 })));
-    cena.porHora(18); const vistos = new Set(); let achou = null;
-    await cena.olhar(-12, -56, 0, 1);
+  // ---------- 3: passou da meia-noite ----------
+  async function meiaNoite() {
+    passo(3, 'Passou da meia-noite', 'Às vezes o caminho atravessa a meia-noite. Aí muda também o dia.');
+    const G = { ...EM['Cidade da Guatemala'], curto: 'Guatemala' }, dois = { de: 12, ate: 35, dia0: 0, foco: 23 }, SP = comDia(SaoPaulo), L = comDia(Londres);
     await perguntar([
-      conta({ t: 'São 15h na faixa −3. Que horas são na faixa −5?', nota: 'Para lembrar: cada faixa é 1 hora.', passos: [
-        { p: 'Hora na faixa −5', certo: 13, ...HORA, erros: [{ v: 17, erro: 'lado-trocado', t: 'A faixa −5 fica a oeste da −3. Lá é mais cedo.' }, { v: 10, erro: 'sinal-do-fuso', t: 'Você tirou 5 horas. Conte só de −3 até −5.' }, { v: 7, erro: 'sinal-do-fuso', t: 'Você tirou 8 horas. Conte só de −3 até −5.' }], dica: 'Quantas faixas há de −3 até −5?', ok: 'Duas faixas a oeste: 15 − 2 = 13h.', ao: () => { R.passos([{ de: -45, ate: -60, cor: AZUL, t: '1 h' }, { de: -60, ate: -75, cor: ROXO, t: '1 h' }]); cena.relogio('Faixa −5').segredo = false; } }],
-        ajuda: [{ t: 'No globo, a faixa −5 fica mais a oeste.' }, { t: 'De −3 a −5 são duas faixas.', ao: () => R.passos([{ de: -45, ate: -60, cor: AZUL, t: '1 h' }, { de: -60, ate: -75, cor: ROXO, t: '1 h' }]) }, { t: '15 − ? = 13.' }] }),
-      { t: 'Toque num estado cortado por uma linha entre duas faixas.', nota: 'As linhas brancas grossas são os limites das faixas retas.', aoEntrar: () => { R.passos([]); cena.cidades([]); terra.grupos.estados.visible = true; cena.faixas(1, true, 5); cena.tocar((la, lo) => { const e = terra.estadoEm(la, lo); if (!e) { cena.aviso('Toque dentro do Brasil.'); return; } const [a, b] = terra.extremos(e); if ([-37.5, -52.5, -67.5].some((l) => a < l - 0.2 && b > l + 0.2)) achou = e; else cena.aviso(`${e} fica inteiro numa faixa. Procure um estado com a linha no meio.`); }); return cena.olhar(-14, -53, 185); },
-        aguarda: async () => { await cena.ate(() => achou); cena.tocar(null); cena.aviso(); await cena.olhar(-29, -54, 150, 1.2); cena.cidades([{ nome: 'Porto Alegre', lat: -30, lon: -51.2, fuso: -3 }, { nome: 'Uruguaiana', lat: -29.8, lon: -57.1, fuso: -4 }]); },
-        feito: 'Esse estado é cortado. O Rio Grande do Sul também: a linha de 52,5° O passa por ele. Porto Alegre e Uruguaiana teriam horas diferentes.' },
-      conta({ acao: true, t: 'Puxe o limite até o Rio Grande do Sul inteiro ficar com uma hora só.', aoEntrar: () => { cena.faixas(0.45, false); terra.pintar('limite', -52.5); terra.manta.visible = true; R.mundo(-68, -45, [{ v: -57 }]); }, passos: [
-        { p: 'Limite dentro do estado', certo: -58, aceita: (v) => v <= -57.7 && v >= -61, min: -61, max: -52.5, passo: 0.5, v0: -52.5, fmt: textoLon, ler: lerLon, formato: LON.formato, aoMudar: (v) => { terra.pintar('limite', v); cena.relogio('Uruguaiana').fuso = v < -57.1 ? -3 : -4; R.passos([{ de: -52.5, ate: v, cor: VERM }]); }, dica: 'Ainda há um pedaço do estado do outro lado. Continue para oeste, até a fronteira.', ok: 'Agora o estado inteiro usa −3.', ao: () => { terra.pintar('limite', -60); cena.relogio('Uruguaiana').fuso = -3; } }],
-        feito: 'A faixa reta é o fuso teórico. A que segue as divisas é o fuso legal, decidido por lei.' }),
-      { t: 'Toque nos quatro fusos legais do Brasil.', nota: 'Toque nos números sobre o mapa.', aoEntrar: () => { terra.pintar('legal'); cena.cidades([]); cena.faixas(0); R.mostrar(false);
-        const T = { '-2': '−2: ilhas do Atlântico, como Fernando de Noronha.', '-3': '−3: hora de Brasília. Vale na maior parte do país.', '-4': '−4: parte do Norte e do Centro-Oeste.', '-5': '−5: Acre e sudoeste do Amazonas.' }, ver = (f) => { vistos.add(f); tocar('select_001'); cena.aviso(T[f], 'certo'); rs[-2 - f].el.classList.add('visto'); };
-        const rs = cena.escrito([[-2, -3.85, -32.4], [-3, -12, -44], [-4, -9, -59], [-5, -9, -70.5]].map(([f, la, lo]) => [textoFuso(f), 'fuso', la, lo, { tocar: () => ver(f) }])); rs.forEach((r, i) => { r.el.style.background = cena.corDoFuso(-2 - i); r.el.setAttribute('aria-label', `Fuso ${textoFuso(-2 - i)}`); }); terra.pinar([[-3.85, -32.4, 0.9, 0xc58bff]]);
-        cena.tocar((la, lo) => { const f = terra.legalEm(la, lo); if (f) ver(f); }); return cena.olhar(-12, -51, 190); }, aguarda: async () => { await cena.ate(() => vistos.size === 4); cena.tocar(null); },
-        feito: 'Os limites seguem as divisas quase sempre. No Amazonas, uma linha reta separa o sudoeste do resto do estado.' },
-      conta({ t: 'A que horas, pelo relógio, o Sol chega ao ponto mais alto em Uruguaiana?', nota: 'Ela fica a 57° O e usa a hora do meridiano de 45° O.', aoEntrar: () => { cena.aviso(); cena.escrito([]); terra.pinar([]); R.mundo(-68, -37, [{ v: -45, h: '12h' }, { v: -57, h: '?' }]); cena.cidades([{ nome: 'Uruguaiana · 57° O', lat: -29.8, lon: -57, fuso: -3, segredo: true }]); terra.pintar('limite', -60); cena.porHora(15); return cena.olhar(-24, -50, 175); }, passos: [
-        { p: 'Quantos graus até o meridiano da hora?', conta: '57 − 45 =', certo: 12, min: 0, max: 40, ...GRAUS, erros: [{ v: 102, erro: 'somou-mesmo-lado', t: 'Os dois ficam a oeste: subtraia.' }], dica: 'Tire 45 de 57.', ao: () => R.passos(trilha(-45, -57)) },
-        { p: 'Quantos minutos?', conta: '12 × 4 =', certo: 48, min: 0, max: 60, fmt: (v) => `${v} min`, erros: [{ v: 12, erro: 'um-minuto-por-grau', t: 'Cada grau leva 4 minutos, não 1.' }], dica: '10 × 4 = 40. Faltam 2 × 4.' },
-        { p: 'O Sol está no ponto mais alto quando o relógio marca', certo: 12.8, ...HORA, min: 11, max: 14, v0: 12, passo: 1 / 60, erros: [{ v: 11.2, erro: 'lado-trocado', t: 'Uruguaiana fica a oeste do meridiano. O Sol chega depois, não antes.' }, { v: 12.2, erro: 'um-minuto-por-grau', t: 'São 48 minutos: 12 graus vezes 4.' }], dica: 'O Sol chega 48 minutos depois das 12h.', ok: 'O Sol chega depois: 12h48. Esse é o valor médio; ele varia até 16 minutos durante o ano.', ao: async () => { cena.relogio('Uruguaiana · 57° O').segredo = false; R.ponto({ v: -57, h: '12h48' }); await cena.passar(12 + 57 / 15, 1.5); } }],
-        ajuda: [{ t: 'Às 12h do relógio, a linha amarela está em 45° O. Ela ainda vai chegar a Uruguaiana.' }, { t: 'Na régua, de 45 a 57 são 12°.', ao: () => R.passos(trilha(-45, -57)) }, { t: '12h mais 12 × 4 minutos.' }] }),
-      conta({ acao: true, t: 'A China usa uma hora só, a do meridiano de 120° L. A que horas o Sol fica no ponto mais alto em Kashgar?', nota: 'Kashgar fica a 76° L, no oeste do país.', aoEntrar: () => { terra.manta.visible = terra.grupos.estados.visible = false; terra.grupos.China.visible = true; R.mundo(65, 135, [{ v: 120, h: '12h' }, { v: 76, h: '?' }]); cena.cidades([{ nome: 'Kashgar · 76° L', lat: 39.5, lon: 76, fuso: 8, segredo: true }]); cena.porHora(4); return cena.olhar(30, 100, 240, 2.4); }, passos: [
-        { p: 'Hora no relógio de Kashgar', certo: meioDiaNoRelogio(76, 8), ...HORA, min: 8, max: 17, v0: 12, passo: 1 / 60, erros: [{ v: 12 - 44 / 15, erro: 'lado-trocado', t: 'Kashgar fica a oeste do meridiano de 120° L. O Sol chega depois.' }, { v: 12 + 44 / 60, erro: 'um-minuto-por-grau', t: '44 são os graus. Cada grau leva 4 minutos.' }], dica: 'Quantos graus de 76 a 120? Depois, 4 minutos para cada um.', ok: '44° × 4 = 176 minutos, ou 2h56. O Sol chega ao ponto mais alto perto das 15h.', ao: async () => { R.passos(trilha(120, 76)); R.ponto({ v: 76, h: '14h56' }); cena.relogio('Kashgar · 76° L').segredo = false; await cena.passar(4 + 44 / 15, 2.5); } }],
-        ajuda: [{ t: 'Às 12h do relógio, a linha amarela está em 120° L. Kashgar fica longe dela, a oeste.' }, { t: 'De 76 a 120 são 44°.', ao: () => R.passos(trilha(120, 76)) }, { t: '44° são duas vezes 15°, mais 14°. Duas horas, mais 14 × 4 minutos.' }] }),
-      conta({ acao: true, t: 'O meridiano da Índia é 82,5° L. Que fuso dá?', aoEntrar: () => { terra.grupos.China.visible = false; terra.grupos.India.visible = true; cena.cidades([]); cena.faixas(0.8, true, 4); R.mundo(60, 110, [{ v: 82.5 }]); R.regua.marcar({ v: 75, cima: '75° L', baixo: '+5', forte: 1 }, { v: 90, cima: '90° L', baixo: '+6', forte: 1 }); return cena.olhar(16, 80, 225); }, passos: [
-        { p: 'Divida por 15', conta: '82,5 ÷ 15 =', certo: 5.5, min: 0, max: 12, passo: 0.5, fmt: (v) => String(v).replace('.', ','), dica: 'Na régua, 82,5 fica no meio, entre 75 (5 horas) e 90 (6 horas).' },
-        { p: 'O que é 5,5 horas?', certo: '30', opcoes: [['50', '5h50'], ['05', '5h05'], ['30', '5h30']], erros: [{ v: '50', erro: 'decimal-minuto', t: 'O 0,5 é meia hora, e meia hora tem 30 minutos.' }, { v: '05', erro: 'decimal-minuto', t: 'O 0,5 é metade de uma hora, não 5 minutos.' }], ok: '+5h30. Alguns países usam fusos de meia hora.', ao: () => R.ponto({ v: 82.5, h: '+5h30' }) }] }),
-      conta({ acao: true, t: 'Ligue o horário de verão em Portugal.', nota: 'Pela longitude, quase todo o país fica na faixa −1. Por lei, ele usa a hora da faixa 0.', aoEntrar: () => { terra.grupos.India.visible = false; terra.grupos.Portugal.visible = true; terra.declinacao(20); cena.porHora(17); cena.faixas(0.8, true, 25); cena.cidades([{ nome: 'Lisboa', lat: 38.7, lon: -9.1, fuso: 0 }]); R.mundo(-30, 30); R.regua.marcar({ v: 0, cima: '0°', baixo: '0', forte: 2 }); return cena.olhar(36, -6, 180, 2); }, passos: [
-        { p: 'Olhe o relógio de Lisboa.', botao: 'Ligar', pronto: 'O relógio andou 1 hora para a frente. Isso se faz nos meses de verão, para usar melhor a luz do fim da tarde.', ao: () => { cena.relogio('Lisboa').verao = 1; } }, { p: 'A faixa saiu do lugar?', certo: 'nao', opcoes: [['sim', 'Sim'], ['nao', 'Não']], erros: [{ v: 'sim', erro: 'verao-muda-fuso', t: 'Olhe o globo: a faixa e o Sol estão no mesmo lugar. Só o relógio mudou.' }], ok: 'Só o relógio andou. O Brasil deixou de usar o horário de verão em 2019.' }] }),
-      { t: 'Recife fica a 35° O, na faixa teórica −2, mas usa −3. O que isso mostra?', aoEntrar: () => { terra.declinacao(0); terra.grupos.Portugal.visible = false; terra.grupos.estados.visible = true; cena.cidades([{ ...RECIFE, fuso: -3 }]); cena.faixas(0.8, true, -22); R.mundo(-68, -15, [{ v: -35 }]); R.regua.marcar({ v: -37.5, cima: '37,5° O', forte: 1, cor: AZUL }); return cena.olhar(-12, -42, 185, 2); }, opcoes: [
-        { t: 'O governo pode juntar lugares de faixas vizinhas na mesma hora', certa: true, explica: 'Isso. A longitude dá a base, e a lei decide o limite.' },
-        { t: 'A conta de 15° por hora não vale perto do Equador', erro: 'latitude-muda-hora', explica: 'Não. A Terra inteira gira junta: são 15° por hora em qualquer latitude.' },
-        { t: 'Recife usa horário de verão o ano inteiro', erro: 'verao-muda-fuso', explica: 'Não. No horário de verão o relógio se adianta. Aqui, ele está atrasado em relação à faixa teórica.' }] },
+      conta({ t: 'São 15h em Brasília. Que horas são na Cidade da Guatemala?', nota: 'Conte os fusos no globo.', aoEntrar: () => situar({ utc: 18, cidades: [Brasilia, oculta(G)], fila: { de: 0, ate: 23, foco: 13 }, ver: [4, -66] }), passos: [
+        horaLa('Hora na Guatemala', 'Brasília', G.nome, 12, { erros: [{ v: 18, erro: 'lado-trocado', t: 'Você somou. A Guatemala fica a oeste: lá é mais cedo.' }, { v: 11, erro: 'contou-a-saida', t: 'Você contou a faixa de Brasília. Comece pela faixa vizinha.' }], dica: 'Conte as faixas de Brasília até a Guatemala. Para oeste, tire 1 hora em cada uma.', ok: '3 fusos para oeste: 15 − 3 = 12h.' })] }),
+      conta({ t: 'São 22h de segunda em São Paulo. Que dia e que horas são em Londres?', aoEntrar: () => situar({ utc: 25, cidades: [SP, oculta(L)], fila: dois, ver: ATLANTICO, noite: 0.5 }), passos: [
+        andeAte('Ande até Londres e olhe o nome do dia na fileira.', 'São Paulo', 'Londres'),
+        numero('Agora com números. Some os 3 fusos.', '22 + 3 =', 25, { v0: 22, dica: 'Some 3 a 22, mesmo que passe de 24.' }),
+        numero('O dia só tem 24 horas. Tire um dia.', '25 − 24 =', 1, { fmt: (v) => `${v}h`, max: 25, erros: [{ v: 25, erro: 'esqueceu-meia-noite', t: 'O relógio volta para 0 à meia-noite. Tire 24.' }], dica: 'Quanto sobra de 25 quando você tira 24?' }),
+        queDia('ter', ['dom', 'seg', 'ter'], [{ v: 'seg', erro: 'esqueceu-meia-noite', t: 'Olhe a fileira: você passou pela meia-noite.' }, { v: 'dom', erro: 'lado-trocado', t: 'Para leste é mais tarde: o dia vai para a frente.' }], { ok: '1h de terça.' })],
+        ajuda: [{ t: 'Na fileira, cada pulo é 1 hora: 23h, 0h, 1h.' }, { t: 'A linha branca é a meia-noite. Depois dela, o dia é outro.' }] }),
+      conta({ t: 'É 1h de terça em Londres. Que dia e que horas são em Lima?', nota: 'Lima fica 5 fusos a oeste.', aoEntrar: () => situar({ utc: 25, cidades: [L, oculta(comDia(Lima))], fila: { ...dois, foco: 22 }, ver: [16, -36], noite: 0.5 }), passos: [
+        horaLa('Hora em Lima', 'Londres', 'Lima', 20, { erros: [{ v: 6, erro: 'lado-trocado', t: 'Você somou. Lima fica a oeste: lá é mais cedo.' }, { v: 4, erro: 'virou-a-conta', t: '5 − 1 é a conta ao contrário. De 1h, volte 5 horas.' }, { v: 21, erro: 'contou-a-saida', t: 'Você contou a faixa de Londres. Comece pela faixa vizinha.' }], dica: 'De 1 não dá para tirar 5. Some um dia antes: 1 + 24 = 25.', ok: '1 + 24 = 25, e 25 − 5 = 20h.' }),
+        queDia('seg', ['dom', 'seg', 'ter'], [{ v: 'ter', erro: 'esqueceu-meia-noite', t: 'Olhe a fileira: você voltou pela meia-noite.' }, { v: 'dom', erro: 'voltou-demais', t: 'Só há uma meia-noite no caminho: volte um dia só.' }], { ok: '20h de segunda.' })],
+        caderno: 'Passou de 24, tire 24: é o dia seguinte. Faltou hora, some 24: é o dia anterior.' }),
+    ]);
+  }
+
+  // ---------- 4: a prova deu a longitude ----------
+  async function longitude() {
+    passo(4, 'A prova deu a longitude', 'Muitas questões não dizem o fuso. Dizem só "45° O". Aprenda a passar de graus para fusos.');
+    const G = { ...Londres, nome: 'Greenwich' }, em = (nome, lat, lon) => ({ nome, lat, lon, fuso: lon / 15 }), CIANO = 0x4fd8ff, dia = { de: 0, ate: 23 };
+    await perguntar([
+      conta({ t: 'Quantos graus tem um fuso?', nota: 'Você está em cima do polo Norte. A volta na Terra tem 360° e é repartida em 24 fusos iguais.', aoEntrar: () => situar({ utc: 12, ver: [68, -30], noite: 0.6, bordas: 1 }), passos: [
+        numero('Reparta a volta pelos fusos. A faixa azul mostra a sua resposta.', '360 ÷ 24 =', 15, { ...GRAUS, max: 360, botoes: [['− 5°', -5, 'Diminuir 5 graus'], ['+ 5°', 5, 'Aumentar 5 graus']], aoMudar: (v) => cena.faixa(-7.5, Math.min(360, Math.max(0, v))), erros: [{ v: 30, erro: 'dividiu-por-12', t: 'Com 30° caberiam só 12 fusos na volta. O dia tem 24 horas.' }, { v: 24, erro: 'graus-por-hora', t: '24 é o número de fusos. A largura é 360 ÷ 24.' }], dica: 'Comece por um quarto da volta: 90° para 6 fusos.', ok: '15° em cada fuso.', ao: () => cena.faixa(-7.5, 15) })],
+        ajuda: [{ t: 'Um quarto da volta tem 90° e 6 fusos. Conte as faixas azuis.', ao: () => cena.faixa(-52.5, 90) }, { t: 'Reparta 90 por 6. 6 × 10 = 60, e ainda faltam 30.' }] }),
+      conta({ acao: true, t: 'Ande de Greenwich até 45° O.', nota: 'A longitude conta os graus a partir de Greenwich, em Londres. Cada passo seu anda um fuso, de 15°.', aoEntrar: async () => { const p = situar({ utc: 12, cidades: [G, oculta(em('45° O', -14, -45))], fila: { ...dia, foco: 10 }, ver: ATLANTICO }); cena.zero(0, '0°'); await p; }, passos: [
+        andeAte('Olhe os graus mudarem no globo.', 'Greenwich', '45° O', { graus: true }),
+        numero('Quantos fusos foram?', '45 ÷ 15 =', 3, { dica: 'Quantas vezes 15 cabe em 45?', ok: '3 fusos a oeste de Greenwich. Por isso o fuso de Brasília é o −3. A leste, o sinal é +.', ao: () => { cena.zero(0, ''); cena.numerar(true, -32); } })] }),
+      conta({ t: 'São 9h a 45° O. Que horas são a 30° L?', aoEntrar: async () => { cena.numerar(false); const p = situar({ utc: 12, cidades: [em('45° O', -14, -45), oculta(em('30° L', 22, 30))], fila: { ...dia, foco: 11 }, ver: [6, -8] }); cena.zero(0, 'Greenwich 0°'); terra.riscar([[-45, 0xffffff, 3], [30, 0xffffff, 3]]); await p; }, passos: [
+        numero('De 45° O até Greenwich são quantos fusos?', '45 ÷ 15 =', 3, { dica: 'Quantas vezes 15 cabe em 45?', ao: () => cena.faixa(-37.5, 45) }),
+        numero('E de Greenwich até 30° L?', '30 ÷ 15 =', 2, { dica: 'Quantas vezes 15 cabe em 30?', ao: () => cena.faixa(-37.5, 75) }),
+        horaLa('Que horas são a 30° L?', '45° O', '30° L', 14, { erros: [{ v: 10, erro: 'longe-greenwich', t: 'Com 1 fuso você para a 30° O, no meio do Atlântico. Siga até Greenwich e continue.' }, { v: 4, erro: 'lado-trocado', t: 'Você tirou 5 horas. 30° L fica a leste: some.' }, { v: 12, erro: 'parou-em-greenwich', t: '12h é a hora em Greenwich. Ainda faltam 2 fusos.' }], dica: 'Some os fusos dos dois lados de Greenwich: 3 + 2.', ok: '3 + 2 = 5 fusos para leste. 9 + 5 = 14h.' })] }),
+      conta({ t: 'São 12h a 30° O. Que horas são a 75° O?', aoEntrar: async () => { const p = situar({ utc: 14, cidades: [em('30° O', 4, -30), oculta(em('75° O', 4, -75))], fila: { ...dia, foco: 10 }, ver: [8, -48] }); cena.zero(0, 'Greenwich 0°'); terra.riscar([[-30, 0xffffff, 3], [-75, 0xffffff, 3]]); await p; }, passos: [
+        horaLa('Hora a 75° O', '30° O', '75° O', 9, { erros: [{ v: 5, erro: 'somou-mesmo-lado', t: 'Os dois ficam a oeste. Conte só o caminho entre eles.' }, { v: 15, erro: 'lado-trocado', t: '75° O fica mais a oeste: lá é mais cedo.' }], dica: '30 ÷ 15 = 2, e 75 ÷ 15 = 5. Quantos fusos há de 2 até 5?', ok: 'De 2 a 5 são 3 fusos para oeste. 12 − 3 = 9h.' })] }),
+      conta({ t: 'Enem 2008 (adaptada). A abertura dos Jogos de Pequim foi às 20h08 de lá. Que horas eram no Amapá?', nota: 'Pequim usa o fuso +8, e o Amapá, o −3. Algumas provas escrevem UTC+8 e UTC−3.', aoEntrar: async () => { const p = situar({ utc: 12 + 8 / 60, cidades: [curto(Pequim), oculta(curto({ nome: 'Amapá', lat: 1, lon: -51, fuso: -3 }))], fila: { ...dia, foco: 15 }, ver: [26, 98] }); cena.numerar(true, -14); await p; }, passos: [
+        horaLa('Hora no Amapá', 'Pequim (+8)', 'Amapá (−3)', 9 + 8 / 60, { erros: [{ v: 15 + 8 / 60, erro: 'longe-greenwich', t: '8 − 3 não chega ao Amapá. De +8 até 0 são 8 fusos, e ainda faltam 3.' }, { v: 12 + 8 / 60, erro: 'parou-em-greenwich', t: 'Essa é a hora em Greenwich. Ainda faltam 3 fusos até o Amapá.' }, { v: 7 + 8 / 60, erro: 'lado-trocado', t: 'São 11 fusos, mas para oeste: tire.' }, { v: 1 + 8 / 60, erro: 'longe-greenwich', t: 'Você somou 5. O Amapá fica a oeste de Pequim, e são 11 fusos.' }, { v: 4 + 8 / 60, erro: 'lado-trocado', t: 'Você somou 8. O Amapá fica a oeste de Pequim: tire, e tire 11.' }], dica: 'De +8 até 0, e depois de 0 até −3: quantos fusos ao todo?', ok: '8 + 3 = 11 fusos para oeste. 20h08 − 11 horas = 9h08.', ao: () => guarda?.por() })],
+        caderno: 'Divida a longitude por 15 para achar os fusos. Se Greenwich fica no meio do caminho, some os dois lados.', pausa: 'Fim da parte 1. Você pode parar aqui: da próxima vez, a atividade oferece a parte 2.', segue: 'Ir para a parte 2 ›' }),
     ]);
   }
 
   // ---------- 5: a que horas o avião chega? ----------
   async function voo() {
-    passo(5, 'A que horas o avião chega?', 'Você vai buscar uma pessoa no aeroporto. O bilhete mostra a hora da saída, e você precisa achar a da chegada.');
-    const S = [-23.6, -46.6], L = [38.7, -9.1], dias = ['segunda', 'terça', 'quarta'], C = (s = false, l = false) => cena.cidades([{ nome: 'São Paulo (−3)', lat: S[0], lon: S[1], fuso: -3, dias, segredo: s, desce: true }, { nome: 'Lisboa (0)', lat: L[0], lon: L[1], fuso: 0, dias, segredo: l }]);
-    const dois = () => { R.mundo(-68, 15); R.regua.marcas([-4, -3, -2, -1, 0].map((f) => ({ v: f * 15, cima: textoFuso(f), baixo: f === -3 ? 'São Paulo' : f === 0 ? 'Lisboa' : '', forte: f === -3 || f === 0 ? 2 : 0 }))); }, tres = () => R.passos([-45, -30, -15].map((v, i) => ({ de: v, ate: v + 15, cor: i % 2 ? ROXO : AZUL, t: '1 h' })));
-    cena.limpar(); cena.porHora(25); cena.noite(0.42); C(false, true); dois();
-    await cena.olhar(8, -28, 0, 1.2);
+    passo(5, 'A que horas o avião chega?', 'Num voo, duas coisas mudam a hora: o lugar e o tempo que passa. Faça uma conta de cada vez.');
+    const SP = comDia(SaoPaulo), L = comDia(Londres), NY = curto(comDia(EM['Nova York'])), SPn = curto(SP), MAO = curto(Manaus), BSB = curto(Brasilia);
     await perguntar([
-      conta({ t: 'São 22h de segunda em São Paulo. Que horas são em Lisboa?', nota: 'São Paulo usa o fuso −3, e Lisboa, o 0.', passos: [
-        { p: 'Hora em Lisboa', certo: 1, ...HORA, erros: [{ v: 19, erro: 'lado-trocado', t: 'Lisboa fica a leste. Lá é mais tarde: some 3 horas.' }], dica: 'De −3 a 0 são 3 horas. Quando a conta passa de 24, tire 24.', ok: '22 + 3 = 25, e 25 − 24 = 1.', ao: tres },
-        { p: 'De que dia?', certo: 'ter', opcoes: [['seg', 'Segunda'], ['ter', 'Terça']], erros: [{ v: 'seg', erro: 'esqueceu-meia-noite', t: 'A conta passou de 24h. Depois da meia-noite, o dia é outro.' }], ok: '1h de terça.', ao: () => C() }],
-        ajuda: [{ t: 'No globo, Lisboa fica a leste de São Paulo.' }, { t: 'Na régua, são três faixas de −3 a 0.', ao: tres }, { t: '22 + 3 = 25. O dia tem 24 horas.' }] }),
-      { t: 'Leve o avião até Lisboa.', nota: 'Ele sai às 22h, hora de São Paulo, e voa 10 horas. Olhe os dois relógios.', visual: botao('decolar', 'Decolar'), aguarda: async () => { await toque('decolar'); terra.trilho(S, L, 0xffffff); tocar('aviao', 0.3); await cena.passar(35, 9, { durante: (k) => { cena.andar('Avião', S, L, k); cena.aviso(`${Math.floor(k * 10 + 1e-6)} h de voo`); } }); tocar('aviao', 0); cena.aviso(); },
-        feito: 'O avião pousou. Passaram 10 horas nos dois relógios.' },
-      conta({ t: 'Agora faça a conta sem ver os relógios.', nota: 'Saída às 22h de São Paulo. Voo de 10 horas. Que horas são em Lisboa na chegada?', aoEntrar: () => { C(true, true); R.passos([]); }, passos: [
-        { p: 'Quanto tempo passou? Some o voo, no relógio de São Paulo.', conta: '22 + 10 =', certo: 32, min: 20, max: 40, dica: 'Some 10 a 22.' },
-        { p: 'Passou de 24. Que horas são em São Paulo?', conta: '32 − 24 =', certo: 8, ...HORA, dica: 'Tire um dia inteiro: 24 horas.', ok: '8h de terça, em São Paulo.', ao: () => { cena.relogio('São Paulo (−3)').segredo = false; } },
-        { p: 'Que horas são em Lisboa?', conta: '8 + 3 =', certo: 11, ...HORA, erros: [{ v: 8, erro: 'esqueceu-fuso', t: 'Essa é a hora de São Paulo. Falta trocar de fuso.' }, { v: 5, erro: 'lado-trocado', t: 'Lisboa fica a leste: some as 3 horas.' }], dica: 'Some as 3 horas do fuso.', ao: tres },
-        { p: 'De que dia?', certo: 'ter', opcoes: [['seg', 'Segunda'], ['ter', 'Terça']], erros: [{ v: 'seg', erro: 'esqueceu-meia-noite', t: 'O avião saiu às 22h de segunda e voou 10 horas. A meia-noite ficou no caminho.' }], ok: 'Chegada às 11h de terça, em Lisboa.', ao: () => { cena.relogio('Lisboa (0)').segredo = false; } }] }),
-      conta({ acao: true, t: 'Confira na outra ordem: primeiro o fuso, depois o voo.', passos: [
-        { p: 'Na saída, são 22h em São Paulo. Em Lisboa são', certo: 1, ...HORA, erros: [{ v: 19, erro: 'lado-trocado', t: 'Lisboa fica a leste: some 3 horas.' }], dica: 'Você já fez essa: 22 + 3 e tire 24.' },
-        { p: 'Some as 10 horas de voo', conta: '1 + 10 =', certo: 11, ...HORA, dica: '1 mais 10.', ok: 'Deu 11h outra vez. Use uma ordem para conferir a outra.' }] }),
-      conta({ t: 'Na volta, o avião sai de Lisboa às 12h e voa 10 horas. Que horas são em São Paulo na chegada?', aoEntrar: () => { cena.porHora(36); C(true, false); R.passos([]); cena.semRota(); terra.trilho(L, S, 0xffffff); cena.andar('Avião', L, S, 0); }, passos: [
-        { p: 'Hora da chegada, em São Paulo', certo: 19, ...HORA, erros: [{ v: 22, erro: 'esqueceu-fuso', t: '22h é a hora de Lisboa. Falta passar para a de São Paulo.' }, { v: 1, erro: 'lado-trocado', t: 'São Paulo fica a oeste: tire as 3 horas.' }, { v: 9, erro: 'esqueceu-voo', t: 'Você trocou de fuso, mas esqueceu as 10 horas de voo.' }], dica: 'Some o voo. Depois, troque de fuso.', ok: '12 + 10 = 22h em Lisboa. 22 − 3 = 19h em São Paulo.', ao: async () => { cena.relogio('São Paulo (−3)').segredo = false; tocar('aviao', 0.3); await cena.passar(46, 5, { durante: (k) => cena.andar('Avião', L, S, k) }); tocar('aviao', 0); } }],
-        ajuda: [{ t: 'No globo, São Paulo fica a oeste de Lisboa.' }, { t: 'Na régua, são três faixas para a esquerda.', ao: tres }, { t: '12 + 10 = 22. Agora o fuso.' }] }),
-      { t: 'Pelos relógios, a ida parece durar 13 horas e a volta, 7. Por quê?', nota: 'Ida: das 22h às 11h. Volta: das 12h às 19h.', opcoes: [
-        { t: 'Na ida o fuso soma 3 horas; na volta, tira 3', certa: true, explica: 'Isso. 10 + 3 = 13 e 10 − 3 = 7. Os dois voos duraram 10 horas.' },
-        { t: 'Na ida o avião voa contra o giro da Terra', erro: 'giro-muda-voo', explica: 'Não. Para Lisboa ele vai para leste, o mesmo sentido do giro. A diferença vem dos relógios.' },
-        { t: 'Na volta o avião acompanha o Sol e ganha tempo de voo', erro: 'giro-muda-voo', explica: 'Não. O tempo de voo foi o mesmo. Só a hora do lugar mudou.' }] },
-      conta({ t: 'Um voo sai de Manaus às 14h e chega a Brasília às 18h. Quanto durou?', nota: 'Manaus usa −4, e Brasília, −3.', aoEntrar: () => { cena.semRota(); terra.grupos.estados.visible = true; cena.porHora(18); cena.cidades([{ nome: 'Manaus (−4)', lat: -3.1, lon: -60, fuso: -4 }, { nome: 'Brasília (−3)', lat: -15.8, lon: -47.9, fuso: -3, segredo: true, desce: true }]); terra.trilho([-3.1, -60], [-15.8, -47.9], 0xffffff); cena.andar('Avião', [-3.1, -60], [-15.8, -47.9], 0.05); R.mundo(-75, -30); R.regua.marcas([-4, -3].map((f) => ({ v: f * 15, cima: textoFuso(f), baixo: f === -4 ? 'Manaus' : 'Brasília', forte: 2 }))); return cena.olhar(-12, -53, 185); }, passos: [
-        { p: 'Duração do voo', certo: 3, min: 0, max: 12, passo: 0.5, ...HORAS, erros: [{ v: 4, erro: 'nao-trocou-relogio', t: 'Você comparou dois relógios diferentes. Ponha os dois horários no relógio de Manaus.' }, { v: 5, erro: 'fuso-ao-contrario', t: 'Quando são 18h em Brasília, em Manaus é mais cedo.' }], dica: 'Que horas são em Manaus quando são 18h em Brasília?', ok: '18h em Brasília são 17h em Manaus. De 14h a 17h são 3 horas.', ao: async () => { cena.relogio('Brasília (−3)').segredo = false; await cena.passar(21, 3, { durante: (k) => cena.andar('Avião', [-3.1, -60], [-15.8, -47.9], 0.05 + 0.9 * k) }); } }],
-        ajuda: [{ t: 'No globo, Brasília fica a leste de Manaus.' }, { t: 'Na régua, há uma faixa entre elas.', ao: () => R.passos([{ de: -60, ate: -45, cor: AZUL, t: '1 h' }]) }, { t: '18h em Brasília são 18 − 1 em Manaus.' }] }),
-      conta({ t: 'Você está num barco. Para você é meio-dia solar, e o relógio com a hora de Greenwich marca 15h. Qual é a sua longitude?', aoEntrar: () => { cena.semRota(); terra.grupos.estados.visible = false; cena.cidades([{ nome: 'Greenwich', lat: 51.5, lon: 0, fuso: 0 }]); cena.porHora(15); cena.meioDia(false); cena.zero(0, 'Greenwich 0°'); R.mundo(-90, 90); return cena.olhar(10, -8); }, passos: [
-        { p: 'Longitude do barco', certo: -45, ...LON, erros: [{ v: 45, erro: 'lado-trocado', t: 'Os graus estão certos. Em Greenwich é mais tarde: você está a leste ou a oeste dele?' }, { v: -3, erro: 'horas-sem-graus', t: '3 é a diferença em horas. Cada hora são 15°.' }, { v: -225, erro: 'multiplicou-relogio', t: 'Você multiplicou 15 por 15h. Use só a diferença entre os relógios: 3 horas.' }, { v: 225, erro: 'multiplicou-relogio', t: 'Você multiplicou 15 por 15h. Use só a diferença entre os relógios: 3 horas.' }], dica: 'Quantas horas de diferença? Quantos graus? De que lado?', aoMudar: (v) => { if (Math.abs(v) <= 90) R.passos([{ de: 0, ate: v, cor: AZUL }]); }, ok: '15 − 12 = 3 horas. 3 × 15 = 45°. Em Greenwich é mais tarde, então você está a oeste: 45° O.', ao: () => { cena.meioDia(true); R.passos(trilha(0, -45)); cena.cidades([{ nome: 'Greenwich', lat: 51.5, lon: 0, fuso: 0 }, { nome: 'Seu barco · 45° O', lat: 20, lon: -45 }]); } }],
-        ajuda: [{ t: 'No seu barco são 12h. Em Greenwich, 15h.' }, { t: 'São 3 horas de diferença. Na régua, 3 pedaços de 15°.' }, { t: '3 × 15 = 45. Falta o lado: a oeste é mais cedo.' }], feito: 'John Harrison, relojoeiro inglês do século XVIII, fez um relógio que funcionava no balanço do mar. Com ele, os navios passaram a achar a longitude assim.' }),
+      conta({ acao: true, t: 'Você vai voar de São Paulo a Londres. Acerte o relógio pela hora de Londres e decole.', nota: 'São 22h de segunda em São Paulo. O voo dura 11 horas.', aoEntrar: () => situar({ utc: 25, cidades: [SP, oculta(L)], fila: { de: 18, ate: 41, dia0: 0, foco: 25 }, ver: ATLANTICO, noite: 0.42, bordas: 0.45 }), passos: [
+        andeAte('Mudou de lugar? Ande até Londres.', 'São Paulo', 'Londres', { ok: 'Relógio certo: 1h de terça.' }),
+        { p: 'Passou tempo? Decole e olhe os dois alfinetes.', fazer: aperte('Decolar', () => voar(SP, L, 11, 9, 25)) }],
+        feito: 'Os dois alfinetes andaram juntos, 11 casas. Londres chegou a 12h de terça, e São Paulo, a 9h.' }),
+      conta({ t: 'Na volta, o avião sai de Londres às 12h de terça e voa 11 horas. Que horas são em São Paulo na chegada?', aoEntrar: () => situar({ utc: 36, cidades: [oculta(SP), L], fila: { de: 28, ate: 49, dia0: 0, foco: 38 }, ver: ATLANTICO, noite: 0.42, bordas: 0.45 }), passos: [
+        horaLa('Mudou de lugar? Na saída, em São Paulo são', 'Londres', 'São Paulo', 9, { conta: '12 − 3 =', erros: [{ v: 15, erro: 'lado-trocado', t: 'São Paulo fica a oeste: tire os 3 fusos.' }], dica: 'De Londres a São Paulo são 3 fusos para oeste.' }),
+        passaTempo('Passou tempo? Some o voo.', 'São Paulo', 11, 20, { conta: '9 + 11 =', erros: [{ v: 23, erro: 'esqueceu-fuso', t: 'Esse relógio ainda é o de Londres.' }], dica: 'Some as 11 horas de voo às 9h.', ok: 'Chegada às 20h de terça, em São Paulo.', ao: () => voar(L, SP, 11, 5) })] }),
+      conta({ t: 'Um voo sai de São Paulo (−3) às 23h de sexta e dura 10 horas até Nova York (−5). Que dia e que horas são lá na chegada?', nota: 'Faça as duas perguntas: mudou de lugar? Passou tempo?', aoEntrar: () => situar({ utc: 26, cidades: [SPn, oculta(NY)], fila: { de: 14, ate: 37, dia0: 4, foco: 25 }, ver: [12, -56], noite: 0.42, bordas: 0.45 }), passos: [
+        horaSolta('Hora da chegada, em Nova York', SPn.nome, 7, { erros: [{ v: 9, erro: 'esqueceu-fuso', t: '9h é a hora de São Paulo. Falta contar os 2 fusos.' }, { v: 11, erro: 'lado-trocado', t: 'Você somou os 2 fusos. Nova York fica a oeste de São Paulo.' }, { v: 21, erro: 'esqueceu-voo', t: '21h é a hora de Nova York na saída. Falta somar o voo.' }], dica: 'Primeiro o lugar: de −3 a −5. Depois o tempo: 10 horas.', ok: '23 − 2 = 21h. 21 + 10 = 31, e 31 − 24 = 7h.' }),
+        queDia('sab', ['sex', 'sab', 'dom'], [{ v: 'sex', erro: 'esqueceu-meia-noite', t: 'Das 21h, com mais 10 horas, você passa pela meia-noite.' }, { v: 'dom', erro: 'voltou-demais', t: 'Só há uma meia-noite no caminho.' }], { ok: '7h de sábado, em Nova York.', ao: async () => { cena.relogio(NY.nome).segredo = false; cena.fixar({ de: 23, ate: 21, tipo: 'lugar' }); await voar(SP, NY, 10, 4, 21); } })],
+        ajuda: [{ t: 'Lugar: de −3 a −5 são 2 fusos para oeste. Em Nova York são 21h na saída.', ao: () => cena.pulos([{ de: 23, ate: 21, tipo: 'lugar' }]) }, { t: 'Tempo: conte 10 horas a partir das 21h.', ao: () => cena.pulos([{ de: 23, ate: 21, tipo: 'lugar' }, { de: 21, ate: 31, tipo: 'tempo', t: '+10 h' }]) }] }),
+      { t: 'Pelos relógios, a ida a Londres parece durar 14 horas, e a volta, 8. Os dois voos duram 11. Por quê?', nota: 'Ida: das 22h às 12h do dia seguinte. Volta: das 12h às 20h.', aoEntrar: async () => { const p = situar({ utc: 36, fila: { de: 20, ate: 38, dia0: 0, minimo: 18 }, ver: ATLANTICO, noite: 0.42, bordas: 0.45 }); cena.marcos([{ nome: 'Saída de São Paulo', h: 22 }, { nome: 'Chegada a Londres', h: 36 }]); await p; }, opcoes: [
+        { t: 'A saída e a chegada foram lidas em relógios de cidades diferentes', certa: true, explica: 'Isso. Na ida os 3 fusos somam: 3 + 11 = 14. Na volta eles tiram: 11 − 3 = 8.', ao: () => cena.pulos([{ de: 22, ate: 25, tipo: 'lugar' }, { de: 25, ate: 36, tipo: 'tempo', t: '+11 h de voo' }]) },
+        { t: 'Na ida o vento segura o avião, e na volta empurra', erro: 'vento-muda-fuso', explica: 'O vento muda minutos. Aqui são 6 horas, e os dois voos duraram 11.' },
+        { t: 'Na ida o avião voa contra o giro da Terra', erro: 'giro-muda-voo', explica: 'Para Londres ele vai no sentido do giro. E o ar gira junto com a Terra.' }] },
+      conta({ t: 'Um voo sai de Manaus (−4) às 14h e chega a Brasília (−3) às 18h. Quanto durou?', aoEntrar: async () => { const p = situar({ utc: 18, cidades: [MAO, { ...oculta(BSB), desce: true }], fila: { de: 6, ate: 23, foco: 16 }, ver: [-10, -54, 190], bordas: 0.5 }); terra.grupos.estados.visible = true; cena.marcos([{ nome: 'Chegada a Brasília', h: 18 }]); terra.trilho(pt(Manaus), pt(Brasilia), 0xffffff); await p; }, passos: [
+        numero('Duração do voo', '', 3, { ...HORAS, max: 24, vazio: 'Escreva a duração.', erros: [{ v: 4, erro: 'nao-trocou-relogio', t: '14h é de Manaus, e 18h é de Brasília. Ponha os dois horários no mesmo relógio.' }, { v: 5, erro: 'fuso-ao-contrario', t: 'O fuso foi para o lado errado. Quando são 14h em Manaus, em Brasília já é mais tarde.' }], dica: 'Que horas eram em Brasília quando o avião saiu de Manaus?', ok: '14h em Manaus são 15h em Brasília. De 15h a 18h: 3 horas.', ao: async () => { cena.marcos([]); cena.relogio(BSB.nome).segredo = false; cena.fixar({ de: 14, ate: 15, tipo: 'lugar' }); await voar(Manaus, Brasilia, 3, 3, 15); } })],
+        ajuda: [{ t: 'Lugar: 14h em Manaus são 15h em Brasília.', ao: () => { cena.pulos([{ de: 14, ate: 15, tipo: 'lugar' }]); } }, { t: 'Tempo: no relógio de Brasília, conte as casas de 15h até 18h.' }],
+        caderno: 'Acerte o relógio na saída. Depois some o voo.' }),
     ]);
   }
 
-  // ---------- 6: o dia que sumiu ----------
+  // ---------- 6: quem escolhe o relógio ----------
+  async function lei() {
+    passo(6, 'Quem escolhe o relógio', 'No mapa, os limites dos fusos fazem curvas. Descubra quem decide.');
+    let achou = null, lim = -52.5; const LIMITES = [-37.5, -52.5, -67.5], NOR = curto({ ...EM['Fernando de Noronha'], curto: 'Noronha' }), dia = { de: 0, ate: 23, foco: 12 };
+    const legenda = () => cena.escrito([[-2, -8, -31.2], [-3, -13.5, -43.5], [-4, -12.5, -56.5], [-5, -7.6, -72.6]].map(([f, la, lo]) => [textoFuso(f), 'numero', la, lo]));
+    await perguntar([
+      { t: 'Toque num estado cortado por uma linha entre dois fusos.', nota: 'As linhas brancas grossas separam as faixas retas, de 15° cada uma.', aoEntrar: async () => { const p = situar({ utc: 18, ver: [-14, -53, 185], noite: 0.6, bordas: 1 }); cena.faixas(0.55); cena.numerar(true, -27); terra.grupos.estados.visible = true;
+        cena.tocar((la, lo) => { const e = terra.estadoEm(la, lo); if (!e) { cena.aviso('Toque dentro do Brasil.'); return; } const [a, b] = terra.extremos(e); if (LIMITES.some((l) => a < l - 0.1 && b > l + 0.1)) achou = e; else cena.aviso(`${ESTADOS[e]}: a linha não corta esse estado. Procure outro.`); }); await p; },
+        aguarda: async () => { await cena.ate(() => achou); cena.tocar(null); cena.aviso(); await cena.olhar(-29.5, -54, 150, 1.2); cena.cidades([{ nome: 'Porto Alegre', lat: -30, lon: -51.2, fuso: -3 }, { nome: 'Uruguaiana', lat: -29.8, lon: -57.1, fuso: -4 }]); },
+        feito: 'Esse estado teria duas horas. O Rio Grande do Sul também: 15h em Porto Alegre e 14h em Uruguaiana.' },
+      conta({ acao: true, t: 'Puxe a linha até o Rio Grande do Sul inteiro ter a mesma hora.', aoEntrar: () => { cena.faixas(0); cena.numerar(false); terra.pintar('limite', lim); terra.manta.visible = true; terra.riscar([[lim, 0xf7a8d8, 7]]); }, passos: [
+        { p: 'Arraste a linha no mapa, ou use os botões.', fazer: (cx, diz) => new Promise((fim) => {
+          const por = (v) => { lim = Math.min(-49, Math.max(-61, v)); terra.pintar('limite', lim); terra.riscar([[lim, 0xf7a8d8, 7]]); cena.relogio('Uruguaiana').fuso = lim < -57.1 ? -3 : -4; diz(lim > -52 ? 'Para leste, mais gente fica com a hora de Uruguaiana. Puxe para oeste.' : lim <= -57.7 || lim === -52.5 ? '' : 'Ainda há um pedaço do estado do outro lado.', 'aviso'); if (lim <= -57.7) { cena.puxar(null); setTimeout(fim, 250); } };
+          cena.puxar({ perto: (q) => Math.abs(q.lon - lim) < 2.5 && q.lat < -20, mover: (q) => por(Math.round(q.lon * 4) / 4) }); lados(cx, (d) => por(lim + d));
+        }), ao: () => { terra.riscar([]); terra.pintar('limite', -60); cena.relogio('Uruguaiana').fuso = -3; } }],
+        feito: 'A faixa reta é o fuso teórico. A que segue as divisas é o fuso legal: ela vale por lei.' }),
+      conta({ t: 'São 12h em Brasília. Que horas são nos outros três fusos do Brasil?', nota: 'As cores mostram os fusos legais. O número de cada um é contado a partir de Greenwich.', aoEntrar: async () => { const p = situar({ utc: 15, cidades: [curto(Brasilia), oculta(NOR), oculta(curto(Manaus)), { ...oculta(curto(RioBranco)), desce: true }], fila: dia, ver: [-11, -52, 190], noite: 0.7, bordas: 0 }); terra.pintar('legal'); terra.manta.visible = terra.grupos.estados.visible = true; legenda(); await p; }, passos: [
+        horaLa('Fernando de Noronha (−2)', 'Brasília (−3)', NOR.nome, 13, { semGlobo: true, erros: [{ v: 11, erro: 'lado-trocado', t: 'Noronha fica a leste de Brasília: o Sol chega lá antes.' }, { v: 10, erro: 'sinal-do-fuso', t: 'Você tirou 2 horas das 12h. O −2 é contado de Greenwich. De −3 a −2 é 1 fuso só.' }], dica: 'De −3 a −2 é 1 fuso, para leste.' }),
+        horaLa('Manaus (−4)', 'Brasília (−3)', 'Manaus (−4)', 11, { semGlobo: true, erros: [{ v: 13, erro: 'lado-trocado', t: 'Manaus fica a oeste de Brasília: lá é mais cedo.' }, { v: 8, erro: 'sinal-do-fuso', t: 'Você tirou 4 horas das 12h. O −4 é contado de Greenwich. De −3 a −4 é 1 fuso só.' }], dica: 'De −3 a −4 é 1 fuso, para oeste.' }),
+        horaLa('Rio Branco (−5)', 'Brasília (−3)', 'Rio Branco (−5)', 10, { semGlobo: true, erros: [{ v: 14, erro: 'lado-trocado', t: 'Rio Branco fica a oeste de Brasília: lá é mais cedo.' }, { v: 7, erro: 'sinal-do-fuso', t: 'Você tirou 5 horas das 12h. O −5 é contado de Greenwich. De −3 a −5 são 2 fusos.' }], dica: 'De −3 a −5 são 2 fusos, para oeste.', ok: 'O Brasil tem quatro horas ao mesmo tempo: 13h, 12h, 11h e 10h.' })] }),
+      conta({ t: 'É julho, verão em Londres. Adiante o relógio de lá em 1 hora.', nota: 'É o horário de verão: o relógio adiantado deixa mais luz para o fim da tarde.', aoEntrar: async () => { cena.escrito([]); terra.manta.visible = terra.grupos.estados.visible = false; terra.declinacao(21); await situar({ utc: 12, cidades: [Brasilia, Londres], fila: { ...dia, foco: 10 }, ver: [18, -24] }); }, passos: [
+        { p: 'Olhe o alfinete de Londres na fileira e a cidade no globo.', fazer: aperte('Adiantar 1 hora', async () => { const L = cena.relogio('Londres'); await cena.animar(1, (k) => { L.verao = k; }); }), ok: 'O alfinete andou 1 casa: 13h. A cidade não saiu do lugar.' },
+        numero('Quantas horas separam Londres de Brasília agora?', '', 4, { ...HORAS, max: 24, vazio: 'Escreva o número de horas.', erros: [{ v: 3, erro: 'verao-esquecido', t: 'Eram 3 antes. Conte de novo na fileira.' }, { v: 2, erro: 'verao-ao-contrario', t: 'O relógio de Londres se adiantou: a distância cresceu.' }], dica: 'Conte as casas de 9h até 13h.', ok: '9h em Brasília e 13h em Londres. O fuso dá 3 horas, e o horário de verão, mais 1.', ao: () => cena.pulos([{ de: 9, ate: 13, tipo: 'lugar' }]) })] }),
+      { t: 'Recife fica a 35° O, no fuso teórico −2, mas a lei usa o −3. A prova pergunta a hora legal em Recife. Que fuso você usa?', aoEntrar: async () => { terra.declinacao(0); const p = situar({ utc: 15, cidades: [Recife, { ...Brasilia, desce: true }], ver: [-11, -41, 185], noite: 0.6, bordas: 1 }); terra.grupos.estados.visible = true; cena.numerar(true, -21); await p; }, opcoes: [
+        { t: 'O −3, porque a hora legal vem da lei', certa: true, explica: 'Isso. Recife usa a mesma hora de Brasília.' },
+        { t: 'O −2, porque 35° O fica mais perto de 30° O', erro: 'usou-o-teorico', explica: 'Essa conta dá o fuso teórico. A pergunta é sobre a hora legal.' },
+        { t: 'O −2 no horário de verão e o −3 no resto do ano', erro: 'verao-muda-fuso', explica: 'O Brasil não tem mais horário de verão desde 2019, e o Nordeste já não usava antes.' }],
+        caderno: 'A longitude dá o fuso teórico. A lei dá a hora do relógio.' },
+    ]);
+  }
+
+  // ---------- 7: o dia que sumiu ----------
+  // viagem de 1519 a 1522, em pontos aproximados: [nome, fusos andados desde Cabo Verde, caminho [lat, lon]]
+  const VIAGEM = [['Rio de Janeiro', 1, [[15, -23.5], [-8, -31], [-23, -42.5]]], ['Estreito de Magalhães', 3, [[-23, -42.5], [-37, -54], [-52.4, -68], [-53, -74.8]]], ['Filipinas', 14, [[-53, -74.8], [-34, -84], [-14, -130], [4, -175], [13, 146], [10.6, 126]]],
+    ['Cabo da Boa Esperança', 21, [[10.6, 126], [0, 125.6], [-10.6, 121], [-37, 80], [-37, 19]]], ['Cabo Verde', 24, [[-37, 19], [-18, -7], [15, -23.5]]]];
   async function data() {
-    passo(6, 'O dia que sumiu', 'Em Samoa, um país de ilhas no Pacífico, a sexta-feira 30 de dezembro de 2011 não existiu. Descubra como.');
-    cena.limpar(); const dias = ['segunda', 'terça', 'quarta']; cena.porHora(25); cena.noite(0.42);
-    cena.cidades([{ nome: 'Brasília (−3)', lat: -15.8, lon: -47.9, fuso: -3, dias, desce: true }, { nome: 'Tóquio (+9)', lat: 35.7, lon: 139.8, fuso: 9, dias, segredo: true }]);
-    R.mundo(-60, 150); R.regua.marcas([...Array(14)].map((_, i) => ({ v: (i - 4) * 15, cima: textoFuso(i - 4), baixo: i === 1 ? 'Brasília' : i === 13 ? 'Tóquio' : '', forte: i === 1 || i === 13 ? 2 : 0 })));
-    const A = [6, -168], B = [2, 168]; let lado = null;
-    await cena.olhar(4, -20, 0, 1.4);
+    passo(7, 'O dia que sumiu', 'Em 1519, cinco navios saíram da Espanha para o oeste, em volta do mundo. Três anos depois, faltava um dia no diário de bordo.');
+    const CV = comDia(EM['Cabo Verde']), ROSA = 0xff5a7a, SAM = { nome: 'Samoa', lat: -13.8, lon: -172.1, r: 1 }, PAGO = { ...comDia(EM['Pago Pago']), nome: 'Pago Pago, Samoa Americana', curto: 'Pago Pago', desce: true, r: 0.5 }, API = { ...comDia(Apia), nome: 'Apia, Samoa', curto: 'Apia', r: 0.5 }, AKL = curto(comDia(Auckland)), HNL = curto(comDia(Honolulu));
+    // a linha da data posta num meridiano: a oeste dela já é terça, a leste ainda é segunda
+    const testar = (lon, ver, nomes) => async () => { cena.porHora(12 - lon / 15, true); cena.corte(lon, 1); terra.riscar([[lon, ROSA, 5]]); cena.escrito(nomes.map(([t, la, lo, d]) => [`${t}: ${d}`, d === 'terça' ? 'dia2' : 'dia1', la, lo])); await cena.olhar(...ver); };
     await perguntar([
-      conta({ t: 'São 22h de segunda em Brasília. Que dia e que hora são em Tóquio?', nota: 'Brasília usa −3, e Tóquio, +9.', passos: [
-        { p: 'Quantas horas há de −3 a +9?', conta: '3 + 9 =', certo: 12, min: 0, max: 24, ...HORAS, erros: [{ v: 6, erro: 'longe-greenwich', t: '9 − 3 esquece um pedaço. Vá de −3 até 0 e depois de 0 até +9.' }], dica: 'De −3 até 0, e depois até +9.', ao: () => { R.passos([{ de: -45, ate: 0, cor: AZUL, t: '3 h' }, { de: 0, ate: 135, cor: ROXO, t: '9 h' }]); cena.olhar(22, 110, 0, 3); } },
-        { p: 'Hora em Tóquio', conta: '22 + 12 =', certo: 10, ...HORA, dica: '34 passa de 24. Tire um dia: 34 − 24.', ok: '34 − 24 = 10h.' },
-        { p: 'De que dia?', certo: 'ter', opcoes: [['dom', 'Domingo'], ['seg', 'Segunda'], ['ter', 'Terça']], erros: [{ v: 'seg', erro: 'esqueceu-meia-noite', t: 'A conta passou de 24h: é o dia seguinte.' }, { v: 'dom', erro: 'lado-trocado', t: 'Tóquio fica a leste: lá o dia novo chega antes.' }], ok: '10h de terça.', ao: () => { cena.relogio('Tóquio (+9)').segredo = false; } }] }),
-      { t: 'Siga a meia-noite: gire a Terra até metade dela estar na terça.', nota: 'A linha azul-clara é a meia-noite. O laranja é onde já é terça.', aoEntrar: () => { R.mostrar(false); cena.cidades([]); cena.porHora(12.2); cena.noite(0.8); cena.dia(1); cena.escrito([['Terça', 'dia2', 20, 171], ['Segunda', 'dia1', 20, -165]]); return cena.olhar(12, 172, 0, 1.8); }, aguarda: async () => { cena.girar(true); await cena.ate(() => cena.utc >= 24 && cena.solto()); cena.girar(false); cena.aviso(); await cena.olhar(12, 172, 0, 1.6); },
-        feito: 'A meia-noite traz o dia novo para um lugar depois do outro. Mas o laranja para de repente numa linha. Onde esse dia começou?' },
-      conta({ acao: true, t: 'Saia de Greenwich pelos dois lados e pare onde os caminhos se encontram.', aoEntrar: () => { cena.noite(0.42); cena.dia(0); cena.escrito([]); cena.zero(0, 'Greenwich 0°'); R.mundo(-180, 180); R.regua.marcas([-12, -9, -6, -3, 0, 3, 6, 9, 12].map((f) => ({ v: f * 15, cima: Math.abs(f * 15) + '°', baixo: f ? '' : '0', forte: f % 12 ? 0 : 2 }))); return cena.olhar(48, 0, 0, 1.6); }, passos: [
-        { p: 'Para leste, somando. Em 180° o fuso é', certo: 12, ...FUSO, min: 0, dica: '180 ÷ 15 =', aoMudar: (v) => { leste = v; anda(); }, ao: () => { leste = 12; anda(); R.regua.marcar({ v: 180, cima: '180°', baixo: '+12', forte: 2 }); return cena.olhar(48, 90, 0, 1.4); } },
-        { p: 'Para oeste, subtraindo. Em 180° o fuso é', certo: -12, ...FUSO, max: 0, erros: [{ v: 12, erro: 'lado-trocado', t: 'Para oeste as horas diminuem: o sinal é menos.' }], dica: '180 ÷ 15, com o sinal do oeste.', aoMudar: (v) => { oeste = v; anda(); }, ao: () => { oeste = -12; anda(); R.regua.marcar({ v: -180, cima: '180°', baixo: '−12', forte: 2 }); return cena.olhar(30, 180, 0, 1.8); } },
-        { p: 'De −12 a +12, quantas horas há?', certo: 24, min: 0, max: 30, ...HORAS, erros: [{ v: 0, erro: 'mesma-hora-mesmo-dia', t: 'O relógio marca a mesma hora, mas um lado somou 12 e o outro tirou 12.' }, { v: 12, erro: 'longe-greenwich', t: 'De −12 até 0 são 12. Falta ir de 0 até +12.' }], dica: 'De −12 até 0, e depois até +12.', ok: 'Um dia inteiro. O relógio marca a mesma hora dos dois lados, em dias diferentes.' }] }),
-      conta({ acao: true, t: 'Atravesse a linha e acerte o calendário.', nota: 'No avião são 10h de segunda. Você vai para oeste.', aoEntrar: () => { terra.caminhos([]); cena.zero(null); terra.linhaDaData(1); R.mostrar(false); cena.porHora(22); terra.trilho(A, B, 0xffffff); cena.andar('Avião', A, B, 0.02); cena.escrito([['Linha da data', 'dado', 28, 180], ['← Oeste', 'lugar', -12, 160], ['Leste →', 'lugar', -12, -160]]); return cena.olhar(6, 180, 250, 1.4); }, passos: [
-        { p: 'De leste para oeste', botao: 'Atravessar', pronto: 'Você cruzou a linha.', ao: () => cena.animar(4, (k) => cena.andar('Avião', A, B, 0.02 + 0.96 * k)) },
-        { p: 'O calendário agora marca', certo: 'ter', opcoes: [['dom', 'Domingo'], ['seg', 'Segunda'], ['ter', 'Terça']], erros: [{ v: 'dom', erro: 'data-trocada', t: 'Do lado oeste da linha ficam os fusos +12, que somaram horas. Lá o dia está adiantado.' }, { v: 'seg', erro: 'so-a-hora', t: 'Entre os dois lados há 24 horas. O dia precisa mudar.' }], ok: 'Terça. Para oeste, o calendário avança um dia.' },
-        { p: 'Agora volte para leste', botao: 'Voltar', pronto: 'Você cruzou de novo.', ao: () => cena.animar(4, (k) => cena.andar('Avião', B, A, 0.02 + 0.96 * k)) },
-        { p: 'Era terça. O calendário marca', certo: 'seg', opcoes: [['seg', 'Segunda'], ['ter', 'Terça'], ['qua', 'Quarta']], erros: [{ v: 'qua', erro: 'data-trocada', t: 'Desse lado ficam os fusos −11 e −12, que tiraram horas. O dia está atrasado.' }, { v: 'ter', erro: 'so-a-hora', t: 'Entre os dois lados há 24 horas. O dia precisa mudar.' }], ok: 'Segunda. Para leste, volta um dia.' }], feito: 'Essa é a linha internacional da data.' }),
-      { t: 'Para leste o relógio se adianta. Por que, ao cruzar a linha para leste, o calendário volta um dia?', opcoes: [
-        { t: 'Para descontar as 24 horas somadas numa volta completa', certa: true, explica: 'Isso. Sem a linha, quem desse a volta chegaria com um dia a mais.' },
-        { t: 'Porque o Sol passa a nascer mais tarde nos lugares a leste', erro: 'leste-mais-cedo', explica: 'Não. A leste ele nasce sempre antes. O dia volta por acordo, para fechar a conta da volta.' },
-        { t: 'Porque a meia-noite sempre acontece em cima da linha', erro: 'meia-noite-na-linha', explica: 'Não. A meia-noite passa pela Terra toda. A linha fica parada.' }] },
-      conta({ acao: true, t: 'Passe Samoa para o outro lado da linha.', nota: 'Samoa fazia mais negócios com a Austrália e a Nova Zelândia. Mas lá já era sábado quando em Samoa ainda era sexta.', aoEntrar: () => { cena.semRota(); terra.linhaDaData(0); terra.declinacao(-23.2); terra.grupos.Samoa.visible = true; cena.escrito([['Nova Zelândia', 'lugar', -40, 174], ['Austrália', 'lugar', -25, 146], ['Linha da data', 'dado', 14, 180]]); cena.cidades([{ nome: 'Samoa', lat: -13.8, lon: -172.1, fuso: -11, semHora: true, r: 1 }]); return cena.olhar(-18, -178, 235, 1.6); }, passos: [
-        { p: 'Era quinta, 29 de dezembro de 2011.', botao: 'Mudar a linha', pronto: 'Samoa trocou o fuso −11 pelo +13.', ao: async () => { let antes = 0; await cena.animar(3, (k) => { if (k - antes > 0.04 || k === 1) { antes = k; terra.linhaDaData(k); } }); cena.relogio('Samoa').fuso = 13; } },
-        { p: 'De −11 a +13, quantas horas são?', conta: '11 + 13 =', certo: 24, min: 0, max: 30, ...HORAS, erros: [{ v: 2, erro: 'longe-greenwich', t: 'De −11 até 0 são 11 horas. Depois, mais 13.' }], dica: 'De −11 até 0, e depois até +13.', ok: '24 horas: um dia inteiro.' },
-        { p: 'Depois da quinta, 29, o calendário foi para', certo: 'sab', opcoes: [['sex', 'Sexta, 30'], ['sab', 'Sábado, 31'], ['qua', 'Quarta, 28']], erros: [{ v: 'sex', erro: 'so-a-hora', t: 'Sexta seria o normal. Mas Samoa pulou 24 horas à meia-noite.' }, { v: 'qua', erro: 'data-trocada', t: 'Samoa foi para o lado adiantado da linha: o calendário avança.' }], ok: 'Sábado, 31. A sexta-feira 30 não existiu lá.' }] }),
-      { t: 'Por que a linha da data faz curvas?', aoEntrar: () => cena.olhar(4, 180, 0, 1.4), opcoes: [
-        { t: 'Para um país não ficar com dois dias ao mesmo tempo', certa: true, explica: 'Isso. É o motivo do limite no Rio Grande do Sul.' },
-        { t: 'Porque o meridiano de 180° muda de lugar conforme a estação', erro: 'meridiano-anda', explica: 'Não. O meridiano é fixo. Quem se desvia é a linha.' },
-        { t: 'Porque ela marca onde o Sol nasce primeiro', erro: 'sol-na-linha', explica: 'Não. O nascer do Sol passa por todos os lugares. A linha é um acordo.' }] },
+      conta({ acao: true, t: 'Refaça a viagem e descubra quem errou o dia.', nota: 'Em 9 de julho de 1522, só o navio Victoria voltava. Ele parou em Cabo Verde. No diário de Antonio Pigafetta, que ia a bordo, era quarta-feira. Em terra, era quinta.', aoEntrar: async () => { await situar({ utc: 14, cidades: [CV], fila: { de: -12, ate: 12, dia0: 3, foco: 6 }, ver: [4, -30], noite: 0.45, bordas: 0.45 }); cena.fileira.viajante({ h: 12, casa: 12, nome: 'Victoria' }); }, passos: [
+        { p: 'Navegue sempre para oeste. Olhe o relógio do navio na fileira.', fazer: (cx, diz) => new Promise((fim) => {
+          let i = 0, v0 = 0; const b = document.createElement('button'); b.type = 'button'; b.className = 'conferir'; b.textContent = '◀ Navegar para oeste'; cx.appendChild(b); const ponto = VIAGEM.map((p) => p[2]);
+          b.onclick = async () => {
+            b.disabled = true; const [nome, v1] = VIAGEM[i], onde = terra.rota(ponto[i], 0xffffff, 3, true); tocar('select_001');
+            await cena.animar(1.2 + 0.24 * (v1 - v0), (k) => { const v = v0 + (v1 - v0) * k, p = onde(k); cena.andar('Victoria', onde, null, k); cena.faixa((-2 - v) * 15 - 7.5, v * 15, 0.32); cena.fileira.mover(12 - v, 12 - Math.round(v)); cena.fileira.pulos([{ de: 12, ate: 12 - v, tipo: 'lugar' }]); cena.porCam(p.lat * 0.45, p.lon); });
+            v0 = v1; i++; diz(`${nome}: ${v1} ${v1 === 1 ? 'fuso, 1 hora' : `fusos, ${v1} horas`} a menos.`, 'aviso'); if (i < VIAGEM.length) b.disabled = false; else { b.remove(); setTimeout(fim, 900); }
+          };
+        }) }], feito: 'Ninguém errou. Cada fuso para oeste tirou 1 hora do relógio do navio. 24 fusos tiraram um dia.' }),
+      { t: 'O mundo precisa de uma linha em que o calendário mude de dia. Onde ela atrapalha menos?', nota: 'Escolha um lugar e veja o que acontece dos dois lados.', fixa: true, aoEntrar: async () => { const p = situar({ utc: 14, ver: [10, -30], noite: 0.55, bordas: 0 }); cena.faixa(0, 0, 0); await p; }, opcoes: [
+        { t: 'No meio do Atlântico', erro: 'linha-separa-vizinhos', explica: 'Brasil e Europa ficariam sempre em dias diferentes. Há muita gente e muito comércio entre os dois lados.', ao: testar(-30, [10, -30], [['Brasil', -9, -52, 'terça'], ['Europa', 46, 4, 'segunda'], ['África', 8, 8, 'segunda']]) },
+        { t: 'No meio da Ásia', erro: 'linha-separa-vizinhos', explica: 'A linha cortaria oito países. A China teria dois dias ao mesmo tempo.', ao: testar(105, [28, 105], [['China', 35, 95, 'terça'], ['China', 30, 113, 'segunda'], ['Rússia', 61, 92, 'terça'], ['Rússia', 61, 122, 'segunda']]) },
+        { t: 'No meio do Pacífico', certa: true, explica: 'Isso. A 180°, ela passa quase só por mar. É a linha internacional da data.', ao: testar(180, [4, 180], [['Austrália', -25, 145, 'terça'], ['Nova Zelândia', -45, 160, 'terça'], ['Havaí', 20, -157, 'segunda']]) }] },
+      conta({ t: 'Voe de Apia, em Samoa, a Pago Pago, na Samoa Americana.', nota: 'São 10h de segunda em Apia. O voo dura 40 minutos, para leste, e cruza a linha da data.', aoEntrar: async () => { cena.escrito([]); cena.corte(0); const p = situar({ utc: -3, cidades: [API, oculta(PAGO)], fila: { de: -17, ate: 12, dia0: 0, foco: -2 }, ver: [-14, -171.25, 121], noite: 0.5, bordas: 0 }); terra.linhaDaData(1); terra.grupos.Samoa.visible = terra.grupos.Tutuila.visible = true; cena.escrito([['Linha da data', 'dado', -11.9, -171]]); await p; }, passos: [
+        { p: 'Cruze a linha.', fazer: aperte('Decolar', () => voar(Apia, EM['Pago Pago'], 40 / 60, 4)), ok: 'Em Pago Pago são 10h40.' },
+        queDia('dom', ['dom', 'seg', 'ter'], [{ v: 'ter', erro: 'data-trocada', t: 'A leste da linha, o calendário está um dia atrás. Volte um dia.' }, { v: 'seg', erro: 'so-a-hora', t: 'Os dois lados da linha estão em dias diferentes. O dia precisa mudar.' }], { ok: '10h40 de domingo. A hora do relógio não mudou.', ao: async () => { cena.relogio(PAGO.nome).segredo = false; cena.pulos([{ de: 10 + 40 / 60, ate: -14 + 40 / 60, tipo: 'data', t: 'um dia para trás' }]); await cena.animar(0.4, () => {}); } })],
+        feito: 'Cruzou para leste, volte um dia. Cruzou para oeste, pule um dia.' }),
+      conta({ t: 'Em 2011, Samoa ficava do outro lado da linha. Passe o país para o lado da Austrália e da Nova Zelândia.', nota: 'Samoa faz comércio com as duas. Mas, quando lá já era sexta, em Samoa ainda era quinta.', aoEntrar: async () => { const viz = (d) => [['Nova Zelândia: ' + d, 'dado', -41, 174], ['Austrália: ' + d, 'dado', -25, 146], ['Linha da data', 'lugar', 12, 180]]; const p = situar({ utc: 6, cidades: [{ ...SAM, texto: 'quinta, 29' }], ver: [-18, -178, 235], noite: 0.5, bordas: 0 }); terra.linhaDaData(0); terra.grupos.Samoa.visible = true; terra.declinacao(-23.2); cena.escrito(viz('sexta, 30')); await p; }, passos: [
+        { p: 'É quinta, 29 de dezembro de 2011.', fazer: aperte('Mudar a linha de lugar', async () => { let antes = 0; await cena.animar(3, (k) => { if (k - antes > 0.04 || k === 1) { antes = k; terra.linhaDaData(k); } }); }), ok: 'À meia-noite, Samoa trocou de lado.' },
+        { p: 'Que dia veio depois da quinta, 29, em Samoa?', certo: 'sab', opcoes: [['qua', 'Quarta, 28'], ['sex', 'Sexta, 30'], ['sab', 'Sábado, 31']], erros: [{ v: 'sex', erro: 'so-a-hora', t: 'Seria o normal. Mas, à meia-noite, os vizinhos já iam entrar no sábado.' }, { v: 'qua', erro: 'data-trocada', t: 'Samoa foi para o lado que está um dia à frente: o calendário avança.' }], ok: 'A sexta-feira, 30, não existiu em Samoa. Desde então, o país trabalha nos mesmos dias que os dois vizinhos.', ao: () => { cena.relogio('Samoa').texto = 'sábado, 31'; cena.escrito([['Nova Zelândia: sábado, 31', 'dado', -41, 174], ['Austrália: sábado, 31', 'dado', -25, 146], ['Linha da data', 'lugar', 12, 180]]); } }] }),
+      conta({ t: 'Um voo sai de Auckland, na Nova Zelândia (+12), às 6h de segunda. São 9 horas para leste, até Honolulu, no Havaí (−10). Que dia e que horas são lá na chegada?', nota: 'Pela linha da data, são 2 fusos para leste.', aoEntrar: async () => { cena.escrito([]); terra.declinacao(0); terra.grupos.Samoa.visible = false; const p = situar({ utc: -6, cidades: [AKL, oculta(HNL)], fila: { de: -17, ate: 16, dia0: 0, foco: 0 }, ver: [-6, -172], noite: 0.45, bordas: 0.45 }); terra.linhaDaData(1); await p; }, passos: [
+        horaSolta('Hora da chegada, em Honolulu', AKL.nome, 17, { erros: [{ v: 15, erro: 'esqueceu-fuso', t: '15h é a hora de Auckland. Faltam os 2 fusos.' }, { v: 13, erro: 'lado-trocado', t: 'Você tirou os 2 fusos. Honolulu fica a leste: some.' }, { v: 8, erro: 'esqueceu-voo', t: '8h é a hora de Honolulu na saída. Falta somar o voo.' }], dica: 'Lugar: 6 + 2. Depois, tempo: mais 9 horas.', ok: '6 + 2 = 8h. 8 + 9 = 17h.' }),
+        queDia('dom', ['dom', 'seg', 'ter'], [{ v: 'seg', erro: 'so-a-hora', t: 'Você cruzou a linha da data para leste. Volte um dia.' }, { v: 'ter', erro: 'data-trocada', t: 'Para leste, a linha faz o calendário voltar, e não pular.' }], { ok: '17h de domingo. Pelo calendário, você chegou antes de sair.', ao: async () => { cena.relogio(HNL.nome).segredo = false; cena.fixar({ de: 6, ate: 8, tipo: 'lugar' }, { de: 8, ate: -16, tipo: 'data', t: 'um dia para trás' }); await voar(Auckland, Honolulu, 9, 5, -16); } })],
+        ajuda: [{ t: 'Lugar: 2 fusos para leste. Às 6h de Auckland, o relógio de Honolulu marca 8h.', ao: () => cena.pulos([{ de: 6, ate: 8, tipo: 'lugar' }]) }, { t: 'Você cruzou a linha para leste: volte um dia.', ao: () => cena.pulos([{ de: 6, ate: 8, tipo: 'lugar' }, { de: 8, ate: -16, tipo: 'data', t: 'um dia para trás' }]) }, { t: 'Tempo: conte 9 horas a partir das 8h.', ao: () => cena.pulos([{ de: 6, ate: 8, tipo: 'lugar' }, { de: 8, ate: -16, tipo: 'data', t: 'um dia para trás' }, { de: -16, ate: -7, tipo: 'tempo', t: '+9 h' }]) }],
+        caderno: 'Uma volta inteira muda o dia. A linha da data acerta o calendário.' }),
     ]);
   }
-  let leste = 0, oeste = 0; const anda = () => { const l = [{ de: 0, ate: leste * 15, cor: AZUL }, { de: 0, ate: oeste * 15, cor: ROXO }]; R.passos(l.filter((c) => c.ate)); noGlobo(l); };
 
-  const lista = [meioDia, aRegua, faixa, curva, voo, data];
+  const lista = [solPrimeiro, umFuso, meiaNoite, longitude, voo, lei, data];
   if (de === 1 && guarda?.ler()) {
-    passo(1, 'Que horas são lá?', 'Você já terminou a parte 1 neste aparelho.');
-    await perguntar([{ t: 'Por onde começar?', livre: true, fixa: true, segue: 'Começar ›', opcoes: [{ t: 'Parte 2: a hora dos mapas e das viagens', ao: () => { de = 4; } }, { t: 'Parte 1, outra vez', ao: () => { de = 1; } }] }]);
+    $('passo-t').textContent = 'Que horas são lá?'; $('passo-i').textContent = 'Você já terminou a parte 1 neste aparelho.';
+    await perguntar([{ t: 'Por onde começar?', livre: true, fixa: true, segue: 'Começar ›', opcoes: [{ t: 'Parte 2: a viagem, a lei e a data', ao: () => { de = 5; } }, { t: 'Parte 1, outra vez', ao: () => { de = 1; } }] }]);
   }
   for (const f of lista.slice(de - 1)) await f();
-  $('barra').style.width = '100%'; $('passo-t').textContent = 'Você terminou'; $('passo-i').innerHTML = ''; $('opcoes').innerHTML = '';
-  $('frase').innerHTML = marcar('A Terra gira 15° por hora: a leste é mais tarde, a oeste é mais cedo, e cada governo decide os limites do seu fuso.');
   avisar('fim', { certas, total, erros });
-}
-
-// ---------- treino: contas com números novos; fica fora da nota ----------
-export async function treino({ tocar, avisar, cena }) {
-  const $ = (id) => document.getElementById(id); let tipo = '';
-  const nota = (certa, { primeira, erro }) => { if (primeira || erro) avisar('treino', { tipo, certa, ...(erro ? { erro } : {}) }); };
-  const conta = contas({ som: tocar, aoResponder: nota }), perguntar = carrossel($('opcoes'), { som: tocar });
-  cena.limpar(); cena.regua.mostrar(false); cena.faixas(0.6, true, 0); cena.olhar(8, -40, 0, 1.6);
-  for (;;) {
-    $('cab-etapa').textContent = 'Treino para a prova'; $('passo-t').textContent = 'Treino para a prova'; $('passo-i').textContent = 'Escolha um tipo de conta. Os números mudam a cada vez. O treino é opcional e não entra na nota.';
-    tipo = await new Promise((f) => { const g = document.createElement('div'); g.className = 'tipos'; for (const [k, t] of Object.entries(TIPOS)) { const b = document.createElement('button'); b.type = 'button'; b.className = 'bt'; b.textContent = t; b.onclick = () => f(k); g.appendChild(b); } $('opcoes').replaceChildren(g); });
-    $('frase').textContent = ''; $('passo-t').textContent = TIPOS[tipo]; $('passo-i').textContent = '';
-    for (let outra = true; outra;) {
-      const q = sortear(tipo), forma = q.lon ? { ...LON, passo: 15 } : tipo === 'duracao' ? { min: 0, max: 24, passo: 0.5, ...HORAS } : HORA;
-      await perguntar([conta({ t: q.t, passos: [{ p: 'Sua resposta', certo: q.certo, ...forma, erros: q.erros, dica: 'Refaça as perguntas: quantos graus ou faixas? Quantas horas? Mais tarde ou mais cedo?', erro: 'treino-outro', ok: q.passos.join(' ') }], ajuda: q.passos.map((t) => ({ t })), segue: 'Continuar ›' })]);
-      outra = false;
-      await perguntar([{ t: 'E agora?', livre: true, fixa: true, segue: 'Ir ›', opcoes: [{ t: 'Outra conta deste tipo', ao: () => { outra = true; } }, { t: 'Escolher outro tipo', ao: () => { outra = false; } }] }]);
-    }
-  }
+  passo(TOTAL, 'Você terminou', 'Estas duas perguntas resolvem qualquer conta de fuso. Na fileira, quatro cidades no mesmo instante.'); $('barra').style.width = '100%';
+  await perguntar([{ t: 'Copie o método.', aoEntrar: () => situar({ utc: 12, cidades: [Lima, Brasilia, Londres, Pequim], fila: { de: 0, ate: 23, foco: 11 }, ver: ATLANTICO }),
+    caderno: 'Mudou de lugar? Conte os fusos: para leste, some; para oeste, tire. Passou tempo? Some as horas.', segue: 'Treino para a prova ›' }]);
 }
