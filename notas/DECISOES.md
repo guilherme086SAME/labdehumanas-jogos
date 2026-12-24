@@ -475,3 +475,6 @@ Formato: data · decisão · por quê.
 - 23/12/2026 · **Jogos instalados (Luanti, OpenTTD):** o aluno joga no computador dele. Se não quiser instalar, assiste ao professor jogando na aula.
 - 23/12/2026 · **Que horas são lá?: luz e sombra mostram a rotação.** Pedido do professor: a linha do meio-dia fica, mas quem mostra o giro é a
   iluminação, e o ponto de parada estava pequeno. Entraram a noite escura com luzes das cidades (NASA), a câmera de lado e o alvo grande.
+- 24/12/2026 · **Que horas são lá?: o método confundiu, a cena em 3D agradou.** O professor achou confusas as contas das duas partes e pediu ajuda com a
+  metodologia, depois de pesquisa. A cena fica. O método novo, para as duas partes, está em `notas/design/3d-que-horas-sao-la-3.md` e espera a aprovação
+  dele. Nada programado.

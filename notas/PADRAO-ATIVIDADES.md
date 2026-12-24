@@ -62,3 +62,6 @@ Vale para toda atividade com conta. Fusos, cartografia e escala são as matéria
 5. **Erro com endereço:** a tela diz em que passo a conta falhou e volta a esse passo.
 6. **Teste do resultado:** o aluno confere na cena se a resposta faz sentido.
 7. **Teoria completa:** listar o que as provas cobram do assunto e conferir se cada item tem lugar na atividade.
+8. **Partir do que o aluno já usa.** Na hora, é o relógio. O grau só entra quando um problema pede (retorno do professor em 24/12/2026).
+9. **Uma figura só, do começo ao fim.** A régua com duas medidas confundiu o professor. A mesma resposta não aparece em quatro lugares da tela.
+10. **Uma ideia por etapa**, com uma frase para o caderno. Exceção e caso raro saem do caminho principal e vão para "Para ir além".

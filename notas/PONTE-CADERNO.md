@@ -14,7 +14,7 @@ Duração marcada como estimada vale até alguém medir com um aluno.
 | Zoom de escalas | 3D | pronta |
 | Anatomia da Terra | 3D | pronta |
 | Projete o globo | 3D | pronta |
-| Que horas são lá? | 3D | pronta |
+| Que horas são lá? | 3D | em revisão |
 | Elementos da paisagem | 3D | pronta |
 | Chamado no mar | 3D | pronta |
 | Um mapa para o Hu | 3D | pronta |
@@ -1698,7 +1698,8 @@ Crédito: "Modelo 3D do Lab de Humanas. Superfície: Blue Marble, NASA. Contorno
 - **Chave e lab:** E9 · `fusos`
 - **Série e matéria do caderno:** 6º ano, não tem (a versão do 6.11 fica para depois); EM, Fusos horários
 - **Ferramenta:** 3D no navegador
-- **Situação:** pronta, esperando o teste do professor. Perguntas e termos ainda podem mudar. Não publicada.
+- **Situação:** em revisão. Em 24/12/2026 o professor achou confusas as contas das duas partes. O método novo espera a aprovação dele. Etapas,
+  perguntas, termos e números desta ficha vão mudar: não montar a aula com eles ainda. Não publicada.
 - **Versão e última mudança:** 23/12/2026. A luz e a sombra mostram o giro da Terra: a cidade sai da noite, amanhece e chega ao meio-dia. Alvo grande em
   Recife e em Rio Branco. Contorno do Brasil e do Nordeste no globo. Recados das duas primeiras ações reescritos. Perguntas e números iguais.
 - **Endereço por série**, a partir de `lab3d/web/experiencias/`: EM, `fusos/index.html?etapa=fusos-m`. Parte 2 direto:
