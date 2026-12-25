@@ -482,3 +482,6 @@ Formato: data · decisão · por quê.
   resolvem qualquer conta: mudou de lugar? Passou tempo? O anel das horas em volta da Terra vira a fileira das horas (`componentes/fileira-horas.js`). A régua
   dupla fica só no Zoom de escalas. O professor ganhou um roteiro com as respostas: `notas/roteiros/que-horas-sao-la.html`. Só na página de teste, à
   espera do teste dele. O site não muda.
+- 25/12/2026 · **Um ano no vale do Nilo (Luanti, História):** o professor pediu uma atividade sobre o Egito antigo e aprovou a construção ("Pode
+  construir"). Mundo separado, mod `vale_nilo`. O modo de produção asiático está em debate e ainda não entrou.
+- 25/12/2026 · **Testes do Luanti sem tomar a tela:** a pedido do professor, a ferramenta de capturas abre o jogo fora da tela e sem foco.

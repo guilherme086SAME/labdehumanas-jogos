@@ -1,0 +1,6 @@
+nilo-01-vale 47,22,-9 -98,40,4 0.37 espera=20 cmd=/etapa 1|/teste_campo ok=1
+nilo-08-trigo 30,15,-22 -98,38,14 0.37 espera=14 cmd=/etapa 4
+nilo-06-cheia 26,18,-36 -98,34,20 0.37 espera=28 cmd=/etapa 3
+nilo-07-cheia-alto 92,48,-84 -90,18,10 0.37 espera=6
+nilo-09-barco 98,14,-14 -98,38,20 0.37 espera=6
+nilo-10-escriba -40,14,-2 -56,13,8 0.37 espera=6

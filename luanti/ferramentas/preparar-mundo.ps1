@@ -5,7 +5,10 @@ param(
     [switch]$Recriar,
     [string]$Luanti = "$env:LOCALAPPDATA\Programs\Luanti",
     # pasta do mundo em worlds\ (outra, para testar sem mexer no mundo em uso)
-    [string]$Mundo = 'vale-paisagens'
+    [string]$Mundo = 'vale-paisagens',
+    # mod e nome do mundo: 'vale_paisagem' (padrão) ou 'vale_nilo'
+    [string]$Mod = 'vale_paisagem',
+    [string]$Titulo = 'Vale da aula de paisagens'
 )
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
@@ -17,7 +20,7 @@ New-Item -ItemType Directory -Force (Join-Path $mundo 'worldmods') | Out-Null
 if (-not (Test-Path (Join-Path $mundo 'world.mt'))) {
     @"
 gameid = mineclonia
-world_name = Vale da aula de paisagens
+world_name = $Titulo
 backend = sqlite3
 player_backend = sqlite3
 auth_backend = sqlite3
@@ -34,7 +37,7 @@ chunksize = 5
 "@ | Set-Content -Encoding ascii (Join-Path $mundo 'map_meta.txt')
 }
 
-$destino = Join-Path $mundo 'worldmods\vale_paisagem'
+$destino = Join-Path $mundo "worldmods\$Mod"
 if (Test-Path $destino) { Remove-Item -Recurse -Force $destino }
-Copy-Item -Recurse (Join-Path $raiz 'mods\vale_paisagem') $destino
+Copy-Item -Recurse (Join-Path $raiz "mods\$Mod") $destino
 Write-Output "Mundo pronto em $mundo"

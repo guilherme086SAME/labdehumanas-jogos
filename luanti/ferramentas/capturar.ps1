@@ -16,7 +16,8 @@ param(
     # linhas trocadas na configuração do cliente, como 'enable_dynamic_shadows = false'
     [string[]]$Ajustes = @(),
     # pasta do mundo em worlds\ (use uma cópia quando o professor estiver jogando)
-    [string]$Mundo = 'vale-paisagens'
+    [string]$Mundo = 'vale-paisagens',
+    [string]$Mod = 'vale_paisagem'
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
@@ -28,6 +29,11 @@ public static class Janela {
   [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
   [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr h, ref POINT p);
   [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
+  [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr depois, int x, int y, int l, int a, uint f);
+  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  // manda a janela para trás de todas e para fora da tela, sem ativá-la nem mudar o tamanho
+  public static void Esconder(IntPtr h) { SetWindowPos(h, new IntPtr(1), -6000, 0, 0, 0, 0x0001 | 0x0010); }
   struct RECT { public int Left, Top, Right, Bottom; }
   struct POINT { public int X, Y; }
   public static Bitmap Capturar(IntPtr h) {
@@ -70,7 +76,7 @@ public static class Janela {
 "@
 [Janela]::SetProcessDPIAware() | Out-Null
 
-& (Join-Path $PSScriptRoot 'preparar-mundo.ps1') -Recriar:$Recriar -Luanti $Luanti -Mundo $Mundo | Out-Null
+& (Join-Path $PSScriptRoot 'preparar-mundo.ps1') -Recriar:$Recriar -Luanti $Luanti -Mundo $Mundo -Mod $Mod | Out-Null
 $mundo = Join-Path $Luanti "worlds\$Mundo"
 New-Item -ItemType Directory -Force $Saida | Out-Null
 
@@ -90,9 +96,23 @@ foreach ($f in 'captura_pronta.txt','captura_feita.txt','captura_fim.txt') {
 }
 
 $exe = Join-Path $Luanti 'bin\luanti.exe'
+# O jogo abre sem pegar o foco e fora da tela: quem usa o computador não é interrompido
+$env:SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN = '1'
+$emUso = [Janela]::GetForegroundWindow()
 $proc = Start-Process -FilePath $exe -PassThru -ArgumentList @(
     '--config', "`"$conf`"", '--go', '--world', "`"$mundo`"", '--name', 'professor', '--password', '""')
 $inicio = Get-Date
+$focos = 0
+while (-not $proc.HasExited -and ((Get-Date) - $inicio).TotalSeconds -lt 12) {
+    $proc.Refresh()
+    $jan = $proc.MainWindowHandle
+    if ($jan -ne [IntPtr]::Zero) {
+        [Janela]::Esconder($jan)
+        if ([Janela]::GetForegroundWindow() -eq $jan) { $focos++; [Janela]::SetForegroundWindow($emUso) | Out-Null }
+    }
+    Start-Sleep -Milliseconds 25
+}
+Write-Output "vezes em que o jogo pegou o foco ao abrir: $focos"
 $feitas = @()
 try {
     while ($true) {
@@ -105,6 +125,7 @@ try {
         $nome = (Get-Content $pronta -Raw).Trim()
         if (-not $nome) { continue }
         $proc.Refresh()
+        if ([Janela]::GetForegroundWindow() -eq $proc.MainWindowHandle) { Write-Output 'AVISO: o jogo está com o foco' }
         $destino = Join-Path $Saida "$nome.png"
         # repete a cópia até vir um quadro só (sem moldura nem imagem antiga em volta)
         $bmp = $null

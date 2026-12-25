@@ -575,3 +575,14 @@ Trocar de atividade também apaga os nomes dos marcos do trecho 1, que antes con
 
 O que cada aluno achou fica só na memória do jogo, por aluno. Essa separação já serve ao modo revisão do servidor
 (`notas/design/luanti-acesso-alunos.md`).
+
+## Outro mundo: Um ano no vale do Nilo
+
+Atividade de História, em mundo próprio (`vale-do-nilo`), com o mod `mods/vale_nilo`. Desenho: `notas/design/luanti-vale-do-nilo.md`.
+
+Criar ou atualizar o mundo: `ferramentas/preparar-mundo.ps1 -Mundo vale-do-nilo -Mod vale_nilo -Titulo "Um ano no vale do Nilo"`.
+
+O jogo começa sozinho. O professor tem dois comandos: `/etapa 1` a `/etapa 5` abre uma etapa com as anteriores prontas, e
+`/recomecar` refaz o vale.
+
+Os testes (`ferramentas/capturar.ps1`) abrem o Luanti fora da tela e sem pegar o foco. Só um Luanti por vez pode ficar aberto.
