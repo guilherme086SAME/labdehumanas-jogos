@@ -124,7 +124,7 @@ local function escrever(faixas, ao_fim)
 	local function troca(id)
 		if planta[id] == nil then
 			local d = core.registered_nodes[core.get_name_from_content_id(id)]
-			planta[id] = (id == ar or id == ag or (d and d.drawtype == "plantlike" and not d.walkable and d.name ~= "mcl_core:reeds")) or false
+			planta[id] = (id == ar or id == ag or (d and d.drawtype == "plantlike" and not d.walkable and core.get_item_group(d.name, "fica_na_agua") == 0)) or false
 		end
 		return planta[id]
 	end
@@ -154,6 +154,7 @@ N.escrever_colunas = escrever
 local function um_nivel(y_novo, ao_fim)
 	local m = {}
 	barcos_tirar()
+	N.lotus_tirar()
 	if y_novo > N.nivel then
 		local fila, n = ligadas(y_novo)
 		for k = 1, n do
@@ -171,6 +172,12 @@ local function um_nivel(y_novo, ao_fim)
 			if agua[y][i] then
 				agua[y][i] = nil
 				m[i] = {{y, "air"}}
+				if y == H[i] + 1 and not campo[i] then     -- o capim da margem volta a aparecer
+					local x, z = xz(i)
+					local h, zona = N.altura_inicial(x, z)
+					local p, g = N.planta_natural(x, z, h, zona)
+					if p and h == H[i] then m[i] = {{y, p, false, g}} end
+				end
 				if campo[i] and y == H[i] + 1 then
 					-- o campo do aluno só guarda umidade se a água ficou parada nele
 					local lodo = campo[i] ~= 0 or N.retido
@@ -180,7 +187,7 @@ local function um_nivel(y_novo, ao_fim)
 		end
 	end
 	N.nivel = y_novo
-	escrever(m, function() barcos_por() if ao_fim then ao_fim() end end)
+	escrever(m, function() barcos_por() N.lotus_por() if ao_fim then ao_fim() end end)
 end
 
 -- anda até o nível pedido, 1 m a cada `pausa` segundos

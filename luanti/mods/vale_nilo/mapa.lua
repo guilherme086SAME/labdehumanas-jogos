@@ -12,7 +12,7 @@ local function chao_def(desc, tile)
 	return {description = desc, tiles = {tile}, sounds = som, is_ground_content = false,
 		groups = {handy = 1, not_in_creative_inventory = 1}}
 end
-core.register_node("vale_nilo:terra_seca", chao_def("Terra seca", "mcl_core_coarse_dirt.png^[colorize:#cfa673:140"))
+core.register_node("vale_nilo:terra_seca", chao_def("Terra seca", "mcl_core_coarse_dirt.png^[colorize:#9a6c40:120"))
 core.register_node("vale_nilo:lodo", chao_def("Terra úmida, com lodo", "mcl_mud.png^[colorize:#3a2a1e:110"))
 core.register_node("vale_nilo:barro_dique", chao_def("Barro do dique", "mcl_mud_packed_mud.png^[colorize:#a9794c:120"))
 for i, e in ipairs({2, 5, 7}) do
@@ -102,30 +102,29 @@ local function gerar(_, data, data2, _, _, area, minp, maxp)
 		for x = minp.x, maxp.x do
 			local H, zona = N.altura_inicial(x, z)
 			local r = N.R2(x, z)
-			local topo, meio, p2, planta = c.areia, c.arenito, 0, nil
+			local topo, meio, p2 = c.areia, c.arenito, 0
+			local verde = N.verde(x, z, H, zona)
+			local planta, giro = N.planta_natural(x, z, H, zona)
+			if planta then planta = cid(planta) end
 			if zona == "campo" or zona == "campo_l" then
 				topo, meio = c.seca, c.terra
-				if r > 0.55 then planta = c.seco end
 			elseif zona == "dique" then
 				topo, meio, p2 = c.barro, c.barro, 0
-				if x >= 40 and (x <= 46 or x > 100) and r > -0.35 then
-					topo, p2 = c.grama, 0
-					if r > 0.5 then planta = c.cap end
-				end
+				if verde then topo = c.grama end
 			elseif zona == "margem" then
-				topo, meio = r > 0.1 and c.grama or c.barro, c.terra
+				topo, meio = verde and c.grama or c.barro, c.terra
 			elseif zona == "rio" or zona == "canal" or zona == "falha" then
 				topo, meio = c.barro, c.terra
 			elseif zona == "beira" then
-				topo = r > 0 and c.seca or c.areia
+				topo, meio = verde and c.grama or c.seca, c.terra
 			elseif zona == "tura" then
 				if H > 17 then topo, meio = r > 0.5 and c.areia or c.calcario, c.calcario end
 			elseif zona == "escarpa" then
 				topo, meio = r > 0.35 and c.areia or c.arenito, c.arenito
 			elseif zona == "caminho" or zona == "cidade" then
 				topo = c.pisado
-			elseif zona == "deserto" and r > 1.0 and x < 0 then
-				planta = c.arbusto
+			elseif zona == "deserto" and verde then
+				topo, meio = c.grama, c.terra
 			end
 			local n, tipo
 			if x < -88 and x > -330 and z > -122 and z < 118 then n, tipo = N.piramide(x, z) end
@@ -136,7 +135,7 @@ local function gerar(_, data, data2, _, _, area, minp, maxp)
 				local id, q2 = c.ar, 0
 				if y > top then
 					if y <= N.RIO and (zona == "rio" or H < N.RIO) then id = c.agua
-					elseif planta and y == H + 1 and not n then id = planta end
+					elseif planta and y == H + 1 and not n then id, q2 = planta, giro end
 				elseif y > H then
 					if tipo == "rampa" then
 						id = (y == top) and c.pisado or c.tijolo

@@ -44,9 +44,20 @@ core.register_node("vale_nilo:mureta", {
 })
 core.register_node("vale_nilo:folha", {
 	description = "Folha de tamareira", drawtype = "allfaces_optional", paramtype = "light", waving = 2, is_ground_content = false,
-	tiles = {"default_jungleleaves.png^[multiply:#7ea64a"}, use_texture_alpha = "clip",
+	tiles = {"default_jungleleaves.png^[multiply:#9fce58"}, use_texture_alpha = "clip",
 	groups = {handy = 1, not_in_creative_inventory = 1}, sounds = mcl_sounds.node_sound_leaves_defaults(),
 })
+
+-- casas caiadas de branco e toldos de linho tingido (ocre vermelho, azul e amarelo)
+bloco("caiado", "Parede caiada", "mcl_amethyst_calcite_block.png^[colorize:#f4e8cf:120")
+for i, cor in ipairs({"#a63d25", "#2f6f9f", "#d79a2b"}) do
+	core.register_node("vale_nilo:toldo_" .. i, {description = "Toldo de linho", drawtype = "nodebox", paramtype = "light", is_ground_content = false,
+		node_box = {type = "fixed", fixed = {-0.5, 0.3, -0.5, 0.5, 0.38, 0.5}}, tiles = {"wool_white.png^[multiply:" .. cor},
+		groups = {handy = 1, not_in_creative_inventory = 1}})
+end
+core.register_node("vale_nilo:tamaras", {description = "Cachos de tâmara", drawtype = "nodebox", paramtype = "light", is_ground_content = false,
+	node_box = {type = "fixed", fixed = {{-0.3, -0.4, -0.3, 0.05, 0.5, 0.05}, {0, -0.2, 0, 0.3, 0.5, 0.3}}}, tiles = {"wool_orange.png^[colorize:#a4521d:110"},
+	groups = {handy = 1, not_in_creative_inventory = 1}})
 
 N.estr = {}     -- [x][z] = {{y, nome, param2}, ...}
 local E = N.estr
@@ -75,17 +86,11 @@ local function palmeira(x, z, alt, p)
 	local y = chao(x, z)
 	alt = alt or sorte(6, 9)
 	local tx, tz = x, z
-	local ix, iz = sorte(-1, 1), 0
-	if ix == 0 then iz = sorte(-1, 1) end
-	for h = 1, alt do
-		if h == floor(alt * 0.6) then
-			p(tx, y + h, tz, "vale_nilo:tronco")   -- a curva do tronco
-			tx, tz = x + ix, z + iz
-		end
-		p(tx, y + h, tz, "vale_nilo:tronco")
-	end
+	for h = 1, alt do p(tx, y + h, tz, "vale_nilo:tronco") end
 	local c = y + alt + 1
 	p(tx, c, tz, B.folha)
+	p(tx + 1, c - 1, tz, "vale_nilo:tamaras")
+	p(tx, c - 1, tz - 1, "vale_nilo:tamaras")
 	for _, d in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
 		p(tx + d[1], c, tz + d[2], B.folha)
 		p(tx + 2 * d[1], c, tz + 2 * d[2], B.folha)
@@ -111,6 +116,8 @@ core.register_node("vale_nilo:tronco", {
 ----------------------------------------------------------------------
 function N.casa(x, z, y, p, larg, prof)
 	local lx, lz = larg or 6, prof or 5
+	local cor = (floor(x) * 5 + floor(z)) % 3 + 1
+	local parede = (floor(x) + floor(z / 3)) % 2 == 0 and "vale_nilo:caiado" or B.tijolo
 	for i = 0, lx do
 		for j = 0, lz do
 			local borda = i == 0 or i == lx or j == 0 or j == lz
@@ -119,12 +126,13 @@ function N.casa(x, z, y, p, larg, prof)
 			for h = 1, 3 do
 				local porta = i == lx and j == floor(lz / 2) and h <= 2
 				local janela = not canto and h == 3 and (j == 0 or j == lz) and i % 3 == 1
-				p(x + i, y + h, z + j, (borda and not porta and not janela) and B.tijolo or B.ar)
+				p(x + i, y + h, z + j, (borda and not porta and not janela) and parede or B.ar)
 			end
 			p(x + i, y + 4, z + j, B.esteira)
 			p(x + i, y + 5, z + j, borda and "vale_nilo:mureta" or B.ar)
 		end
 	end
+	for j = 1, lz - 1 do p(x + lx + 1, y + 3, z + j, "vale_nilo:toldo_" .. cor) end
 	-- pontas das vigas de palmeira no alto da fachada
 	for j = 1, lz - 1, 2 do p(x + lx + 1, y + 1, z + lz + 1, B.ar) p(x + 1, y + 1, z + j, B.palha) end
 	p(x + lx + 1, y + 1, z, B.barril)
@@ -237,22 +245,6 @@ local function plantas()
 		if sorte() < 0.45 and abs(z) > 30 and abs(z + 62) > 20 and z > -150 then palmeira(-55, z) end
 	end
 	palmeira(41, -20, 9) palmeira(43, 1, 8) palmeira(40, 12, 7) palmeira(43, 22, 9)
-	-- papiro na beira da água, nos dois lados
-	for z = N.AREA.z1, N.AREA.z2 do
-		local _, zt = N.tanque(z)
-		for _, lado in ipairs({0, 1}) do
-			local m = lado == 0 and floor(N.margem_o(z)) or math.ceil(N.margem_l(z))
-			local s = lado == 0 and -1 or 1
-			for d = 0, 2 do
-				local x = m + s * d
-				local H = chao(x, z)
-				local passagem = lado == 0 and ((zt >= -8 and zt <= -2) or (z > -19 and z < 21))
-				if H >= 7 and H <= 9 and not passagem and N.R2(x, z) > 0 then
-					for h = 1, sorte(2, 3) do por(x, H + h, z, B.papiro) end
-				end
-			end
-		end
-	end
 	-- aldeias vizinhas, na beira seca
 	for _, c in ipairs({{-66, 84}, {-64, 92}, {-67, 101}, {-64, 110}, {-66, 120}, {-65, 132}, {-67, -108}, {-65, -99}}) do
 		N.casa(c[1], c[2], 14, por)

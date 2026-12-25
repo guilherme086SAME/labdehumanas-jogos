@@ -3,6 +3,6 @@
 -- Norte = +Z, Leste = +X, 1 bloco = 1 metro. O Nilo corre para o norte.
 vale_nilo = {}
 local caminho = core.get_modpath("vale_nilo")
-for _, f in ipairs({"terreno", "construcoes", "mapa", "cheia", "gente", "tela", "atividade", "captura"}) do
+for _, f in ipairs({"terreno", "construcoes", "natureza", "mapa", "cheia", "gente", "tela", "atividade", "captura"}) do
 	dofile(caminho .. "/" .. f .. ".lua")
 end

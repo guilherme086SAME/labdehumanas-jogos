@@ -20,7 +20,8 @@ local COMIDA, SEMENTE, IMPOSTO, COLHEITA, FRACA = 50, 15, 20, 100, 65
 -- Textos
 ----------------------------------------------------------------------
 local INICIO = "Você cuida de uma família de camponeses no Egito. O faraó é Quéops, e a pirâmide dele está em obras. "
-	.. "Isso foi há mais de 4.500 anos.\n\nEm julho, o rio Nilo começa a subir e cobre os campos. "
+	.. "Isso foi há mais de 4.500 anos.\n\n"
+	.. "O faraó controla a terra. Sua aldeia cultiva, mas não pode vendê-la.\n\nEm julho, o rio Nilo começa a subir e cobre os campos. "
 	.. "Quando a água baixa, a terra fica úmida e pronta para o plantio.\n\n"
 	.. "<b>Sua missão:</b> passar um ano inteiro com comida em casa.\n\n"
 	.. "<b>Agora:</b> escolha onde pôr três casas. Pense em onde a água vai chegar.\n\n"
@@ -73,12 +74,37 @@ local P3 = {
 		d = "As pessoas viviam perto do rio por causa da água, e a frase já aponta para isso. O que ela não conta?",
 	},
 }
+local P4 = {
+	titulo = "Questão de prova", certa = "d",
+	texto = "Uma aldeia do Egito antigo entrega grão ao celeiro do faraó e manda parte dos adultos para uma obra. O que faz dela um exemplo de modo de produção asiático?",
+	op = {
+		a = "O camponês devia trabalho a um senhor local, dono de um feudo.",
+		b = "O camponês era propriedade de outra pessoa e podia ser vendido.",
+		c = "O camponês escolhia seu trabalho e recebia um salário em moeda.",
+		d = "A aldeia usava a terra controlada pelo Estado e lhe devia grão e trabalho.",
+	},
+	porque = {
+		a = "Isso descreve o feudalismo, na Europa medieval. Lá, o servo devia ao senhor daquelas terras. A quem a sua aldeia devia?",
+		b = "Isso descreve o escravismo, como em Roma. Houve escravos no Egito, mas a equipe que você mandou voltou para casa e não foi vendida.",
+		c = "Não havia moeda nessa época, e a ida à obra era uma obrigação. As equipes recebiam comida.",
+		d = "Isso. A dívida era da aldeia com o Estado. No escravismo, a pessoa é propriedade de alguém. No feudalismo, o servo deve a um senhor local.",
+	},
+}
+local CONCEITO = "Lembre o que aconteceu no vale:\n"
+	.. "• O faraó controlava a terra, e a aldeia cultivava.\n"
+	.. "• Uma parte do grão foi para o celeiro do Estado.\n"
+	.. "• Dez adultos foram trabalhar na obra, por um tempo.\n\n"
+	.. "<b>Modo de produção</b> é o jeito como uma sociedade trabalha e reparte o que produz. Karl Marx, pensador alemão do século XIX, chamou o jeito que você viu aqui de <b>modo de produção asiático</b>. "
+	.. "Ele pensava sobretudo na Índia. O Egito fica na África, mas muitos livros usam o mesmo nome para ele.\n\n"
+	.. "Os historiadores ainda discutem se o nome serve para o Egito. Havia também terras de templos e de funcionários, "
+	.. "e as aldeias cuidavam dos próprios diques."
 local CADERNO = "<b>Para o caderno</b>\n"
 	.. "1. A aldeia ficava perto do campo, em terreno que a cheia não alcançava.\n"
 	.. "2. Diques e canais guardavam a água no campo por mais de um mês.\n"
 	.. "3. A cheia deixava a terra úmida e coberta de lodo, boa para o trigo.\n"
-	.. "4. O imposto em grão alimentava quem trabalhava para o Estado, como as equipes das pirâmides.\n"
-	.. "5. O rio dava a água. O trabalho organizado transformava a água em colheita."
+	.. "4. A aldeia devia ao Estado grão e trabalho. O grão alimentava as equipes das pirâmides.\n"
+	.. "5. O rio dava a água. O trabalho organizado transformava a água em colheita.\n"
+	.. "6. <b>Modo de produção asiático:</b> o Estado controla a terra, e as aldeias lhe devem grão e trabalho. O uso do nome para o Egito é discutido."
 
 ----------------------------------------------------------------------
 -- Ferramentas
@@ -89,6 +115,7 @@ local ITENS = {
 	barro = {"Cesto de barro: conserta o dique", "default_clay_lump.png^[multiply:#b98a5e"},
 	semente = {"Sementes de trigo: clique no campo", "mcl_farming_wheat_seeds.png"},
 	foice = {"Foice com lâmina de pedra: clique no trigo", "farming_tool_stonehoe.png^[transformFX"},
+	convocar = {"Convocação: clique na equipe que vai para a obra", "default_paper.png"},
 	tempo = {"Passar o tempo", "mcl_clock_clock_00.png"},
 	livro = {"Ler de novo a instrução", "default_book.png"},
 }
@@ -128,13 +155,15 @@ end
 ----------------------------------------------------------------------
 -- Quadro do ano e lugares
 ----------------------------------------------------------------------
-local ETAPA = {casas = 1, preparo = 2, enchendo = 3, cheio = 3, vazando = 3, preso = 3, semear = 3, p1 = 3, crescer = 4,
-	colher = 4, escriba = 4, grao = 4, p2 = 4, depois = 5, fraca = 5, divide = 5, p3 = 5, fim = 5}
-local TITULO = {"Onde morar", "Diques e canal", "A cheia", "Colheita e imposto", "Uma cheia fraca"}
-local EPOCA = {casas = "Junho: rio baixo", preparo = "Junho: rio baixo", enchendo = "Julho a setembro: cheia", cheio = "Setembro: água no alto",
+local ETAPA = {casas = 1, convocar = 2, preparo = 2, enchendo = 3, cheio = 3, vazando = 3, preso = 3, semear = 3, p1 = 3, crescer = 4,
+	colher = 4, escriba = 4, grao = 4, p2 = 4, depois = 5, fraca = 5, divide = 5, p3 = 5, conceito = 5, p4 = 5, fim = 5}
+local TITULO = {"Onde morar", "Convocação e diques", "A cheia", "Colheita e imposto", "Uma cheia fraca"}
+local EPOCA = {casas = "Junho: rio baixo", convocar = "Junho: rio baixo", preparo = "Junho: rio baixo", enchendo = "Julho a setembro: cheia", cheio = "Setembro: água no alto",
 	vazando = "Outubro: a água baixa", preso = "Outubro: a água baixa", semear = "Novembro: plantio", p1 = "Novembro: plantio",
 	crescer = "Dezembro a março: o trigo cresce", colher = "Abril: colheita", escriba = "Abril: colheita", grao = "Maio: transporte do grão",
-	p2 = "Maio", depois = "Junho: rio baixo", fraca = "Ano seguinte: cheia fraca", divide = "Ano seguinte: colheita", p3 = "Ano seguinte", fim = "Fim"}
+	p2 = "Maio", depois = "Junho: rio baixo", fraca = "Ano seguinte: cheia fraca", divide = "Ano seguinte: colheita", p3 = "Ano seguinte", conceito = "Ano seguinte", p4 = "Ano seguinte", fim = "Fim"}
+local EQUIPE = {"do dique", "do canal", "do plantio"}
+local ONDE = {{x = -47, z = -12}, {x = -47, z = 1}, {x = -47, z = 14}}   -- onde cada equipe espera o escriba
 local function falhas_abertas()
 	local n = 0
 	for i in ipairs(N.FALHAS) do if S.falha[i] < 4 then n = n + 1 end end
@@ -150,12 +179,15 @@ local function quadro()
 		table.insert(L, "Canal aberto: " .. S.canal .. " de 5 partes")
 	end
 	if S.fase == "semear" or S.fase == "colher" then table.insert(L, "Partes do campo: " .. S.n .. " de 12") end
+	if S.foi and (e == 2 or e == 3) then table.insert(L, "Na obra: equipe " .. EQUIPE[S.foi]) end
 	if S.estoque then table.insert(L, "Cestos guardados: " .. S.estoque) end
 	T.quadro(table.concat(L, "\n"))
 end
 local function lugares()
 	local L = {}
-	if S.fase == "preparo" then
+	if S.fase == "convocar" then
+		for k, o in ipairs(ONDE) do table.insert(L, {"EQUIPE " .. EQUIPE[k]:upper(), {x = o.x, y = 14, z = o.z}}) end
+	elseif S.fase == "preparo" then
 		for i, z in ipairs(N.FALHAS) do if S.falha[i] < 4 then table.insert(L, {"FALHA NO DIQUE", {x = 42, y = 14, z = z}}) end end
 		if S.canal < 5 then table.insert(L, {"CANAL ENTUPIDO", {x = 42, y = 14, z = -5}}) end
 	elseif S.fase == "cheio" and not S.fechado then table.insert(L, {"FECHE O CANAL", {x = 38, y = 14, z = -5}})
@@ -163,6 +195,7 @@ local function lugares()
 	elseif S.fase == "grao" then
 		local g = S.destino
 		table.insert(L, {g.nome, vector.offset(g.pos, 0, 4, 0)})
+		if S.passo == 3 and S.destino_visto == 3 then L = {{"SUA ALDEIA: EQUIPE " .. EQUIPE[S.foi]:upper(), {x = -96, y = 32, z = -121}}} end
 	end
 	T.lugares(L)
 end
@@ -184,6 +217,78 @@ local function levar(pos, alvo)
 end
 local MIRANTE = {x = 40, y = 12.6, z = 1}
 local function ao_dique() levar(MIRANTE, {x = -90, y = 26, z = 0}) end
+
+----------------------------------------------------------------------
+-- As três equipes da aldeia (10 adultos cada). A que o faraó convoca faz falta no trabalho
+----------------------------------------------------------------------
+local function roda(cx, cz, giro)
+	local L = {}
+	for i = 0, 9 do table.insert(L, {x = cx + (i % 2) * 1.6 - 0.8, z = cz + floor(i / 2) * 1.2 - 2.4, yaw = giro + (i * 37 % 7 - 3) * 0.12}) end
+	return L
+end
+local function linha(k)          -- na aldeia, no seco
+	local L = {}
+	for i = 0, 9 do table.insert(L, {x = -55 - (i % 2) * 0.9, z = -14 + (k - 1) * 13 + i * 0.8, yaw = -math.pi / 2}) end
+	return L
+end
+local POSTO = {{}, {}, {}}       -- trabalhando: dique, canal, campo
+for i = 0, 9 do
+	table.insert(POSTO[1], {x = 40 + (i % 3) * 1.5, z = (i < 5 and -13 or 8.5) + (i % 5) * 1.3, yaw = i, anim = "cavar"})
+	table.insert(POSTO[2], {x = 39.5 + (i % 5) * 1.5, z = i < 5 and -8.2 or -1.8, yaw = i < 5 and 0 or math.pi, anim = "cavar"})
+	table.insert(POSTO[3], {x = 26 - i * 6.5, z = (i * 11) % 34 - 14, yaw = i, anim = "cavar"})
+end
+local function equipes(onde)
+	for k = 1, 3 do
+		if k == S.foi then N.grupo(k, nil)
+		elseif onde == "aldeia" or (onde == "campo" and k ~= 3) then N.grupo(k, linha(k))
+		else N.grupo(k, POSTO[k]) end
+	end
+end
+-- quem ficou ajuda: com a equipe na aldeia, o serviço rende o dobro
+local function forca(k) return S.foi == k and 1 or 2 end
+local function diz(p, k, txt)
+	if S.foi == k then return T.retorno(p, txt .. " A equipe " .. EQUIPE[k] .. " está na obra, e o serviço rende menos.") end
+	T.retorno(p, txt .. " A equipe " .. EQUIPE[k] .. " ajudou.")
+end
+local function pedir_diques()
+	fase("preparo", "Prepare o campo antes que o rio suba.\nConserte o dique e abra o canal.")
+	itens("barro", "enxada", "tempo")
+	todos(function(q) T.texto(q, "Etapa 2: diques e canal", S.foi_txt
+		.. "Seu campo é cercado por <b>diques</b>, muros baixos de barro. A última cheia abriu três falhas no dique da beira do rio "
+		.. "e encheu o <b>canal</b> de areia.\n\nO canal leva a água do rio até o campo. O dique segura essa água.\n\n"
+		.. "<b>Cesto de barro:</b> clique em cada falha até o dique ficar inteiro.\n"
+		.. "<b>Enxada:</b> clique no canal até a passagem ficar livre.\n"
+		.. "<b>Passar o tempo:</b> use quando terminar.\n\nOs nomes amarelos mostram onde trabalhar.", "Começar", nil, 13.4) end)
+end
+local function pedir_convocacao()
+	S.falha, S.canal = {0, 0, 0}, 0
+	itens("convocar")
+	fase("convocar", "O escriba veio buscar trabalhadores para o faraó.\nClique na equipe que vai para a obra.")
+	for k, o in ipairs(ONDE) do N.grupo(k, roda(o.x, o.z, -math.pi / 2)) end
+	levar({x = -33, y = 9.6, z = 1}, {x = -47, y = 12, z = 1})
+	todos(function(q) T.texto(q, "Etapa 2: a convocação",
+		"O <b>escriba</b> é o funcionário que sabe escrever e contar. Ele chega à aldeia com uma ordem do faraó.\n\n"
+		.. "<b>A ordem:</b> dos 30 adultos da aldeia, 10 vão trabalhar na obra da pirâmide. Eles não podem recusar. Depois de um tempo, voltam para casa.\n\n"
+		.. "A aldeia tem três equipes de 10: a <b>do dique</b>, a <b>do canal</b> e a <b>do plantio</b>.\n\n"
+		.. "<b>Sua escolha:</b> clique na equipe que vai. O serviço dela vai render menos, e o campo ainda precisa ficar pronto antes da cheia.", "Escolher", nil, 11.6) end)
+end
+local function usa_convocar(p, pos)
+	if S.foi then return end
+	if pos.x > -36 or pos.x < -60 or abs(pos.z) > 26 then return T.retorno(p, "Clique no chão, perto da equipe que vai.") end
+	local k = pos.z < -5.5 and 1 or pos.z < 7.5 and 2 or 3
+	S.foi = k
+	S.foi_txt = "A equipe " .. EQUIPE[k] .. " foi para a obra. Você ainda vai encontrar essas pessoas.\n\n"
+	fase("convocar", "A equipe " .. EQUIPE[k] .. " parte para a obra da pirâmide.")
+	T.lugares({})
+	itens()
+	N.grupo_anda(k, {x = 0, y = 0, z = -1.9})
+	core.after(3.6, function()
+		if S.fase ~= "convocar" then return end
+		ao_dique()
+		equipes("trabalho")
+		pedir_diques()
+	end)
+end
 
 ----------------------------------------------------------------------
 -- Etapa 1: casas
@@ -213,15 +318,7 @@ local function por_casa(p, pos)
 	core.sound_play("mud_place_dug", {gain = 0.8})
 	quadro()
 	if #S.casas == 3 then
-		S.falha, S.canal = {0, 0, 0}, 0
-		itens("barro", "enxada", "tempo")
-		fase("preparo", "Prepare o campo antes que o rio suba.\nConserte o dique e abra o canal.")
-		todos(function(q) T.texto(q, "Etapa 2: diques e canal",
-			"Seu campo é cercado por <b>diques</b>, muros baixos de barro. A última cheia abriu três falhas no dique da beira do rio "
-			.. "e encheu o <b>canal</b> de areia.\n\nO canal leva a água do rio até o campo. O dique segura essa água.\n\n"
-			.. "<b>Cesto de barro:</b> clique em cada falha até o dique ficar inteiro.\n"
-			.. "<b>Enxada:</b> clique no canal até a passagem ficar livre.\n"
-			.. "<b>Passar o tempo:</b> use quando terminar.\n\nOs nomes amarelos mostram onde trabalhar.", "Começar", nil, 13.4) end)
+		pedir_convocacao()
 	else
 		T.retorno(p, "Casa " .. #S.casas .. " pronta. A cheia vai dizer se o lugar é bom.")
 	end
@@ -254,10 +351,10 @@ local function usa_barro(p, pos)
 	for i, z in ipairs(N.FALHAS) do
 		if abs(pos.z - z) <= 3 and pos.x >= 33 and pos.x <= 56 then
 			if S.falha[i] >= 4 then return T.retorno(p, "Este trecho do dique já está firme.") end
-			subir_falha(i)
+			for _ = 1, forca(1) do subir_falha(i) end
 			core.sound_play("mud_place_dug", {gain = 0.8})
 			quadro() lugares()
-			return T.retorno(p, S.falha[i] < 4 and "O barro subiu mais uma camada. Continue até a altura do dique." or "Falha fechada.")
+			return diz(p, 1, S.falha[i] < 4 and "O barro subiu. Continue até a altura do dique." or "Falha fechada.")
 		end
 	end
 	T.retorno(p, "Aqui o dique está firme. Procure o nome FALHA NO DIQUE.")
@@ -275,9 +372,9 @@ local function usa_enxada(p, pos)
 		return
 	end
 	if S.canal >= 5 then return T.retorno(p, "O canal já está aberto.") end
-	cavar_canal()
+	for _ = 1, forca(2) do if S.canal < 5 then cavar_canal() end end
 	quadro() lugares()
-	T.retorno(p, S.canal < 5 and "Você tirou uma parte da areia. Continue." or "Canal aberto. A água já tem por onde entrar.")
+	diz(p, 2, S.canal < 5 and "Saiu uma parte da areia. Continue." or "Canal aberto. A água já tem por onde entrar.")
 end
 
 ----------------------------------------------------------------------
@@ -303,6 +400,7 @@ local function limpar_casas()
 end
 local function encher()
 	itens("barro", "tempo")
+	equipes("aldeia")
 	fase("enchendo", "O Nilo está subindo.\nVeja por onde a água entra.")
 	N.agua_ate(N.CHEIA_BOA, 3.5, function()
 		local n, m = alagadas(), N.campo_molhado()
@@ -343,6 +441,7 @@ local function vazar()
 		N.escoar(function()
 			N.plantar(function(_, _, k, _) return "air", k == 0 and "vale_nilo:terra_seca" or nil end)
 			itens("barro", "enxada", "tempo")
+			equipes("trabalho")
 			fase("preparo", "Seu campo secou cedo demais.\nConserte o que faltou e tente de novo.")
 			todos(function(p) T.texto(p, "O campo secou", motivo .. "\n\nSem água parada por mais de um mês, a terra seca antes de o trigo crescer.\n\n"
 				.. "Seu trabalho no dique continua de pé. Termine o que faltou e passe o tempo de novo.", "Tentar de novo", nil, 7.5) end)
@@ -352,6 +451,7 @@ end
 depois_de_escoar = function()
 	S.n, S.parte = 0, {}
 	itens("semente")
+	equipes("campo")
 	fase("semear", "A terra está escura, úmida e coberta de lodo.\nSemeie as 12 partes do campo.")
 end
 
@@ -367,10 +467,15 @@ local function na_parte(p, pos, planta)
 	local q = parte_de(pos.x, pos.z)
 	if not q then T.retorno(p, "Este campo é do vizinho. O seu fica em frente ao canal, entre os dois diques.") return end
 	if S.parte[q] then T.retorno(p, "Esta parte já está pronta. Clique em outra.") return end
-	S.parte[q] = true
-	S.n = S.n + 1
-	N.plantar(function(x, z, k) if k == 0 and parte_de(x, z) == q then return planta end end)
+	local feitas = {}
+	for _ = 1, forca(3) do
+		if q then S.parte[q], feitas[q], S.n = true, true, S.n + 1 end
+		q = nil
+		for i = 1, 12 do if not S.parte[i] then q = i break end end
+	end
+	N.plantar(function(x, z, k) if k == 0 and feitas[parte_de(x, z) or 0] then return planta end end)
 	quadro()
+	diz(p, 3, "Partes prontas: " .. S.n .. " de 12.")
 	return S.n == 12
 end
 local colheita
@@ -389,6 +494,7 @@ end
 colheita = function()
 	S.n, S.parte = 0, {}
 	itens("foice")
+	equipes("campo")
 	fase("colher", "O trigo está maduro.\nColha as 12 partes do campo com a foice.")
 end
 
@@ -397,12 +503,13 @@ end
 ----------------------------------------------------------------------
 local ir_grao
 local function escriba()
-	fase("escriba", "O escriba veio registrar a colheita.")
+	fase("escriba", "O escriba voltou para registrar a colheita.")
 	itens()
+	equipes("aldeia")
 	levar({x = -48, y = 10.6, z = 6}, {x = -53, y = 15, z = 6})
 	N.plantar(function(_, _, k) if k ~= 0 then return "vale_nilo:palha" end end)
 	core.after(1.5, function() todos(function(p) T.conta(p, "Etapa 4: a conta do escriba",
-		"O <b>escriba</b> é o funcionário que sabe escrever e contar. Ele registra a colheita para o Estado.\n"
+		"O <b>escriba</b> registra a colheita para o Estado.\n"
 		.. "Você colheu <b>100 cestos</b>. O imposto é de <b>20</b>. A família come <b>50</b> até a próxima colheita. "
 		.. "As sementes do próximo plantio são <b>15</b>.\n<i>Esses números são da atividade. O imposto mudava com a época e com a cheia.</i>",
 		{{"sobra", "Quantos cestos sobram para guardar?"}},
@@ -428,7 +535,7 @@ local DESTINOS = {
 		titulo = "Padaria da cidade dos trabalhadores", txt = "Nesta cidade moram e dormem as equipes da pirâmide. O trigo e a cevada viram pão e cerveja.\n\n"
 			.. "Arqueólogos escavaram um lugar assim perto das pirâmides de Gizé. Acharam padarias, ossos de gado e galerias compridas, que podem ter sido dormitórios.\n\nFalta ver quem come este pão."},
 	{nome = "RAMPA DA PIRÂMIDE", pos = {x = -95, y = 28.6, z = -126}, olhar = {x = -98, y = 52, z = -40}, frase = "O pão chega ao canteiro.\nSuba até a rampa da pirâmide.",
-		titulo = "Canteiro da Grande Pirâmide", txt = "As equipes puxam blocos de calcário pela rampa. Muitos trabalhadores vinham das aldeias, em rodízio, e depois voltavam para casa.\n\n"
+		titulo = "Canteiro da Grande Pirâmide", txt = "As equipes puxam blocos de calcário pela rampa. O pão que elas comem vem do imposto.\n\n"
 			.. "Ninguém sabe ao certo o formato das rampas. Esta é uma das hipóteses.\n\nA pirâmide pronta tinha 146 m de altura. Aqui, ela está com um terço disso."},
 }
 ir_grao = function(n)
@@ -441,18 +548,31 @@ local function chegou()
 	local d = S.destino
 	S.destino_visto = S.passo
 	local n = S.passo
-	todos(function(p) T.texto(p, d.titulo, d.txt, "Continuar", function()
+	local txt = d.txt
+	if n == 3 then
+		local L = {}
+		for i = 0, 9 do table.insert(L, {x = -101 + (i % 5) * 1.7, z = i < 5 and -120.6 or -122, yaw = math.pi, anim = i % 3 == 0 and "cavar" or "parado"}) end
+		N.grupo(S.foi, L)
+		lugares()
+		txt = "Estes são os 10 adultos da <b>equipe " .. EQUIPE[S.foi] .. "</b>, que você mandou antes da cheia. "
+			.. "Eles trabalham para o Estado e comem do grão que as aldeias entregam. Quando voltarem, outras pessoas vêm no lugar.\n\n" .. txt
+	end
+	todos(function(p) T.texto(p, d.titulo, txt, "Continuar", function()
 		if S.fase ~= "grao" or S.passo ~= n then return end
 		if n < 3 then return ir_grao(n + 1) end
 		fase("p2", "O grão do seu campo chegou à pirâmide.")
 		itens()
 		T.pergunta(p, P2, function()
 			if S.fase ~= "p2" then return end
+			local foi = S.foi
+			S.voltou, S.foi = foi, nil
+			equipes("aldeia")
 			ao_dique()
 			itens("tempo")
 			fase("depois", "Você guardou 15 cestos.\nPasse o tempo: vem outro ano.")
+			T.aviso("A equipe " .. EQUIPE[foi] .. " voltou da obra. Outra aldeia mandou gente no lugar dela.", 14)
 		end)
-	end) end)
+	end, n == 3 and 11 or nil) end)
 end
 local dt0 = 0
 core.register_globalstep(function(dt)
@@ -474,7 +594,7 @@ local function fim()
 	fase("fim", "Você passou dois anos no vale do Nilo.")
 	itens()
 	core.after(1, function() todos(function(p) T.texto(p, "Um ano no vale do Nilo", CADERNO
-		.. "\n\nO vale continua aberto: use K para voar e veja tudo do alto.", "Explorar o vale", nil, 10) end) end)
+		.. "\n\nO vale continua aberto: use K para voar e veja tudo do alto.", "Explorar o vale", nil, 11.6) end) end)
 end
 local function dividir()
 	fase("divide", "A colheita foi menor.\nDecida o que fazer com o grão.")
@@ -497,8 +617,16 @@ local function dividir()
 		function()
 			if S.fase ~= "divide" then return end
 			S.estoque = nil
-			fase("p3", "Última pergunta.")
-			T.pergunta(p, P3, function() if S.fase == "p3" then fim() end end)
+			fase("p3", "Uma frase famosa sobre o Egito.")
+			T.pergunta(p, P3, function()
+				if S.fase ~= "p3" then return end
+				fase("conceito", "Um nome para essa sociedade.")
+				T.texto(p, "Um nome para essa sociedade", CONCEITO, "Ir para a questão", function()
+					if S.fase ~= "conceito" then return end
+					fase("p4", "Questão de prova.")
+					T.pergunta(p, P4, function() if S.fase == "p4" then fim() end end)
+				end, 13.2)
+			end)
 		end) end)
 end
 local function cheia_fraca()
@@ -530,6 +658,7 @@ usar = function(p, item, pos)
 	if N.agua_mexendo then return T.retorno(p, "Espere a água parar.") end
 	local f = S.fase
 	if item == "casa" and f == "casas" then por_casa(p, pos)
+	elseif item == "convocar" and f == "convocar" then usa_convocar(p, pos)
 	elseif item == "barro" and (f == "preparo" or f == "cheio") then usa_barro(p, pos)
 	elseif item == "enxada" and (f == "preparo" or f == "preso") then usa_enxada(p, pos)
 	elseif item == "semente" and f == "semear" then if na_parte(p, pos, "vale_nilo:trigo_1") then semeou() end
@@ -564,7 +693,8 @@ end
 local function limpar_estado()
 	for k in pairs(S) do S[k] = nil end
 	S.casas, S.falha, S.canal, S.parte, S.n = {}, {0, 0, 0}, 0, {}, 0
-	P1.marcadas, P2.marcadas, P3.marcadas = nil, nil, nil
+	P1.marcadas, P2.marcadas, P3.marcadas, P4.marcadas = nil, nil, nil, nil
+	for k = 1, 3 do N.grupo(k, nil) end
 end
 limpar_estado()
 
@@ -579,9 +709,11 @@ end
 local function zerar_vale(ao_fim)
 	N.cena_pronta = false
 	N.barcos_esquecer()
+	N.lotus_esquecer()
 	N.refazer(function()
 		N.agua_zerar()
 		N.barcos_por()
+		N.lotus_por()
 		N.cena_pronta = true
 		ao_fim()
 	end)
@@ -591,6 +723,7 @@ local function pronto_ate(n)       -- deixa casas, dique e canal prontos
 		erguer(CASA_SEGURA[k][1], CASA_SEGURA[k][2], 14)
 		S.casas[k] = {x = CASA_SEGURA[k][1], z = CASA_SEGURA[k][2], y = 14}
 	end
+	if n == 3 or n == 4 then S.foi = 2 end      -- num salto, foi a equipe do canal
 	if n >= 3 then
 		for i = 1, 3 do for _ = 1, 4 do subir_falha(i) end end
 		for _ = 1, 5 do cavar_canal() end
@@ -602,14 +735,14 @@ function N.ir_etapa(n, ao_fim)
 		comecar(n > 1)
 		if n > 1 then pronto_ate(n) end
 		if n == 2 then
-			itens("barro", "enxada", "tempo")
-			fase("preparo", "Prepare o campo antes que o rio suba.\nConserte o dique e abra o canal.")
+			pedir_convocacao()
 		elseif n == 3 then encher()
 		elseif n == 4 then
 			N.plantar(function() return "vale_nilo:trigo_3", "vale_nilo:lodo" end)
 			colheita()
 		elseif n == 5 then
 			S.estoque = 15
+			equipes("aldeia")
 			N.plantar(function() return "vale_nilo:palha", "vale_nilo:lodo" end)
 			itens("tempo")
 			fase("depois", "Você guardou 15 cestos.\nPasse o tempo: vem outro ano.")
@@ -683,5 +816,5 @@ core.register_globalstep(function()
 		if not N.sem_inicio then comecar() end
 	end
 	if armazem:get_int("mexido") == 1 then zerar_vale(abrir)
-	else N.barcos_por() N.cena_pronta = true abrir() end
+	else N.barcos_por() N.lotus_por() N.cena_pronta = true abrir() end
 end)

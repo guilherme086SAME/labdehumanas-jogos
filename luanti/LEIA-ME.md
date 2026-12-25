@@ -585,4 +585,6 @@ Criar ou atualizar o mundo: `ferramentas/preparar-mundo.ps1 -Mundo vale-do-nilo 
 O jogo começa sozinho. O professor tem dois comandos: `/etapa 1` a `/etapa 5` abre uma etapa com as anteriores prontas, e
 `/recomecar` refaz o vale.
 
+Crocodilo, hipopótamo e ganso vêm do pacote Animal World, licença MIT: ver `mods/vale_nilo/LICENCA-animais.txt`.
+
 Os testes (`ferramentas/capturar.ps1`) abrem o Luanti fora da tela e sem pegar o foco. Só um Luanti por vez pode ficar aberto.

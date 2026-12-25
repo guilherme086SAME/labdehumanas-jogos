@@ -46,6 +46,7 @@ local function R2(x, z)
 end
 N.R, N.R2 = R, R2
 
+N.BANCOS = {{67, 22, 6, 13}, {64, -64, 5, 11}, {126, -38, 6, 14}}   -- x, z, meia largura, meio comprimento
 function N.margem_o(z) return 53 + 2.5 * sin(z / 45) end
 function N.margem_l(z) return 141 + 6 * sin(z / 70) end
 
@@ -69,6 +70,10 @@ end
 function N.perfil(x, z)
 	local mo, ml = N.margem_o(z), N.margem_l(z)
 	if x > mo and x < ml then
+		for _, b in ipairs(N.BANCOS) do     -- bancos de areia, fora d'água só na seca
+			local e = ((x - b[1]) / b[3]) ^ 2 + ((z - b[2]) / b[4]) ^ 2 + 0.25 * R2(x, z)
+			if e < 0.5 then return 8, "ilha" elseif e < 1 then return 7, "ilha" end
+		end
 		local f = (x - mo) / (ml - mo) * 2 - 1
 		return floor(6.4 - 4.5 * (1 - f * f)), "rio"
 	end

@@ -2,6 +2,7 @@
 -- olhos e calção branco), sem camisa, como nas pinturas de trabalhadores do Reino Antigo.
 
 local N = vale_nilo
+local floor = math.floor
 
 local function camada(nome, cor)
 	return "(" .. nome .. "_mask.png^[colorize:" .. cor .. ":alpha)^" .. nome .. ".png"
@@ -89,11 +90,41 @@ local function montar()
 	gente({pos = {x = -53, y = 13.5, z = 6}, yaw = -math.pi / 2, anim = "parado", ent = "pessoa", r = 2, papiro = true})
 end
 montar()
+N.montar_bichos()
+
+-- equipes da aldeia: aparecem, andam e saem conforme a atividade
+local equipe = {}
+function N.grupo(k, lista)
+	for _, g in ipairs(equipe[k] or {}) do
+		if g.obj and g.obj:is_valid() then g.obj:remove() end
+		for i = #N.GENTE, 1, -1 do if N.GENTE[i] == g then table.remove(N.GENTE, i) end end
+	end
+	equipe[k] = {}
+	for i, q in ipairs(lista or {}) do
+		local y = N.altura(floor(q.x + 0.5), floor(q.z + 0.5)) + 0.5
+		local n = core.get_node_or_nil({x = q.x, y = y + 0.5, z = q.z})
+		local d = n and core.registered_nodes[n.name]
+		if not d or not d.walkable then      -- não nasce dentro de uma casa
+			table.insert(equipe[k], gente({pos = {x = q.x, y = y, z = q.z}, yaw = q.yaw or 0, anim = q.anim or "parado", ent = "pessoa", r = k * 3 + i}))
+		end
+	end
+	N.gente_ja = true
+end
+function N.grupo_anda(k, vel)
+	for _, g in ipairs(equipe[k] or {}) do
+		if g.obj and g.obj:is_valid() then
+			g.obj:set_velocity(vel)
+			g.obj:set_yaw(core.dir_to_yaw(vel))
+			g.obj:set_animation(ANIM.andar[1], ANIM.andar[2], 0, true)
+		end
+	end
+end
 
 local passo = 1
 core.register_globalstep(function(dt)
 	passo = passo + dt
-	if passo < 1.5 or not N.pronto then return end
+	if (passo < 1.5 and not N.gente_ja) or not N.pronto then return end
+	N.gente_ja = nil
 	passo = 0
 	local js = core.get_connected_players()
 	if #js == 0 then return end
@@ -108,6 +139,7 @@ core.register_globalstep(function(dt)
 					g.obj = o
 					o:get_luaentity().g = g
 					o:set_yaw(g.yaw or 0)
+					if g.ent == "bicho" then N.vestir_bicho(o, g) end
 					if g.ent == "pessoa" then
 						o:set_properties({textures = {ROUPAS[g.r % #ROUPAS + 1], "blank.png", g.papiro and "default_paper.png" or "blank.png"}})
 						local a = ANIM[g.anim]

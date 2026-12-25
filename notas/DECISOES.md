@@ -485,3 +485,5 @@ Formato: data · decisão · por quê.
 - 25/12/2026 · **Um ano no vale do Nilo (Luanti, História):** o professor pediu uma atividade sobre o Egito antigo e aprovou a construção ("Pode
   construir"). Mundo separado, mod `vale_nilo`. O modo de produção asiático está em debate e ainda não entrou.
 - 25/12/2026 · **Testes do Luanti sem tomar a tela:** a pedido do professor, a ferramenta de capturas abre o jogo fora da tela e sem foco.
+- 25/12/2026 · **Modo de produção asiático no vale do Nilo:** o professor aprovou a proposta (convocação de uma equipe antes da cheia,
+  reencontro na rampa, nome do conceito no fim). Pediu também um mapa atraente, com árvores perto do rio e bichos.

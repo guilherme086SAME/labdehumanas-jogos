@@ -15,14 +15,45 @@ BNCC (só para o professor): EF06HI07, no 6º ano.
 | Etapa | O que o aluno faz | O erro que aparece no mapa |
 |---|---|---|
 | 1. Onde morar | põe três casas de barro | casa na parte baixa: a água entra e o barro cru se desfaz |
-| 2. Diques e canal | fecha três falhas no dique e tira a areia do canal | falha aberta: a água sai junto com o rio; canal entupido: a água não entra |
+| 2. Convocação e diques | escolhe a equipe de 10 adultos que o faraó leva para a obra; fecha três falhas no dique e tira a areia do canal com quem ficou | falha aberta: a água sai junto com o rio; canal entupido: a água não entra |
 | 3. A cheia | fecha o canal com a água no alto, abre depois e semeia | canal aberto na vazante: o campo seca cedo e fica claro |
 | 4. Colheita e imposto | colhe, faz a conta do escriba e segue o grão até a rampa | a conta mostra qual parte faltou tirar |
 | 5. Uma cheia fraca | divide 80 cestos onde faltam 5 | cada corte tem uma consequência; não há resposta sem perda |
 
 A água do mod não é animação pronta. Em cada metro que o rio sobe ou desce, o programa procura por onde ela consegue passar.
 
-As três perguntas de prova vêm no fim das etapas 3, 4 e 5.
+As perguntas de prova vêm no fim das etapas 3, 4 e 5. A etapa 5 tem duas: a frase de Heródoto e o modo de produção asiático.
+
+## Modo de produção asiático
+
+Aprovado pelo professor em 25/12/2026. O aluno vive a relação e só recebe o nome no fim.
+
+- **Terra:** a abertura diz que o faraó controla a terra e que a aldeia cultiva, mas não pode vendê-la.
+- **Trabalho:** antes da cheia, o escriba leva uma das três equipes da aldeia (dique, canal ou plantio). O serviço dessa equipe passa a
+  render a metade. Na etapa 4, o aluno reencontra as mesmas 10 pessoas ao pé da rampa. Depois elas voltam.
+- **Grão:** o imposto vai da aldeia ao celeiro, à padaria e à obra.
+- **Nome:** uma janela liga os três pontos a Marx e avisa que os historiadores discutem o uso do nome para o Egito. A questão de prova
+  traz feudalismo, escravismo e trabalho assalariado como erros.
+
+Cuidados: as aldeias cuidavam dos próprios diques, e o texto não atribui a irrigação ao Estado. A época do ano em que cada equipe era
+chamada é hipótese. Havia também terras de templos e de funcionários, e o texto final diz isso.
+
+Ciro Flamarion Cardoso defende o conceito, com ajustes, em *O Egito Antigo* (1982); a
+[resenha de Francisco Murari Pires](https://revhistoria2.webhostusp.sti.usp.br/wp-content/uploads/revistas/114/A012N114.pdf) (1983)
+questiona essa defesa. O livro não foi consultado diretamente.
+
+## Paisagem
+
+O professor pediu um mapa atraente, com árvores perto do rio e bichos, e não todo bege.
+
+- **Terra escura no campo.** Os egípcios chamavam o país de *Kemet*, a terra preta.
+- **Árvores:** tamareira, sicômoro e acácia. Todas existiam no Egito antigo; o sicômoro foi trazido de fora, ainda antes dos faraós
+  ([Purdue](https://www.hort.purdue.edu/NEWCROP/Hort_306/text/lec06.pdf)). A palmeira-dum ficou de fora, porque é mais comum no sul.
+- **Na água:** papiro e lótus branco e azul. O lótus rosa só chegou no período persa.
+- **Bichos:** crocodilos, hipopótamos, gansos, gado e burros. O [túmulo de Ti](https://en.wikipedia.org/wiki/Mastaba_of_Ti), em Saqqara,
+  mostra hipopótamos e crocodilos entre papiros. Íbis e garças não entraram: não achei modelo livre bom.
+- Crocodilo, hipopótamo e ganso são do pacote [Animal World](https://github.com/Skandarella/Animal-World), licença MIT, com crédito em
+  `LICENCA-animais.txt`. Os outros bichos e todas as plantas usam imagens do jogo base.
 
 ## Números
 
