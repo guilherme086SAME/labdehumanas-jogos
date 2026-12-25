@@ -487,3 +487,5 @@ Formato: data · decisão · por quê.
 - 25/12/2026 · **Testes do Luanti sem tomar a tela:** a pedido do professor, a ferramenta de capturas abre o jogo fora da tela e sem foco.
 - 25/12/2026 · **Modo de produção asiático no vale do Nilo:** o professor aprovou a proposta (convocação de uma equipe antes da cheia,
   reencontro na rampa, nome do conceito no fim). Pediu também um mapa atraente, com árvores perto do rio e bichos.
+- 25/12/2026 · **Um mapa só para todo o Egito antigo:** pedido do professor, com palácios e templos. O mundo `vale-do-nilo` foi estendido até Tebas,
+  com 12 lugares separados por época. A pirâmide em obras ganhou andaimes e fica pronta no comando `/egito`. O visual espera a aprovação dele.

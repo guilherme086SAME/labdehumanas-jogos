@@ -90,6 +90,7 @@ local function montar()
 	gente({pos = {x = -53, y = 13.5, z = 6}, yaw = -math.pi / 2, anim = "parado", ent = "pessoa", r = 2, papiro = true})
 end
 montar()
+N.montar_visita()
 N.montar_bichos()
 
 -- equipes da aldeia: aparecem, andam e saem conforme a atividade

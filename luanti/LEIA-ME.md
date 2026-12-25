@@ -580,6 +580,9 @@ O que cada aluno achou fica só na memória do jogo, por aluno. Essa separação
 
 Atividade de História, em mundo próprio (`vale-do-nilo`), com o mod `mods/vale_nilo`. Desenho: `notas/design/luanti-vale-do-nilo.md`.
 
+O mapa segue para o sul com monumentos do Antigo, do Médio e do Novo Império: `notas/design/luanti-egito-mapa.md`. O comando `/egito`
+termina a pirâmide de Quéops e abre a lista de lugares.
+
 Criar ou atualizar o mundo: `ferramentas/preparar-mundo.ps1 -Mundo vale-do-nilo -Mod vale_nilo -Titulo "Um ano no vale do Nilo"`.
 
 O jogo começa sozinho. O professor tem dois comandos: `/etapa 1` a `/etapa 5` abre uma etapa com as anteriores prontas, e

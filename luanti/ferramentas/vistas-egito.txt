@@ -1,0 +1,15 @@
+01-queops-em-obras -84,96,-72 -165,82,-30 0.37 espera=14 cmd=/etapa 1
+02-queops-pronta 60,34,-40 -200,72,0 0.37 espera=60 cmd=/egito
+03-esfinge-e-quefren -100,29,-268 -140,29,-291 0.35 espera=30
+04-gize-do-alto 15,110,-440 -250,55,-150 0.36 espera=40
+05-miquerinos -225,48,-460 -330,56,-530 0.36 espera=20
+06-menfis -36,40,-450 -112,18,-419 0.36 espera=20
+07-heliopolis 184,30,166 232,19,143 0.62 espera=25
+08-lisht -100,45,-640 -190,48,-690 0.36 espera=25
+09-beni-hasan 216,40,-655 240,35,-690 0.62 espera=20
+10-karnak 176,38,-922 250,24,-953 0.63 espera=25
+11-karnak-colunas 268,19,-950 296,24,-949 0.55 espera=16
+12-hatshepsut -125,36,-838 -225,26,-872 0.35 espera=25
+13-malkata -84,34,-990 -150,18,-1022 0.35 espera=20
+14-colossos -58,19,-949 -80,24,-949 0.35 espera=16
+15-mastabas -345,46,-95 -400,30,0 0.37 espera=30

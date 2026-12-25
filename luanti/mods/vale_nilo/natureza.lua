@@ -126,8 +126,8 @@ local function passagem(z)
 	local _, zt = N.tanque(z)
 	return (zt >= -9 and zt <= -1) or (z > -19 and z < 21)
 end
-local function agua_rasa()
-	for z = N.AREA.z1, N.AREA.z2 do
+local function agua_rasa(z1, z2, boia)
+	for z = z1, z2 do
 		for lado = 0, 1 do
 			local m = lado == 0 and floor(N.margem_o(z)) or math.ceil(N.margem_l(z))
 			local s = lado == 0 and 1 or -1
@@ -145,7 +145,8 @@ local function agua_rasa()
 				local x = m + s * d
 				if chao(x, z) < 7 and N.R2(x, z + 60) > 0.3 and sorte() < 0.5 then
 					local v = sorte()
-					table.insert(N.LOTUS, {x, z, v < 0.14 and "branco" or v < 0.3 and "azul" or "folha"})
+					local tipo = v < 0.14 and "branco" or v < 0.3 and "azul" or "folha"
+					if boia then table.insert(N.LOTUS, {x, z, tipo}) else por(x, 8, z, "vale_nilo:lotus_" .. tipo) end
 				end
 			end
 		end
@@ -171,13 +172,41 @@ function N.lotus_por()
 end
 function N.lotus_esquecer() boiando = {} end
 
+N.sicomoro, N.acacia = sicomoro, acacia
 arvores()
-agua_rasa()
+agua_rasa(N.AREA.z1, N.AREA.z2, true)
+-- o vale continua para o sul, com as mesmas plantas
+do
+	local z1, z2 = N.MAPA.z1 + 4, N.AREA.z1 - 1
+	agua_rasa(z1, z2, false)
+	for z = z1, z2, 7 do
+		local _, zt = N.tanque(z)
+		if not (zt >= -10 and zt <= 0) then
+			local v = sorte()
+			if v < 0.6 then N.palmeira(41 + sorte(0, 3), z + sorte(0, 2)) elseif v < 0.75 then acacia(42, z) elseif v < 0.85 then sicomoro(42, z) end
+		end
+		local m = floor(N.margem_l(z))
+		if sorte() < 0.6 then N.palmeira(m + 8, z + sorte(0, 2)) end
+		if sorte() < 0.35 and N.plano_livre(m + 52, z, 4) then acacia(m + 52, z) end
+		if sorte() < 0.4 then N.palmeira(-55 + sorte(-1, 0), z) end
+		if sorte() < 0.3 and N.plano_livre(-61, z, 6) and z < -214 then
+			if sorte() < 0.5 then sicomoro(-61, z) else acacia(-61, z) end
+		end
+	end
+	for k = floor(z1 / 48), -5 do
+		for x = -34, 30, 16 do
+			if sorte() < 0.6 then (sorte() < 0.5 and sicomoro or acacia)(x + sorte(-3, 3), 48 * k - 23) end
+		end
+	end
+end
 
 ----------------------------------------------------------------------
 -- Planta que nasce sozinha em cada coluna fora dos campos do aluno
 ----------------------------------------------------------------------
 function N.planta_natural(x, z, H, zona)
+	if zona == "jardim" then       -- nada nasce em cima de piso, escada ou lago
+		for _, b in ipairs(N.estr[x] and N.estr[x][z] or {}) do if b[1] >= H - 2 and b[1] <= H + 1 then return end end
+	end
 	local r = N.R2(x, z)
 	local v = (x * 73 + z * 151 + x * z * 7) % 100
 	if zona == "campo" or zona == "campo_l" then
@@ -191,7 +220,7 @@ function N.planta_natural(x, z, H, zona)
 		if r < -0.6 then return "mcl_flowers:short_dry_grass", 0 end
 		return
 	end
-	if zona == "dique" or zona == "margem" or zona == "beira" or (zona == "deserto" and N.verde(x, z, H, zona)) then
+	if zona == "dique" or zona == "margem" or zona == "beira" or zona == "jardim" or (zona == "deserto" and N.verde(x, z, H, zona)) then
 		if not N.verde(x, z, H, zona) then return end
 		if v < 4 then return "vale_nilo:papoula", 0 elseif v < 8 then return "vale_nilo:centaurea", 0
 		elseif v < 34 then return "vale_nilo:capim", 0 end
@@ -203,9 +232,10 @@ function N.verde(x, z, H, zona)
 	if zona == "dique" then return r > ((x >= 40 or x > 100) and -0.5 or -0.1) end
 	if zona == "margem" then return r > -0.4 and H > 7 end
 	if zona == "beira" then return r > -0.2 end
+	if zona == "jardim" then return r > -0.45 end
 	if zona == "deserto" then
 		if x > 100 then return r > -0.3 and H <= 14 end
-		return H == 14 and x > -72 and r > -0.25 + math.max(0, -64 - x) * 0.12
+		return H == 14 and N.plano_livre(x, z, 0) and x > -72 and r > -0.25 + math.max(0, -64 - x) * 0.12
 	end
 	return false
 end

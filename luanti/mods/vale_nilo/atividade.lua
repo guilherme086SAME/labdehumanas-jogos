@@ -3,7 +3,7 @@
 
 local N = vale_nilo
 local T = N.tela
-local armazem = core.get_mod_storage()
+local armazem = N.armazem
 local floor, abs = math.floor, math.abs
 
 core.register_privilege("professor", {description = "Conduz a atividade", give_to_singleplayer = true, give_to_admin = true})
@@ -116,6 +116,7 @@ local ITENS = {
 	semente = {"Sementes de trigo: clique no campo", "mcl_farming_wheat_seeds.png"},
 	foice = {"Foice com lâmina de pedra: clique no trigo", "farming_tool_stonehoe.png^[transformFX"},
 	convocar = {"Convocação: clique na equipe que vai para a obra", "default_paper.png"},
+	mapa = {"Mapa do Egito: clique para viajar", "mcl_maps_map_filled.png"},
 	tempo = {"Passar o tempo", "mcl_clock_clock_00.png"},
 	livro = {"Ler de novo a instrução", "default_book.png"},
 }
@@ -131,6 +132,7 @@ for k, d in pairs(ITENS) do
 	local function f(pilha, p)
 		if not p or not p:is_player() then return pilha end
 		if k == "livro" then T.reler(p)
+		elseif k == "mapa" then N.janela_viagem(p)
 		elseif k == "tempo" then avancar(p)
 		else
 			local pos = mira(p)
@@ -173,6 +175,7 @@ local function quadro()
 	local e = ETAPA[S.fase]
 	if not e then T.quadro("") return end
 	local L = {("Etapa %d de 5: %s"):format(e, TITULO[e]), EPOCA[S.fase]}
+	if e == 1 then table.insert(L, "Pirâmide em obras: 51 de 146 m") end
 	if S.fase == "casas" then table.insert(L, "Casas: " .. #S.casas .. " de 3") end
 	if S.fase == "preparo" then
 		table.insert(L, "Falhas consertadas: " .. (3 - falhas_abertas()) .. " de 3")
@@ -594,7 +597,7 @@ local function fim()
 	fase("fim", "Você passou dois anos no vale do Nilo.")
 	itens()
 	core.after(1, function() todos(function(p) T.texto(p, "Um ano no vale do Nilo", CADERNO
-		.. "\n\nO vale continua aberto: use K para voar e veja tudo do alto.", "Explorar o vale", nil, 11.6) end) end)
+		.. "\n\nAgora veja a pirâmide pronta e viaje pelo Egito antigo.", "Explorar o Egito", function() if S.fase == "fim" then N.explorar() end end, 12) end) end)
 end
 local function dividir()
 	fase("divide", "A colheita foi menor.\nDecida o que fazer com o grão.")
@@ -710,13 +713,13 @@ local function zerar_vale(ao_fim)
 	N.cena_pronta = false
 	N.barcos_esquecer()
 	N.lotus_esquecer()
-	N.refazer(function()
+	N.quando_piramide(false, function() N.refazer(function()
 		N.agua_zerar()
 		N.barcos_por()
 		N.lotus_por()
 		N.cena_pronta = true
 		ao_fim()
-	end)
+	end) end)
 end
 local function pronto_ate(n)       -- deixa casas, dique e canal prontos
 	for k = 1, 3 do
@@ -752,6 +755,21 @@ function N.ir_etapa(n, ao_fim)
 	return true
 end
 
+-- mapa aberto: a pirâmide de Quéops fica pronta, e o aluno viaja entre os monumentos
+function N.explorar(ao_fim)
+	if N.agua_mexendo then return false end
+	S.estoque, S.foi = nil, nil
+	itens("mapa")
+	fase("livre", "Mais de 20 anos depois, a pirâmide fica pronta...")
+	ao_dique()
+	N.quando_piramide(true, function()
+		if S.fase == "livre" then
+			T.frase("A pirâmide de Quéops está pronta: 146 m.\nClique com o mapa para viajar pelo Egito antigo.")
+			if ao_fim then ao_fim() end
+		end
+	end)
+	return true
+end
 local function cmd(nome, params, desc, f)
 	core.register_chatcommand(nome, {params = params, description = desc, privs = {professor = true}, func = f})
 end
@@ -760,6 +778,15 @@ cmd("etapa", "<1 a 5>", "Abre uma etapa da atividade, com as anteriores já reso
 	if not n or n < 1 or n > 5 or n % 1 ~= 0 then return false, "Use /etapa 1, 2, 3, 4 ou 5." end
 	if not N.ir_etapa(n) then return false, "Espere a água parar e tente de novo." end
 	return true, "Refazendo o vale para a etapa " .. n .. "."
+end)
+cmd("egito", "", "Abre o mapa do Egito antigo, com a pirâmide pronta e a lista de lugares", function()
+	if S.fase == "livre" then todos(N.janela_viagem) return true, "Viagem aberta." end
+	if not N.explorar(function() todos(N.janela_viagem) end) then return false, "Espere a água parar e tente de novo." end
+	return true, "Terminando a pirâmide..."
+end)
+cmd("teste_lugar", "<n>", "Teste: vai a um lugar da lista", function(nome, t)
+	N.ir_lugar(core.get_player_by_name(nome), tonumber(t))
+	return true, N.LUGARES[tonumber(t)].nome
 end)
 cmd("recomecar", "", "Refaz o vale e volta ao começo", function()
 	if not N.ir_etapa(1) then return false, "Espere a água parar e tente de novo." end
@@ -770,6 +797,7 @@ cmd("teste_usar", "<ferramenta> <x> <z>", "Teste: usa a ferramenta num ponto", f
 	local i, x, z = t:match("^(%S+)%s+(%-?%d+)%s+(%-?%d+)$")
 	if not i then return false, "faltam dados" end
 	if i == "livro" then T.reler(core.get_player_by_name(nome)) return true, "livro" end
+	if i == "mapa" then N.janela_viagem(core.get_player_by_name(nome)) return true, "mapa" end
 	usar(core.get_player_by_name(nome), i, {x = tonumber(x), y = 0, z = tonumber(z)})
 	return true, "fase " .. S.fase
 end)
@@ -815,6 +843,6 @@ core.register_globalstep(function()
 		armazem:set_int("mexido", 1)
 		if not N.sem_inicio then comecar() end
 	end
-	if armazem:get_int("mexido") == 1 then zerar_vale(abrir)
+	if armazem:get_int("mexido") == 1 or N.pir_pronta then zerar_vale(abrir)
 	else N.barcos_por() N.lotus_por() N.cena_pronta = true abrir() end
 end)

@@ -69,6 +69,7 @@ local function ids()
 		terra = cid("mcl_core:dirt"), grama = cid("mcl_core:dirt_with_grass"), tijolo = cid("vale_nilo:adobe"),
 		pisado = cid("vale_nilo:pisado"), base = cid("mcl_core:bedrock"), cap = cid("mcl_flowers:tallgrass"),
 		seco = cid("mcl_flowers:short_dry_grass"), arbusto = cid("mcl_core:deadbush"), cortado = cid("vale_nilo:pedra_3"),
+		granito = cid("vale_nilo:granito"), polido = cid("vale_nilo:polido"),
 	}
 end
 
@@ -95,7 +96,7 @@ function N.altura_inicial(x, z)
 end
 
 local function gerar(_, data, data2, _, _, area, minp, maxp)
-	if maxp.y < N.FUNDO or minp.y > 110 then return false end
+	if maxp.y < N.FUNDO or minp.y > 185 then return false end
 	if not c then ids() end
 	local P = N.PIR
 	for z = minp.z, maxp.z do
@@ -121,15 +122,20 @@ local function gerar(_, data, data2, _, _, area, minp, maxp)
 				if H > 17 then topo, meio = r > 0.5 and c.areia or c.calcario, c.calcario end
 			elseif zona == "escarpa" then
 				topo, meio = r > 0.35 and c.areia or c.arenito, c.arenito
+			elseif zona == "laje" then
+				topo = c.cortado
+			elseif zona == "jardim" then
+				topo, meio = verde and c.grama or c.seca, c.terra
 			elseif zona == "caminho" or zona == "cidade" then
 				topo = c.pisado
 			elseif zona == "deserto" and verde then
 				topo, meio = c.grama, c.terra
 			end
 			local n, tipo
-			if x < -88 and x > -330 and z > -122 and z < 118 then n, tipo = N.piramide(x, z) end
+			local pq
+			if x < -84 then n, tipo, pq = N.piramide(x, z) end
 			local top = H + (n or 0)
-			local d = n and max(abs(x - P.cx), abs(z - P.cz))
+			local d = n and max(abs(x - pq.cx), abs(z - pq.cz))
 			for y = max(minp.y, N.FUNDO), maxp.y do
 				local vi = area:index(x, y, z)
 				local id, q2 = c.ar, 0
@@ -139,6 +145,8 @@ local function gerar(_, data, data2, _, _, area, minp, maxp)
 				elseif y > H then
 					if tipo == "rampa" then
 						id = (y == top) and c.pisado or c.tijolo
+					elseif tipo == "pronta" then
+						id = (d > pq.meia - 4 or y >= top - 3) and ((pq.granito and y - H <= pq.granito) and c.granito or c.polido) or c.bloco
 					else
 						-- fiadas de calcário amarelado; ao pé da face leste, o começo do revestimento branco
 						local v = (x * 7 + z * 13 + y * 5) % 11
@@ -155,7 +163,7 @@ local function gerar(_, data, data2, _, _, area, minp, maxp)
 			local col = N.estr[x] and N.estr[x][z]
 			if col then
 				for _, b in ipairs(col) do
-					if b[1] >= minp.y and b[1] <= maxp.y then
+					if b[1] >= minp.y and b[1] <= maxp.y and (not b[4] or (b[4] == "depois") == N.pir_pronta) then
 						local vi = area:index(x, b[1], z)
 						data[vi], data2[vi] = cid(b[2]), b[3]
 					end
@@ -194,13 +202,51 @@ function N.refazer(ao_fim)
 	passo()
 end
 
--- Na primeira vez, gera todo o vale antes de o aluno entrar em cena
+-- Passa de Quéops em obras (atividade) para o mapa aberto, ou volta: troca a pirâmide dele e a área de
+-- Quéfren e da Esfinge, que vieram depois. Escreve em faixas, para o jogo não travar
+local TROCA = {{x1 = -332, x2 = -84, y1 = 26, z1 = -124, z2 = 124}, {x1 = -440, x2 = -66, y1 = 12, z1 = -440, z2 = -220}}
+function N.quando_piramide(pronta, ao_fim)
+	if N.pir_pronta == pronta then if ao_fim then ao_fim() end return end
+	N.pir_pronta = pronta
+	N.armazem:set_int("pir", pronta and 1 or 0)
+	local function area(i)
+		local t = TROCA[i]
+		if not t then
+			core.log("action", "[vale_nilo] troca da pirâmide pronta")
+			if ao_fim then ao_fim() end
+			return
+		end
+		local z = t.z1
+		local function passo()
+			local a, b = {x = t.x1, y = t.y1, z = z}, {x = t.x2, y = 178, z = min(z + 15, t.z2)}
+			N.editar(a, b, function(d, d2, ar) gerar(nil, d, d2, nil, nil, ar, a, b) end, true)
+			z = z + 16
+			if z > t.z2 then area(i + 1) else core.after(0.05, passo) end
+		end
+		core.emerge_area({x = t.x1, y = t.y1, z = t.z1}, {x = t.x2, y = 178, z = t.z2}, function(_, _, faltam)
+			if faltam == 0 then core.after(0, passo) end
+		end)
+	end
+	area(1)
+end
+
+-- Na primeira vez, gera o vale da atividade antes de o aluno entrar em cena; o resto do mapa vem
+-- depois, em segundo plano, do norte para o sul
+N.armazem = core.get_mod_storage()
+N.pir_pronta = N.armazem:get_int("pir") == 1
 N.pronto = false
 core.after(0, function()
-	core.emerge_area({x = -336, y = -16, z = -240}, {x = 270, y = 100, z = 240}, function(_, _, faltam)
-		if faltam == 0 then
-			N.pronto = true
-			core.log("action", "[vale_nilo] mapa pronto")
+	core.emerge_area({x = -336, y = -16, z = -240}, {x = 270, y = 180, z = 240}, function(_, _, faltam)
+		if faltam > 0 then return end
+		N.pronto = true
+		core.log("action", "[vale_nilo] mapa pronto")
+		local M, z = N.MAPA, 240
+		local function faixa()
+			if z <= M.z1 then core.log("action", "[vale_nilo] mapa inteiro pronto") return end
+			core.emerge_area({x = M.x1, y = -16, z = max(z - 80, M.z1)}, {x = M.x2, y = 180, z = z}, function(_, _, f)
+				if f == 0 then z = z - 80 core.after(0.3, faixa) end
+			end)
 		end
+		core.after(2, faixa)
 	end)
 end)

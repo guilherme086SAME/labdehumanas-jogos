@@ -59,13 +59,27 @@ core.register_node("vale_nilo:tamaras", {description = "Cachos de tâmara", draw
 	node_box = {type = "fixed", fixed = {{-0.3, -0.4, -0.3, 0.05, 0.5, 0.05}, {0, -0.2, 0, 0.3, 0.5, 0.3}}}, tiles = {"wool_orange.png^[colorize:#a4521d:110"},
 	groups = {handy = 1, not_in_creative_inventory = 1}})
 
+local MAD = {handy = 1, not_in_creative_inventory = 1}
+core.register_node("vale_nilo:poste", {description = "Poste de andaime", drawtype = "nodebox", paramtype = "light", is_ground_content = false,
+	node_box = {type = "fixed", fixed = {-0.2, -0.5, -0.2, 0.2, 0.5, 0.2}}, tiles = {"mcl_core_planks_big_oak.png"}, groups = MAD})
+core.register_node("vale_nilo:prancha", {description = "Prancha de andaime", drawtype = "nodebox", paramtype = "light", is_ground_content = false,
+	node_box = {type = "fixed", fixed = {-0.5, -0.15, -0.5, 0.5, 0.1, 0.5}}, tiles = {"default_wood.png"}, groups = MAD})
+core.register_node("vale_nilo:corda", {description = "Corda", drawtype = "nodebox", paramtype = "light", is_ground_content = false,
+	node_box = {type = "fixed", fixed = {-0.06, -0.5, -0.06, 0.06, 0.5, 0.06}}, tiles = {"default_wood.png^[colorize:#cdb488:160"}, groups = MAD})
+bloco("polido", "Calcário polido de Tura", "mcl_amethyst_calcite_block.png^[colorize:#fff3da:225")
+-- com um fio de luz própria, o calcário polido não escurece nas faces laterais
+core.override_item("vale_nilo:polido", {light_source = 1})
+bloco("granito", "Granito vermelho de Assuã", "mcl_core_granite_smooth.png^[colorize:#a65a48:90")
+
 N.estr = {}     -- [x][z] = {{y, nome, param2}, ...}
 local E = N.estr
+local so_obra = nil    -- true: a peça só existe com a pirâmide em obras; "depois": só no mapa aberto
+function N.quando_existe(v) so_obra = v end
 local function por(x, y, z, nome, p2)
 	x, y, z = floor(x + 0.5), floor(y + 0.5), floor(z + 0.5)
 	E[x] = E[x] or {}
 	E[x][z] = E[x][z] or {}
-	table.insert(E[x][z], {y, nome, p2 or 0})
+	table.insert(E[x][z], {y, nome, p2 or 0, so_obra})
 end
 N.por_estr = por
 
@@ -102,6 +116,8 @@ local function palmeira(x, z, alt, p)
 		p(tx + 2 * d[1], c - 1, tz + 2 * d[2], B.folha)
 	end
 end
+
+N.palmeira = palmeira
 
 core.register_node("vale_nilo:tronco", {
 	description = "Tronco de tamareira", drawtype = "nodebox", paramtype = "light",
@@ -220,15 +236,31 @@ local function canteiro()
 			if sorte() < 0.5 then por(x + 1, 29, z, B.arenito) end
 		end
 	end
-	local topo = P.y0 + P.alto
+	so_obra = true
 	local m = floor(P.meia - P.alto / P.inc)
-	for i = 1, 240 do                    -- a fiada de cima ainda incompleta
+	local function alto(x, z) return P.y0 + (N.piramide(x, z) or 0) end
+	for i = 1, 260 do                    -- blocos soltos, à espera do lugar
 		local x, z = P.cx + sorte(-m + 2, m - 2), P.cz + sorte(-m + 2, m - 2)
-		por(x, topo + 1, z, sorte() < 0.2 and B.calcario or B.arenito)
+		por(x, alto(x, z) + 1, z, sorte() < 0.25 and B.calcario or B.arenito)
 	end
-	for z = -m + 1, m - 1 do             -- borda leste da fiada nova
-		if z < 12 or sorte() < 0.25 then por(P.cx + m - 1, topo + 1, z, B.arenito) end
+	-- andaimes de madeira na borda leste e na sul, com um bloco pendurado em cada guindaste de alavanca
+	local topo = P.y0 + P.alto
+	for k = -m + 6, m - 6, 12 do
+		for _, l in ipairs({{P.cx + m - 3, P.cz + k, 1, 0}, {P.cx + k, P.cz - m + 3, 0, -1}}) do
+			local x, z, dx, dz = l[1], l[2], l[3], l[4]
+			for _, e in ipairs({-3, 3}) do
+				for h = 1, 9 do por(x + e * abs(dz), topo + h, z + e * abs(dx), "vale_nilo:poste") end
+			end
+			for e = -4, 4 do
+				por(x + e * abs(dz), topo + 5, z + e * abs(dx), "vale_nilo:prancha")
+				por(x + e * abs(dz), topo + 10, z + e * abs(dx), "vale_nilo:prancha")
+			end
+			for a = 1, 4 do por(x + dx * a, topo + 10, z + dz * a, "vale_nilo:prancha") end
+			for h = 7, 9 do por(x + dx * 4, topo + h, z + dz * 4, "vale_nilo:corda") end
+			por(x + dx * 4, topo + 6, z + dz * 4, B.calcario)
+		end
 	end
+	so_obra = nil
 end
 
 ----------------------------------------------------------------------

@@ -66,6 +66,47 @@ local function dist_ret(x, z, x1, x2, z1, z2)
 	return math.sqrt(dx * dx + dz * dz)
 end
 
+-- O mapa inteiro: do norte (Gizé) ao sul (Tebas), na ordem do Nilo, com as distâncias encurtadas
+N.MAPA = {x1 = -470, x2 = 350, z1 = -1080, z2 = 240}
+-- Terrenos aplainados para os monumentos: x1, x2, z1, z2, altura, zona, largura da transição
+N.PLANOS = {
+	{-440, -334, -112, 112, 28, "deserto", 10},    -- mastabas de Gizé
+	{-446, -214, -446, -214, 32, "deserto", 14},   -- Quéfren
+	{-200, -66, -350, -268, 16, "laje", 9},        -- Esfinge e templo do vale
+	{-388, -272, -588, -472, 30, "deserto", 14},   -- Miquerinos
+	{-142, -58, -466, -376, 14, "jardim", 10},     -- Mênfis
+	{-248, -132, -748, -632, 26, "deserto", 14},   -- Lisht
+	{218, 234, -724, -636, 31, "laje", 3},         -- tumbas de Beni Hasan
+	{196, 262, 112, 178, 14, "jardim", 16},        -- Heliópolis
+	{194, 346, -1012, -888, 14, "jardim", 18},     -- Karnak
+	{-262, -58, -1062, -800, 14, "jardim", 8},     -- margem oeste de Tebas
+}
+function N.plano_livre(x, z, folga)
+	for _, p in ipairs(N.PLANOS) do
+		if dist_ret(x, z, p[1], p[2], p[3], p[4]) < (folga or 5) then return false end
+	end
+	return true
+end
+local function aplainar(x, z, h, zona)
+	-- serras altas: o paredão atrás de Deir el-Bahari e o morro das tumbas de Beni Hasan
+	if x < -262 and x > -420 and z < -770 and z > -1080 then
+		local lado = suave((z + 1080) / 40) * suave((-770 - z) / 30) * suave((x + 420) / 40)
+		h = max(h, 14 + (62 + 7 * R(x, z) + 2 * R2(x, z)) * suave((-262 - x) / 12) * lado)
+		if h > 20 then zona = "escarpa" end
+	end
+	if x > 234 and x < 300 and z > -744 and z < -616 then
+		h = max(h, 31 + 24 * min(suave((z + 744) / 18), suave((-616 - z) / 18)))
+	end
+	for _, p in ipairs(N.PLANOS) do
+		if x > p[1] - p[7] and x < p[2] + p[7] and z > p[3] - p[7] and z < p[4] + p[7] then
+			local d = dist_ret(x, z, p[1], p[2], p[3], p[4])
+			if d <= 0 then return p[5], p[6] end
+			if d < p[7] then h = p[5] + (h - p[5]) * suave(d / p[7]) end
+		end
+	end
+	return h, zona
+end
+
 -- altura do chão e zona de cada coluna, antes de o aluno mexer
 function N.perfil(x, z)
 	local mo, ml = N.margem_o(z), N.margem_l(z)
@@ -86,9 +127,14 @@ function N.perfil(x, z)
 			if zt <= -22 then return 12, "dique" end
 			return d < 32 and 9 or 10, "campo_l"
 		end
-		if d < 60 then return floor(10 + (d - 46) / 3.5 + 0.5), "deserto" end
+		if d < 60 then
+			local h, zona = aplainar(x, z, 10 + (d - 46) / 3.5, "deserto")
+			return floor(h + 0.5), zona
+		end
 		local h = 14 + 44 * suave((d - 60 + 9 * R(x, z)) / 42) + 5 * R(x + 300, z) * suave((d - 60) / 30)
-		return floor(max(14, h)), "tura"
+		local zona
+		h, zona = aplainar(x, z, max(14, h), "tura")
+		return floor(h), zona
 	end
 	if x > 46 then
 		local t = (x - 46) / (mo - 46)
@@ -121,24 +167,49 @@ function N.perfil(x, z)
 	elseif dist_ret(x, z, C.x1, C.x2, C.z1, C.z2) < 1 and h < 17 then
 		h, zona = C.y, "cidade"
 	end
+	h, zona = aplainar(x, z, h, zona)
 	return floor(h + 0.5), zona
 end
 
--- Pirâmide em obras: altura do topo numa coluna, ou nil fora dela
+-- Pirâmides. A de Quéops tem dois estados: em obras (na atividade) e pronta (ao explorar o mapa)
+N.pir_pronta = false
+N.PIRS = {
+	{cx = -213, cz = 0, meia = 115, alto = 146, inc = 1.273, obra = true},     -- Quéops
+	{cx = -330, cz = -330, meia = 107.5, alto = 143, inc = 1.333, granito = 1, depois = true}, -- Quéfren
+	{cx = -330, cz = -530, meia = 52.5, alto = 65, inc = 1.25, granito = 14},   -- Miquerinos
+	{cx = -190, cz = -690, meia = 52.5, alto = 61, inc = 1.165},               -- Senusret I, em Lisht
+}
+-- altura do topo da pirâmide numa coluna, o material e a pirâmide; nil fora dela
 function N.piramide(x, z)
-	local P = N.PIR
-	local d = max(abs(x - P.cx), abs(z - P.cz))
-	local n = 0
-	if d <= P.meia then n = min(P.alto, floor((P.meia - d) * P.inc) + 1) end
-	-- rampa de tijolo cru encostada na face leste, subindo para o norte
-	local rampa = 0
-	if x > P.cx and z >= -119 and z <= 100 then
-		local r = floor((z + 119) * 0.155) + 1
-		if r <= 34 then
-			local face = P.cx + P.meia - r / P.inc
-			if x <= face + 6 and d >= P.meia - r / P.inc - 1 and abs(z) <= 119 and x <= -90 then rampa = r end
+	for i, q in ipairs(N.PIRS) do
+		local d = max(abs(x - q.cx), abs(z - q.cz))
+		if d <= q.meia + 14 and (N.pir_pronta or not q.depois) then
+			if not q.obra or N.pir_pronta then
+				if d <= q.meia then return min(q.alto, floor((q.meia - d) * q.inc) + 1), "pronta", q end
+				return
+			end
+			local P = N.PIR
+			local n = 0
+			if d <= P.meia then
+				-- miolo mais alto e desigual: as fiadas novas não sobem todas juntas
+				local alto = P.alto
+				if d < 52 then alto = alto + 4 end
+				if d < 40 and x < P.cx + 14 then alto = alto + 5 end
+				if d < 28 and z > P.cz - 10 then alto = alto + 5 end
+				n = min(alto, floor((P.meia - d) * P.inc) + 1)
+			end
+			-- rampa de tijolo cru encostada na face leste, subindo para o norte
+			local rampa = 0
+			if x > P.cx and z >= -119 and z <= 100 then
+				local r = floor((z + 119) * 0.155) + 1
+				if r <= 34 then
+					local face = P.cx + P.meia - r / P.inc
+					if x <= face + 6 and d >= P.meia - r / P.inc - 1 and abs(z) <= 119 and x <= -90 then rampa = r end
+				end
+			end
+			if rampa > n then return rampa, "rampa", q end
+			if n > 0 then return n, "pedra", q end
+			return
 		end
 	end
-	if rampa > n then return rampa, "rampa" end
-	if n > 0 then return n, "pedra" end
 end
